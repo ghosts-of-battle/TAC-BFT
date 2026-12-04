@@ -1,0 +1,13 @@
+PREP(countKits);
+PREP(establishPatrolBase);
+PREP(serverBuild);
+PREP(serverUnbuild);
+PREP(addUnbuildAction);
+PREP(spawnKits);
+PREP(dropKits);
+PREP(canPickupKit);
+PREP(kitPickup);
+PREP(promptName);
+PREP(runHook);
+PREP(initPlayer);
+PREP(addZeusModule);

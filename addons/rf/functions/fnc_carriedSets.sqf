@@ -1,0 +1,35 @@
+#include "script_component.hpp"
+/*
+ * Author: YonV
+ * The radio sets a man carries, as RF sees them (FUNC(itemProfile)): the set in
+ * his radio slot. What a voice adapter registers as his nodes. No radio mod is
+ * asked.
+ *
+ * NO MAN PACKS UNDER GAME VOICE (user, 2026-10-21). Nothing on his back is a
+ * radio here: range away from the bases comes from base stations, vehicles
+ * and the mesh of handhelds. (TFAR and ACRE, which had man packs, were
+ * removed 2026-10-31, DEC1.)
+ *
+ * Arguments:
+ * 0: Unit <OBJECT>
+ *
+ * Return Value:
+ * [[kind "sr" | "lr", class, profile], ...] <ARRAY>
+ *
+ * Example:
+ * [player] call tacbft_rf_fnc_carriedSets // [["sr", "tacbft_mpu5", "handheld"]]
+ *
+ * Public: Yes
+ */
+
+params [["_unit", objNull, [objNull]]];
+
+if (isNull _unit) exitWith {[]};
+
+private _out = [];
+{
+    private _profile = [_x] call FUNC(itemProfile);
+    if (_profile isNotEqualTo "") exitWith {_out pushBack [SET_KIND_SR, _x, _profile]};
+} forEach assignedItems _unit;
+
+_out

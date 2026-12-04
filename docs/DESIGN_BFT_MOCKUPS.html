@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DESIGN_BFT_MOCKUPS</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#1b1d1f;color:#d8dcdf;margin:24px;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+h2{font-size:16px;font-weight:600;margin:32px 0 4px}
+p{margin:0 0 10px;color:#9aa1a6}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:12px;color:#9aa1a6;margin:6px 0 0}
+.dev{background:#0f1113;border:2px solid #3a3f44;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;font-size:12px}
+.phone{width:440px;height:230px}
+.side{width:200px;height:330px}
+.tab{width:620px;height:380px}
+.bar{display:flex;gap:5px;align-items:center;padding:4px 6px;background:#16191c;border-bottom:1px solid #2b3035;flex:none}
+.bar.b{border-bottom:0;border-top:1px solid #2b3035}
+.t{border:1px solid #3a3f44;border-radius:3px;padding:2px 6px;white-space:nowrap;background:#1d2125}
+.t.on{border-color:#4A90D9;color:#9cc7f2}
+.sp{margin-left:auto}
+.map{flex:1;position:relative;background:#222a22;background-image:linear-gradient(#2c352c 1px,transparent 1px),linear-gradient(90deg,#2c352c 1px,transparent 1px);background-size:40px 40px;min-height:0}
+.a{position:absolute}
+.mono{font-family:Consolas,monospace}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle}
+.g{background:#5CB85C}.am{background:#E8A33D}.rd{background:#D9534F}.wh{background:#e8e8e8}
+.sq{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#06231c;background:#3fc59b}
+.sq.o{background:#e8a33d;color:#3a2203}
+.sq.st{opacity:.4}
+.sl::after{content:'';position:absolute;left:-3px;right:-3px;top:10px;height:2px;background:#f2f2f2;transform:rotate(-45deg)}
+.bar>span{white-space:nowrap}
+.fr{width:26px;height:17px;border:2px solid #4A90D9;background:#1f3a57}
+.fr.st{opacity:.4}
+.ho.st{opacity:.4}
+.vc{border:1px solid #4A90D9;color:#9cc7f2;border-radius:3px;padding:1px 6px;font-family:Segoe UI,Arial,sans-serif;background:#1d2125}
+.hd{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#16191c;border:1px solid #3a3f44;border-top:0;border-radius:0 0 6px 6px;padding:0 14px;font-size:11px}
+.set h3{font-size:12px;color:#9aa1a6;font-weight:600;margin:10px 0 2px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.ho{width:16px;height:16px;border:2px solid #D9534F;background:#5a2422;transform:rotate(45deg)}
+.ho.da{border-style:dashed}
+.self{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:20px solid #4A90D9}
+.lb{font-size:10px;color:#c9d3da;white-space:nowrap}
+.lb.gy{color:#9a9a9a}
+.na{width:20px;height:20px;border:1px solid #3a3f44;border-radius:50%;background:#16191c;text-align:center;line-height:18px;font-size:11px}
+.menu{background:#16191c;border:1px solid #4A90D9;border-radius:4px;padding:3px 0;font-size:11px}
+.menu div{padding:3px 10px}
+.note{background:#3a2a10;border:1px solid #E8A33D;color:#f1cf8c;padding:3px 8px;border-radius:3px}
+table{border-collapse:collapse;font-size:13px}
+td,th{border:1px solid #33383d;padding:5px 10px;text-align:left}
+th{color:#9aa1a6;font-weight:600}
+.set{width:520px;background:#0f1113;border:2px solid #3a3f44;border-radius:10px;padding:8px 12px}
+.set div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #24282c}
+.set div:last-child{border-bottom:0}
+.set span:last-child{color:#9cc7f2}
+.warn{color:#f1cf8c}
+</style>
+</head>
+<body>
+<h1>DESIGN_BFT_MOCKUPS</h1>
+<p>Wireframes for DESIGN_BFT_UI.md. Layout and states only. Colours, fonts and map art are placeholders.<br>The chip at the left of each readout strip is the current view. A stale track is the same symbol, faded.</p>
+
+<h2>1. Phone: Full and BFT only</h2>
+<div class="row">
+<div>
+<div class="dev phone">
+<div class="bar"><span class="t">BFT 12/3 <span class="dot g"></span></span><span class="t">MSG 0·1·0·4</span><span class="t">FIRES</span><span class="t">MED</span><span class="t">EW</span><span class="t on sp">BFT only</span></div>
+<div class="map">
+<div class="a na" style="left:6px;top:6px">N</div>
+<div class="a self" style="left:212px;top:38px"></div>
+<div class="a sq" style="left:140px;top:20px">TL</div>
+<div class="a sq" style="left:270px;top:30px">+</div>
+<div class="a sq o" style="left:320px;top:70px">R</div>
+<div class="a sq st" style="left:80px;top:66px"></div><div class="a lb gy" style="left:106px;top:71px">4m</div>
+</div>
+<div class="bar b mono"><span class="vc">Ground</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot g"></span><span class="dot g"></span></div>
+<div class="bar b" style="color:#9aa1a6">Notification row</div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">Full. Button at the right end of the tile row.</div>
+</div>
+<div>
+<div class="dev phone">
+<div class="map">
+<div class="a na" style="left:6px;top:6px">N</div>
+<div class="a t" style="right:6px;top:6px">Show all</div>
+<div class="a self" style="left:212px;top:70px"></div>
+<div class="a sq" style="left:140px;top:40px">TL</div><div class="a lb" style="left:166px;top:45px">NOMAD 1</div>
+<div class="a sq" style="left:270px;top:56px">+</div>
+<div class="a sq o" style="left:320px;top:110px">R</div>
+<div class="a sq st" style="left:80px;top:112px"></div><div class="a lb gy" style="left:106px;top:117px">4m</div>
+<div class="a fr" style="left:360px;top:30px"></div><div class="a lb" style="left:392px;top:32px">VIPER</div>
+</div>
+<div class="bar b mono"><span class="vc">Ground</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot g"></span><span class="dot g"></span></div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">BFT only. Tile row and notification row gone. Net chips stay.</div>
+</div>
+</div>
+
+<h2>2. Side device (portrait): BFT only</h2>
+<div class="row">
+<div>
+<div class="dev side">
+<div class="map">
+<div class="a na" style="left:6px;top:6px">N</div>
+<div class="a t" style="right:6px;top:6px">Show all</div>
+<div class="a self" style="left:92px;top:130px"></div>
+<div class="a sq" style="left:50px;top:80px">TL</div>
+<div class="a sq" style="left:130px;top:100px">+</div>
+<div class="a sq st" style="left:40px;top:190px"></div><div class="a lb gy" style="left:66px;top:195px">4m</div>
+</div>
+<div class="bar b mono"><span class="vc">GND</span><span>10633 39618</span><span class="sp">1544Z</span><span class="dot g"></span></div>
+<div class="bar b"><span class="t on">1</span><span class="t">2</span><span class="t">3</span><span class="t">4</span></div>
+</div>
+<div class="cap">Short grid and time. Chips shrink to numbers.</div>
+</div>
+</div>
+
+<h2>3. Large tablet: Full, and BFT only with the friendly icon menu</h2>
+<div class="row">
+<div>
+<div class="dev tab">
+<div class="bar"><span class="t">BFT 12/3 <span class="dot g"></span></span><span class="t">MSG 0·1·0·4</span><span class="t">FIRES</span><span class="t">MED</span><span class="t">EW</span><span class="t">C2</span><span class="t">PAC</span><span class="t">ISR</span><span class="t on sp">BFT only</span></div>
+<div class="map">
+<div class="a na" style="left:8px;top:8px">N</div>
+<div class="a self" style="left:300px;top:120px"></div>
+<div class="a sq" style="left:230px;top:80px">TL</div><div class="a lb" style="left:256px;top:85px">NOMAD 1</div>
+<div class="a sq" style="left:350px;top:96px">+</div>
+<div class="a sq o" style="left:420px;top:150px">R</div>
+<div class="a fr" style="left:120px;top:40px"></div><div class="a lb" style="left:152px;top:42px">VIPER 2</div>
+<div class="a fr st" style="left:90px;top:180px"></div><div class="a lb gy" style="left:122px;top:182px">GHOST 3 · 7m</div>
+<div class="a ho" style="left:470px;top:190px"></div><div class="a lb" style="left:496px;top:192px">INF · 12m</div>
+</div>
+<div class="bar b mono"><span class="vc">TAC</span><span>OWN 14RPV 10633 39618</span><span>CUR 14RPV 10810 39702</span><span class="sp">031544ZDEC26</span><span>LINK <span class="dot g"></span></span><span>GPS <span class="dot g"></span></span></div>
+<div class="bar b" style="color:#9aa1a6">Notification row</div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span><span class="t">5 CAS</span><span class="t">6 ARTY</span></div>
+</div>
+<div class="cap">Large tablet, Full. Same regions as the phone, more tiles and six net chips.</div>
+</div>
+<div>
+<div class="dev tab">
+<div class="map">
+<div class="a na" style="left:8px;top:8px">N</div>
+<div class="a t" style="right:8px;top:8px">Show all</div>
+<div class="a self" style="left:300px;top:170px"></div>
+<div class="a sq" style="left:230px;top:120px">TL</div><div class="a lb" style="left:256px;top:125px">NOMAD 1</div>
+<div class="a sq" style="left:350px;top:140px">+</div>
+<div class="a sq o" style="left:420px;top:210px">R</div>
+<div class="a fr" style="left:120px;top:60px"></div><div class="a lb" style="left:152px;top:62px">VIPER 2</div>
+<div class="a fr" style="left:500px;top:90px;outline:2px solid #9cc7f2;outline-offset:3px"></div>
+<div class="a menu" style="left:404px;top:112px"><div>Message</div><div>Tune radio</div><div>Set waypoint</div><div>Set path</div><div>Range line</div><div>Lock</div><div>Details</div></div>
+<div class="a fr st" style="left:90px;top:250px"></div><div class="a lb gy" style="left:122px;top:252px">GHOST 3 · 7m</div>
+<div class="a ho" style="left:470px;top:270px"></div><div class="a lb" style="left:496px;top:272px">INF · 12m</div>
+<div class="a ho da" style="left:380px;top:300px"></div><div class="a lb" style="left:406px;top:302px">suspected</div>
+</div>
+<div class="bar b mono"><span class="vc">TAC</span><span>OWN 14RPV 10633 39618</span><span>CUR 14RPV 10810 39702</span><span class="sp">031544ZDEC26</span><span>LINK <span class="dot g"></span></span><span>GPS <span class="dot g"></span></span></div>
+</div>
+<div class="cap">Large tablet, BFT only. No net chips on full size by default. Cursor grid shows here only. Tapped track is outlined.</div>
+</div>
+</div>
+
+<h2>3b. Vehicle tablet: Full and BFT only</h2>
+<div class="row">
+<div>
+<div class="dev tab">
+<div class="bar"><span class="t">BFT 12/3 <span class="dot g"></span></span><span class="t">MSG 0·1·0·4</span><span class="t">FIRES</span><span class="t">MED</span><span class="t">EW</span><span class="t" style="border-style:dashed;color:#9aa1a6">vehicle tiles (later)</span><span class="t on sp">BFT only</span></div>
+<div class="map">
+<div class="a na" style="left:8px;top:8px">N</div>
+<div class="a t" style="left:36px;top:8px">Auto center</div>
+<div class="a fr" style="left:296px;top:120px;outline:2px solid #4A90D9;outline-offset:3px"></div><div class="a lb" style="left:330px;top:122px">OWN · VIPER 1</div>
+<div class="a fr" style="left:240px;top:170px"></div><div class="a lb" style="left:272px;top:172px">VIPER 2</div>
+<div class="a fr" style="left:190px;top:215px"></div><div class="a lb" style="left:222px;top:217px">VIPER 3</div>
+<div class="a sq" style="left:420px;top:70px">TL</div><div class="a lb" style="left:446px;top:75px">NOMAD 1</div>
+<div class="a ho" style="left:520px;top:50px"></div><div class="a lb" style="left:546px;top:52px">VEH · 3m</div>
+</div>
+<div class="bar b mono"><span class="vc">Vehicle</span><span>OWN 14RPV 10633 39618</span><span>CUR 14RPV 10810 39702</span><span class="sp">031544ZDEC26</span><span>LINK <span class="dot g"></span></span><span>GPS <span class="dot g"></span></span></div>
+<div class="bar b" style="color:#9aa1a6">Notification row</div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span><span class="t">5 CAS</span><span class="t">6 ARTY</span></div>
+</div>
+<div class="cap">Vehicle, Full. Own track is the vehicle frame, not the arrowhead. Auto center snaps back to it.</div>
+</div>
+<div>
+<div class="dev tab">
+<div class="map">
+<div class="a na" style="left:8px;top:8px">N</div>
+<div class="a t" style="left:36px;top:8px">Auto center</div>
+<div class="a t" style="right:8px;top:8px">Show all</div>
+<div class="a fr" style="left:296px;top:160px;outline:2px solid #4A90D9;outline-offset:3px"></div><div class="a lb" style="left:330px;top:162px">OWN · VIPER 1</div>
+<div class="a fr" style="left:240px;top:215px"></div><div class="a lb" style="left:272px;top:217px">VIPER 2</div>
+<div class="a fr" style="left:190px;top:265px"></div><div class="a lb" style="left:222px;top:267px">VIPER 3</div>
+<div class="a sq" style="left:420px;top:100px">TL</div><div class="a lb" style="left:446px;top:105px">NOMAD 1</div>
+<div class="a ho" style="left:520px;top:70px"></div><div class="a lb" style="left:546px;top:72px">VEH · 3m</div>
+</div>
+<div class="bar b mono"><span class="vc">Vehicle</span><span>OWN 14RPV 10633 39618</span><span>CUR 10810 39702</span><span>TALK NOMAD 1</span><span class="sp">031544Z</span><span>LINK <span class="dot g"></span></span><span>GPS <span class="dot g"></span></span></div>
+</div>
+<div class="cap">Vehicle, BFT only. Who's talking moves into the readout strip because the chips are hidden.</div>
+</div>
+</div>
+
+<h2>4. Jammed</h2>
+<div class="row">
+<div>
+<div class="dev phone">
+<div class="map">
+<div class="a na" style="left:6px;top:6px">N</div>
+<div class="a t" style="right:6px;top:6px">Show all</div>
+<div class="a note" style="left:150px;top:6px">NO LINK · picture frozen 0:42</div>
+<div class="a self" style="left:212px;top:80px"></div>
+<div class="a sq sl" style="left:140px;top:50px">TL</div>
+<div class="a sq sl" style="left:270px;top:66px">+</div>
+<div class="a sq o sl" style="left:320px;top:116px">R</div>
+<div class="a sq st" style="left:80px;top:118px"></div><div class="a lb gy" style="left:106px;top:123px">5m</div>
+</div>
+<div class="bar b mono"><span class="vc">Ground</span><span>14RPV 10633 39618</span><span class="sp">031545Z</span><span class="dot rd"></span><span class="dot am"></span></div>
+<div class="bar b"><span class="t">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">Link dot red. Tracks keep last position and get the slash. They fade at the stale timer.</div>
+</div>
+</div>
+
+<h2>5. Break-through in BFT only</h2>
+<div class="row">
+<div>
+<div class="dev phone">
+<div class="map">
+<div class="a na" style="left:6px;top:6px">N</div>
+<div class="a t" style="right:6px;top:6px">Show all</div>
+<div class="a self" style="left:212px;top:60px"></div>
+<div class="a sq" style="left:140px;top:34px">TL</div>
+<div class="a sq" style="left:270px;top:48px">+</div>
+</div>
+<div class="bar b mono"><span class="vc">Ground</span><span>14RPV 10633 39618</span><span class="sp">031546Z</span><span class="dot g"></span><span class="dot g"></span></div>
+<div class="bar b" style="background:#4a1c1a;color:#f3b5b2">FLASH · C2 · TIC NOMAD 2 · accept to clear</div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">Notification row comes back for FLASH or TIC only. Tile row stays hidden.</div>
+</div>
+</div>
+
+<h2>5a. Tile peek in BFT only</h2>
+<div class="row">
+<div>
+<div class="dev phone">
+<div class="map">
+<div class="a" style="left:0;right:0;top:0;z-index:2"><div class="bar"><span class="t">BFT 12/3 <span class="dot g"></span></span><span class="t">MSG 0·1·0·4</span><span class="t">FIRES</span><span class="t">MED</span><span class="t">EW</span></div></div>
+<div class="a na" style="left:6px;top:34px">N</div>
+<div class="a t" style="right:6px;top:34px">Show all</div>
+<div class="a self" style="left:212px;top:90px"></div>
+<div class="a sq" style="left:140px;top:64px">TL</div>
+<div class="a sq" style="left:270px;top:78px">+</div>
+<div class="a sq st" style="left:80px;top:124px">R</div><div class="a lb gy" style="left:106px;top:129px">4m</div>
+</div>
+<div class="bar b mono"><span class="vc">Ground</span><span>14RPV 10633 39618</span><span class="sp">031547Z</span><span class="dot g"></span><span class="dot g"></span></div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">Hold F3. The tile row slides in over the map and goes when released.</div>
+</div>
+<div>
+<div class="dev phone">
+<div class="map">
+<div class="hd">tiles · <span style="color:#f1cf8c">2</span></div>
+<div class="a na" style="left:6px;top:6px">N</div>
+<div class="a t" style="right:6px;top:6px">Show all</div>
+<div class="a self" style="left:212px;top:80px"></div>
+<div class="a sq" style="left:140px;top:54px">TL</div>
+<div class="a sq" style="left:270px;top:68px">+</div>
+</div>
+<div class="bar b mono"><span class="vc">Ground</span><span>14RPV 10633 39618</span><span class="sp">031547Z</span><span class="dot g"></span><span class="dot g"></span></div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">Peek handle at the top edge. The count shows hidden tiles with something new.</div>
+</div>
+</div>
+
+<h2>5b. View bar</h2>
+<div class="row">
+<div>
+<div class="dev phone">
+<div class="map">
+<div class="a" style="left:0;right:0;top:0;z-index:2"><div class="bar" style="justify-content:center"><span class="t on">Ground</span><span class="t">TAC</span><span class="t">Vehicle</span><span class="t">Commander</span></div></div>
+<div class="a na" style="left:6px;top:34px">N</div>
+<div class="a self" style="left:212px;top:90px"></div>
+<div class="a sq" style="left:140px;top:64px">TL</div>
+<div class="a sq" style="left:270px;top:78px">+</div>
+</div>
+<div class="bar b mono"><span class="vc" style="background:#1f3a57">Ground</span><span>14RPV 10633 39618</span><span class="sp">031547Z</span><span class="dot g"></span><span class="dot g"></span></div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">Tap the view chip. The quick views appear along the top of the map. F1 and F2 step through them in BFT only.</div>
+</div>
+</div>
+
+<h2>5c. Enemy icon menu and target number</h2>
+<div class="row">
+<div>
+<div class="dev phone">
+<div class="map">
+<div class="a na" style="left:6px;top:6px">N</div>
+<div class="a t" style="right:6px;top:6px">Show all</div>
+<div class="a ho" style="left:150px;top:40px;outline:2px solid #9cc7f2;outline-offset:4px"></div>
+<div class="a lb" style="left:128px;top:66px;color:#E8C547;font-weight:600">NMD-1</div>
+<div class="a menu" style="left:182px;top:6px"><div>Marker</div><div>Target number</div><div>Call for fire</div><div>CAS</div><div>Range line</div><div>Clear</div><div>Details</div></div>
+<div class="a self" style="left:330px;top:100px"></div>
+<div class="a sq" style="left:290px;top:120px">TL</div>
+</div>
+<div class="bar b mono"><span class="vc">Ground</span><span>14RPV 10633 39618</span><span class="sp">031548Z</span><span class="dot g"></span><span class="dot g"></span></div>
+<div class="bar b"><span class="t on">1 SQD</span><span class="t">2 C2</span><span class="t">3 FIRES</span><span class="t">4 MED</span></div>
+</div>
+<div class="cap">Tap an enemy icon. Target number puts the label beside it.</div>
+</div>
+</div>
+
+<h2>6. Track symbols and states</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td><div class="self"></div></td><td>Self</td></tr>
+<tr><td><div class="sq">TL</div></td><td>Own squad, live. Colour = team, letter = role</td></tr>
+<tr><td><div class="sq sl" style="position:relative">TL</div></td><td>No GPS</td></tr>
+<tr><td><div class="sq st">TL</div></td><td>Stale. Same colour and letter, faded. Age label beside it</td></tr>
+<tr><td><div class="fr"></div></td><td>Other friendly, live</td></tr>
+<tr><td><div class="fr st"></div></td><td>Other friendly, stale (faded)</td></tr>
+<tr><td><div class="ho" style="margin:4px"></div></td><td>Hostile, reported. Never auto-deletes</td></tr>
+<tr><td><div class="ho da" style="margin:4px"></div></td><td>Suspected / no line of sight</td></tr>
+<tr><td><span style="color:#E8C547;font-weight:600">NMD-1</span></td><td>Target number: squad abbreviation and 1-9. Fades out after 5 min</td></tr>
+<tr><td><span class="dot g"></span> <span class="dot am"></span> <span class="dot rd"></span> <span class="dot wh"></span></td><td>Link: normal, degraded, jammed, unknown</td></tr>
+</table>
+
+<h2>7. Settings &gt; BFT</h2>
+<div class="row">
+<div class="set">
+<h3>Defaults</h3>
+<div><span>Phone: view / mode</span><span>Ground / BFT only</span></div>
+<div><span>Side devices: view / mode</span><span>Ground / Last used</span></div>
+<div><span>Full size: view / mode</span><span>TAC / Full</span></div>
+<div><span>Vehicle: view / mode</span><span>Vehicle / Full</span></div>
+<div><span>Quick views</span><span>Ground, TAC, Vehicle, Commander</span></div>
+<h3>BFT only</h3>
+<div><span>Keep net chips on full size</span><span>Off</span></div>
+<div><span>Flash breaks through</span><span>On</span></div>
+<div><span>Peek timeout</span><span>5 s</span></div>
+<h3>Tracks</h3>
+<div><span>Labels</span><span>Callsign</span></div>
+<div><span>Stale fade</span><span>40%</span></div>
+</div>
+<div class="set" style="width:300px">
+<h3>Colours</h3>
+<div><span><span class="sw" style="background:#4A90D9"></span>Self</span><span>#4A90D9</span></div>
+<div><span><span class="sw" style="background:#4A90D9"></span>Friendly</span><span>#4A90D9</span></div>
+<div><span><span class="sw" style="background:#D9534F"></span>Hostile</span><span>#D9534F</span></div>
+<div><span><span class="sw" style="background:#5CB85C"></span>Neutral</span><span>#5CB85C</span></div>
+<div><span><span class="sw" style="background:#E8C547"></span>Unknown</span><span>#E8C547</span></div>
+<div><span><span class="sw" style="background:#E8C547"></span>Target number</span><span>#E8C547</span></div>
+<div><span><span class="sw" style="background:#9CC7F2"></span>Selected</span><span>#9CC7F2</span></div>
+<div><span><span class="sw" style="background:#4A1C1A"></span>FLASH bar</span><span>#4A1C1A</span></div>
+</div>
+</div>
+
+<h2>8. BFT page (from the tile)</h2>
+<div class="set">
+<div><span>Layers in this view</span><span>one toggle each</span></div>
+<div><span>Friendly</span><span>All</span></div>
+<div><span>Enemy and unknown</span><span>All · max age off</span></div>
+<div><span>Labels</span><span>Callsign + age</span></div>
+<div><span class="warn">FILTERING OFF FRIENDLY SA INCREASES RISK OF FRATRICIDE</span><span></span></div>
+</div>
+</body>
+</html>

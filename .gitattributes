@@ -1,0 +1,9 @@
+* text=auto
+*.paa binary
+*.p3d binary
+*.wss binary
+*.ogg binary
+*.png binary
+*.jpg binary
+*.dll binary
+*.so binary

@@ -1,0 +1,41 @@
+#include "script_component.hpp"
+
+// --- Server: the registry's front door and the tick -------------------------
+if (isServer) then {
+    // A client's register / unregister / setState / netSet / batterySwap
+    // comes by remoteExec to FUNC(srvRequest), which checks the sender holds
+    // the node - no CBA handler, a CBA event carries no sender (review R1).
+
+    // DATA is RF's own net: it runs with no radio backend at all (rule 5).
+    // Its per-side keys are made here, once.
+    [NET_DATA, [["band", NET_DATA_BAND], ["source", QUOTE(ADDON)]]] call FUNC(netSet);
+
+    // a client that leaves is forgotten; his nodes go when their holder does
+    addMissionEventHandler ["PlayerDisconnected", {
+        params ["", "", "", "", "_owner"];
+        GVAR(sent) deleteAt _owner;
+    }];
+
+    // The tick rate is read once, when settings are in.
+    ["CBA_settingsInitialized", {
+        [] call FUNC(updateBands);
+        [{_this call FUNC(tick)}, GVAR(tickPlayers)] call CBA_fnc_addPerFrameHandler;
+        // Every drone's video link a node (FUNC(droneLinks)).
+        [LINKFUNC(droneLinks), DRONE_TICK_S, []] call CBA_fnc_addPerFrameHandler;
+        INFO_1("tick started, %1 s",GVAR(tickPlayers));
+    }] call CBA_fnc_addEventHandler;
+};
+
+// --- Clients: read the slice, draw the debug overlay ------------------------
+if (hasInterface) then {
+    QGVAR(slice) addPublicVariableEventHandler {_this call FUNC(receiveSlice)};
+
+    addMissionEventHandler ["Map", {
+        params ["_opened"];
+        if (!_opened) exitWith {};
+        private _map = findDisplay MAP_DISPLAY displayCtrl MAP_CONTROL;
+        if (isNull _map || {_map getVariable [QGVAR(debugDraw), false]}) exitWith {};
+        _map setVariable [QGVAR(debugDraw), true];
+        _map ctrlAddEventHandler ["Draw", {_this call FUNC(drawDebug)}];
+    }];
+};

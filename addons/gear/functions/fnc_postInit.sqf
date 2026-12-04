@@ -1,0 +1,36 @@
+#include "script_component.hpp"
+/*
+ * Author: BaerMitUmlaut, CPL.Brostrom.A
+ * This function runs on postInit unsceduled via made sure by postInitProxy
+ *
+ * Arguments:
+ * none
+ *
+ * Return Value:
+ * nothing
+ *
+ * Example:
+ * call tacbft_gear_fnc_postInit
+ *
+ */
+// No radio presets to program: that was ACRE's and TFAR's (DEC1, 2026-10-31).
+if (hasInterface) then {
+    ["ace_arsenal_displayClosed", {
+        [player, 'BIS'] call EFUNC(players,setRank);
+        call (missionNamespace getVariable ["tacbft_w28fixes_fnc_player_set_name", {}]);
+        player linkItem "ItemCompass";
+        // THE GPS SLOT IS KEPT when it holds a TAC-BFT device (tacbft_devices: the
+        // phone and side devices, which also fly drones now that the vanilla
+        // UAV terminal is out of the arsenal) or a UAV terminal a loadout still
+        // carries; the Android goes in the pack then. Otherwise it is linked.
+        private _gps = player getSlotItemName 612;
+        private _keep = _gps isKindOf ["UavTerminal_base", configFile >> "CfgWeapons"]
+            || {!isNil QEFUNC(devices,overlayDevice) && {([] call EFUNC(devices,overlayDevice)) isNotEqualTo ""}};
+        if (_keep) then {
+            if !([player, "ItemAndroidMisc"] call ace_common_fnc_hasItem) then {player addItem "ItemAndroidMisc"};
+        } else {
+            if !([player, "ItemAndroid"] call ace_common_fnc_hasItem) then {player linkItem "ItemAndroid"};
+        };
+        player call EFUNC(gear,saveLoadout);
+    }] call CBA_fnc_addEventHandler;
+};

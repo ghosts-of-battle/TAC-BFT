@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DESIGN_BFT_VIEWS_MOCKUPS</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#1b1d1f;color:#d8dcdf;margin:24px;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+h2{font-size:16px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 10px;color:#9aa1a6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(540px,1fr));gap:28px 24px;margin-top:20px}
+.cap{font-size:12px;color:#9aa1a6;margin:6px 0 0;max-width:540px}
+.dev{width:540px;background:#0f1113;border:2px solid #3a3f44;border-radius:10px;overflow:hidden;font-size:12px}
+.bar{display:flex;gap:6px;align-items:center;padding:4px 6px;background:#16191c;border-top:1px solid #2b3035;font-family:Consolas,monospace;white-space:nowrap}
+.t{border:1px solid #4A90D9;color:#9cc7f2;border-radius:3px;padding:1px 6px;font-family:Segoe UI,Arial,sans-serif}
+.sp{margin-left:auto}
+.c{border:1px solid #3a3f44;border-radius:3px;padding:2px 8px;background:#1d2125;font-family:Segoe UI,Arial,sans-serif}
+.c.on{border-color:#4A90D9;color:#9cc7f2}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5CB85C;vertical-align:middle}
+svg.map{display:block;width:540px;height:290px;background:#222a22}
+svg text{font-family:Segoe UI,Arial,sans-serif;font-size:10px;fill:#c9d3da}
+.lb{fill:#c9d3da}.gy{fill:#8f979c}.tn{fill:#E8C547;font-weight:600}.rd{fill:#f0a09d}.bl{fill:#9cc7f2}
+.btn{fill:#16191c;stroke:#3a3f44}
+table{border-collapse:collapse;font-size:13px;margin-top:8px}
+td,th{border:1px solid #33383d;padding:5px 10px;text-align:left}
+th{color:#9aa1a6;font-weight:600}
+</style>
+</head>
+<body>
+<h1>DESIGN_BFT_VIEWS_MOCKUPS</h1>
+<p>The seven map views. Same place, same moment, drawn seven ways. Layout and layers only; colours and map art are placeholders.<br>
+Stale tracks fade, targets carry numbers, the view chip sits in the readout strip, and the bottom row is the radio / VOIP net chips.</p>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2c352c"/></pattern>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#E8A33D" stroke-width="1.5"/></pattern>
+<symbol id="self" overflow="visible"><polygon points="0,-11 8,9 0,5 -8,9" fill="#4A90D9"/></symbol>
+<symbol id="fr" overflow="visible"><rect x="-13" y="-8.5" width="26" height="17" fill="#1f3a57" stroke="#4A90D9" stroke-width="2"/></symbol>
+<symbol id="own" overflow="visible"><rect x="-18" y="-13.5" width="36" height="27" fill="none" stroke="#9cc7f2" stroke-width="1.5"/><rect x="-13" y="-8.5" width="26" height="17" fill="#1f3a57" stroke="#4A90D9" stroke-width="2"/></symbol>
+<symbol id="ho" overflow="visible"><rect x="-8" y="-8" width="16" height="16" fill="#5a2422" stroke="#D9534F" stroke-width="2" transform="rotate(45)"/></symbol>
+<symbol id="hod" overflow="visible"><rect x="-8" y="-8" width="16" height="16" fill="#5a2422" stroke="#D9534F" stroke-width="2" stroke-dasharray="4 3" transform="rotate(45)"/></symbol>
+<symbol id="airf" overflow="visible"><path d="M-11,8 V-1 A11,11 0 0 1 11,-1 V8" fill="#1f3a57" stroke="#4A90D9" stroke-width="2"/></symbol>
+<symbol id="airh" overflow="visible"><path d="M-11,8 V-1 L0,-12 L11,-1 V8" fill="#5a2422" stroke="#D9534F" stroke-width="2"/></symbol>
+<symbol id="tl" overflow="visible"><circle r="11" fill="#3fc59b"/><text y="3.5" text-anchor="middle" style="fill:#06231c;font-weight:600;font-size:10px">TL</text></symbol>
+<symbol id="md" overflow="visible"><circle r="11" fill="#3fc59b"/><text y="4" text-anchor="middle" style="fill:#06231c;font-weight:600;font-size:12px">+</text></symbol>
+<symbol id="rt" overflow="visible"><circle r="11" fill="#3fc59b"/><text y="3.5" text-anchor="middle" style="fill:#06231c;font-weight:600;font-size:10px">R</text></symbol>
+<symbol id="mb" overflow="visible"><circle r="11" fill="#3fc59b"/></symbol>
+<symbol id="n" overflow="visible"><circle r="10" class="btn"/><text y="3.5" text-anchor="middle" style="fill:#e6ebee">N</text></symbol>
+<symbol id="pips" overflow="visible"><rect x="-13" y="0" width="7" height="4" fill="#5CB85C"/><rect x="-4" y="0" width="7" height="4" fill="#E8A33D"/><rect x="5" y="0" width="7" height="4" fill="#5CB85C"/></symbol>
+</defs>
+</svg>
+
+<div class="grid">
+
+<div>
+<h2>1. Commander</h2>
+<div class="dev">
+<svg class="map" viewBox="0 0 540 290"><rect width="540" height="290" fill="url(#g)"/>
+<use href="#n" x="18" y="18"/>
+<path d="M20,150 C160,120 330,170 520,130" fill="none" stroke="#c9d3da" stroke-width="1.5"/><text x="24" y="142">PL RED</text>
+<circle cx="120" cy="230" r="4" fill="#c9d3da"/><text x="130" y="234">LZ BRONZE</text>
+<use href="#fr" x="210" y="205"/><text x="210" y="192" text-anchor="middle">••</text><text x="230" y="209">NOMAD (8)</text><use href="#pips" x="210" y="218"/>
+<use href="#fr" x="350" y="225"/><text x="350" y="212" text-anchor="middle">•••</text><text x="370" y="229">VIPER (3 veh)</text><use href="#pips" x="350" y="238"/>
+<g opacity=".4"><use href="#fr" x="90" y="180"/><text x="90" y="167" text-anchor="middle">••</text></g><text x="110" y="184" class="gy">GHOST · 7m</text>
+<circle cx="430" cy="70" r="62" fill="none" stroke="#D9534F" stroke-dasharray="5 4"/><use href="#ho" x="430" y="70"/><text x="446" y="66" class="tn">NMD-2</text><text x="446" y="78" class="rd">AA · 3m</text>
+<use href="#ho" x="270" y="95"/><text x="286" y="91" class="tn">NMD-1</text><text x="286" y="103" class="rd">INF · 12m</text>
+<use href="#airf" x="150" y="80"/><text x="166" y="84" class="bl">FALCON 2-3</text>
+</svg>
+<div class="bar"><span class="t">VIEW Commander</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot"></span></div>
+<div class="bar"><span class="c on">1 SQD</span><span class="c">2 C2</span><span class="c">3 FIRES</span><span class="c">4 MED</span><span class="c">5 CAS</span><span class="c">6 ARTY</span><span class="sp" style="font-family:Segoe UI,Arial,sans-serif;color:#9aa1a6">NOMAD 1 talking</span></div>
+</div>
+<div class="cap">One icon per squad or platoon, echelon dots above, sustain pips below (ammo, fuel, casualties). Everything else at overview level.</div>
+</div>
+
+<div>
+<h2>2. Ground</h2>
+<div class="dev">
+<svg class="map" viewBox="0 0 540 290"><rect width="540" height="290" fill="url(#g)"/>
+<use href="#n" x="18" y="18"/>
+<path d="M20,110 C160,80 330,130 520,90" fill="none" stroke="#c9d3da" stroke-width="1.5"/><text x="24" y="102">PL RED</text>
+<circle cx="90" cy="250" r="4" fill="#c9d3da"/><text x="100" y="254">LZ BRONZE</text>
+<use href="#self" x="270" y="190"/>
+<use href="#tl" x="215" y="160"/><text x="230" y="164">NOMAD 1</text>
+<use href="#md" x="320" y="175"/>
+<use href="#rt" x="300" y="225"/>
+<g opacity=".4"><use href="#mb" x="170" y="215"/></g><text x="185" y="219" class="gy">4m</text>
+<use href="#fr" x="440" y="220"/><text x="458" y="224">VIPER 2</text>
+<use href="#ho" x="290" y="55"/><text x="306" y="51" class="tn">NMD-1</text><text x="306" y="63" class="rd">INF · 12m</text>
+<use href="#hod" x="400" y="80"/><text x="416" y="84" class="rd">suspected</text>
+</svg>
+<div class="bar"><span class="t">VIEW Ground</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot"></span></div>
+<div class="bar"><span class="c on">1 SQD</span><span class="c">2 C2</span><span class="c">3 FIRES</span><span class="c">4 MED</span><span class="c">5 CAS</span><span class="c">6 ARTY</span><span class="sp" style="font-family:Segoe UI,Arial,sans-serif;color:#9aa1a6">NOMAD 1 talking</span></div>
+</div>
+<div class="cap">Every squad member, nearby friendlies, enemy, target numbers, control measures. No air picture.</div>
+</div>
+
+<div>
+<h2>3. Airspace</h2>
+<div class="dev">
+<svg class="map" viewBox="0 0 540 290"><rect width="540" height="290" fill="url(#g)"/>
+<use href="#n" x="18" y="18"/>
+<polygon points="40,255 60,280 400,120 380,95" fill="#4A90D9" fill-opacity=".12" stroke="#4A90D9" stroke-dasharray="6 4"/><text x="150" y="196" class="bl" transform="rotate(-25 150 196)">AC EAGLE · 300-800 ft</text>
+<circle cx="120" cy="80" r="48" fill="#E8C547" fill-opacity=".08" stroke="#E8C547" stroke-dasharray="6 4"/><text x="92" y="76" style="fill:#E8C547">ROZ 1</text><text x="84" y="89" style="fill:#E8C547">SFC-2000 ft</text>
+<circle cx="430" cy="70" r="62" fill="#D9534F" fill-opacity=".08" stroke="#D9534F" stroke-dasharray="5 4"/><use href="#ho" x="430" y="70"/><text x="446" y="74" class="rd">AA · 3m</text>
+<line x1="470" y1="250" x2="290" y2="60" stroke="#E8A33D" stroke-width="1.5"/><text x="400" y="190" style="fill:#E8A33D">GTL · max ord 4200 ft</text>
+<ellipse cx="290" cy="60" rx="26" ry="16" fill="url(#h)" stroke="#E8A33D"/>
+<use href="#fr" x="470" y="250"/><text x="430" y="272">STEEL 1</text>
+<use href="#airf" x="250" y="175"/><text x="266" y="171" class="bl">FALCON 2-3</text><text x="266" y="183" class="bl">400 ft · 090</text>
+<use href="#airf" x="120" y="235"/><text x="136" y="239" class="bl">RAVEN 1 · UAS · 1200 ft</text>
+<use href="#airh" x="500" y="150"/><text x="455" y="172" class="rd">UNK UAS</text>
+<circle cx="90" cy="150" r="4" fill="#c9d3da"/><text x="100" y="154">LZ BRONZE</text>
+<g opacity=".3"><use href="#mb" x="215" y="235"/><use href="#mb" x="240" y="250"/><use href="#mb" x="200" y="255"/></g>
+</svg>
+<div class="bar"><span class="t">VIEW Airspace</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot"></span></div>
+<div class="bar"><span class="c on">1 SQD</span><span class="c">2 C2</span><span class="c">3 FIRES</span><span class="c">4 MED</span><span class="c">5 CAS</span><span class="c">6 ARTY</span><span class="sp" style="font-family:Segoe UI,Arial,sans-serif;color:#9aa1a6">NOMAD 1 talking</span></div>
+</div>
+<div class="cap">Air tracks with altitude and heading, corridors, restricted zones, threat rings, gun-target lines and impact areas. Ground units fade to background.</div>
+</div>
+
+<div>
+<h2>4. TAC (hybrid)</h2>
+<div class="dev">
+<svg class="map" viewBox="0 0 540 290"><rect width="540" height="290" fill="url(#g)"/>
+<use href="#n" x="18" y="18"/>
+<path d="M20,110 C160,80 330,130 520,90" fill="none" stroke="#c9d3da" stroke-width="1.5"/><text x="24" y="102">PL RED</text>
+<circle cx="90" cy="250" r="4" fill="#c9d3da"/><text x="100" y="254">LZ BRONZE</text>
+<path d="M540,20 A150,150 0 0 0 400,130" fill="none" stroke="#D9534F" stroke-dasharray="5 4"/><text x="430" y="40" class="rd">AA ring</text>
+<ellipse cx="290" cy="55" rx="30" ry="18" fill="url(#h)" stroke="#E8A33D"/>
+<use href="#ho" x="290" y="55"/><text x="324" y="51" class="tn">NMD-1</text><text x="324" y="63" class="rd">INF · 12m</text>
+<use href="#hod" x="400" y="80"/>
+<use href="#self" x="270" y="190"/>
+<use href="#tl" x="215" y="160"/><text x="230" y="164">NOMAD 1</text>
+<use href="#md" x="320" y="175"/>
+<use href="#rt" x="300" y="225"/>
+<g opacity=".4"><use href="#mb" x="170" y="215"/></g><text x="185" y="219" class="gy">4m</text>
+<use href="#fr" x="440" y="220"/><text x="458" y="224">VIPER 2</text>
+<use href="#airf" x="60" y="185"/><text x="76" y="189" class="bl">FALCON 2-3 · 400 ft</text>
+</svg>
+<div class="bar"><span class="t">VIEW TAC</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot"></span></div>
+<div class="bar"><span class="c on">1 SQD</span><span class="c">2 C2</span><span class="c">3 FIRES</span><span class="c">4 MED</span><span class="c">5 CAS</span><span class="c">6 ARTY</span><span class="sp" style="font-family:Segoe UI,Arial,sans-serif;color:#9aa1a6">NOMAD 1 talking</span></div>
+</div>
+<div class="cap">Ground view plus whatever air, impact areas and threat rings are within the nearby radius. The team leader's working view.</div>
+</div>
+
+<div>
+<h2>5. STRIKE (hybrid)</h2>
+<div class="dev">
+<svg class="map" viewBox="0 0 540 290"><rect width="540" height="290" fill="url(#g)"/>
+<use href="#n" x="18" y="18"/>
+<polygon points="40,255 60,280 400,120 380,95" fill="#4A90D9" fill-opacity=".12" stroke="#4A90D9" stroke-dasharray="6 4"/><text x="150" y="196" class="bl" transform="rotate(-25 150 196)">AC EAGLE</text>
+<circle cx="430" cy="70" r="62" fill="#D9534F" fill-opacity=".08" stroke="#D9534F" stroke-dasharray="5 4"/>
+<line x1="470" y1="250" x2="290" y2="60" stroke="#E8A33D" stroke-width="1.5"/>
+<ellipse cx="290" cy="60" rx="26" ry="16" fill="url(#h)" stroke="#E8A33D"/>
+<use href="#ho" x="290" y="60"/><text x="322" y="50" class="tn" style="font-size:13px">NMD-1</text><text x="322" y="64" class="rd">INF · arty inbound</text>
+<use href="#ho" x="430" y="70"/><text x="446" y="64" class="tn" style="font-size:13px">NMD-2</text><text x="446" y="78" class="rd">AA · unassigned</text>
+<use href="#hod" x="360" y="140"/><text x="376" y="136" class="tn" style="font-size:13px">NMD-3</text><text x="376" y="150" class="rd">suspected</text>
+<use href="#fr" x="470" y="250"/><text x="398" y="272">STEEL 1 · arty · ready</text>
+<use href="#airf" x="250" y="175"/><text x="266" y="171" class="bl">FALCON 2-3 · CAS</text><text x="266" y="183" class="bl">on station 14 min</text>
+<g opacity=".3"><use href="#mb" x="215" y="235"/><use href="#mb" x="240" y="250"/><use href="#mb" x="200" y="255"/></g>
+</svg>
+<div class="bar"><span class="t">VIEW STRIKE</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot"></span></div>
+<div class="bar"><span class="c on">1 SQD</span><span class="c">2 C2</span><span class="c">3 FIRES</span><span class="c">4 MED</span><span class="c">5 CAS</span><span class="c">6 ARTY</span><span class="sp" style="font-family:Segoe UI,Arial,sans-serif;color:#9aa1a6">NOMAD 1 talking</span></div>
+</div>
+<div class="cap">Targets large with their numbers and status, fire units with readiness, lines of fire, the airspace they cross. The JFO's view.</div>
+</div>
+
+<div>
+<h2>6. ISR (hybrid)</h2>
+<div class="dev">
+<svg class="map" viewBox="0 0 540 290"><rect width="540" height="290" fill="url(#g)"/>
+<use href="#n" x="18" y="18"/>
+<polygon points="120,235 330,20 250,20 " fill="#9cc7f2" fill-opacity=".14" stroke="#9cc7f2" stroke-dasharray="3 3"/>
+<polygon points="470,230 470,20 390,40" fill="#9cc7f2" fill-opacity=".14" stroke="#9cc7f2" stroke-dasharray="3 3"/>
+<circle cx="430" cy="70" r="62" fill="none" stroke="#D9534F" stroke-dasharray="5 4"/>
+<use href="#airf" x="120" y="235"/><text x="136" y="239" class="bl">RAVEN 1 · looking 040</text>
+<use href="#airf" x="470" y="230"/><text x="395" y="254" class="bl">RAVEN 2 · looking 350</text>
+<use href="#ho" x="290" y="55"/><text x="306" y="51" class="tn">NMD-1</text><text x="306" y="63" class="rd">INF · seen now</text>
+<use href="#ho" x="430" y="70"/><text x="446" y="66" class="tn">NMD-2</text><text x="446" y="78" class="rd">AA · seen now</text>
+<g opacity=".4"><use href="#ho" x="200" y="120"/></g><text x="216" y="124" class="gy">VEH · 9m, out of view</text>
+<use href="#airh" x="500" y="150"/><text x="455" y="172" class="rd">UNK UAS</text>
+<g opacity=".3"><use href="#mb" x="255" y="235"/><use href="#mb" x="280" y="250"/><use href="#mb" x="240" y="255"/></g>
+</svg>
+<div class="bar"><span class="t">VIEW ISR</span><span>14RPV 10633 39618</span><span class="sp">031544Z</span><span class="dot"></span></div>
+<div class="bar"><span class="c on">1 SQD</span><span class="c">2 C2</span><span class="c">3 FIRES</span><span class="c">4 MED</span><span class="c">5 CAS</span><span class="c">6 ARTY</span><span class="sp" style="font-family:Segoe UI,Arial,sans-serif;color:#9aa1a6">NOMAD 1 talking</span></div>
+</div>
+<div class="cap">Where each sensor is looking, what it can see right now, and which reports have aged out of view.</div>
+</div>
+
+<div>
+<h2>7. Vehicle</h2>
+<div class="dev">
+<svg class="map" viewBox="0 0 540 290"><rect width="540" height="290" fill="url(#g)"/>
+<g transform="translate(18 18) rotate(-35)"><circle r="10" class="btn"/><polygon points="0,-7 3,2 -3,2" fill="#c9d3da"/></g><text x="34" y="22" class="gy">track up</text>
+<rect x="84" y="8" width="70" height="18" rx="3" class="btn"/><text x="92" y="21">Auto center</text>
+<path d="M270,280 L270,120 L330,60 L330,10" fill="none" stroke="#9cc7f2" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="270" cy="120" r="5" fill="#16191c" stroke="#9cc7f2"/><text x="282" y="124" class="bl">CP 2</text>
+<circle cx="330" cy="60" r="5" fill="#16191c" stroke="#9cc7f2"/><text x="342" y="64" class="bl">CP 3</text>
+<path d="M20,90 C160,60 330,100 520,70" fill="none" stroke="#c9d3da" stroke-width="1.5"/><text x="24" y="82">PL RED</text>
+<use href="#own" x="270" y="165"/><text x="296" y="169">OWN · VIPER 1</text>
+<use href="#fr" x="270" y="215"/><text x="290" y="219">VIPER 2</text><use href="#pips" x="270" y="228"/>
+<use href="#fr" x="270" y="262"/><text x="290" y="266">VIPER 3</text><rect x="257" y="274" width="7" height="4" fill="#D9534F"/><rect x="266" y="274" width="7" height="4" fill="#E8A33D"/><rect x="275" y="274" width="7" height="4" fill="#5CB85C"/>
+<use href="#tl" x="205" y="150"/><use href="#mb" x="185" y="175"/><text x="140" y="140">dismounts</text>
+<circle cx="430" cy="110" r="70" fill="#D9534F" fill-opacity=".08" stroke="#D9534F" stroke-dasharray="5 4"/>
+<use href="#ho" x="430" y="110"/><text x="446" y="106" class="tn">VPR-1</text><text x="446" y="118" class="rd">AT team · 2m</text>
+<use href="#ho" x="120" y="60"/><text x="136" y="64" class="rd">VEH · 6m</text>
+</svg>
+<div class="bar"><span class="t">VIEW Vehicle</span><span>OWN 14RPV 10633 39618</span><span>CP 2 · 450 m</span><span class="sp">031544Z</span><span class="dot"></span></div>
+<div class="bar"><span class="c on">1 SQD</span><span class="c">2 C2</span><span class="c">3 FIRES</span><span class="c">4 MED</span><span class="c">5 CAS</span><span class="c">6 ARTY</span><span class="sp" style="font-family:Segoe UI,Arial,sans-serif;color:#9aa1a6">NOMAD 1 talking</span></div>
+</div>
+<div class="cap">Track-up and centred on the hull. Route and checkpoints, convoy vehicles with health pips, your dismounts, anti-armour threats with their range rings.</div>
+</div>
+
+<div>
+<h2>Symbols added for the views</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td><svg width="34" height="26"><use href="#airf" x="17" y="15"/></svg></td><td>Friendly air track (aircraft or drone)</td></tr>
+<tr><td><svg width="34" height="26"><use href="#airh" x="17" y="15"/></svg></td><td>Hostile or unknown air track</td></tr>
+<tr><td><svg width="40" height="34"><use href="#fr" x="20" y="20"/><text x="20" y="8" text-anchor="middle">••</text></svg></td><td>Rolled-up unit. Dots = echelon</td></tr>
+<tr><td><svg width="34" height="12"><use href="#pips" x="17" y="4"/></svg></td><td>Status pips: ammo, fuel, casualties</td></tr>
+<tr><td><svg width="40" height="20"><rect x="2" y="4" width="36" height="12" fill="#4A90D9" fill-opacity=".12" stroke="#4A90D9" stroke-dasharray="6 4"/></svg></td><td>Air corridor</td></tr>
+<tr><td><svg width="30" height="30"><circle cx="15" cy="15" r="12" fill="#E8C547" fill-opacity=".08" stroke="#E8C547" stroke-dasharray="6 4"/></svg></td><td>Restricted zone</td></tr>
+<tr><td><svg width="30" height="30"><circle cx="15" cy="15" r="12" fill="#D9534F" fill-opacity=".08" stroke="#D9534F" stroke-dasharray="5 4"/></svg></td><td>Threat ring</td></tr>
+<tr><td><svg width="40" height="24"><ellipse cx="20" cy="12" rx="17" ry="9" fill="url(#h)" stroke="#E8A33D"/></svg></td><td>Impact area</td></tr>
+<tr><td><svg width="40" height="24"><polygon points="4,22 36,2 22,2" fill="#9cc7f2" fill-opacity=".14" stroke="#9cc7f2" stroke-dasharray="3 3"/></svg></td><td>Sensor footprint</td></tr>
+<tr><td><span style="color:#E8C547;font-weight:600">NMD-1</span></td><td>Target number: squad abbreviation and 1-9</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

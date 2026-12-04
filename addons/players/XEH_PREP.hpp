@@ -1,0 +1,12 @@
+PREP(exportRanks);
+PREP(getClanTag);
+PREP(hasClanTag);
+PREP(getRank);
+PREP(isCurator);
+PREP(platoonNet);
+PREP(platoonOf);
+PREP(setRank);
+PREP(setRankOverride);
+PREP(unit_getName);
+PREP(unit_getSquadName);
+PREP(unit_getVariables);

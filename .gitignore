@@ -1,0 +1,20 @@
+# HEMTT build output
+.hemttout/
+releases/
+*.pbo
+*.bisign
+*.biprivatekey
+.hemttprivatekey
+hemtt
+hemtt.exe
+
+texHeaders.bin
+*.cache
+*.swp
+*.swo
+Thumbs.db
+*.zip
+
+# local tool state
+.mcp.json
+**/AGENTS.md

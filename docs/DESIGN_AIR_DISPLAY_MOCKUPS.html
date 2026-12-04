@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>DESIGN_AIR_DISPLAY_MOCKUPS</title><style>body{font-family:Segoe UI,Arial,sans-serif;background:#1b1d1f;color:#d8dcdf;margin:24px;font-size:14px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}h2{font-size:16px;font-weight:600;margin:32px 0 4px}p{margin:0 0 10px;color:#9aa1a6}
+.cap{font-size:12px;color:#9aa1a6;margin:6px 0 0}
+.sky{position:relative;width:1000px;height:520px;border:2px solid #3a3f44;border-radius:10px;overflow:hidden;background:linear-gradient(#587a99 0,#587a99 54%,#3f4a37 54%,#3f4a37 100%)}
+.sky .o{position:absolute;left:50%;top:26%;transform:translateX(-50%);color:#dfe7ee;font-size:13px}
+.full{position:relative;width:1000px;border:2px solid #3a3f44;border-radius:10px;background:#0b0c0d;padding:10px 0 12px}
+.fstrip,.pad{font-family:Consolas,monospace;background:#16191c;border:1px solid #3a3f44;border-radius:4px;padding:4px 12px;margin:0 auto;width:560px;display:flex;justify-content:space-between;box-sizing:border-box}
+.pn{position:absolute;background-size:100% 100%}
+.full .pn{position:relative;margin:0 auto}
+.scr{position:absolute;background:#222a22;display:flex;flex-direction:column;overflow:hidden}
+.scr.act{outline:2px solid #9cc7f2}
+.pg{position:absolute;right:4px;top:2px;color:#9cc7f2;z-index:3;font-weight:600}
+.strip{font-family:Consolas,monospace;background:#16191c;border-bottom:1px solid #2b3035;padding:2px 5px;white-space:nowrap}
+.bd{flex:1;position:relative;min-height:0;background-image:linear-gradient(#2c352c 1px,transparent 1px),linear-gradient(90deg,#2c352c 1px,transparent 1px);background-size:36px 36px}
+.chips{display:flex;gap:3px;padding:3px;background:#16191c;border-top:1px solid #2b3035}
+.chips span{border:1px solid #3a3f44;border-radius:3px;padding:0 4px;white-space:nowrap}
+.chips .on{border-color:#4A90D9;color:#9cc7f2}
+.sk{position:absolute;background:#0f1113;border:1px solid #4A90D9;color:#9cc7f2;border-radius:3px;padding:0 5px;z-index:4;white-space:nowrap}
+.a{position:absolute}.ring{border:1px dashed #7d8a7d;border-radius:50%}
+.self{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:18px solid #4A90D9}
+.sq{width:16px;height:16px;border-radius:50%;background:#3fc59b}
+.ho{width:11px;height:11px;border:2px solid #D9534F;background:#5a2422;transform:rotate(45deg)}
+.lb{white-space:nowrap;color:#c9d3da}.gy{color:#9aa1a6}.tn{color:#E8C547;font-weight:600}
+.box{background:#0f1113cc;border:1px solid #c9d3da;border-radius:3px;padding:1px 6px;text-align:center;font-family:Consolas,monospace;color:#fff;white-space:nowrap}
+.msg{padding:26px 8px 6px;font-family:Consolas,monospace;line-height:1.6;background:#101214;position:absolute;inset:0}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid #33383d;padding:5px 10px;text-align:left}th{color:#9aa1a6;font-weight:600}
+.fr{display:flex;gap:24px}.frb{position:relative;width:300px;height:300px;background:#4a6e8c;border-radius:8px}</style></head><body>
+<h1>DESIGN_AIR_DISPLAY_MOCKUPS</h1><p>Wireframes for DESIGN_AIR_DISPLAY.md. One display for every aircraft and seat. The frames are the real bezel images; page content, colours and the outside view are placeholders.<br>Blue labels beside the keys are the soft-key functions for the page shown.</p>
+<h2>1. Flight mode: one floating panel</h2><div class="sky"><div class="o">outside view</div>
+<div class="pn" style="width:340px;height:340px;background-image:url(images/TAC_AIR_DISPLAY_BEZEL.png);font-size:10.2px;right:-28px;bottom:6px">
+<div class="scr" style="left:60px;top:32px;width:195px;height:290px">
+<div class="pg">MAP</div>
+<div class="strip">042° 110kt 400ft</div>
+<div class="bd"><div class="a ring" style="left:50%;top:74%;width:286px;height:286px;margin:-143px"></div>
+<div class="a ring" style="left:50%;top:74%;width:143px;height:143px;margin:-71px"></div>
+<div class="a self" style="left:50%;top:74%;margin:-10px 0 0 -7px"></div>
+<div class="a sq" style="left:22%;top:42%"></div><div class="a lb" style="left:32%;top:42%">NOMAD</div>
+<div class="a ho" style="left:40%;top:16%"></div><div class="a lb tn" style="left:48%;top:13%">NMD-1</div>
+<div class="a lb gy" style="left:4px;top:3px">TAC · TRK UP · 5 km</div>
+<div class="a lb gy" style="left:4px;bottom:3px">LZ BRONZE 042 / 3.1</div></div>
+<div class="chips"><span class="on">1 AIR</span><span>2 C2</span><span>3 SQD</span><span>4 MED</span></div>
+</div>
+<div class="sk" style="right:88px;top:72px">View</div>
+<div class="sk" style="right:88px;top:136px">Range</div>
+<div class="sk" style="right:88px;top:201px">Hook</div>
+<div class="sk" style="right:88px;top:265px">Mark</div>
+</div>
+</div><div class="cap">MAP page, instrument strip on, net chips along the bottom. Drag to move, resize from the corner. Keys-right frame because it sits in the right half.</div>
+<h2>2. Flight mode: two panels, different data</h2><div class="sky"><div class="o">outside view</div>
+<div class="pn" style="width:340px;height:340px;background-image:url(images/TAC_AIR_DISPLAY_BEZEL_LEFT.png);font-size:10.2px;left:-28px;bottom:6px">
+<div class="scr" style="left:85px;top:32px;width:195px;height:290px">
+<div class="pg">FLT</div>
+<div class="bd"><div class="a" style="inset:0 0 50% 0;background:#3b6ea5"></div><div class="a" style="inset:50% 0 0 0;background:#7a5a3a"></div>
+<div class="a" style="left:0;right:0;top:50%;border-top:2px solid #fff"></div>
+<div class="a" style="left:50%;top:50%;width:60px;margin:-2px 0 0 -30px;border-top:4px solid #E8C547"></div>
+<div class="a box" style="left:50%;top:6px;transform:translateX(-50%)">042</div>
+<div class="a box" style="left:4px;top:50%;transform:translateY(-50%)">110<br><small>kt</small></div>
+<div class="a box" style="right:4px;top:50%;transform:translateY(-50%)">400<br><small>ft agl</small></div>
+<div class="a box" style="left:50%;bottom:6px;transform:translateX(-50%)">VS +0 · fuel 62%</div></div>
+</div>
+<div class="sk" style="left:88px;top:72px">Units</div>
+<div class="sk" style="left:88px;top:136px">Alt src</div>
+<div class="sk" style="left:88px;top:201px">Warn</div>
+</div>
+<div class="pn" style="width:340px;height:340px;background-image:url(images/TAC_AIR_DISPLAY_BEZEL.png);font-size:10.2px;right:-28px;bottom:6px">
+<div class="scr act" style="left:60px;top:32px;width:195px;height:290px">
+<div class="pg">MAP</div>
+<div class="strip">042° 110kt 400ft</div>
+<div class="bd"><div class="a ring" style="left:50%;top:74%;width:286px;height:286px;margin:-143px"></div>
+<div class="a ring" style="left:50%;top:74%;width:143px;height:143px;margin:-71px"></div>
+<div class="a self" style="left:50%;top:74%;margin:-10px 0 0 -7px"></div>
+<div class="a sq" style="left:22%;top:42%"></div><div class="a lb" style="left:32%;top:42%">NOMAD</div>
+<div class="a ho" style="left:40%;top:16%"></div><div class="a lb tn" style="left:48%;top:13%">NMD-1</div>
+<div class="a lb gy" style="left:4px;top:3px">TAC · TRK UP · 5 km</div>
+<div class="a lb gy" style="left:4px;bottom:3px">LZ BRONZE 042 / 3.1</div></div>
+<div class="chips"><span class="on">1 AIR</span><span>2 C2</span><span>3 SQD</span><span>4 MED</span></div>
+</div>
+<div class="sk" style="right:88px;top:72px">View</div>
+<div class="sk" style="right:88px;top:136px">Range</div>
+<div class="sk" style="right:88px;top:201px">Hook</div>
+<div class="sk" style="right:88px;top:265px">Mark</div>
+</div>
+</div><div class="cap">FLT on the left with the keys-left frame, MAP on the right. The outlined panel is the active one: numpad 5-8 act on it. Net chips are on the first panel only.</div>
+<h2>3. Full screen: single screen</h2><div class="full"><div class="fstrip"><span>HDG 042</span><span>ALT 400 ft</span><span>SPD 110 kt</span><span>VS +0</span><span style="color:#9aa1a6;font-family:Segoe UI,Arial,sans-serif">flight strip</span></div>
+<div class="pn" style="width:560px;height:560px;background-image:url(images/TAC_AIR_DISPLAY_BEZEL.png);font-size:16.8px;">
+<div class="scr" style="left:98px;top:53px;width:321px;height:477px">
+<div class="pg">MSG</div>
+<div class="bd"><div class="msg"><div style="color:#f3b5b2">FLASH · C2 · NOMAD 1</div><div>MOVE</div><div>LZ BRONZE 0633 3961</div><div>LAND, LOAD 8, RTB</div><div>APPROACH FROM SOUTH</div><div class="gy">1544Z SENT</div><div class="gy" style="margin-top:8px">2 more in inbox</div></div></div>
+<div class="chips"><span class="on">1 AIR</span><span>2 C2</span><span>3 SQD</span><span>4 MED</span></div>
+</div>
+<div class="sk" style="right:144px;top:118px">ACK</div>
+<div class="sk" style="right:144px;top:224px">WILCO</div>
+<div class="sk" style="right:144px;top:331px">UNABLE</div>
+<div class="sk" style="right:144px;top:437px">Waypoint</div>
+</div>
+<div class="pad"><span>&gt; 0633 3961_</span><span style="color:#9aa1a6;font-family:Segoe UI,Arial,sans-serif">scratchpad: type, then press the key that uses it</span></div></div><div class="cap">One page at a time. Every frame key is clickable here. The flight strip stays so the aircraft can be held level.</div>
+<h2>4. Frames</h2><div class="fr"><div><div class="frb"><div class="pn" style="width:300px;height:300px;background-image:url(images/TAC_AIR_DISPLAY_BEZEL.png)"></div></div><div class="cap">TAC_AIR_DISPLAY_BEZEL.png, keys right</div></div><div><div class="frb"><div class="pn" style="width:300px;height:300px;background-image:url(images/TAC_AIR_DISPLAY_BEZEL_LEFT.png)"></div></div><div class="cap">TAC_AIR_DISPLAY_BEZEL_LEFT.png, keys left</div></div></div>
+<h2>5. Soft keys by page</h2><table><tr><th>Page</th><th>F1</th><th>F2</th><th>F3</th><th>F4</th></tr><tr><td>MAP</td><td>View</td><td>Range</td><td>Hook</td><td>Mark</td></tr><tr><td>MSG</td><td>ACK</td><td>WILCO</td><td>UNABLE</td><td>Waypoint</td></tr><tr><td>STAT</td><td>Sort</td><td>Filter</td><td>Message asset</td><td></td></tr><tr><td>LOAD</td><td>Clear left</td><td>Clear right</td><td>All aboard</td><td></td></tr><tr><td>NAV</td><td>Next point</td><td>Direct to</td><td>Transmit</td><td></td></tr><tr><td>FLT</td><td>Units</td><td>Altitude source</td><td>Warning set</td><td></td></tr><tr><td>SET</td><td>Size</td><td>Dim</td><td>Second panel</td><td>Instruments</td></tr></table><p class="cap">Numpad: 1-4 net chips, 5-8 F1-F4, 9 context, 0 and . previous and next page.</p>
+</body></html>

@@ -1,0 +1,141 @@
+#include "script_component.hpp"
+params [
+    ["_desiredRole","recon",[""]],
+    ["_isRespawn",false,[true]]
+];
+
+// THE ROLE, from wherever the unit keeps it - the database, the profile or
+// the mission's Dynamic_Roles - see FUNC(role). Arrays are COPIED before
+// anything appends to them: the record is shared with every reader.
+private _roleConfig = [_desiredRole] call FUNC(role);
+private _defaultLoadout = +(_roleConfig getOrDefault ["defaultLoadout", []]);
+
+if (_isRespawn) then {
+        // ONE SYSTEM DRESSES THE RESPAWN. If the respawn addon's own template
+        // is restoring gear, this leaves the man alone - two dressers strip each
+        // other and the player arrives naked. Otherwise the saved loadout, and
+        // where nothing was ever saved (a fresh unit has no saved loadout on it),
+        // the ROLE's loadout - never the empty one loadLoadout answers with.
+        //
+        // It used to ask the ALiVE adapter the same question. The question
+        // outlived ALiVE; the addon that does the restoring is the one that
+        // knows the answer now.
+        // Guarded the way the curator calls below are: respawn is not
+        // in this addon's requiredAddons, and a build without it dresses the
+        // man here rather than not at all.
+        private _managed = !isNil QEFUNC(respawn,gearManaged) && {call EFUNC(respawn,gearManaged)};
+
+        if (!_managed) then {
+            if (player call EFUNC(gear,hasSavedLoadout)) then {
+                [player, [player] call EFUNC(gear,loadLoadout)] call EFUNC(gear,applyLoadout);
+            } else {
+                player setUnitLoadout _defaultLoadout;
+            };
+        };
+        if (player call tacbft_players_fnc_isCurator) then {
+            if (!isNil "tacbft_curator_fnc_assignZeus") then {[player,true] call tacbft_curator_fnc_assignZeus};
+            [player,true] call admp_fnc_grantAdminAccess;
+        } else {
+            if (!isNil "tacbft_curator_fnc_assignZeus") then {[player,false] call tacbft_curator_fnc_assignZeus};
+        };
+} else {
+    player setUnitLoadout _defaultLoadout;
+    
+    [_desiredRole, _roleConfig, _defaultLoadout] call FUNC(buildArsenal);
+
+    private _roleTraits = _roleConfig getOrDefault ["traits", []];
+    {
+        _x params ["_trait","_value"];
+
+        // TYPE FIRST, VALUE SECOND, AND NOT WITH &&. getAllUnitTraits returns
+        // traits of MIXED type - audibleCoef and camouflageCoef are NUMBERS, the
+        // rest are booleans - so the value can only be looked at once the type
+        // is known.
+        //
+        // `_value isEqualType true && _value` throws: && evaluates its right
+        // side whatever the left side said, and a number there is
+        // "&&: Type Number, expected Bool,code" on the first numeric trait.
+        // `&& {_value}` is correct but reads as a pointless code block to a
+        // linter. Two statements say the same thing and argue with nobody.
+        if !(_value isEqualType true) then {continue};
+
+        if (_value) then {
+            player setUnitTrait [_trait,false];
+        };
+    } forEach (getAllUnitTraits player);
+
+    // THE COEFFICIENTS ARE THE ORDER OF BATTLE'S (user, 2026-09-09: "these can
+    // be set via the orbat for all players"). audibleCoef, camouflageCoef,
+    // loadCoef and staminaDrainCoef are numbers describing the UNIT, not the
+    // job - one set for everybody - so they are read off <unit>.orbat here
+    // rather than repeated on every role. A role carries the four booleans and
+    // nothing else.
+    //
+    // Applied after the reset above and before the role's own traits, so a
+    // coefficient is in place whatever the role goes on to set.
+    private _coefs = ((missionNamespace getVariable ["tacbft_pac_structure", createHashMap])
+        getOrDefault ["orbat", createHashMap]) getOrDefault ["coefs", createHashMap];
+    if (_coefs isEqualType createHashMap) then {
+        {
+            if (_y isEqualType 0) then {player setUnitTrait [_x, _y, false]};
+        } forEach _coefs;
+    };
+
+    // PAC OWNS THE SKILLS. Every trait or variable a PAC skill can set is
+    // skipped here - medic, engineer, EOD, isLeader, isJFO, whatever the
+    // unit's skills declare - and PAC puts them on after this (the hook at
+    // the end). Everything else the role carries - tile access, nets, DRA
+    // flags - is not a skill and stays the role's. Without the pac addon
+    // the role applies the lot, as before.
+    private _pacOwned = if (!isNil QEFUNC(pac,managedNames)) then {[] call OPTFUNC(pac,managedNames)} else {[]};
+
+    {
+        _x params ["_trait","_value",["_custom","false"]];
+        if ((toLower _trait) in _pacOwned) then {continue};
+        if (_value in ["true","false"]) then {_value = call compile _value};
+        player setUnitTrait [_trait,_value,call compile _custom];
+    } forEach _roleTraits;
+
+    private _customVariables = _roleConfig getOrDefault ["customVariables", []];
+    _customVariables = _customVariables select {!((toLower (_x # 0)) in _pacOwned)};
+    {
+        player setVariable [_x,nil,true];
+    } forEach (missionNamespace getVariable ["YMF_myCustomVariables",[]]);
+
+    YMF_myCustomVariables = [];
+    {
+        _x params ["_variable","_value","_global"];
+        if (_value in ["true","false"]) then {_value = call compile _value};
+        player setVariable [_variable,_value,call compile _global];
+        YMF_myCustomVariables pushBack _variable;
+    } forEach _customVariables;
+    player setVariable ["YMF_role",_desiredRole,true];
+
+    if (player call tacbft_players_fnc_isCurator) then {
+        if (!isNil "tacbft_curator_fnc_assignZeus") then {[player,true] call tacbft_curator_fnc_assignZeus};
+        [player,true] call admp_fnc_grantAdminAccess;
+    } else {
+        if (!isNil "tacbft_curator_fnc_assignZeus") then {[player,false] call tacbft_curator_fnc_assignZeus};
+    };
+
+    /* rank stuff ------------------------------------------------------------------------------------------------------ */
+    [player, 'BIS'] call EFUNC(players,setRank);
+
+    // PAC goes on after the role, not under it: the role's traits and rank are
+    // the defaults, and a PAC assignment (skills and rank) is what the unit actually carries. Guarded, because the
+    // pac addon is optional.
+    if (!isNil QEFUNC(pac,applyOnClient)) then {[] call OPTFUNC(pac,applyOnClient)};
+    if (!isNil QEFUNC(pac,leaderNotice)) then {[_isRespawn] call OPTFUNC(pac,leaderNotice)};
+    // ON HIS SQUAD'S NET from the moment he picks the role (user, 2026-10-21:
+    // "players need to be set to their squad channel on role selection").
+    // Guarded: game voice is optional.
+    if (!isNil QEFUNC(voice,toTeam)) then {[] call OPTFUNC(voice,toTeam)};
+
+    /* Name Stuff ------------------------------------------------------------------------------------------------------- */
+    call (missionNamespace getVariable ["tacbft_w28fixes_fnc_player_set_name", {}]);
+
+    player call EFUNC(gear,saveLoadout);
+};
+
+// No radio re-tuning on a join or respawn: game voice's TEAM net is the Arma
+// group itself (the ACRE / TFAR tuning went with DEC1, 2026-10-31).
