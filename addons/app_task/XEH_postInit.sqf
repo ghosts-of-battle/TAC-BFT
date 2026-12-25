@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 
-// THE APP'S SWITCH (the CBA setting tacbft_app_task_on, TAC-BFT Server: 2 Apps;
+// THE APP'S SWITCH (the CBA setting tacbft_app_task_on, TAC-BMS Server: 2 Apps;
 // read once the settings are in, so a change waits for a restart): off, the
 // app is not registered, so no menu row, key, tile or background work.
 [{

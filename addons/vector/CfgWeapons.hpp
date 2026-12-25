@@ -1,5 +1,4 @@
-// The Vector designators, brought over from ghost_equipment (user, 2026-12-06:
-// "the ghost version of the ace vector needs brought in to tac-bft"). ACE's
+// The Vector designators, brought over from ghost_equipment. ACE's
 // Vector with a laser and night / thermal vision.
 class CfgWeapons {
     class ACE_Vector;

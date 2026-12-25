@@ -46,7 +46,7 @@ carried. "Ring: waypoints" turns the dots off.
   Configure Addons).
   They act only while it is up. The device
   keys F1-F4 and left / right are never the watch's: they stay the net chips
-  and the net page (user, 2026-12-05: "the buttons conflict").
+  and the net page.
 - It hides when the item leaves the slot, on death, while a full-screen device
   is open, and when the mission turns the watch off (`showWatch`).
 
@@ -67,7 +67,7 @@ The status line (link dot and word, active net short name, a mark while
 someone talks) is on Time and Nav, as the mockup draws it.
 
 An auto screen hands back to the screen before it when its condition ends.
-Squad and Net need a phone, side device, RDC or Android (or a vehicle): without
+Squad and Net need a phone, side device or Android (or a vehicle): without
 one they leave the cycle. The watch never samples positions itself.
 
 Mission time is Zulu, as TAC//MSG writes it; the local clock adds the "Local
@@ -86,7 +86,7 @@ time offset" setting.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_wrist_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_wrist_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|

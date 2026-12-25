@@ -25,9 +25,8 @@
 // inside TIMER_AMBER_SECS.
 #define TIMER_RED_SECS 30
 #define TIMER_AMBER_SECS 120
-// TIMER, THE OLD TIMER IN A CLEANER LAYOUT (user, 2026-11-01: "old timer but
-// better visual design" - the IN / AT rework of DESIGN_TABLET_REVIEW 3.7 is
-// reverted). The quick keys in minutes, each ARMING on the press; the CUSTOM
+// TIMER, THE OLD TIMER IN A CLEANER LAYOUT (the IN / AT rework of
+// DESIGN_TABLET_REVIEW 3.7 is reverted). The quick keys in minutes, each ARMING on the press; the CUSTOM
 // delay's and the ALARM AT time's steps, [label, minutes]; the delay's floor
 // and ceiling and the day (s). The page: the frame's width (host fractions),
 // the label column's share of the body, the DEL key's share, the value size
@@ -44,8 +43,7 @@
 #define TIMER_DEL_W 0.2
 #define TIMER_VALUE_TEXT TEXT_DISPLAY
 #define TIMER_SECTION_AIR 3
-// ON A LIST HOST (HOST_LIST, the ATAK's pane; user, 2026-12-24: "All apps on
-// the ATAK need a redesign to fit"): one column, the keys this many to a row,
+// ON A LIST HOST (HOST_LIST, the ATAK's pane): one column, the keys this many to a row,
 // and DEL's width on an alarm's row as a share of the row.
 #define TIMER_LIST_KEYS 3
 #define TIMER_LIST_DEL_K 0.25

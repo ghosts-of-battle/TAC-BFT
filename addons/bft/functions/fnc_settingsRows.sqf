@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * SETTINGS > BFT (user, 2026-12-13: "combine settings, bft settings, and filters
- * in to settings"; it was an app of its own): who shows on the map and how.
+ * SETTINGS > BFT (it was an app of its own): who shows on the map and how.
  * The filters are the player's profile (FUNC(setFilter)); the rest are his CBA
  * settings. The layers are the LAYERS app's. The fratricide warning is
  * always on the page.

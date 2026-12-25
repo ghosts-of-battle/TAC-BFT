@@ -52,7 +52,7 @@ if (([] call EFUNC(common,netSystem)) isEqualTo "") then {
             case (_talkers isNotEqualTo []): {format ["%1 TALKING", count _talkers]};
             default {"QUIET"};
         };
-        // Reachable is "ok" - the green outline (user, 2026-10-30, the mockup).
+        // Reachable is "ok" - the green outline (the mockup).
         _out pushBack ["radio", "RADIO", toUpper _kind, [_name, _netId] select (_name isEqualTo ""), _detail, ["warn", "ok"] select _reach];
     };
 };
@@ -65,7 +65,7 @@ if (([] call EFUNC(common,netSystem)) isEqualTo "") then {
     _out append ([] call _y);
 } forEach (missionNamespace getVariable [QGVAR(tileProviders), createHashMap]);
 
-// --- LOG, off the notices kept (user, 2026-11-09: "add back in the logs app")
+// --- LOG, off the notices kept
 // How many notices, how many in the last LOG_RECENT_S s, and the newest one.
 // Pressing it opens the reader's LOG view (FUNC(panelTiles)).
 private _history = missionNamespace getVariable [QEGVAR(notify,history), []];
@@ -83,8 +83,8 @@ _out pushBack [
 
 // --- MSG, off the player's own message index -------------------------------
 // Unread across every box he can read, FLASH or IMMEDIATE unread making it an
-// alert, and the newest thread's subject as the detail (user, 2026-10-24:
-// "need a msg live tile"). Pressing it opens the reader (FUNC(panelTiles)).
+// alert, and the newest thread's subject as the detail.
+// Pressing it opens the reader (FUNC(panelTiles)).
 // THE VALUE IS UNREAD BY PRECEDENCE, F·I·P·R, when the BFT is loaded
 // (TAC-BFT docs/DESIGN_BFT_UI.md section 5, FBCB2's FIPR button): FLASH,
 // IMMEDIATE, PRIORITY, ROUTINE. Without the BFT it stays the one total.
@@ -118,8 +118,7 @@ if (isNil QEGVAR(messaging,index)) then {
         if ((_x getOrDefault ["lastActivity", 0]) > (_latest getOrDefault ["lastActivity", -1])) then {_latest = _x};
     } forEach EGVAR(messaging,index);
     private _subject = toUpper (_latest getOrDefault ["subject", ""]);
-    // Plain words (user, 2026-12-24: "message quiet, which I don't know what
-    // that means. No traffic").
+    // Plain words.
     if (_subject isEqualTo "") then {_subject = "NO MESSAGES"};
     // The qualifier is the highest unread precedence (notes, 2026-10-30).
     _out pushBack [
@@ -141,7 +140,7 @@ if (isNil QEGVAR(messaging,index)) then {
     ];
 };
 
-// NO ROLE GATE (user, 2026-12-20: "there are no roles in bft"): every tile
+// NO ROLE GATE: every tile
 // built above is shown; a provider's own gate (the vehicle tablet, the
 // artillery team) decides whether it answers one.
 
@@ -158,7 +157,7 @@ if (isNil QEGVAR(messaging,index)) then {
 // A tile not named here sorts to the end rather than to the front, so adding one
 // and forgetting this list puts it in the wrong place instead of at the head of
 // the band where it would push everything else along.
-// NO SUPPORT TILE (user, 2026-11-01: "thought we were removing this"):
+// NO SUPPORT TILE:
 // support is called from TAC//MSG, by a message to the asset - there is no
 // support app (docs/DESIGN_SUPPORT_MESSAGING.md step 9).
 
@@ -181,7 +180,6 @@ if (!isNil "tacbft_pac_summary") then {
     if !(_hash in [0, ""]) then {_pacDetail pushBack format ["%1", _hash]};
 
     // An open op window is the unit at work, not a fault: green, never amber
-    // (user, 2026-10-30: "why or how would pac be yellow?").
     _out pushBack [
         "pac",
         "PAC",
@@ -192,16 +190,14 @@ if (!isNil "tacbft_pac_summary") then {
     ];
 };
 
-// THE TABLET'S ROW CARRIES NO PAC TILE (TILES_NATIVE_ONLY; user, 2026-11-01:
-// "make pac a button between menu and esc closes"): the device bar's PAC
+// THE TABLET'S ROW CARRIES NO PAC TILE (TILES_NATIVE_ONLY): the device bar's PAC
 // button opens the app. The map's band keeps it - that host has no bar.
 if (HOST_DEVICE) then {
     _out = _out select {!((_x # 0) in TILES_NATIVE_ONLY)};
 };
 
-// THE PLAYER'S OWN LAYOUT FIRST (user, 2026-10-24: "turn on and off live
-// tiles in settings and assign a slot"; 2026-10-25: "it needs to be slot or
-// position"): a tile he placed stands at its position, a tile he switched off
+// THE PLAYER'S OWN LAYOUT FIRST:
+// a tile he placed stands at its position, a tile he switched off
 // is dropped, and the AUTO tiles fill the rest in the default order - the
 // declared list first, then whatever the providers added, in their order.
 // One algorithm, FUNC(tileOrder), shared with SETTINGS > LIVE TILES.

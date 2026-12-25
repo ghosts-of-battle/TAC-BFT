@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * The grid square the player is in, for the walking view's readout - an 8 or
- * 10 figure grid, the player's choice (GVAR(gridDigits); user, 2026-10-21:
- * "8 or 10 player choice"). The map's
+ * 10 figure grid, the player's choice (GVAR(gridDigits)). The map's
  * own edge numbers were too small to read.
  *
  * The ten figures come from tacbft_maptools_fnc_gridText when map tools

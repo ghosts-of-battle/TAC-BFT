@@ -36,7 +36,7 @@ _top = [_body, _top, _w, _rowH, [
     ["BRING", {params ["_man"]; ["send", _man, [getPosATL player, player]] call FUNC(act)}, [_man]]
 ]] call FUNC(buttons);
 
-// UNSTUCK 2 M (user, 2026-12-20): one press moves him two metres that way.
+// UNSTUCK 2 M: one press moves him two metres that way.
 private _labelW = _w * 0.3;
 [_body, [0, _top, _labelW, _rowH], format ["UNSTUCK %1 M", NUDGE_M], ["dim"] call EFUNC(tacpad,theme), TEXT_LABEL, true] call EFUNC(tacpad,drawText);
 private _ways = NUDGE_WAYS;
@@ -71,7 +71,7 @@ _top = [_body, _top, _w, _rowH, [
     ["ARSENAL", {params ["_man"]; ["arsenal", _man] call FUNC(act)}, [_man]]
 ]] call FUNC(buttons);
 
-// Admin and the two removals last, together (user, 2026-12-20: weird order).
+// Admin and the two removals last, together (weird order).
 _top = [_body, _top, _w, _rowH, "ADMIN"] call FUNC(heading);
 private _temp = (getPlayerUID _man) in (GVAR(stats) param [4, []]);
 [_body, _top, _w, _rowH, [

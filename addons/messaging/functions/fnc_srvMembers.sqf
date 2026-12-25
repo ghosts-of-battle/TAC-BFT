@@ -8,7 +8,7 @@
  * A shared mailbox delivers to its subscribers only. That is not an oversight - it is what a
  * filing box is. The report is filed and shows up in the index of everyone who
  * can see that box; it does not ring a phone - except the phones of the men
- * who subscribed to that net (user, 2026-12-24; FUNC(subscribe), FUNC(srvSubs)).
+ * who subscribed to that net (FUNC(subscribe), FUNC(srvSubs)).
  *
  * Arguments:
  * 0: Box id <STRING>
@@ -36,11 +36,10 @@ switch (_prefix) do {
     };
     default {
         // Explicit uids can still be added to a shared box by a mission script.
-        // No roles (user, 2026-12-20: "there are no roles in bft").
+        // No roles.
         private _box = GVAR(boxes) getOrDefault [_boxId, createHashMap];
         private _uids = _box getOrDefault ["uids", []];
-        // AND ITS SUBSCRIBERS (user, 2026-12-24: "I need people to subscribe to
-        // channels"; FUNC(srvSubs)): they get the message itself, and with it
+        // AND ITS SUBSCRIBERS (FUNC(srvSubs)): they get the message itself, and with it
         // the notification. Everyone else still gets the quiet row.
         private _net = [toUpper _rest, ""] select (_prefix isNotEqualTo "B:");
 

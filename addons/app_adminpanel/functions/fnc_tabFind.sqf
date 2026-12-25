@@ -1,14 +1,14 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * FIND (user, 2026-12-20: "put the cam on a find tab"): the camera on him at
+ * FIND: the camera on him at
  * its real ratio, 1ST / 3RD PERSON and NVG, where he is, and MARK HIM 1 m
  * south of him - smoke, a hand flare or an IR strobe.
  *
  * THE PICTURE IS 16:9 IN PIXELS. The render target is made at 16:9
  * (CAM_TEXTURE) and the picture's height comes from its width in screen
  * pixels, so neither the screen's own ratio nor the pane's shape stretches it
- * (user: "make sure the ratio is right it looked weird in the past").
+ *
  *
  * Arguments:
  * 0: The tab's body <CONTROL>
@@ -56,8 +56,7 @@ _top = [_body, _top, _w, _rowH, [
     ["BRING", {params ["_t"]; ["send", _t, [getPosATL player, player]] call FUNC(act)}, [_target]]
 ]] call FUNC(buttons);
 
-// MARK HIM (user, 2026-12-20: "pop smoke ... 1m south of the player", "hand
-// flare, or ir strobe options also").
+// MARK HIM.
 _top = [_body, _top, _w, _rowH, format ["MARK HIM · %1 M SOUTH", MARK_SOUTH]] call FUNC(heading);
 _top = [_body, _top, _w, _rowH, MARK_KINDS apply {
     [_x # 1, {params ["_kind"]; GVAR(markKind) = _kind; [] call FUNC(redraw)}, [_x # 0], (_x # 0) isEqualTo GVAR(markKind)]

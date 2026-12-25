@@ -30,8 +30,7 @@ if (_display getVariable [QGVAR(walking), false]) exitWith {
     ctrlMapAnimCommit _map;
 };
 
-// ONLY WHEN YOU MOVED (user, 2026-12-24: "when I open the ATAC, I can't move
-// the map ... Scroll wheel should also zoom"): centred every frame, it undid a
+// ONLY WHEN YOU MOVED: centred every frame, it undid a
 // drag a few pixels at a time and the wheel's zoom before it ran. A drag lets
 // go of FOLLOW itself (tacbft_tacpad_fnc_mapDragBreak).
 if !(_display getVariable [QGVAR(follow), true]) exitWith {};

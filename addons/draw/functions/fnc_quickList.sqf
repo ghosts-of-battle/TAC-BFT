@@ -6,9 +6,7 @@
  * of the tablet's DROP MARK, on the same state and the same code, laid out
  * for the 16:7 screen - wide and short - in two columns, meant to need no
  * scroll at the default text size (not checked in game), the map left of it
- * (user, 2026-12-24: "it needs to be
- * similar to the drop marker app", "redesign the window to fit ... not just
- * cram them in"); and the label box asked for on the ATAK ("on the bottom,
+ * and the label box asked for on the ATAK ("on the bottom,
  * there should be a window to type in"). One text size.
  *
  *     top line    what to do next: PICK A MARK, THEN PRESS THE MAP; the
@@ -77,8 +75,7 @@ private _fnc_head = {
 // Buttons as wide as their words, as many to a row as fit; a press puts the
 // value in the box, again clears it (the tablet's compass and distance rows).
 // THE PICKS IN EVEN ROWS, every button as wide as the row shares out, at
-// most QUICK_PICKS_ROW_MAX a row (user, 2026-12-24: "the north, south, east,
-// west. They're kind of squished up, hard to read"): sized to their measured
+// most QUICK_PICKS_ROW_MAX a row: sized to their measured
 // words they broke under themselves.
 private _fnc_picks = {
     params ["_picks", "_key"];

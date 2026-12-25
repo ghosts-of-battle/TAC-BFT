@@ -1,7 +1,7 @@
 # TAC-BFT design docs
 
 Status: final design for first build. Dec 3 2026.
-Audience: Claude Code, building the mod in this repo.
+Audience: the mod's developers.
 
 ## What TAC-BFT is
 
@@ -198,6 +198,6 @@ Do not build these without a yes.
 - No file here has been tested in game.
 - Hatchet facts come from its public GitHub main branch, not the installed Stable build.
 - This repo starts empty. Function, event and setting names are proposals.
-- A working BFT exists in `D:\Git\jmsb-custom-mod\addons`. Port from it.
+- A working BFT exists in `jmsb-custom-mod\addons`. Port from it.
 - Tick rates, timers and ranges are guesses. All are settings.
 - The bezel art is a vector placeholder. It needs converting to `.paa`.

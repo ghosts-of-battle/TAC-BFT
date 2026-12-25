@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Alt + the mouse wheel scrolls the open workspace up and down (owner,
- * 2026-12-06: "key + scroll wheel to move in the app up and down"; DESIGN_OS.md
+ * Alt + the mouse wheel scrolls the open workspace up and down (DESIGN_OS.md
  * section 3.3): the same as the up / down keys - on the tablet the open app's
  * screen (FUNC(softKey)), on the walking view its page (FUNC(overlayPageKey)).
  * Without Alt held (FUNC(altTrack)) the wheel is left alone.

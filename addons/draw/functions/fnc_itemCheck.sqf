@@ -118,7 +118,7 @@ switch (_kind) do {
 if (count _item isEqualTo 0) exitWith {["not a known symbol"] call _fnc_no};
 
 // The control (DESIGN_OS.md 7.2): a measure type the tool fits. A marker named
-// after a control carries it by itself (user, 2026-12-13).
+// after a control carries it by itself.
 private _tag = _data getOrDefault ["tag", ""];
 if (_kind isEqualTo KIND_MARKER && _tag isEqualTo "") then {_tag = [_item get "icon"] call EFUNC(bft,markerControl)};
 if (_kind in KINDS_TAGGED && _tag isEqualType "" && _tag isNotEqualTo "") then {

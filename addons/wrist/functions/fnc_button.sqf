@@ -3,8 +3,7 @@
  * Author: YonV
  * One of the watch's own keys while it is up (XEH_postInit, WRIST_KEYS). It
  * used to borrow the device keys F1-F4 / left / right, which took the net
- * chips away while the watch was up (user, 2026-12-05: "the buttons
- * conflict"); the device keys are never the watch's now.
+ * chips away while the watch was up; the device keys are never the watch's now.
  *
  * Option, pin, backlight, previous and next screen.
  *

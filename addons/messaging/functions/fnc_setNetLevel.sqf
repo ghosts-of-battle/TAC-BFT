@@ -28,5 +28,5 @@ params [["_net", "", [""]], ["_level", 0, [0]]];
 _net = trim _net;
 if (_net == "") exitWith {};
 
-// The level IS the subscription now (user, 2026-12-24): 0 subscribes, 1 does not.
+// The level IS the subscription now: 0 subscribes, 1 does not.
 [_net, _level isEqualTo 0] call FUNC(subscribe);

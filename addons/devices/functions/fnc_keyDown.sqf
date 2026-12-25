@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The keyboard while the tablet is up (owner, 2026-12-06; DESIGN_OS.md
- * section 3).
+ * The keyboard while the tablet is up (DESIGN_OS.md section 3).
  *
  * CBA'S KEYS DO NOT REACH THE MISSION DISPLAY UNDER A DIALOG, so every TAC-BFT key
  * that means something on the tablet is matched here against the player's own
@@ -67,14 +66,14 @@ private _fnc_bound = {
 // ENTER NEVER CLOSES THE DEVICE BY ITSELF - a dialog with no default button
 // closes on it - so it is swallowed; in a multi-line box it is a new line.
 // A player who binds the tablet key to Enter himself still gets it closing
-// the tablet; the mod never binds Enter (user, 2026-11-01).
+// the tablet; the mod never binds Enter.
 if (_key in [DIK_RETURN, DIK_NUMPADENTER]) exitWith {
     if (_typing) exitWith {(ctrlStyle _focus) % (2 * ST_MULTI) < ST_MULTI};
     if ([QGVAR(tabletKey)] call _fnc_bound) then {[] call FUNC(close)};
     true
 };
-// TROOPS IN CONTACT WORKS IN EVERY VIEW AND APP (user, 2026-12-05; "f11
-// always tic", 2026-12-06), a text box with focus included - an F key types
+// TROOPS IN CONTACT WORKS IN EVERY VIEW AND APP,
+// a text box with focus included - an F key types
 // nothing. So do other addons' keys marked for it (GVAR(tabletKeys): TAC-VOIP's
 // answer and decline).
 private _always = [
@@ -97,8 +96,8 @@ for "_i" from 1 to NET_SELECT_KEYS do {
     // Ctrl + Shift + the key mutes it (2026-12-06); checked first, as select
     // is the same key with Ctrl alone.
     // A radio key is the radio's even when the radio refuses it: never passed
-    // on to open the app under it (user, 2026-12-24, flight tablet: "Control
-    // F2 ... instead, it's opening the drawing marker app").
+    // on to open the app under it (flight tablet: Control F2 ... instead, it's
+    // opening the drawing marker app).
     if ([format ["%1_%2", QGVAR(netMute), _i]] call _fnc_bound) exitWith {
         [_i] call FUNC(netMute);
         _handled = true;
@@ -117,7 +116,7 @@ if (_handled) exitWith {true};
         _handled = [_radioOpen] call _code;
     };
 } forEach [
-    // THE DEVICE KEYS (owner, 2026-12-06; 2026-12-24): F1-F4 the app keys, up /
+    // THE DEVICE KEYS: F1-F4 the app keys, up /
     // down scroll, left / right the app before / after (FUNC(softKey)).
     [QGVAR(button_F1), {[0] call FUNC(softKey)}],
     [QGVAR(button_F2), {[1] call FUNC(softKey)}],

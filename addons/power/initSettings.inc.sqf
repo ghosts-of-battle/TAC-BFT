@@ -1,5 +1,5 @@
 // CBA Settings [ADDON: tacbft_power]
-// Single values are CBA settings, the server's included (user, 2026-12-24);
+// Single values are CBA settings, the server's included;
 // the tac\ config files are for larger data like MSG cards. Both are global:
 // the server or the mission sets them for everyone.
 

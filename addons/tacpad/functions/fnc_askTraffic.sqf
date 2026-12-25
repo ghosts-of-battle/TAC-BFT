@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Messaging's onReceive hook for the phone's quick answers (user, 2026-11-06):
+ * Messaging's onReceive hook for the phone's quick answers:
  * every message that arrives for this player, read for the questions it puts
  * to him and the ones it settles.
  *

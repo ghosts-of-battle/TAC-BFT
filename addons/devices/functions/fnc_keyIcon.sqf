@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The icon for a key label (user, 2026-12-24: "a set of icons" for what the F
- * keys do; FUNC(hintWords), FUNC(hintDraw)). An app by its id - an app from
+ * The icon for a key label (a set of icons for what the F keys do;
+ * FUNC(hintWords), FUNC(hintDraw)). An app by its id - an app from
  * another mod by the icon in its CfgTacbftApps class - a map tool by its key
  * value ("tool:draw"), a key action by its id ("zoom_in"). The map and BFT are
  * the map icon.

@@ -3,7 +3,7 @@
  * Author: YonV
  * The rows the LAYERS pane lists, by
  * heading (LAYER_GROUPS), then the drawings' channels under MARKS BY in the
- * order they were registered (user, 2026-12-20: layout B). The squad row is
+ * order they were registered (layout B). The squad row is
  * named after the player's group; a channel's name and note come from its
  * registration (FUNC(registerChannelLayer)). A row nothing feeds (LAYERS_FED)
  * is left out.

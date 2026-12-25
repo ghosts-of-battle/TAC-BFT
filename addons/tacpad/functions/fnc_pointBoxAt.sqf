@@ -2,9 +2,7 @@
 /*
  * Author: YonV
  * Where the tapped-point box stands: on the left of the map, just above the
- * squad's name key, or on the map's foot when there is no key (user,
- * 2026-12-24: "put them on the left hand side of the screen, maybe right
- * above the squad names"; "above that should be the where I'm pointing box").
+ * squad's name key, or on the map's foot when there is no key.
  * Used by the radial's box (FUNC(radialOpen)) and the box under the mouse
  * (FUNC(pointBox)).
  *

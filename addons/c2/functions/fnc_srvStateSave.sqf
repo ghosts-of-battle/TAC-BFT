@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Writes the mission's C2 to the database (tacbft_db, user 2026-12-15: live
- * mission state): the measures drawn in game - an order's come from the order
+ * Writes the mission's C2 to the database (tacbft_db: live mission state): the measures drawn in game - an order's come from the order
  * again - and each side's board (columns, statuses, overrides, orders, the
  * last report). Only when it changed since the last write; every STATE_EVERY
  * seconds and at the mission's end. Not before the saved state is in

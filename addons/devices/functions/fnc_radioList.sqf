@@ -34,8 +34,7 @@ if (_system isEqualTo "") exitWith {
 private _ears = createHashMapFromArray RADIO_PAGE_EARS;
 private _paired = ([] call FUNC(overlayPair)) isNotEqualTo [];
 
-// TFAR AND ACRE: A RADIO AN ITEM, ITS CHANNEL (user, 2026-12-24: "How can I
-// switch channels in the radio app to configure the channel?"): DEEPER shows
+// TFAR AND ACRE: A RADIO AN ITEM, ITS CHANNEL: DEEPER shows
 // the picked radio, up / down step its channel (FUNC(sideKey)).
 private _radios = [] call FUNC(netChannels);
 if (_radios isNotEqualTo []) exitWith {

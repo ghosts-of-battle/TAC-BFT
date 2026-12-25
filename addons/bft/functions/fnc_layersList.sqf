@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The LAYERS pane laid out for a list host's narrow pane (HOST_LIST: the
- * ATAK; user, 2026-12-24: "The Layers app has not been redesigned. It is
- * still the one for the big tablet ... It is not space conscious"). FUNC(layersPanel)
+ * The LAYERS pane laid out for a list host's narrow pane (HOST_LIST: the ATAK). FUNC(layersPanel)
  * hands over to it there. Each heading (FUNC(layerGroups)) is a small header
  * with how many of its rows are on, and folds; under it a compact row a layer:
  * its name, its note in dim, a tick box at the right, ticked when it is on for

@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * TAC//C2's view now (user, 2026-12-24: "platoon view, squad view"): one an
+ * TAC//C2's view now: one an
  * addon forces (tacbft_c2_viewForced, e.g. the ATAK's squad only), else the
  * player's pick in the profile, PLATOON by default.
  *

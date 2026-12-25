@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The radios carried, one chip row each (user, 2026-12-20: "a second chip row
- * if there is a second radio, 3rd if 3 radios"; tacbft_devices_fnc_netChannels),
+ * The radios carried, one chip row each (tacbft_devices_fnc_netChannels),
  * at most RADIO_ROWS_MAX: TFAR's short range radios, the active one first, then
  * its long range ones (backpack, vehicle), the active one first; ACRE's radios,
  * the current one first. TFAR and ACRE calls as FUNC(netState) makes them.
@@ -31,14 +30,13 @@ if (_system isEqualTo NET_SYSTEM_ACRE) exitWith {
     private _current = [[] call acre_api_fnc_getCurrentRadio] param [0, "", [""]];
     private _tx = [call CBA_fnc_currentUnit] call acre_api_fnc_isBroadcasting;
     private _radios = ([] call acre_api_fnc_getCurrentRadioList) select {_x isEqualType "" && _x isNotEqualTo _current};
-    // THE VEHICLE'S RADIOS NEXT (user, 2026-12-24, ACRE in an aircraft: "the
-    // vehicle radios are missing"): ACRE's rack radios came last and the
+    // THE VEHICLE'S RADIOS NEXT (ACRE in an aircraft: the vehicle radios are
+    // missing): ACRE's rack radios came last and the
     // RADIO_ROWS_MAX cut took them; now right after the active one, named VEH.
     private _rackAll = (missionNamespace getVariable ["ACRE_ACCESSIBLE_RACK_RADIOS", []]) + (missionNamespace getVariable ["ACRE_HEARABLE_RACK_RADIOS", []]);
     private _racks = _radios select {_x in _rackAll};
-    // AND THE SEAT'S RACK RADIOS NOT YET IN USE (user, 2026-12-24: "The lower
-    // rack does have a 117 in it, but the devices are not picking up that
-    // radio"): ACRE lists a rack radio as the player's only once he uses it
+    // AND THE SEAT'S RACK RADIOS NOT YET IN USE:
+    // ACRE lists a rack radio as the player's only once he uses it
     // (ACE interact, or the intercom); a chip press starts using it
     // (FUNC(radioSetChannel)).
     {

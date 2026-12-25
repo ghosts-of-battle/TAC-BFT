@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * The support assets named in full on the CC line - "@HOG" typed rather than
- * picked from the @ list (user, 2026-11-01: "want to use an @[unit] to
- * enable ai support units").
+ * picked from the @ list.
  *
  * A NAME IS TAKEN WHEN IT IS FINISHED: followed by a comma, or the last one on
  * the line and nothing else either list offers begins with it - "@HOG" with a

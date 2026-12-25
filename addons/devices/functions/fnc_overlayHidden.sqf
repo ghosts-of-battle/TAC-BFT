@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Whether something on screen means the walking view must not be there:
- * the player is dead, he is looking down a sight or through a scope (the
- * GUNNER view - user, 2026-10-21: "phone needs to hide when using a scope"),
+ * the player is dead, he is looking down a sight or through a scope (the GUNNER
+ * view -: phone needs to hide when using a scope),
  * an arsenal is open (ACE's or the vanilla one), he is in a spectator
  * (ACE's or the vanilla one), or another addon says so
  * (GVAR(overlayHiders)). Dialogs and the map are

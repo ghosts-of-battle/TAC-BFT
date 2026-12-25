@@ -3,7 +3,7 @@
  * Author: YonV
  * Puts a net on one of the eight net buttons, or sets the button back to
  * AUTO (the tablet's RADIO app, NETS > BUTTONS). A net may sit on more than
- * one button - on several pages at once (user, 2026-11-08). Kept in the
+ * one button - on several pages at once. Kept in the
  * player's profile, so it holds from mission to mission; FUNC(netButtons)
  * reads it.
  *

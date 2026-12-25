@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The server sets an aircraft's JUMP light (FUNC(press)) and tells everyone
- * aboard (user, 2026-12-24): RED with a warning's seconds sends "RED LIGHT -
+ * aboard: RED with a warning's seconds sends "RED LIGHT -
  * 60 SECONDS" (the caution colour: a warning, not a failure); GREEN sends
  * "GREEN LIGHT - GO". Only a player who may work the light (FUNC(allowed))
  * moves it.

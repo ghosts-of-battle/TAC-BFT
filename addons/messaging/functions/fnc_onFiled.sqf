@@ -4,8 +4,8 @@
  * Server: registers code to run after a message has been filed and delivered
  * (FUNC(srvSubmit)). For server-side systems that answer traffic without this
  * addon knowing them - the support core replies to a thread filed to an
- * asset's box as that asset (user, 2026-11-01: messaging must not know about
- * support, so support registers here, never the reverse).
+ * asset's box as that asset (messaging must not know about support, so support
+ * registers here, never the reverse).
  *
  * THE FRAME AFTER, ONE HOOK AT A TIME. Each hook is queued with
  * CBA_fnc_execNextFrame by FUNC(srvSubmit) once the message is in the store,

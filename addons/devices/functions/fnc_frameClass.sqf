@@ -3,7 +3,7 @@
  * Author: YonV
  * The frame a tablet wears: its own, except the vehicle tablet in an aircraft,
  * which wears the flight frame (docs/new/DESIGN_DEVICES.md views 4 and 5), and
- * in a boat or a sub, which wears the boat frame (user, 2026-12-24). The
+ * in a boat or a sub, which wears the boat frame. The
  * device stays the vehicle tablet - its bar, ON BOARD and the vehicle app are
  * the same - only the frame changes.
  *

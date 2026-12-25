@@ -1,10 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The radial menu's ALL IN? for a vehicle's crew (user, 2026-12-24: "when
- * boarding an aircraft, everybody should get that all in yes no question";
- * "the all in also needs to be for APCs"; any vehicle with more than three
- * passenger seats). Offered to crew of such a vehicle - aircraft, APC, truck -
+ * The radial menu's ALL IN? for a vehicle's crew (any vehicle with more than
+ * three passenger seats). Offered to crew of such a vehicle - aircraft, APC, truck -
  * and pressable while a player rides in a passenger seat (FUNC(allInAsk)).
  *
  * Arguments:

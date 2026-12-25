@@ -50,7 +50,7 @@ if (isNull _body) exitWith {};
 
 private _tiles = [] call FUNC(tileData);
 
-// THE SIDE COLUMN (user, 2026-12-24, Live tiles at = Side): a device body taller
+// THE SIDE COLUMN (Live tiles at = Side): a device body taller
 // than wide stands the tiles one under another, each the column's width and
 // TILE_COL_RATIO of it tall; a page is as many as fit, the arrows under them.
 private _bodyPos = ctrlPosition _body;
@@ -63,16 +63,13 @@ private _colFits = {
     (floor ((_room - PAD * HOST_H) / (_colTileH + PAD * HOST_H))) max 1
 };
 
-// THE BAND PAGES (user, 2026-10-30: "add a 11th through 16th slot that you
-// get to using the left right arrows ... increase the slot count with every
-// new app"): every tile has a slot, a page is TILE_SLOTS a row, and the
+// THE BAND PAGES: every tile has a slot, a page is TILE_SLOTS a row, and the
 // arrows at the band's ends turn it. The page is kept across redraws.
 private _pageRows = [1, 2] select (GVAR(tileRows) isEqualTo "2" && !_fillRow);
 // A device's row stands fewer to a page, wide enough for their words.
 private _perPage = [TILE_SLOTS, TILE_SLOTS_DEVICE] select _fillRow;
 _perPage = _perPage * _pageRows;
-// The side column stands six at most (user, 2026-12-24: "if they're on the
-// side, they should only be 6 tiles"), fewer when the column is short.
+// The side column stands six at most, fewer when the column is short.
 if (_column) then {
     _perPage = ([_bodyPos # 3] call _colFits) min TILE_SLOTS_SIDE;
     if (count _tiles > _perPage) then {_perPage = ([(_bodyPos # 3) - _colArrowH - PAD * HOST_H] call _colFits) min TILE_SLOTS_SIDE};
@@ -199,7 +196,7 @@ if (_column) then {
 // The module's own padding and internal gaps, off the design: 11px in from the
 // sides, 9px down from the top, 7px between lines.
 private _padX = _tileW * TILE_PAD_X_K;
-// THREE LINES ONE LINE APART (user, 2026-12-24: "a lot of overlapping text"):
+// THREE LINES ONE LINE APART:
 // each line is the one text size's own height, stacked and centred in the
 // tile, so no line can reach into the next.
 private _lineH = [TEXT_BODY] call EFUNC(tacpad,textH);
@@ -271,7 +268,7 @@ private _i = 0;
     private _stale = _state isEqualTo "stale";
     private _live = _state in ["alert", "warn", "ok"];
 
-    // The one text size, as everywhere (user, 2026-12-13).
+    // The one text size, as everywhere.
     private _smallText = TEXT_BODY;
     [_body, [_x0, _rowY, _tileW, _tileH], _ground] call EFUNC(tacpad,drawFill);
     if (_live) then {
@@ -287,8 +284,8 @@ private _i = 0;
     // it puts the right span on its own line the moment the left one runs
     // long. The qualifier and the value are numbers: the monospace.
     //
-    // THE BADGE IS SIZED TO ITS WORD AND THE KICKER TAKES THE REST (user,
-    // 2026-10-30: "scrunched up text"): its width estimated at the monospace's own
+    // THE BADGE IS SIZED TO ITS WORD AND THE KICKER TAKES THE REST:
+    // its width estimated at the monospace's own
     // advance (TILE_BADGE_GLYPH) so it never wraps; it was measured at a
     // tighter estimate and drawn a size larger, and broke in two.
     //
@@ -317,8 +314,7 @@ private _i = 0;
         [_badge, [_badgeSize, true, "center", false, FONT_MONO, true]] call _fnc_text;
     };
 
-    // NO ICON ON THE BAND (notes, 2026-10-30; the user: keep them on the HUD
-    // widgets only): the kicker and the value carry the tile. The entry keeps
+    // NO ICON ON THE BAND (notes, 2026-10-30; keep them on the HUD widgets only): the kicker and the value carry the tile. The entry keeps
     // its icon slot for the HUD.
     [[_x0 + _padX, _rowY + _valueOff, _tileW - 2 * _padX, _valueH], [_smallText, true, "left", true, FONT_MONO, true]] call _fnc_text;
     [[_x0 + _padX, _rowY + _detailOff, _tileW - 2 * _padX, _detailH], [_smallText, true, "left", false, "", true]] call _fnc_text;
@@ -344,8 +340,8 @@ if (_dropped > 0) then {
     ] call EFUNC(tacpad,drawText);
 };
 
-// THE PAGE ARROWS at the band's ends, when there is a page to turn to (user,
-// 2026-10-30): a column each, the glyph in the ink - dim where there is no
+// THE PAGE ARROWS at the band's ends, when there is a page to turn to:
+// a column each, the glyph in the ink - dim where there is no
 // page that way - and a press turns the page and draws the band again into
 // the same body, next frame, with the same arguments.
 if (_paged) then {

@@ -55,7 +55,7 @@ if (_mv isEqualTo 0) then {
 };
 
 // No zero (ACE's simplified zeroing unadjusted, a vehicle's gun): the solver
-// gives NaN for 0 m (user, 2026-12-24: errors in the RPT), so ZERO_FALLBACK.
+// gives NaN for 0 m (errors in the RPT), so ZERO_FALLBACK.
 private _zero = [_unit] call ace_scopes_fnc_getCurrentZeroRange;
 if (_zero <= 0) then {_zero = ZERO_FALLBACK};
 private _bore = [_unit, 0] call ace_scopes_fnc_getBoreHeight;

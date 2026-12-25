@@ -6,9 +6,8 @@
  * icon with no provider, or a provider that answers nothing usable, is a dim
  * "--" rather than a gap, so the row keeps its shape.
  *
- * Each cell also carries its icon's texture (GVAR(overlayIcons), keyed like
- * the providers; user, 2026-12-04: docs/DESIGN_PHONE_WALKING.md draws an icon
- * and the value) - "" where the key has none, and FUNC(overlayDraw) then
+ * Each cell also carries its icon's texture (GVAR(overlayIcons), keyed like the
+ * providers; docs/DESIGN_PHONE_WALKING.md draws an icon and the value) - "" where the key has none, and FUNC(overlayDraw) then
  * keeps the word.
  *
  * Arguments:

@@ -4,8 +4,8 @@
 // script_component.hpp and from theirs, after tacbft_tacpad's shared.inc.hpp.
 // Defines only: no COMPONENT, no paths relative to an addon.
 
-// TILE STATE COLOURS (user, 2026-10-30, the TAC//APP mockup: "I like the
-// colours around the tiles based on status"): the outline, a tint over the
+// TILE STATE COLOURS (the TAC//APP mockup: I like the colours around the tiles
+// based on status): the outline, a tint over the
 // ground, the value and the qualifier's badge all in the state's colour -
 // amber warn, green ok. Fixed, never themed, like the squad swatches. The
 // tint's and the badge's alpha. ALERT IS THE ACCENT, not a fixed red (review

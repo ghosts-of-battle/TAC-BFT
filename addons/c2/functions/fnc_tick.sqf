@@ -73,7 +73,7 @@ private _fnc_warn = {[NOTE_TITLE, _this, NOTE_WARN] call EFUNC(notify,notify)};
             if (_flying && _inside && !_in) then {format ["LEAVING %1", _label] call _fnc_warn};
             GVAR(inside) set [_id, _in];
         };
-        // A ground area (user, 2026-12-24): entering and leaving it, on foot or
+        // A ground area: entering and leaving it, on foot or
         // in a ground vehicle. The board's AT / CROSSED stay the server's.
         case (_trigger isEqualTo TRIGGER_ENTER && {!((_props getOrDefault ["layer", ""]) in LAYERS_AIR)}): {
             private _in = !_flying && {[_now2, _shape, _points, _size] call EFUNC(bft,shapeContains)};

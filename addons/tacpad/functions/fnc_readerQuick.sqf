@@ -5,18 +5,16 @@
  * its six tiles, the + TEMPLATE / + GRID / + MARKER / CALL row, and the reply
  * box with SEND.
  *
- * CALL IS A REPLY TOO (user, 2026-10-21: "add to the tac/msg app a call as a
- * reply button"): it rings the thread's people who are in game - its authors
+ * CALL IS A REPLY TOO: it rings the thread's people who are in game - its authors
  * and participants (FUNC(readerCallUnits)) - the way the squad roster's CALL
  * does (the "dial" call hook: a new call, or into the live one you own).
  * Drawn only when a mod has added calling (TAC-VOIP, DESIGN_OS.md O27); dim
  * when nobody on the thread is in game.
  *
  * THE TILES ARE FUNC(readerQuickTiles): what the asset just asked (a
- * `prompt` card's answers), a support card's own row to its sender (doc 6.2,
- * user 2026-11-01), or the registry's one-tap replies (ROGER, WILCO, ON TASK)
+ * `prompt` card's answers), a support card's own row to its sender (doc 6.2), or the registry's one-tap replies (ROGER, WILCO, ON TASK)
  * and the player's own Quick replies setting - after SEND SITREP on a TIC
- * thread, for its sender and his squad leader (user, 2026-11-02), under
+ * thread, for its sender and his squad leader, under
  * CONTACT OVER? SEND SITREP in the accent once the sender's contact has gone
  * quiet (FUNC(contactCheck)). Only what the server would
  * take is on the row (tablet review 2026-11-01, 3.1). A support row may run
@@ -86,7 +84,7 @@ private _y = _bottom - _height;
 [_root, [_bx, _y, _bw, RULE_THICK * pixelH], _dim] call FUNC(drawFill);
 _y = _y + READER_INSET * _padY;
 
-// CONTACT OVER? SEND SITREP (user, 2026-11-02) is the row's label in the
+// CONTACT OVER? SEND SITREP is the row's label in the
 // accent, across the pane - the sender's TIC has gone quiet.
 [_root, [_bx, _y, [_bw * 0.4, _bw] select _alert, _labelH], _kicker, [_muted, _accent] select _alert, READER_K_SIZE, true, "left", true] call FUNC(drawText);
 _y = _y + _labelH;

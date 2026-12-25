@@ -86,7 +86,7 @@ switch (_kind) do {
             };
         } forEach STATUSES;
         _items pushBack ["CLEAR", _fnc_set, [_squad, _key, ""]];
-        // The squad's own measure or marker for this column (user, 2026-12-20).
+        // The squad's own measure or marker for this column.
         _items pushBack [WORD_OWN_MARKER, {
             params ["_squad", "_column", "_rect"];
             GVAR(menu) = [MENU_TRACK, _rect, _squad, _column];

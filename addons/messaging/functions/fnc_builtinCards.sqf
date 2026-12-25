@@ -69,8 +69,7 @@ _cards pushBack ["mist", "MIST", "MIST", [
     ["subject", "MIST {Patient.A} - {M.A}"]
 ]];
 
-// TROOPS IN CONTACT - QUICK AND SIMPLE (user, 2026-11-02: "most of the time
-// only the button will be pressed"): only the location is required, and the
+// TROOPS IN CONTACT - QUICK AND SIMPLE: only the location is required, and the
 // TIC key fills it, so one press sends it.
 _cards pushBack ["tic", "TROOPS IN CONTACT", "TIC", [
     ["Location", "LOCATION", [["", "Grid / map position of the contact", "grid", [["required", true], ["source", "mapClick"]]]]],
@@ -88,8 +87,7 @@ _cards pushBack ["tic", "TROOPS IN CONTACT", "TIC", [
     ["subject", "TIC {Location.A} - {Enemy.A}"]
 ]];
 
-// SITREP, kind "both" (user, 2026-11-02: "after contact a sitrep should be
-// sent"): SEND SITREP on a TIC thread files it inside that thread. No call
+// SITREP, kind "both": SEND SITREP on a TIC thread files it inside that thread. No call
 // sign line - the sender is on every message. AMMO and CAS fill from the
 // squad's ACE letters (tacpad autoFill squadAce).
 _cards pushBack ["sitrep", "SITREP", "SITREP", [

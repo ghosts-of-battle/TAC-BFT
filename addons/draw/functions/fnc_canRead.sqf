@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Whether a unit sees an item: his side, and he is on its layer (who[],
- * FUNC(channels)). Two ways (user, 2026-12-20: "leaders down and players send
- * up"): a leader's mark (FUNC(leads)) reaches everyone on the layer; anyone
+ * FUNC(channels)). Two ways:
+ * a leader's mark (FUNC(leads)) reaches everyone on the layer; anyone
  * else's reaches his own squad and the leaders on it. The man who placed it
  * always sees it.
  *

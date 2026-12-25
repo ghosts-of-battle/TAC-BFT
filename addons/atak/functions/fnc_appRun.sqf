@@ -9,14 +9,12 @@
  *               (tacbft_tacpad_fnc_readerPhone): channels, the channel's
  *               threads, the conversation or the thread, NEW, the composer,
  *               quick replies, a message line and SEND
- *     c2        TAC//C2, the squad view only (user, 2026-12-24: "in the ATAK,
- *               I only want it to be a squad view") - tacbft_c2_viewForced is
+ * c2        TAC//C2, the squad view only - tacbft_c2_viewForced is
  *               "squad" while it shows, cleared when it closes (XEH_postInit)
  *     reports   a new message on the card picker
  *     timer     TAC//TIMER
  *
- * No CALL FOR FIRE or MEDEVAC tile (user, 2026-12-24: "That was never asked
- * for ... Those are supposed to be on the radial menu"): MSG ABOUT on the
+ * No CALL FOR FIRE or MEDEVAC tile: MSG ABOUT on the
  * radial has them.
  *
  * Arguments:

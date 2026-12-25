@@ -7,36 +7,32 @@
  * and the per-tick draw can both ask without passing anything between them.
  *
  * TWO SHAPES. A landscape screen is the phone: the status cells in ONE row
- * of seven at one size (STATUS_LAYOUT_LANDSCAPE; user, 2026-10-31: "one line
- * ... the same font" - FUNC(overlayDraw) fits the row by its widest cell), the map with the squad list over its
+ * of seven at one size (STATUS_LAYOUT_LANDSCAPE; FUNC(overlayDraw) fits the row
+ * by its widest cell), the map with the squad list over its
  * top left and the talking chip over its top right, one row of nets. A
  * portrait screen is the side devices' shared screen: status in three rows
  * of three, the map with the squad list over its top left and the chip over
  * its top right, the nets in two columns under it. Both carry the call strip
  * along the map's bottom.
  *
- * THE SIDE DEVICES' MAP RUNS FROM THE STATUS ROWS TO THE NETS (user,
- * 2026-11-09: "make better use of the screen ... the red box should be the
- * map"). The squad list left the space under the map for a place over it,
+ * THE SIDE DEVICES' MAP RUNS FROM THE STATUS ROWS TO THE NETS.
+ * The squad list left the space under the map for a place over it,
  * the phone's way.
  *
- * THE STATUS ROW IS THE TOP BAR (user, 2026-10-21: "more like your old top
- * bar ... just no net number it did not make sense, net % maybe") - see
+ * THE STATUS ROW IS THE TOP BAR - see
  * FUNC(overlayProviders). The notification line under it stays gone.
  *
- * NO STATUS ROW AND NO NOTIFICATION LINE (user, 2026-10-21: the status row
- * "seems kind of meaningless just taking up space", the line "we removed this
- * from the phones and sides"). The map takes their room. Popups stay upper
+ * NO STATUS ROW AND NO NOTIFICATION LINE (the status row seems kind of
+ * meaningless just taking up space, the line we removed this from the phones and
+ * sides). The map takes their room. Popups stay upper
  * right on the game screen; call business has its own strip over the map.
  *
  * THE BORDER IS OVERLAY_BORDER_PX, one pixel on all four sides, on every
- * walking-view device (user, 2026-10-30, the phone: "give the rest of the
- * space back to the screen"; 2026-11-09, the side devices: "there is too much
- * border"). The side devices' inset of a share of the hole's shorter side is
+ * walking-view device (the phone: give the rest of the space back to the screen;
+ * the side devices: there is too much border). The side devices' inset of a share of the hole's shorter side is
  * gone.
  *
- * THE TEXT IS THE ONE SIZE of the whole suite (user, 2026-12-13: "set one font
- * size for the whole ui on all devices"; tacbft_tacpad_fnc_fontH). Every row
+ * THE TEXT IS THE ONE SIZE of the whole suite (tacbft_tacpad_fnc_fontH). Every row
  * grows with it - but never past the point where the map would keep less than
  * OVERLAY_MAP_MIN of the screen.
  *
@@ -73,7 +69,7 @@ private _gapX = DESIGN_GAP * _unitW;
 private _gapY = DESIGN_GAP * _unitH;
 
 // The content rectangle, the border's width in from the hole: one pixel on
-// all four sides, every device (user, 2026-10-30 and 2026-11-09).
+// all four sides, every device.
 private _insetX = OVERLAY_BORDER_PX * pixelW;
 private _insetY = OVERLAY_BORDER_PX * pixelH;
 _sx = _sx + _insetX;
@@ -82,12 +78,10 @@ _sw = _sw - 2 * _insetX;
 _sh = _sh - 2 * _insetY;
 
 // Status cells per row, left to right and then down.
-// A portrait screen puts every cell it shows on one row (user, 2026-12-22: the
-// side device's bar wrapped, BATT on a row of its own; "get all of those 1, 2,
-// 3, 4, 5 fields on the top bar"); FUNC(overlayDraw) sets the text smaller by
+// A portrait screen puts every cell it shows on one row (the side device's bar
+// wrapped, BATT on a row of its own); FUNC(overlayDraw) sets the text smaller by
 // the measured ratio when a cell's is wider than its room.
-// ONE LINE on a flight panel (user, 2026-12-24: "the grid, the heading, and
-// the battery are all on one line"): values only (FUNC(overlayDraw)).
+// ONE LINE on a flight panel: values only (FUNC(overlayDraw)).
 private _layout = if (_portrait) then {
     STATUS_LAYOUT_PORTRAIT
 } else {
@@ -100,7 +94,7 @@ private _netsU = [PHONE_ROW_NETS, SIDE_ROW_NETS] select _portrait;
 
 private _designText = DESIGN_TEXT * _unitH;
 private _rowsH = (_statusU + _netsU) * _unitH;
-// The text is the one size of the whole suite (user, 2026-12-13); the rows grow
+// The text is the one size of the whole suite; the rows grow
 // with it as far as the map can give them the room.
 private _textH = [false] call EFUNC(tacpad,fontH);
 private _scale = (_textH / (_designText max pixelH)) max 1;
@@ -110,7 +104,7 @@ private _rowUnit = _unitH * _scale;
 private _statusH = _statusU * _rowUnit;
 // THE NET CELLS ARE FIXED PIXELS (notes, 2026-10-30): 38 on the phone's one
 // row, 34 in two columns on a portrait screen - a page of four net buttons
-// either way (user, 2026-11-07), the portrait screen's page marker in a row
+// either way, the portrait screen's page marker in a row
 // of its own under them.
 private _netCellH = ([NET_CELL_PX_PHONE, NET_CELL_PX_PORTRAIT] select _portrait) * pixelH;
 // With TFAR or ACRE a row per radio carried, either way (FUNC(overlayRadioRows)).
@@ -121,8 +115,7 @@ private _radioAll = count _radios;
 // (FUNC(pairRadioRows)); game voice's page of four net buttons 1-2 under the
 // F-key panel, 3-4 under the map panel, the page marker under the F-key one.
 // A panel with no radio of its own has no band, and the map panel no status
-// row: the F-key panel has it (user, 2026-12-24: "like an extension of each
-// other"; the aircraft "needs to be in the center").
+// row: the F-key panel has it (the aircraft "needs to be in the center").
 private _role = missionNamespace getVariable [QGVAR(overlayRole), ""];
 private _radioCount = count ([_radios, _role] call FUNC(pairRadioRows));
 private _netsH = switch (true) do {
@@ -208,7 +201,7 @@ createHashMapFromArray [
     ["squadRows", SQUAD_ROWS_LANDSCAPE],
     // The nets row spans the content's width; FUNC(overlayDraw) adds its own
     // gutters, so the cells sit one gutter in from the content's edges - not
-    // on them (user, 2026-10-31: the first chip "too close to the edge").
+    // on them (the first chip too close to the edge).
     ["nets", [_sx, _sy + _sh - _netsH, _sw, _netsH]],
     ["netCellH", _netCellH],
     ["netCellW", NET_CELL_MAX_W * _unitW * _scale]

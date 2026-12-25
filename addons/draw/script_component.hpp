@@ -60,7 +60,7 @@
 #define FREE_STEP           8
 #define FREE_TOLERANCE      4
 
-// ---- the tabs: what the mark is for (user, 2026-12-13) ------------------------
+// ---- the tabs: what the mark is for ------------------------
 // An entry is a marker class, or one of these and an id: a unit type
 // (UNIT_TYPES), whose class the side picked makes (FUNC(unitIcon)); an axis
 // arrow (AXES); a task graphic (CfgTacbftTaskShapes).
@@ -105,7 +105,7 @@
 #define UNIT_DEFAULT        "inf"
 // The sides: [colour id, name, NATO marker class prefix]. The prefix is the
 // shape - a rectangle for a friend, a diamond for a hostile, a square for a
-// neutral (user, 2026-12-13). A type the game has not for a side takes the
+// neutral. A type the game has not for a side takes the
 // neutral one, then the side's "unknown", then a dot.
 #define SIDES               [["opfor", "HOSTILE", "o_"], ["blufor", "FRIEND", "b_"], ["indep", "NEUTRAL", "n_"], ["unknown", "UNKNOWN", "u_"]]
 #define SIDE_PREFIX_SPARE   "n_"
@@ -115,8 +115,7 @@
 // ---- AXIS ---------------------------------------------------------------------
 // [id, name, colour id, dashed]. Width in metres from S M L.
 #define AXES                [["main", "MAIN ATTACK", "blufor", false], ["support", "SUPPORTING ATTACK", "blufor", true], ["enemy", "ENEMY", "opfor", false], ["counter", "COUNTERATTACK", "opfor", true]]
-// Halved and halved again (user, 2026-12-05: "the arrows your drawing are way
-// too big"; they were 120 / 250 / 500).
+// Halved and halved again (they were 120 / 250 / 500).
 #define AXIS_WIDTHS         createHashMapFromArray [["S", 30], ["M", 60], ["L", 120]]
 #define AXIS_HEAD           0.5
 #define AXIS_FILL           0.28
@@ -177,7 +176,7 @@
 #define CHANNEL_MINE        "mine"
 #define CHANNEL_MINE_NAME   "ME"
 #define CHANNEL_LAYER       "ch:%1"
-// A channel's note (FUNC(channelName); user, 2026-12-20: layout B).
+// A channel's note (FUNC(channelName); layout B).
 #define CHANNEL_NOTE_MINE   "ONLY YOU SEE THEM"
 #define CHANNEL_NOTE_SQUAD  "YOUR SQUAD"
 #define CHANNEL_NOTE_PLATOON "YOUR PLATOON"
@@ -214,13 +213,11 @@
 #define LAYER_PICK_ARROW_OPEN "\A3\ui_f\data\GUI\RscCommon\RscCombo\arrow_combo_active_ca.paa"
 #define LAYER_PICK_ARROW_K    0.5
 #define LAYER_PICK_OFF        "LAYER OFF"
-// The map's own layer drop-down (FUNC(layerDrop); user, 2026-12-24: "a drop
-// down on screen to pick your layer"): its words and its ground's opacity.
+// The map's own layer drop-down (FUNC(layerDrop)): its words and its ground's opacity.
 #define LAYER_DROP_WORD       "LAYER: %1"
 #define LAYER_DROP_ALPHA      0.85
 // The measured words get this much more room: at the measured width the line
-// wrapped under itself (user, 2026-12-24: "the drop down for map layer is not
-// wide enough. It's wrapping the text").
+// wrapped under itself.
 #define LAYER_DROP_SLACK      1.3
 
 // ---- storage -------------------------------------------------------------------------
@@ -298,7 +295,6 @@
 #define BAR_LABEL_MIN_K     1.05
 #define BAR_ROW_MIN_K       1.2
 // An icon cell never under this many text lines: fewer across, bigger icons
-// (user, 2026-12-24: "the icons are too small to see").
 #define BAR_ICON_MIN_K      2.4
 // The card fills the map's height: rows stretch by up to this much (FUNC(bar))...
 #define BAR_STRETCH_MAX     1.8
@@ -313,7 +309,7 @@
 #define BAR_K_ICON_TOP      0.5
 #define BAR_DRAW_COLS       5
 #define BAR_TAB_COLS        3
-// The icons of a tab, all on one page (user, 2026-12-13): as few across as fit
+// The icons of a tab, all on one page: as few across as fit
 // the height left, between these; a cell's height is this over the count.
 #define BAR_ICON_COLS_MIN   7
 #define BAR_ICON_COLS_MAX   14
@@ -325,7 +321,7 @@
 // (tools/gen_bar_icons.py draws them from AXES and CfgTaskShapes).
 #define BAR_GRAPHIC_ICON(stem) (QPATHTOF(data\icons) + "\" + (stem) + "_ca.paa")
 #define BAR_DRAW_ICONS      createHashMapFromArray [[TOOL_LINE, BAR_ICON(line)], [TOOL_SQUARE, BAR_ICON(square)], [TOOL_CIRCLE, BAR_ICON(circle)], [TOOL_FREE, BAR_ICON(free)], [TOOL_MARKER, BAR_ICON(marker)]]
-// ---- MAP TOOLS, its own pane (user, 2026-12-13: "move tools to its own app") --
+// ---- MAP TOOLS, its own pane --
 // [label, tacbft_maptools tool id, icon, what to press while it runs].
 #define BAR_TOOL_CENTRE     "centre"
 #define BAR_TOOL_CLEAR      "clear"
@@ -363,7 +359,7 @@
 // for its CONTROL.
 #define RADIAL_ADD_MEASURE "ADD MEASURE HERE"
 #define RADIAL_CONTROL "CONTROL"
-// A marker's tasking items (user, 2026-12-24): the cards they open and the
+// A marker's tasking items: the cards they open and the
 // fields the marker fills - messaging's built-in call for fire and 9-line
 // CASEVAC.
 #define RADIAL_CFF "CALL FOR FIRE"
@@ -374,7 +370,7 @@
 #define FIELD_CFF_DESC "Description.A"
 #define TEMPLATE_MEDEVAC "casevac"
 #define FIELD_MEDEVAC_GRID "Line1.A"
-// POINT HERE (user, 2026-12-24): a pointer for your squad - how long it shows,
+// POINT HERE: a pointer for your squad - how long it shows,
 // the least gap between one man's pointers, seconds; the ring's pulse, s,
 // its radius and the dot, px.
 #define RADIAL_POINT "POINT HERE"
@@ -389,8 +385,7 @@
 #define CLEAR_ARM_S 10
 
 // ---- QUICK DROP (docs/new/PLAN_ATAK_STYLE.md step 6) ---------------------------
-// A mark in one press: one of the player's eight (user, 2026-12-13: "need to be
-// player defined in settings give them 8 choices"; settings mark1 to mark8),
+// A mark in one press: one of the player's eight (settings mark1 to mark8),
 // dropped at the next press on the map or at you, on a draw channel like any
 // other mark (A6). A mark's value is "<side>:<unit type>", or "point:<marker
 // class>" for one of these: [class, name, colour id].
@@ -448,18 +443,14 @@
 #define QUICK_PICKS_SLACK 1.5
 #define QUICK_DISTANCE_WORD "%1 M"
 #define QUICK_DIRECTIONS [["N", 0], ["NE", 45], ["E", 90], ["SE", 135], ["S", 180], ["SW", 225], ["W", 270], ["NW", 315]]
-// THE PANES ON A LIST HOST (HOST_LIST: the ATAK, a handheld's enlarged view;
-// user, 2026-12-24: "They're unusable for the amount of screen space you
-// have"): rows the list's height, not a share of the pane's width; one column.
+// THE PANES ON A LIST HOST (HOST_LIST: the ATAK, a handheld's enlarged view): rows the list's height, not a share of the pane's width; one column.
 #define PANE_ROW(W) ([QUICK_ROW_K * (W) * pixelH / pixelW, LIST_ROW_ONE] select HOST_LIST)
 #define PANE_GAP_X(W) ([QUICK_GAP_K * (W), LIST_PAD_X] select HOST_LIST)
 #define PANE_GAP_Y(W) ([QUICK_GAP_K * (W) * pixelH / pixelW, LIST_GAP_Y] select HOST_LIST)
 #define PANE_COLS ([QUICK_COLS, 1] select HOST_LIST)
 #define PANE_LABEL_H(ROW) ([QUICK_LABEL_K * (ROW), [TEXT_BODY] call EFUNC(tacpad,textH)] select HOST_LIST)
-// THE PANES ON A LIST HOST'S SCREEN (the ATAK phones, the BMS handheld's big
-// screen; user, 2026-12-24: "redesign the window to fit the new format of the
-// screen ... not just cram them in", "what you've been doing is just taking
-// shit away"): every row the tablet's pane has, laid out for the 16:7 screen
+// THE PANES ON A LIST HOST'S SCREEN (the ATAK phones, the NGBM handheld's big
+// screen; redesigned for the format of the screen, nothing taken away): every row the tablet's pane has, laid out for the 16:7 screen
 // - wide and short - in columns side by side, so the pane is not scrolled and
 // the map stays beside it. A column of settings is this many text heights
 // (tacbft_tacpad_fnc_fontH) across at least; with less room the columns
@@ -471,8 +462,7 @@
 #define LIST_EM (([] call EFUNC(tacpad,fontH)) * pixelW / pixelH)
 // DROP MARK on a list host (FUNC(quickList)): the line for DROP HERE's point
 // and for an armed mark; the label box (kept with the bar's state) and its
-// head and hint (user, 2026-12-24: "on the bottom, there should be a window
-// to type in - well, it's going to go right where you placed it"); DROP
+// head and hint; DROP
 // HERE's button. QUICK_DROPPED_EVENT: DROP HERE's mark is down
 // (FUNC(quickHere)); the ATAK closes MARKS on it. DROP HERE's point is
 // uiNamespace QGVAR(quickAt) (FUNC(radialItems)); the host is asked to open
@@ -516,8 +506,7 @@
 #define RB_MILS 6400
 #define RB_DEGREES 360
 #define RB_KM 1000
-// The pane's steps, the one to do now lit (user, 2026-12-13: "better
-// instructions").
+// The pane's steps, the one to do now lit.
 #define RB_STEPS ["1  PRESS NEW LINE", "2  PRESS THE START: MAP OR UNIT", "3  PRESS THE END: MAP OR UNIT"]
 #define RB_WHAT "SHOWS RANGE AND BEARING"
 #define RB_ME "ME"

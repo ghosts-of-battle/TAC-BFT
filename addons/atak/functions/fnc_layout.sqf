@@ -8,8 +8,7 @@
  *
  * WALKING: the body's height is the player's WALKING SIZE (the phone's size
  * until he changes it), along the bottom at his POSITION. FULL SCREEN: the
- * body FULL_FILL of the safe zone's height, centred (user, 2026-12-24: "a full
- * screen view ... they can bring it up to a larger screen size").
+ * body FULL_FILL of the safe zone's height, centred.
  *
  * The screen covers the case's opening (tools/gen_devices.py COVER: no gap
  * between case and screen), so its edges lie under the case; the opening
@@ -46,8 +45,7 @@ private _aspect = [_cfg] call EFUNC(devices,frameAspect);
 private _fill = [SIZE_NOW, FULL_FILL] select _full;
 private _availW = safeZoneW / pixelW;
 private _availH = (safeZoneH / pixelH) * _fill;
-// THE PHONES' SCREENS ONE SIZE (user, 2026-12-24: "the same font size on both
-// devices. They also should have the same screen resolutions"): a phone is
+// THE PHONES' SCREENS ONE SIZE: a phone is
 // sized by its screen, as tall as the S20's (ATAK_SCREEN_SHARE of the room),
 // not by its case; the S23's taller case drew its screen smaller.
 private _byScreen = _frame in (ATAK_ITEMS apply {_x # 1});

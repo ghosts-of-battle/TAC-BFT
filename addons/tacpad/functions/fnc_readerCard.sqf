@@ -6,8 +6,7 @@
  * template's own line definitions - so a template added to the registry
  * renders here for free.
  *
- * ONE COLUMN, LABEL THEN VALUE (user, 2026-11-02: "the 2 column view in the
- * message history is hard to read"). A line report was split into two columns
+ * ONE COLUMN, LABEL THEN VALUE. A line report was split into two columns
  * of number / label / value - lines 1-5 down the left, the rest down the right
  * - and read across a rule in the middle. Each filled line is now one
  * key/value row (FUNC(readerKvRows), FUNC(readerKv)): the label in a column as

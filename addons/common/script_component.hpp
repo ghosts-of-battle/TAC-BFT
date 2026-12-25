@@ -27,7 +27,7 @@
 // How long a client waits for #login / #logout to take before asking again.
 #define ADMIN_LOGIN_WAIT 5
 // How often the server sets the admin flags again (s): Zeus is an admin
-// (user, 2026-12-20), and Zeus can be given or taken at any time.
+// and Zeus can be given or taken at any time.
 #define ADMIN_FLAGS_PERIOD 5
 // The admin lists the CBA settings give (FUNC(adminsLoad)): their source's name,
 // what may stand between two Steam ids, and what one looks like.
@@ -50,7 +50,7 @@
 #define ALERT_KEEP 12
 
 // An artillery team is a squad whose ORBAT kind (its map icon, on the group as
-// tacbft_bft_type) is one of these (fnc_artyGroups; user, 2026-10-25).
+// tacbft_bft_type) is one of these (fnc_artyGroups).
 #define ARTY_KIND_VAR "tacbft_bft_type"
 #define ARTY_KINDS ["art", "mortar"]
 
@@ -70,8 +70,7 @@
 #define NET_EAR_LEFT "L"
 #define NET_EAR_BOTH "B"
 #define NET_EAR_RIGHT "R"
-// THE RADIO ROWS (user, 2026-12-20: "a second chip row if there is a second
-// radio, 3rd if 3 radios"): at most this many radios carried, each a row
+// THE RADIO ROWS: at most this many radios carried, each a row
 // (FUNC(netRadios)). TFAR's kinds; an ACRE radio's kind is its base class.
 #define RADIO_ROWS_MAX 3
 #define RADIO_KIND_SR "SR"

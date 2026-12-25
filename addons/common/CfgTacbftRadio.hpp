@@ -6,12 +6,10 @@
 // A line per radio: the channels in order, a comma between, a name and the
 // number each (FUNC(radioLine)). The number is the frequency in MHz, on the
 // PRC-343 its channel (its frequencies are fixed): the chips in channel order,
-// 1, 2, 3 (user, 2026-12-24: "my chip 1 should be channel 1, chip 2 should be
-// channel 2").
-// NO NAMES IN THE MOD'S OWN (user, 2026-12-24: "I don't want names there
-// unless somebody actually fills out the card"): numbers only, so the chips
+// 1, 2, 3.
+// NO NAMES IN THE MOD'S OWN: numbers only, so the chips
 // say CH 1, CH 2 ...; a mission's tac\bft\radio.hpp names its nets.
-// Eight nets a radio (user, 2026-12-24: "at least eight chips"): a tablet
+// Eight nets a radio: a tablet
 // shows nine chips a row; TFAR's short range radios hold eight channels.
 // Empty: nothing set on it.
 //   tfarSr   TFAR short range (30-512 MHz, up to 8 channels)

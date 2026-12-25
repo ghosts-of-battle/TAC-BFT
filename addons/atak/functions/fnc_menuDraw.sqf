@@ -2,9 +2,8 @@
 /*
  * Author: YonV
  * The ATAK's MENU: every app as a tile - its icon over its name - as many
- * across as the pane holds (user, 2026-12-24: "when you hit the menu ...
- * instead of a bunch of tiles like it's supposed to be. It's just a big long
- * app"); the body scrolls past the pane. The open one is outlined. A press is
+ * across as the pane holds;
+ * the body scrolls past the pane. The open one is outlined. A press is
  * the same as the app's own press (FUNC(press)).
  *
  * Arguments:

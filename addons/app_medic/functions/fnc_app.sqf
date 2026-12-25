@@ -85,8 +85,8 @@ switch (true) do {
     };
     case (_paged): {[_body, _patient] call FUNC(appPatient)};
     default {
-        // SQUAD or NEARBY (user, 2026-11-07: a medic next to a casualty from
-        // another squad still sees his vitals). NEARBY is every man within
+        // SQUAD or NEARBY (a medic next to a casualty from another squad still
+        // sees his vitals). NEARBY is every man within
         // NEARBY_RANGE who is not in the medic's squad, the dead included.
         if ((uiNamespace getVariable [QGVAR(tab), TAB_SQUAD]) isEqualTo TAB_NEARBY) then {
             private _squad = units group player;

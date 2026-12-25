@@ -9,8 +9,8 @@
  * THE MAP DRAWS THE BFT. tacbft_bft hangs its member icons on the vanilla
  * map's Draw event; the same handler is hung on this map, so everyone round
  * the player is on the device the way he is on the map screen. tacbft_pointman's
- * route is hung the same way (user, 2026-11-01: "no line no direction no distance" - the route
- * was on the tablet's map and the paper one, never here). Guarded, not
+ * route is hung the same way (the route was on the tablet's map and the paper
+ * one, never here). Guarded, not
  * required: the suite is assembled from whatever a mission has.
  *
  * THE SECOND DEVICE IS ITS OWN LAYER (OVERLAY_SLOTS): slot 1 raises
@@ -49,7 +49,7 @@ if (isNull _display) exitWith {
     // Follow first, so the icons below are drawn on the map as it now stands.
     _map ctrlAddEventHandler ["Draw", {_this call FUNC(overlayFollow)}];
     _map ctrlAddEventHandler ["Draw", {_this call FUNC(overlayDrawRings)}];
-    // POINT MAN'S ROUTE, under the members (user, 2026-11-01): the numbered dots
+    // POINT MAN'S ROUTE, under the members: the numbered dots
     // and legs, and while navigating the leg from the player to the next waypoint
     // in the accent - its own attach, as on the tablet's map and the paper one.
     if (!isNil QEFUNC(pointman,attach)) then {
@@ -68,7 +68,7 @@ if (isNull _display) exitWith {
         _map setVariable [QEGVAR(bft,targetMark), TGT_MARK];
         // ON THIS MAP ONLY he is the large icon with the dark pointer (the design:
         // "Player: large icon, centre, dark pointer = facing") - BFT's one icon
-        // drawn larger, never a second one over it (user, 2026-10-22).
+        // drawn larger, never a second one over it.
         _map setVariable [QEGVAR(bft,selfLarge), true];
         _map ctrlAddEventHandler ["Draw", {_this call EFUNC(bft,drawMembers)}];
     };

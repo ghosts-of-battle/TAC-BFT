@@ -75,7 +75,7 @@ Every single mission or server value of TAC-BFT is a CBA setting, global: the se
 
 | Setting | Type | Tab | Name |
 |---|---|---|---|
-| `tacbft_common_admins` | EDITBOX | TAC-BFT Server: Admins | Admins (restart). Steam IDs, a comma between. |
+| `tacbft_common_admins` | EDITBOX | TAC-BMS Server: Admins | Admins (restart). Steam IDs, a comma between. |
 
 ## The radio set-up
 

@@ -34,8 +34,7 @@ private _ink = _live getOrDefault ["barInk", ["ink"] call EFUNC(tacpad,theme)];
 
 private _heading = (round getDir _unit) mod DEGREES;
 private _hdgText = [_heading, HEADING_DIGITS] call CBA_fnc_formatNumber;
-// The heading in the top bar (user, 2026-12-24: "put the degrees on the top
-// menu bar of all devices"), written only when it changed.
+// The heading in the top bar, written only when it changed.
 private _hdgCtrl = _live getOrDefault ["heading", controlNull];
 if (!isNull _hdgCtrl && {(_hdgCtrl getVariable [QGVAR(heading), ""]) isNotEqualTo _hdgText}) then {
     _hdgCtrl setVariable [QGVAR(heading), _hdgText];
@@ -68,8 +67,7 @@ if (_statusCells isNotEqualTo [] && {!isNil QEFUNC(devices,overlayStatus)}) then
         private _iconW = [0, _iconH * pixelW / pixelH * (1 + BMS_STATUS_GAP_K)] select _hasIcon;
         private _textW = (_words getTextWidth [FONT_LABEL, _fontH]) min (_cw - _iconW);
         private _left = _cx + (_cw - _iconW - _textW) / 2;
-        // The battery, the last cell, at the bar's right end (user, 2026-12-24:
-        // "Shove the battery all the way to the right").
+        // The battery, the last cell, at the bar's right end.
         if (_forEachIndex isEqualTo (count _statusCells - 1)) then {_left = _cx + _cw - _iconW - _textW};
         _icon ctrlSetPosition [_left, _cy + (_ch - _iconH) / 2, _iconH * pixelW / pixelH, _iconH];
         _icon ctrlSetText _texture;
@@ -101,9 +99,8 @@ if (_hasBattery) then {
     [_battText, format [BATT_FORMAT, round (_level * PERCENT), "%"], _colour, TEXT_BODY, true, "left", false, ""] call EFUNC(tacpad,retext);
 };
 
-// THE PANE AND THE MENU GO OVER THEM (owner, 2026-12-24: "the radio chips
-// and the where I am are over the menu"; "the where I am seems to be over the
-// map tool"): the chip and the readout are down while a pane or an app is open.
+// THE PANE AND THE MENU GO OVER THEM:
+// the chip and the readout are down while a pane or an app is open.
 private _clear = GVAR(panel) isEqualTo "" && {(uiNamespace getVariable [QEGVAR(tacpad,appCurrent), ""]) isEqualTo ""};
 
 // The radio chip: the net you are on, drawn again only when it changed.

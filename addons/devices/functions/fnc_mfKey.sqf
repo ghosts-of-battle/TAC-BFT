@@ -3,8 +3,7 @@
  * Author: YonV
  * UP / DOWN on the large tablets (BMS, vehicle, flight): zoom the map in / out
  * (MF_ZOOM_K), app open or not, asked first by FUNC(softKey). They are the
- * zoom keys (user, 2026-12-24: "The up and down arrow, which are supposed to
- * be zoom keys, don't actually do anything anymore"): with the flight tablet's
+ * zoom keys: with the flight tablet's
  * vehicle status always open they only ever scrolled. An app scrolls on the
  * mouse wheel. Every other key is left to FUNC(softKey).
  *

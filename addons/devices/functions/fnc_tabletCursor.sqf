@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The tablet's readout over the map's foot (docs/new/PLAN_ATAK_STYLE.md step
- * 4), in two groups (user, 2026-12-12): you on the left - own grid, altitude,
+ * 4), in two groups: you on the left - own grid, altitude,
  * heading, speed - and on the right the cursor: the grid under the cursor at own grid's precision, the ground's elevation
  * there in metres, and the bearing (degrees / mils) and range (metres) to it
  * from own position. Dashes while the mouse is off the map; bearing and range
@@ -55,7 +55,7 @@ if ((_keys getOrDefault ["cursor", ""]) isEqualTo "") then {
         _x params ["_key", "_label", "_share"];
         private _cellW = _share * _unit;
         if (_forEachIndex isEqualTo MF_CURSOR_GROUP) then {_cx = _cx + _gapW};
-        // The label's own width (user, 2026-12-13: every label wrapped), the value
+        // The label's own width (every label wrapped), the value
         // the rest. The label's box is the whole cell, so nothing in it wraps.
         private _labelW = _pad + (_label getTextWidth [FONT_LABEL_BOLD, _fontH]) + TEXT_SIDES / 2 + CURSOR_LABEL_AIR_PX * pixelW;
         [_body, [_cx + _pad, 0, _cellW - _pad, _h], _label, _mute, TEXT_BODY, true, "left", false, "", true] call EFUNC(tacpad,drawText);

@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * What the number keys do while a radio modifier is held, for the key labels
- * (user, 2026-12-12): nets or channels 1-8. The modifiers are the player's own
+ * nets or channels 1-8. The modifiers are the player's own
  * binds for SELECT NET and MUTE NET - Ctrl and Ctrl + Shift by default:
  *
  *              SELECT NET           MUTE NET
@@ -33,10 +33,9 @@ if (_which < 0) exitWith {[]};
 private _second = _which isEqualTo 1;
 
 // TFAR and ACRE: the chips of the first radio's row, the second modifier the
-// second row's (FUNC(netChannels); user, 2026-12-20). The channel's name only:
+// second row's (FUNC(netChannels)). The channel's name only:
 // with the radio's name first a narrow key strip showed "PRC 152" on every
-// key (user, 2026-12-24: "next to F1, F2, F3, F4, it said PRC 152 over and
-// over again"); the modifier held already says which radio.
+// key; the modifier held already says which radio.
 private _fnc_row = {
     (([] call FUNC(netChannels)) param [parseNumber _second, []]) params ["", "", ["_chips", []]];
     (_chips select [0, NET_SELECT_KEYS]) apply {_x # 0}

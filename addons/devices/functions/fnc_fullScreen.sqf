@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What the tablet key and the ACE Tablet action bring up (user, 2026-12-24):
+ * What the tablet key and the ACE Tablet action bring up:
  * "if you have phone and tablet, when you go full screen, you get the tablet.
  * But if you just have the phone, you only get the phone view" - the walking
  * device, enlarged ("an exploded phone view").
@@ -31,23 +31,22 @@ if ([] call FUNC(overlayFlying) && {[] call FUNC(crewSeat)}) exitWith {
     [VEHICLE_DEVICE] call FUNC(toggle);
     true
 };
-// IN ANY OTHER VEHICLE, ITS SYSTEM unless you carry your own tablet (user,
-// 2026-12-24: "When I got in the vehicle and I went to tablet, what it did is
-// it made my infantry handheld bigger"). Crew seats only (FUNC(crewSeat)).
+// IN ANY OTHER VEHICLE, ITS SYSTEM unless you carry your own tablet.
+// Crew seats only (FUNC(crewSeat)).
 if (!GVAR(overlayFull)
     && {!([TABLET_ITEM] call FUNC(carries))}
     && {[] call FUNC(crewSeat)}) exitWith {
     [VEHICLE_DEVICE] call FUNC(toggle);
     true
 };
-// AN ENLARGED WALKING DEVICE SHRINKS FIRST (user, 2026-12-24: "I can't close
-// it"): the same key puts it back, whatever else is carried.
+// AN ENLARGED WALKING DEVICE SHRINKS FIRST:
+// the same key puts it back, whatever else is carried.
 if (GVAR(overlayFull)) exitWith {
     GVAR(overlayFull) = false;
     [] call FUNC(overlayTick);
     true
 };
-// A FLAT TABLET (tacbft_power_fnc_flat; user, 2026-12-24) says so, and the
+// A FLAT TABLET (tacbft_power_fnc_flat) says so, and the
 // walking device comes up big instead if there is one. A flat walking device
 // says so too.
 private _tablet = [TABLET_ITEM] call FUNC(carries);
@@ -58,9 +57,8 @@ if (_tablet && !_tabletFlat) exitWith {
     ["large"] call FUNC(toggle);
     true
 };
-// THE ATAK, when it is the device up and no tablet is carried (tacbft_atak;
-// user, 2026-12-24: "if a person has an ATAK, they still need the option to
-// have the large battle management tablet" - the tablet comes first).
+// THE ATAK, when it is the device up and no tablet is carried (tacbft_atak; the
+// tablet comes first).
 if (!isNil QEFUNC(atak,active) && {[] call OPTFUNC(atak,active)}) exitWith {
     [] call OPTFUNC(atak,toggle);
     true

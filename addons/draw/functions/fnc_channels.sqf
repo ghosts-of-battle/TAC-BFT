@@ -9,7 +9,7 @@
  * do not change in game; a set-up that arrives later empties the cache
  * (tacbft_db_fnc_webApply).
  *
- * The settings give only names (user, 2026-12-20: "kiss"): who is on a layer
+ * The settings give only names: who is on a layer
  * is the built-in one's. Which way a mark goes is FUNC(canRead)'s.
  *
  * Arguments:

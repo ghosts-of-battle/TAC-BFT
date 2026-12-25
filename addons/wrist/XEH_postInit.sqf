@@ -19,8 +19,7 @@ if (!hasInterface) exitWith {};
         [DIK_O, [false, false, false]]
     ] call CBA_fnc_addKeybind;
 
-    // THE WATCH HAS ITS OWN KEYS (user, 2026-12-05: "the buttons conflict"; owner,
-    // 2026-12-06: F9 / F10 and Shift + F9 / F10). The default is the device key
+    // THE WATCH HAS ITS OWN KEYS (F9 / F10 and Shift + F9 / F10). The default is the device key
     // layout's when tacbft_devices is loaded (WRIST_KEYS). In the F-row layout a
     // press with the watch down is still consumed, so the engine's F9 / F10 squad
     // selection never fires (tacbft_devices_fnc_keyOwned).

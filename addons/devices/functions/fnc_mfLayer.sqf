@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The layer drop-down on MAP FIRST's map (tacbft_draw_fnc_layerDrop; user,
- * 2026-12-24, on the vehicle tablet: "There needs to be a drop down on screen
- * to pick your layer"): right of the crosshair (FUNC(mfTop)), at its top.
+ * The layer drop-down on MAP FIRST's map (tacbft_draw_fnc_layerDrop; on the
+ * vehicle tablet: There needs to be a drop down on screen to pick your layer): right of the crosshair (FUNC(mfTop)), at its top.
  *
  * Arguments:
  * 0: The tablet dialog <DISPLAY>

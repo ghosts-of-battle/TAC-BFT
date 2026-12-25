@@ -4,8 +4,8 @@
  * The four numbers a medic monitors - heart rate, blood pressure, SpO2 and
  * respiration rate - each as what is on the screen and where it came from.
  *
- * THE TABLET IS AN EKG, A PULSE OXIMETER AND A NIBP (user, 2026-10-22 and
- * 2026-10-24), so heart rate, blood pressure and SpO2 are live on every man
+ * THE TABLET IS AN EKG, A PULSE OXIMETER AND A NIBP,
+ * so heart rate, blood pressure and SpO2 are live on every man
  * the medical system has set up, and respiration where the system keeps it
  * (KAT, ACM). A device placed on the patient is named as the source and wins:
  *

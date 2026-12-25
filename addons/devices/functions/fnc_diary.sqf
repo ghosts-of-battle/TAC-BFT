@@ -1,11 +1,10 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * How to use the devices, in the map screen's diary (user, 2026-12-24: "write
- * a diary for how to use the devices"): a TAC-BMS subject, one page a device
- * or topic, then every setting, a page per Addon Options tab (user,
- * 2026-12-24: "all settings need to be listed and described in the diary";
- * diary_settings.inc.sqf, written by tools/gen_settings_doc.py). Added once to each unit the player is (CBA "unit" event), so it is
+ * How to use the devices, in the map screen's diary:
+ * a TAC-BMS subject, one page a device
+ * or topic, then every setting, a page per Addon Options tab
+ * (diary_settings.inc.sqf, written by tools/gen_settings_doc.py). Added once to each unit the player is (CBA "unit" event), so it is
  * there again after a respawn. The keys named are the defaults; ESC >
  * Options > Controls > Configure Addons > TAC-BMS changes them.
  *
@@ -31,13 +30,13 @@ private _pages = [
         "TAC-BMS: battle management on the devices you carry.",
         "",
         "Carry a device in the GPS slot or the inventory:",
-        "- BMS Handheld or BMS RDC: walking view, bottom centre.",
-        "- BMS Flight Handheld: bottom centre, on foot and flying.",
-        "- BMS Flight Panel: one panel, lower corner.",
-        "- BMS Flight Panels (Left) / (Right): two panels, one each lower corner.",
-        "- BMS Tablet: the full screen.",
+        "- NGBM Handheld: walking view, bottom centre.",
+        "- NGBM Flight Handheld: bottom centre, on foot and flying.",
+        "- NGBM Flight Panel: one panel, lower corner.",
+        "- NGBM Flight Panels (Left) / (Right): two panels, one each lower corner.",
+        "- NGBM Tablet: the full screen.",
         "- ATAK S20 / S23: the ATAK phone.",
-        "- BMS Watch: watch slot.",
+        "- NGBM Watch: watch slot.",
         "",
         "Bind your keys first: ESC > Options > Controls > Configure Addons > TAC-BMS.",
         "Open Tablet has no default key. Bind it, or use ACE self-interaction.",
@@ -97,7 +96,7 @@ private _pages = [
         "In a vehicle the squad names are hidden."
     ]],
     ["Two flight panels", [
-        "BMS Flight Panels (Left): F keys on the left panel. (Right): on the right.",
+        "NGBM Flight Panels (Left): F keys on the left panel. (Right): on the right.",
         "",
         "F-key panel, your apps:",
         "- F1 - F4: apps 1 - 4. F1 messages, F2 FLIGHT, F3 RADIO.",
@@ -126,13 +125,13 @@ private _pages = [
         "Grey top bar: centre on you (left end), layer, heading (HDG), battery, the apps.",
         "Compass under the bar, the arrow points north (press: heading line).",
         "Mouse wheel: zoom. Drag: move the map. + / - buttons: setting Zoom buttons.",
-        "BMS handheld full screen: its walking status bar on top.",
+        "NGBM handheld full screen: its walking status bar on top.",
         "",
         "Carrying an ATAK and a BMS device: SETTINGS > DEVICE UP picks one.",
         "Switch ATAK / battle management: key, no default."
     ]],
     ["Watch", [
-        "BMS Watch in the watch slot.",
+        "NGBM Watch in the watch slot.",
         "Raise wrist watch: tap to keep it up, hold to look, again to put it away.",
         "F9 / F10: back / next screen.",
         "Time, squad, navigation, HALO, dive and nets.",

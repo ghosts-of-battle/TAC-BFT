@@ -74,7 +74,7 @@ class GVAR(body): RscControlsGroup {
 // box could never be typed into. It is ctrlCreate'd into the screen's
 // content group by FUNC(readerInput) now, last - the same home as the
 // compose pane's edits, which is what makes it clickable at all.
-// NO FRAME OF ITS OWN (user, 2026-12-13: "weird double box"): every field is boxed
+// NO FRAME OF ITS OWN: every field is boxed
 // by FUNC(drawFrame), so the engine's inner rectangle (ST_FRAME) is off.
 class GVAR(input): RscEdit {
     idc = -1;

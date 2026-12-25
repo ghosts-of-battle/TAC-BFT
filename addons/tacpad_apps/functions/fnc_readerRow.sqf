@@ -17,8 +17,7 @@
  * the design spends its one loud colour on the thing that has to be answered now
  * and a list where three precedences all shout has no precedence at all.
  *
- * ON THE PANEL'S OWN ROW RHYTHM (user, 2026-11-01: the docked reader was "kind
- * of squished"). The entry measured its rows off ROW_H while the panel counts
+ * ON THE PANEL'S OWN ROW RHYTHM (the docked reader was kind of squished). The entry measured its rows off ROW_H while the panel counts
  * in ROW_H_SCREEN, so entries started above the rule under the net chips and
  * three lines were packed into rows shorter than their type. One row is
  * ROW_H_SCREEN here too, with a pad of air above and below the three lines;

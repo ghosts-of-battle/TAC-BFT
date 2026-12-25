@@ -52,9 +52,9 @@ On the map: the Delete key over your own item deletes it; a double-click on it l
 ## Items
 
 - Every item is a record the server holds, drawn by this addon's map handler on the tablet, the vanilla map and the phone's walking view. Not an engine marker.
-- **Map layers** (channels in the code): MY MAP (kept on the player's machine), then a set-up a storage addon put in `tacbft_db_web`, else SQUAD, PLATOON, COMMAND, FIRES, AIR, INTEL by the names in the server's CBA settings (`layerSquad` and the rest, TAC-BFT Server: 5 Layers & tools; empty drops the layer). No roles (user, 2026-12-20: "there is no role set up in bft", "its a subscribe thing"): SQUAD is the squad, every other layer the side; a player follows a layer by turning it on in LAYERS. Rules: `all`, `own_squad`, `own_platoon`, `squad:<NAME>` (`fnc_ruleMatch`). Two ways ("leaders down and players send up"): a leader's mark reaches everyone on the layer, anyone else's his squad and the leaders on it (`fnc_canRead`). A leader is his group's leader (`fnc_leads`), as he was when he placed it (`by` holds it). With no platoon source `own_platoon` is the side. Not checked in game.
+- **Map layers** (channels in the code): MY MAP (kept on the player's machine), then a set-up a storage addon put in `tacbft_db_web`, else SQUAD, PLATOON, COMMAND, FIRES, AIR, INTEL by the names in the server's CBA settings (`layerSquad` and the rest, TAC-BMS Server: 5 Layers & tools; empty drops the layer). No roles: SQUAD is the squad, every other layer the side; a player follows a layer by turning it on in LAYERS. Rules: `all`, `own_squad`, `own_platoon`, `squad:<NAME>` (`fnc_ruleMatch`). Two ways ("leaders down and players send up"): a leader's mark reaches everyone on the layer, anyone else's his squad and the leaders on it (`fnc_canRead`). A leader is his group's leader (`fnc_leads`), as he was when he placed it (`by` holds it). With no platoon source `own_platoon` is the side. Not checked in game.
 - Each channel is a BFT layer, on until switched off in the LAYERS pane. A drawing is also on the layer of its control or its marker: IP, AP and the other air points on AIRSPACE, naval symbols and dive points on SEA.
-- **Who may change one** (move it, change its layer, delete it): its owner and admins; anyone of the side unless it is LOCKED (user, 2026-12-20: "can every one").
+- **Who may change one** (move it, change its layer, delete it): its owner and admins; anyone of the side unless it is LOCKED.
 - **Saved per mission** in the server's profile (`tacbft_draw_<mission>`), written every 10 s when something changed and at the mission's end; loaded at start. With a storage addon (the PAC addon, providing `tacbft_db_fnc_*`; TAC-BFT has none since 2026-12-20) also written there (`draw.tacbft_draw_<mission>`) and read from there first (`fnc_srvLoad`, `fnc_srvLoadRows`); no answer, or nothing there, and the profile's is used. Until they are in, nothing is placed. MY MAP in the player's own profile.
 
 ## Link to C2
@@ -69,7 +69,7 @@ An item with a control is also a C2 measure: the server hands it to `tacbft_c2_f
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_draw_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_draw_<name>`.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|

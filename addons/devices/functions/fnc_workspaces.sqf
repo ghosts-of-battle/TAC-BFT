@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The tablet's workspaces in the order LEFT / RIGHT step through them (F7 / F8;
- * user, 2026-12-24: on the large tablets "next and previous app"; FUNC(softKey))
+ * on the large tablets next and previous app; FUNC(softKey))
  * and the hints name: the map first (""), then the player's F3 / F4 order when
  * he has set one (SETTINGS > KEYS, FUNC(appOrder)), else every tile that is an
  * app. Only apps that can open (FUNC(appReady)); no map tools.

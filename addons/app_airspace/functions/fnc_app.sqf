@@ -17,7 +17,7 @@
  * squad's or shared are the list (FUNC(rows)). With none drawn - a test
  * mission with one aircraft - the list is empty and FILTER, NEXT, MAP and
  * REQUEST have nothing to work on, so they are dead and the page says how to
- * draw one (user, 2026-12-24: "it opens to a window, it doesn't do anything").
+ * draw one.
  * A line at the top says what it is for and what to press.
  *
  * Arguments (app handler):
@@ -46,8 +46,7 @@ private _padY = PAD * HOST_H;
 private _rowH = KV_ROW_H;
 private _filter = FILTERS select GVAR(filterAt);
 
-// SAID IN PLAIN WORDS AT THE TOP (user, 2026-12-24: "I don't know what the
-// airspace app does ... it doesn't do anything"): what it is for and what to
+// SAID IN PLAIN WORDS AT THE TOP: what it is for and what to
 // press, wrapped at the one size, never set smaller.
 private _fnc_say = {
     params ["_text", "_colour"];

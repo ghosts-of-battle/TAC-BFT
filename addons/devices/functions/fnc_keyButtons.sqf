@@ -9,8 +9,7 @@
  * devices print F1-F8 and the four arrows, the small ones F1-F4 and the arrows.
  * A printed POWER key (the vehicle tablet's) closes the device (KEY_POWER).
  *
- * THE ART'S KEY NAMES SHOW; THE BIND IS ON HOVER (user, 2026-11-01:
- * "way too small, put the F1 F2 etc back, then the keybind on hover"). The
+ * THE ART'S KEY NAMES SHOW; THE BIND IS ON HOVER. The
  * tooltip names the key's CBA bind the way SETTINGS writes it (FUNC(keyLabel))
  * - a rebind shows the new key the next time the tablet opens.
  * What each key does is on its label in the strip (FUNC(hintPlace)).

@@ -2,15 +2,14 @@
 /*
  * Author: YonV
  * A device key on the tablet - clicked on the frame (FUNC(keyButtons)) or
- * pressed by its keybind (FUNC(keyDown)); owner, 2026-12-06, DESIGN_OS.md
- * section 3:
+ * pressed by its keybind (FUNC(keyDown)); DESIGN_OS.md section 3:
  *
  * - F1-F8, THE APP KEYS, open what the player set for that key - an app
  *   (TAC//MSG: the reader, O19; REPORTS: its card picker) or a map tool
  *   (FUNC(mfToolPress)) - or close it
  *   when it is already up (SETTINGS > KEYS; FUNC(keyPage): the page MORE turned to).
- * - LEFT / RIGHT ARE THE APP BEFORE / AFTER (user, 2026-12-24: on the large
- *   tablets "next and previous app"; FUNC(workspaces): the map, then the apps).
+ * - LEFT / RIGHT ARE THE APP BEFORE / AFTER (on the large tablets next and
+ * previous app; FUNC(workspaces): the map, then the apps).
  *   A two-answer question waiting takes them as yes / no first
  *   (tacbft_tacpad_fnc_askKey); a mod that added calling may take them next
  *   (the "arrows" call hook: TAC-VOIP's call window steps round the corners).
@@ -83,14 +82,13 @@ if (_index in [KEY_INDEX_UP, KEY_INDEX_DOWN]) exitWith {
 
 if !(_index in [KEY_INDEX_LEFT, KEY_INDEX_RIGHT]) exitWith {false};
 
-// A YES / NO waiting (user, 2026-12-24: F7 / F8 "only yes or no when a yes or
-// no question pops up").
+// A YES / NO waiting.
 if (!isNil QEFUNC(tacpad,askKey) && {[_index] call EFUNC(tacpad,askKey)}) exitWith {true};
 private _step = [-1, 1] select (_index isEqualTo KEY_INDEX_RIGHT);
 
 // A mod that added calling may take them first (the "arrows" call hook,
 // tacbft_tacpad_callHooks): TAC-VOIP steps its call window's corner while one
-// is up (user, 2026-10-28).
+// is up.
 if ([_step] call (EGVAR(tacpad,callHooks) getOrDefault ["arrows", {false}])) exitWith {true};
 
 // The workspace before / after (FUNC(workspaces)): the map, then the apps.

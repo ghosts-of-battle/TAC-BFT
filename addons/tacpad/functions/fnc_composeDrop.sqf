@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A choice the composer fills at runtime, drawn as a drop-down (user,
- * 2026-11-02: "we have pre made crates so the requested items should be a
- * drop down of them"): one cell reading the pick (or PICK ONE), REQ in it when
+ * A choice the composer fills at runtime, drawn as a drop-down:
+ * one cell reading the pick (or PICK ONE), REQ in it when
  * the field is required, framed in the accent while SEND found it empty; a
  * press opens the list under it - the picks, the one picked in ink, and NONE
  * first on an optional field - and pushes the rest of the column down, as the

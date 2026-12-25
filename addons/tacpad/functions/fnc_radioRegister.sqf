@@ -3,7 +3,7 @@
  * Author: YonV
  * Registers the loaded voice mod's RADIO app (docs/new/DESIGN_OS.md 7.0b):
  * the board (FUNC(radioBoard)), with the saved setups on it - only there, not in
- * the ACE menu (user, 2026-12-20). One voice mod is ever loaded, so there is one
+ * the ACE menu. One voice mod is ever loaded, so there is one
  * spec. tacbft_radio_acre and tacbft_radio_tfar call this.
  *
  * Arguments:

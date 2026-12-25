@@ -16,11 +16,9 @@
  *
  * THE SCREEN SITS IN A RECESS. Every row is inset TABLET_RECESS design px from
  * the hole on all four sides; the band round them is the recess, dark, no
- * light rim (user, 2026-10-21: "there is a light line around the screen that
- * needs to go away"). Nothing reaches the bezel.
+ * light rim. Nothing reaches the bezel.
  *
- * THE RECESS HAS ROUND CORNERS (user, 2026-10-23: "on all devices on the
- * outside dark border add a slight roundness to the corners"): the hole's
+ * THE RECESS HAS ROUND CORNERS: the hole's
  * corners are cut round in the frame texture, and the band, drawn above the
  * frame, would square them off again - so its four straight bands stop a
  * corner's width short of each corner, and a quarter-round piece fills each
@@ -77,7 +75,7 @@ private _netsH = TABLET_ROW_NETS * _unitH * ((count ([] call FUNC(netChannels)))
 private _notifyY = _sy + _barH;
 // The live tiles under the notification line, while they are on.
 private _tilesOn = !isNil QEFUNC(tacpad_apps,panelTiles) && {missionNamespace getVariable [QEGVAR(tacpad_apps,show_tiles), false]};
-// Or down the map's left edge, with Live tiles at = Side (user, 2026-12-24).
+// Or down the map's left edge, with Live tiles at = Side.
 private _tilesSide = _tilesOn && {(missionNamespace getVariable [QEGVAR(tacpad_apps,tilePlace), "top"]) isEqualTo "side"};
 private _tilesH = [0, TABLET_ROW_TILES * _unitH] select (_tilesOn && !_tilesSide);
 private _tilesY = _notifyY + _notifyH;
@@ -91,20 +89,16 @@ private _mapH = _netsY - _mapY;
 private _stripK = [0, 1] select GVAR(hintsBasic);
 private _hints = [];
 if (_stripEdge isEqualTo "bottom") then {
-    // The labels sit above the net row, which keeps the screen's foot (user,
-    // 2026-12-24: "the hints on the flight tablet need to be above, not below.
-    // Below they go into the frame and you can't read them").
+    // The labels sit above the net row, which keeps the screen's foot.
     private _stripH = MAP_FIRST_STRIP_BOTTOM_U * _unitH * _stripK;
     _mapH = _mapH - _stripH;
     _hints = [_sx, _mapY + _mapH, _sw, _stripH];
 } else {
     // The strip runs from under the top bar, beside the notification line and
     // the live tiles, so each label sits level with its key: started under the
-    // tiles it pinned the top labels to its top and F1's covered F2 (user,
-    // 2026-12-24: "the live tiles are overlapping with the icons on the right.
-    // The icon for F1 is pushed down to cover up F2").
-    // Icons only (the Key labels setting), the strip is an icon wide (user,
-    // 2026-12-24 screenshot: "too wide").
+    // tiles it pinned the top labels to its top and F1's covered F2.
+    // Icons only (the Key labels setting), the strip is an icon wide (2026-12-24
+    // screenshot: too wide).
     private _stripU = [MAP_FIRST_STRIP_U, MAP_FIRST_STRIP_ICON_U] select (GVAR(keyLabels) isEqualTo KEY_STYLE_ICON);
     private _stripW = _stripU * _unitW * _stripK;
     _mapW = _mapW - _stripW;

@@ -7,7 +7,7 @@
  * tile at all unless the vehicle tablet is up and its app is registered, so
  * the large and UAV tablets, the phone and the native map's band never show it.
  *
- * Value is the vehicle's fuel, under a FUEL qualifier (user, 2026-12-24), the detail whichever of the two is worse - the worst
+ * Value is the vehicle's fuel, under a FUEL qualifier, the detail whichever of the two is worse - the worst
  * group by name, or FUEL LOW (damage wins a tie). Alert when a group is red or
  * the tank nearly dry, warn when one is amber or the tank is low, rest
  * otherwise - the tile band's own vocabulary.
@@ -52,9 +52,9 @@ private _state = switch (true) do {
 [[
     VEHICLE_APP,
     "VEHICLE",
-    // THE FUEL IS THE BIG NUMBER under a FUEL badge (user, 2026-12-24: "it
-    // just says fuel and it doesn't actually tell me how much fuel it has" -
-    // "FUEL 100%" ran past its badge); the damage is the line under it.
+    // THE FUEL IS THE BIG NUMBER under a FUEL badge (it just says fuel and it
+    // doesn't actually tell me how much fuel it has - FUEL 100% ran past its
+    // badge); the damage is the line under it.
     "FUEL",
     format ["%1%2", round (_fuel * PERCENT), "%"],
     switch (true) do {
@@ -66,8 +66,6 @@ private _state = switch (true) do {
     _state,
     "",
     // The word FUEL in the fuel's colour, the number plain: green above FUEL
-    // LOW, yellow down to FUEL CRITICAL, red under it (user,
-    // 2026-12-24: "Under 30 red, between 30-60 yellow, and then above 60
-    // green"; "I want the word fuel to be colored").
+    // LOW, yellow down to FUEL CRITICAL, red under it.
     [FUEL_RGBA_OK, FUEL_RGBA_LOW, FUEL_RGBA_CRITICAL] select _fuelLevel
 ]]

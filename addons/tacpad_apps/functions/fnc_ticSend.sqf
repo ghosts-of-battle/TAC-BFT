@@ -68,8 +68,8 @@ private _at = getPosATL player;
 // The deck's own report, its location answered from what the game knows.
 // ENEMY is what a man would say into a radio before he has looked properly,
 // and it is the line the follow-up card exists to replace. INTENTIONS is the
-// card's plain text line (the TIC card stays quick and simple, user
-// 2026-11-02: "most of the time only the button will be pressed").
+// card's plain text line (the TIC card stays quick and simple: most of the time
+// only the button will be pressed).
 ([
     "tic",
     [

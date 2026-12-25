@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The control a marker carries by itself (user, 2026-12-13: "lz marker includes
- * an lz control point; same with any marker named after its control point"):
+ * The control a marker carries by itself:
  * the CfgTacbftMeasures type that names the class as its pointIcon or in its
  * markers[], for a type that can go on a marker (MARKER in draw[]).
  *

@@ -3,8 +3,7 @@
  * Author: YonV
  * SQUAD STATUS, full size: the section's strength in one line, then the section
  * as a table the whole width of the pane. Your own ACE report is MY STATUS
- * (FUNC(status); user, 2026-12-13: "add a button for personal status and remove
- * it from this screen").
+ * (FUNC(status)).
  *
  * The rail on the map answers "is anyone hurt". This answers "where is everyone,
  * what have they got left" - questions that need a table.
@@ -258,8 +257,8 @@ private _cellX = _pad;
 // The seven that are left get the width it was using: a table that has to be
 // read at a glance off a map screen wants air between its columns more than it
 // wants another of them.
-// SKILLS IS THE WIDE ONE (user, 2026-09-05: "make wider so all these skills
-// show") - nine three-letter codes on one line. ROLE is two letters and gives
+// SKILLS IS THE WIDE ONE
+// - nine three-letter codes on one line. ROLE is two letters and gives
 // up the width; STATUS keeps enough for "WIA - 85% remaining".
 //
 // THE BFT MARK AND LINK (DESIGN_TABLET_APPS.md SQUAD: "BFT member icon and
@@ -419,7 +418,7 @@ private _hidden = 0;
         ["CALLSIGN", format ["%1 %2", [rank _unit] call EFUNC(tacpad,rankShort), name _unit], _rowInk, _y, TEXT_TITLE] call _fnc_cell;
         ["ROLE", [_unit] call EFUNC(tacpad,roleShort), ([_mute, _ground] select (_state == "out")), _y, TEXT_BODY] call _fnc_cell;
         // SKILLS, EACH IN ITS OWN COLOUR - medical green, leadership yellow,
-        // the rest as the unit's skills config says (user, 2026-09-05). Drawn
+        // the rest as the unit's skills config says. Drawn
         // one code at a time, stepping by the measured width, stopping at the
         // column's edge. On an accent-filled row the colours would not read,
         // so those stay ground.
@@ -511,8 +510,7 @@ private _hidden = 0;
         // Pressing a man SELECTS him - for MESSAGE in the foot, and his MEMBER
         // page on the right (FUNC(member)), which carries CALL. It used
         // to try to centre the map on him as well, which never worked under the
-        // app frame and was never wanted (user, 2026-09-05: "does not centre
-        // the map, had never planned for it to centre, so remove").
+        // app frame and was never wanted.
         private _hit = [_body, [0, _y, _tw, _rowH], {
             params ["_ctrl"];
             private _unit = _ctrl getVariable [QGVAR(unit), objNull];
@@ -524,9 +522,8 @@ private _hidden = 0;
         }] call EFUNC(tacpad,drawHit);
         _hit setVariable [QGVAR(unit), _unit];
 
-        // A MEDIC PRESSING A NAME gets his medical page (user, 2026-12-22: "if
-        // you're a medic, click in somebody's name. Should bring up their medical
-        // information"): the MEDIC app's patient page on him. The rest of the
+        // A MEDIC PRESSING A NAME gets his medical page:
+        // the MEDIC app's patient page on him. The rest of the
         // row still selects him.
         if (_medic) then {
             (["CALLSIGN"] call _fnc_col) params [["_nameX", 0], ["_nameW", 0]];
@@ -589,7 +586,7 @@ if (!isNull _selected && {_selected in _units} && {isPlayer _selected}) then {
         ["", "", false, format ["P:%1", getPlayerUID _to]] call EFUNC(tacpad,composeOpen);
     }] call EFUNC(tacpad,drawHit);
 
-    // CALL HIM (user, 2026-10-21: "change tune to a call function") is on his
+    // CALL HIM is on his
     // MEMBER page now (DESIGN_TABLET_APPS.md SQUAD), beside SHOW ON MAP - one
     // CALL on the screen, not two.
 };

@@ -85,7 +85,7 @@ private _tabs = [
     ["all", "ALL", count _rows],
     ["open", "OPEN", {_x call _isOpen} count _rows],
     ["mine", "MINE", {_x call _isMine} count _rows],
-    // UNREAD, once ACK (O41, owner 2026-12-06).
+    // UNREAD, once ACK.
     ["ack", "UNREAD", {_x call _isAck} count _rows]
 ];
 

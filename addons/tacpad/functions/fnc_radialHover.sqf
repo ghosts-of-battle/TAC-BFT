@@ -24,8 +24,8 @@ params [["_hit", controlNull, [controlNull]]];
 private _group = ctrlParentControlsGroup _hit;
 if (isNull _group) exitWith {};
 private _index = [_group] call FUNC(radialPick);
-// RESTING ON ONE ACTION brings its help line after HELP_WAIT (user,
-// 2026-12-24); moving to another takes it down and starts again.
+// RESTING ON ONE ACTION brings its help line after HELP_WAIT;
+// moving to another takes it down and starts again.
 if (_index isEqualTo (_group getVariable [QGVAR(radialHover), -1])) exitWith {
     if (_index < 0 || {_group getVariable [QGVAR(radialHelpShown), false]}) exitWith {};
     if (diag_tickTime - (_group getVariable [QGVAR(radialHoverAt), diag_tickTime]) < HELP_WAIT) exitWith {};
@@ -41,8 +41,7 @@ _group setVariable [QGVAR(radialHover), _index];
 _group setVariable [QGVAR(radialHoverAt), diag_tickTime];
 _group setVariable [QGVAR(radialHelpShown), false];
 [ctrlParent _group] call FUNC(helpHide);
-// AN ITEM WITH CHOICES opens them beside it (user, 2026-12-24: "mousing over
-// that button should open up into a couple of choices"); another segment
+// AN ITEM WITH CHOICES opens them beside it; another segment
 // takes them down, the mouse off the ring on its way to them does not.
 [_group, _index] call FUNC(radialSub);
 

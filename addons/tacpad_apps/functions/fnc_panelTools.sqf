@@ -15,11 +15,11 @@
  * running one inverts to an ink fill so the strip says what is on. Two are
  * momentary: CENTRE puts the map back on the player and leaves the running
  * tool alone, and CLEAR, the one accent-outlined cell, wipes what the tools
- * drew. GO TO GRID (user, 2026-10-30) is a grid box and a GO cell in the
+ * drew. GO TO GRID is a grid box and a GO cell in the
  * cells the last row leaves free. CANCEL on the title bar stops the running
  * tool without the player having to know which one it was.
  *
- * THE FULL GRID, ALWAYS (user, 2026-11-01: "like the old buttons better").
+ * THE FULL GRID, ALWAYS.
  * The review's R5 folded the strip to one row of short marks (CTR RUL PRO ...)
  * until a tool was opened; seen in game, the user reversed it.
  *
@@ -78,7 +78,7 @@ _tools pushBack ["CLEAR", TOOLS_CLEAR];
 
 private _runningTool = missionNamespace getVariable [QEGVAR(maptools,tool), ""];
 
-// CANCEL LIVES ON THE TITLE BAR - the user's ask: it had a grid row to itself
+// CANCEL LIVES ON THE TITLE BAR: it had a grid row to itself
 // once. Drawn into the GROUP's header, over the meta slot the strip never uses
 // for a readout - so the header's live word (notes, 2026-10-30) is the running
 // tool's name on the CANCEL cell: CANCEL RULER.
@@ -87,8 +87,7 @@ _entry params [["_group", controlNull]];
 if (!isNull _group) then {
     (ctrlPosition _group) params ["", "", "_gw"];
     private _headerH = HEADER_H * EGVAR(tacpad,textScale) * EGVAR(tacpad,uiScale) * HOST_H;
-    // FITTED TO THE HEADER (user, 2026-12-04: "the cancel button needs to fit
-    // better"): the cell is its label's line, never taller than the header
+    // FITTED TO THE HEADER: the cell is its label's line, never taller than the header
     // less a rule's air each side, and stands in the header's middle; the
     // label is set smaller when the running tool's name makes it too wide.
     private _offW = _gw * TOOLS_CANCEL_W_K;
@@ -96,7 +95,7 @@ if (!isNull _group) then {
     private _offH = ([TEXT_BODY] call EFUNC(tacpad,textH)) min (_headerH - 2 * RULE_THICK * pixelH);
     private _offRect = [_offX, RULE_THICK * pixelH + (_headerH - _offH) * 0.5, _offW, _offH];
 
-    // ONE CANCEL CELL (user, 2026-12-04: "10 cancels on top of each other"):
+    // ONE CANCEL CELL:
     // the header is the group's, not the body's, so the clear above never
     // reached the last cell and every rebuild drew another over it. The
     // cell's controls are kept on the group and deleted first.
@@ -155,8 +154,7 @@ private _cellH = ([_labelSize] call EFUNC(tacpad,textH)) + 2 * _padY;
         private _tool = _ctrl getVariable [QGVAR(tool), ""];
         private _map = (ctrlParent _ctrl) displayCtrl IDC_HOST_MAP;
 
-        // ANY CELL PRESSED ENDS THE RUNNING TOOL (user, 2026-12-04: "touching
-        // a new tool button should count as a cancel"). Starting a tool
+        // ANY CELL PRESSED ENDS THE RUNNING TOOL. Starting a tool
         // already ended the last one; CENTRE and CLEAR did not.
         if (_tool in [TOOLS_CENTRE, TOOLS_CLEAR]) then {[] call OPTFUNC(maptools,stop)};
         switch (_tool) do {
@@ -172,7 +170,7 @@ private _cellH = ([_labelSize] call EFUNC(tacpad,textH)) + 2 * _padY;
     _hit setVariable [QGVAR(tool), _tool];
 } forEach _tools;
 
-// GO TO GRID (user, 2026-10-30): a grid box and a GO cell in the two cells
+// GO TO GRID: a grid box and a GO cell in the two cells
 // the last row leaves free - a row of their own when it leaves fewer. The
 // typed text lives in uiNamespace: the strip is rebuilt on every press.
 private _free = _cols - ((count _tools) mod _cols);

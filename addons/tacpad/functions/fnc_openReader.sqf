@@ -9,8 +9,8 @@
  * the display; FUNC(readerDraw) puts everything else on it and is called again
  * whenever the selection changes. Nothing here knows what a thread looks like.
  *
- * INSIDE THE TABLET IT IS NOT A DIALOG (user, 2026-10-20: "tac//msg needs to be
- * inside the tablet"). With the device open as the host, the root is created on
+ * INSIDE THE TABLET IT IS NOT A DIALOG.
+ * With the device open as the host, the root is created on
  * the device dialog in the tablet's map area and adopted as the open app
  * (FUNC(appHost), id READER_APP) - so the tiles, the device bar and the net row
  * stay round it, ESC and CLOSE take it down and leave the tablet up, and a tile
@@ -28,8 +28,8 @@
  * in the world), it is the dialog it always was.
  *
  * A CALLER THAT SETS WHAT IT SHOWS DRAWS IT (argument 0 false): a compose, a
- * thread - drawn once, with what it is to show (user, 2026-12-24: "The Medevac
- * does absolutely nothing"). On a list host (HOST_LIST: the ATAK, the BMS
+ * thread - drawn once, with what it is to show.
+ * On a list host (HOST_LIST: the ATAK, the BMS
  * handheld big) the reader is laid out by FUNC(readerPhone).
  *
  * Arguments:
@@ -79,12 +79,12 @@ if (isNull _display) exitWith {false};
 // "delete this group's children" rather than a hunt through the display.
 // Wider, and the extra belongs to the compose side - asked for in red. Inside
 // a device it takes the whole map area like every other app (APP_DEVICE_FILL;
-// user, 2026-10-21: TAC//MSG "filling the space like the other apps").
+// TAC//MSG filling the space like the other apps).
 private _w = ([READER_FILL_W, APP_DEVICE_FILL] select _inHost) * HOST_W;
 private _h = ([READER_FILL_H, APP_DEVICE_FILL] select _inHost) * HOST_H;
 private _rect = [HOST_X + (HOST_W - _w) / 2, HOST_Y + (HOST_H - _h) / 2, _w, _h];
 // MAP FIRST: MSG is a WIDE pane beside a strip of live map (FUNC(appPaneRect);
-// docs/new/PLAN_ATAK_STYLE.md step 13, owner 2026-12-09).
+// docs/new/PLAN_ATAK_STYLE.md step 13).
 private _paneRect = [[], [READER_APP] call FUNC(appPaneRect)] select _inHost;
 if (_paneRect isNotEqualTo []) then {_rect = _paneRect};
 

@@ -6,12 +6,9 @@
  * GVAR(overlayProviders) at preInit, so another addon can `set` its own over
  * one of these, or add one and put its icon in GVAR(overlayOrder).
  *
- * THE OLD TOP BAR, BACK (user, 2026-10-21: "more like your old top bar on the
- * phone and side devices", "just no net number it did not make sense, net %
- * maybe"):
+ * THE OLD TOP BAR, BACK:
  * - NET: how much of game voice's ten custom channels is still FREE, as a
- *   percent (tacbft_voice_fnc_channelUse; user: "reverse the % to available so
- *   it should read 70%") - amber at CHANNEL_WARN_PCT or less, red at none;
+ * percent (tacbft_voice_fnc_channelUse) - amber at CHANNEL_WARN_PCT or less, red at none;
  *   dim when nothing is counted (voice unavailable).
  * - MESH: hops to the nearest relay on RF's data net ("2H"), "DIR" when only
  *   direct peers are in reach, red "--" with no path at all. From the RF
@@ -80,14 +77,12 @@ createHashMapFromArray [
         ["GPS", [] call FUNC(overlayGrid), STATE_OK]
     }],
 
-    // YOUR SPEED (user, 2026-12-24: "in between grid and heading, put a speed
-    // box"), your vehicle's in one.
+    // YOUR SPEED, your vehicle's in one.
     ["SPD", {
         ["SPD", format [SPD_FORMAT, round speed vehicle (call CBA_fnc_currentUnit)], STATE_OK]
     }],
 
-    // WHERE YOU FACE (user, 2026-12-24: "there should be something in the bar
-    // up top that says ... what I'm facing"): your heading, your vehicle's in one.
+    // WHERE YOU FACE: your heading, your vehicle's in one.
     ["HDG", {
         private _unit = call CBA_fnc_currentUnit;
         private _heading = (round getDirVisual vehicle _unit) mod HDG_DEGREES;

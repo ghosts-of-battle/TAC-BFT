@@ -17,7 +17,7 @@
 #include "\z\tacbft\addons\tacpad\shared.inc.hpp"
 #include "\z\tacbft\addons\tacpad_apps\shared.inc.hpp"
 
-// THE ADMIN PANEL (user, 2026-12-20: layout E with D's top bar). Written new
+// THE ADMIN PANEL (layout E with D's top bar). Written new
 // from the old console's feature list; the old one is GPL-3 and none of it is
 // copied. The app id, its title and the server's machine id.
 #define APP_ID "adminpanel"
@@ -65,7 +65,7 @@
 #define SKILL_EOD 2
 #define SKILL_UAV 3
 #define SKILLS_REDRAW_S 0.5
-// TABS FROM OTHER MODS (user, 2026-12-20: "move skills to unit"): a mod adds
+// TABS FROM OTHER MODS: a mod adds
 // a tab by a class here - label, and function, called with [body, width, row
 // height, the man] like the panel's own tabs. TAC//UNIT adds QUALS.
 #define CFG_ADMIN_TABS "CfgTacbftAdminTabs"
@@ -97,7 +97,7 @@
 #define TIME_DUSK_ELSE 18
 #define WEATHER_PRESETS [["clear", "CLEAR", [0, 0, 0]], ["cloudy", "CLOUDY", [0.6, 0, 0.05]], ["storm", "STORM", [1, 1, 0.1]], ["fog", "FOG", [0.4, 0, 0.6]]]
 
-// MARK HIM, 1 M SOUTH (user, 2026-12-20): the kinds, and for each colour the
+// MARK HIM, 1 M SOUTH: the kinds, and for each colour the
 // classes tried in order - the first this modset has is the one made.
 #define MARK_SOUTH 1
 #define MARK_KINDS [["smoke", "SMOKE"], ["flare", "HAND FLARE"], ["strobe", "IR STROBE"]]
@@ -105,7 +105,7 @@
 #define MARK_FLARE [["white", "WHITE", ["ACE_HandFlare_White", "F_20mm_White"]], ["red", "RED", ["ACE_HandFlare_Red", "F_20mm_Red"]], ["green", "GREEN", ["ACE_HandFlare_Green", "F_20mm_Green"]], ["yellow", "YELLOW", ["ACE_HandFlare_Yellow", "F_20mm_Yellow"]]]
 #define MARK_STROBE [["ir", "IR", ["ACE_IR_Strobe_Effect", "B_IRStrobe"]]]
 
-// UNSTUCK 2 M (user, 2026-12-20): the step, and the four ways [word, east, north].
+// UNSTUCK 2 M: the step, and the four ways [word, east, north].
 #define NUDGE_M 2
 #define NUDGE_WAYS [["N", 0, 1], ["S", 0, -1], ["E", 1, 0], ["W", -1, 0]]
 
@@ -172,7 +172,7 @@
 #define RGBA_POOR [0.9, 0.5, 0.15, 1]
 #define RGBA_BAD [0.85, 0.2, 0.1, 1]
 #define NOTE_TITLE "TAC//ADMIN"
-// EXPORT MARKERS (FUNC(markers), user 2026-12-24): the profile variable, one
+// EXPORT MARKERS (FUNC(markers)): the profile variable, one
 // set per map; a polyline needs two points (four numbers); the notices and the
 // clipboard's first line.
 #define MARKS_PROFILE "tacbft_app_adminpanel_markers_%1"

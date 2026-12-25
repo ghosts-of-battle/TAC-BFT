@@ -21,10 +21,10 @@
 params [["_app", "", [""]]];
 
 if (_app isEqualTo "") exitWith {};
-// The BFT tile is the map: whatever is open closes (user, 2026-12-24: "Have
-// it go to the map screen"; it opened SETTINGS > BFT, which SETTINGS has).
+// The BFT tile is the map: whatever is open closes (it opened SETTINGS > BFT,
+// which SETTINGS has).
 if (_app isEqualTo BFT_TILE_APP) exitWith {[] call EFUNC(tacpad,appClose)};
-// The MSG tile is the reader, not an app (user, 2026-10-24).
+// The MSG tile is the reader, not an app.
 if (_app isEqualTo "msg") exitWith {[] call EFUNC(tacpad,openReader)};
 // The LOG tile is the reader's LOG view (2026-11-09); a pane in MAP FIRST.
 if (_app isEqualTo LOG_APP && {(uiNamespace getVariable [QEGVAR(tacpad,paneHandler), {}]) isEqualTo {}}) exitWith {[] call FUNC(openLog)};

@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The ATAK's CONTACTS (user, 2026-12-24: "a little contacts thing so I can
- * send a message"): your own group first, then every other player on your
+ * The ATAK's CONTACTS: your own group first, then every other player on your
  * side, one ruled row each - his group and name, his range and bearing from
  * you, and MSG, which opens a message to him alone (TAC//MSG,
  * tacbft_tacpad_fnc_composeOpen). A press on the row puts the map on him.

@@ -3,16 +3,13 @@
  * Author: YonV
  * The reader's ground and frame, at its window's size now. On the tablet the
  * window is a pane, and while a message is written it stretches left over the
- * map (user, 2026-12-13: "text not fitting in the box, you can stretch left as
- * needed"); it goes back when the writing is done. Its nets column sits left of
- * the pane, over the map, all the time (PANE_MSG; user, 2026-12-20: "add the
- * nets here").
+ * map; it goes back when the writing is done. Its nets column sits left of
+ * the pane, over the map, all the time (PANE_MSG).
  *
  * MADE AGAIN ON EVERY REDRAW (FUNC(readerDraw)), with everything over it already
  * deleted. A ground kept from the last draw was the one thing left in the window
  * to take the focus of the button just pressed, and the engine draws what has
- * the focus on top: the pane went blank (user, 2026-12-13: "this screen is what
- * the net all vbutton gave me").
+ * the focus on top: the pane went blank.
  *
  * Arguments:
  * 0: The reader's window <CONTROL>

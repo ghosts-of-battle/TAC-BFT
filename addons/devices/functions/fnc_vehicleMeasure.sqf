@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * How wide and how tall one column of VEHICLE STATUS needs to be for its lines
- * (FUNC(vehicleLines)) at the one text size, nothing cut (user, 2026-12-24,
- * flight tablet: "the vehicle status screen is still too squished up").
+ * (FUNC(vehicleLines)) at the one text size, nothing cut (flight tablet: the
+ * vehicle status screen is still too squished up).
  * FUNC(appVehicle) lays the columns out with it and FUNC(vehicleColumn) draws
  * its bar rows with the widths it answers.
  *

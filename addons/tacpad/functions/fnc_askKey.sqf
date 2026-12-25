@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A device key pressed while the walking view shows a question (user,
- * 2026-11-06: "the 6-9 are for fast replys with out opening the tablet"):
+ * A device key pressed while the walking view shows a question:
  * F1-F4 (numpad 1-4) pick the answer on that key of the page; on a two-answer
  * question LEFT picks the first (yes), RIGHT the second (no); Shift + up /
  * down (ASK_KEY_PAGE_UP / DOWN) page back and on. From
@@ -41,11 +40,10 @@ if (_id isEqualTo "") exitWith {false};
 private _items = [_id, _ask] call FUNC(askItems);
 if (_items isEqualTo []) exitWith {false};
 
-// A YES / NO QUESTION IS ON LEFT / RIGHT (user, 2026-12-06): with two answers
+// A YES / NO QUESTION IS ON LEFT / RIGHT: with two answers
 // LEFT picks the first, RIGHT the second.
 private _yesNo = (count _items) isEqualTo ASK_YES_NO;
-// SHIFT + UP / DOWN PAGE (owner, 2026-12-06: "key bind and up down to page
-// the quick replies") - only with more than one page. Left / right on a
+// SHIFT + UP / DOWN PAGE - only with more than one page. Left / right on a
 // question that is not a yes / no are the player's own keys (the workspace).
 private _pages = ceil ((count _items) / ASK_KEYS) max 1;
 if (_key in [ASK_KEY_PAGE_UP, ASK_KEY_PAGE_DOWN]) exitWith {
@@ -100,7 +98,7 @@ switch (_act) do {
         // QUICK_FILE and a crew's question: filed into the thread now.
         [_cardId, _payload, [], _id] call EFUNC(messaging,submit);
         GVAR(askSent) = [_id, _word, CBA_missionTime];
-        // ALL IN? (user, 2026-12-24): the crew's goes to every passenger
+        // ALL IN?: the crew's goes to every passenger
         // aboard too; the requester's answer settles it for all of them
         // (FUNC(srvAllIn)).
         if (_act isEqualTo ASK_CREW_ACT && _word isEqualTo ALL_IN_WORD) then {[] call FUNC(allInAsk)};

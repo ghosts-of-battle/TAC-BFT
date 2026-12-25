@@ -1,14 +1,11 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * F1-F4 on the ATAK step the radios (user, 2026-12-24: "make F1, F2 on the
- * ATAK previous radio, next radio, then F3 would be secondary radio,
- * previous, and F4 next"), the two chips over the map (FUNC(chrome)): the
+ * F1-F4 on the ATAK step the radios, the two chips over the map (FUNC(chrome)): the
  * radio's channel one back or on, round from the last to the first, by the
  * radio chip's own setter (tacbft_devices_fnc_radioChip). Radio 0 is the first
  * row (TFAR SR, ACRE radio 1), radio 1 the second (TFAR LR, ACRE radio 2).
- * With no TFAR or ACRE, or no such radio carried, it does nothing (user,
- * 2026-12-24: "the radio chips are only visible if TFAR or ACRE are loaded").
+ * With no TFAR or ACRE, or no such radio carried, it does nothing.
  *
  * Arguments:
  * 0: Radio, 0 first or 1 second <NUMBER>

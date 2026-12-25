@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * RANGE LINE's pane (docs/new/PLAN_ATAK_STYLE.md step 7): its three steps, the
- * one to do now lit (user, 2026-12-13: "better instructions"); NEW LINE arms
+ * one to do now lit; NEW LINE arms
  * two presses on the map - points or units - and CLEAR takes every line down;
  * under them each line, its range and bearing now, and X to take it down.
  * On a list host (HOST_LIST) each line is two lines: its ends, then its

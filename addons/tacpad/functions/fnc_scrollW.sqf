@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * How much of a scrolling list's right edge to leave empty, so the scroll bar
- * never lies over a word (user, 2026-12-12: "any app that the scroll bar does not
- * cover text"): the game's own bar, read off RscControlsGroup, and a little air.
+ * never lies over a word:
+ * the game's own bar, read off RscControlsGroup, and a little air.
  *
  * Arguments:
  * None

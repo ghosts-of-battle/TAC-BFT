@@ -5,8 +5,7 @@
  * for an app with a handler that builds into FUNC(appFrame); this is for one
  * that already has its own group on the host display and only needs to BE the
  * open app - the TAC//MSG reader and TAC//PAC, which inside the tablet are drawn
- * on the device dialog instead of opening a dialog over it (user, 2026-10-20:
- * "all apps need to be inside the tablet").
+ * on the device dialog instead of opening a dialog over it.
  *
  * Everything an open app gets, it gets: the panels hide under it, ESC and a
  * press on the map close it (FUNC(appExits)), FUNC(appClose) deletes its group,

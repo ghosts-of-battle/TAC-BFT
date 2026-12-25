@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * Sets the frequency of the channel an ACRE radio is on, the way ACRE's own
- * screens do it (read from ACRE2's source, D:\Git\acre2; FUNC(act)'s RADIO_ACT_FREQ):
+ * screens do it (read from ACRE2's source; FUNC(act)'s RADIO_ACT_FREQ):
  * - PRC-152, PRC-117F: the channel's frequencyTX / RX in the radio's
  *   "channels" state, as their PGM menus save it (setState)
  * - PRC-148, SEM 52 SL: the channel's data through setChannelData, as the

@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Presses a device key on the walking view, by its keybind (owner,
- * 2026-12-06; DESIGN_OS.md section 3): F1-F4 the app keys, F5 / F6 up / down,
+ * Presses a device key on the walking view, by its keybind (DESIGN_OS.md section
+ * 3): F1-F4 the app keys, F5 / F6 up / down,
  * F7 / F8 left / right (numpad layout: numpad 1-8).
  *
  * - WHILE THE RADIO APP IS OPEN on the phone or side device, F1-F4 and the
@@ -15,10 +15,10 @@
  * - OTHERWISE: an app key shows the page of the app set for it (SETTINGS >
  *   KEYS, a set for the phone and one for the flight panels), again for the map;
  *   LEFT and RIGHT show the player's app while they are held (FUNC(lookStart),
- *   FUNC(lookEnd); user, 2026-12-13); UP / DOWN zoom the map in / out
- *   (FUNC(overlayZoom); user, 2026-12-20). What up / down did in a page is on
+ * FUNC(lookEnd)); UP / DOWN zoom the map in / out
+ * (FUNC(overlayZoom)). What up / down did in a page is on
  *   Shift + up / down and Alt + the wheel (FUNC(overlayPageKey)).
- * - TWO FLIGHT PANELS (user, 2026-12-24): F1-F4 the F-key panel's apps,
+ * - TWO FLIGHT PANELS: F1-F4 the F-key panel's apps,
  *   the arrow keys its arrows (pick, scroll, back, deeper), Shift + F1 / F2
  *   the map panel's zoom, Shift + F3 / F4 its app before / after
  *   (FUNC(sideKey)). The map panel's four keys are Alt + F1-F4, their own
@@ -60,8 +60,7 @@ if (GVAR(radioOpen)) exitWith {
     _printed && {[_index] call FUNC(radioKey)}
 };
 
-// A QUESTION ON THE STRIP HAS ITS KEYS (user, 2026-11-06; 2026-12-06: yes / no
-// on left / right). With nothing waiting they are the player's own.
+// A QUESTION ON THE STRIP HAS ITS KEYS (yes / no on left / right). With nothing waiting they are the player's own.
 if (_printed && {!isNil QEFUNC(tacpad,askKey)} && {[_index] call EFUNC(tacpad,askKey)}) exitWith {
     [] call FUNC(overlayTick);
     true
@@ -84,7 +83,7 @@ if (_hooked) exitWith {
 // TWO FLIGHT PANELS: the apps and the map (FUNC(sideKey)).
 if ([_index] call FUNC(sideKey)) exitWith {true};
 
-// THE APP KEYS (owner, 2026-12-06: "f1-4 stay as app keys"): the page of the
+// THE APP KEYS: the page of the
 // app set for the key. The MSG key's app is TAC//MSG, whose page is the MSG
 // tile (the same id, MSG_APP).
 if (_index >= 0 && _index < BUTTON_F_COUNT) exitWith {

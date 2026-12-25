@@ -3,7 +3,7 @@
 `tacbft_signs`
 
 Billboards for a training area: the TAC//BFT controls, in the Ghosts of Battle
-sign style. In Eden: TAC-BFT > Billboards. Zeus can place them too.
+sign style. In Eden: TAC-BMS > Billboards. Zeus can place them too.
 
 | Class | Board | Picture |
 |---|---|---|

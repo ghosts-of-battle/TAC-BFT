@@ -16,7 +16,7 @@ Not checked in game.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_airboard_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_airboard_<name>`.
 
 | Name | Type | Default | What |
 |---|---|---|---|

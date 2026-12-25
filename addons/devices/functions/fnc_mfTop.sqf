@@ -4,8 +4,8 @@
  * The crosshair, top left, on the tablet's map: a press puts you in
  * the middle and keeps you there (FUNC(mfFollowSet)). Lit while it does; moving the
  * map yourself lets go. Left of it the compass needle, pointing north from where
- * you face (tacbft_tacpad_fnc_compass; user, 2026-12-24: "just a simple arrow,
- * no big box"; the heading is in the top bar, FUNC(tabletBar)); between them
+ * you face (tacbft_tacpad_fnc_compass; the heading is in the top bar,
+ * FUNC(tabletBar)); between them
  * ACE, your own ACE report (MY STATUS).
  *
  * Arguments:
@@ -33,9 +33,7 @@ private _ink = ["ink"] call EFUNC(tacpad,theme);
 private _compass = [_display, "compass", [_mx + MF_EDGE_U * _uw, _my + MF_EDGE_U * _uh, _compassW, _compassH]] call FUNC(mfFloat);
 [_compass, [0, 0]] call EFUNC(tacpad,compass);
 private _compassStep = _compassW + MF_GAP_U * _uw;
-// ACE, YOUR OWN ACE REPORT, between the compass and the crosshair (user,
-// 2026-12-24: "put it between the compass and the center ... do his own ACE
-// report"): MY STATUS.
+// ACE, YOUR OWN ACE REPORT, between the compass and the crosshair: MY STATUS.
 private _aceRect = [0, 0, MF_CENTRE_U * _uw, MF_CENTRE_U * _uh];
 private _ace = [_display, "ace", [_mx + MF_EDGE_U * _uw + _compassStep, _my + MF_EDGE_U * _uh, _aceRect # 2, _aceRect # 3]] call FUNC(mfFloat);
 [_ace, _aceRect, _ground] call EFUNC(tacpad,drawFill);

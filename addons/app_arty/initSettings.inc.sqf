@@ -17,8 +17,7 @@
     true
 ] call CBA_fnc_addSetting;
 
-// THE ARTY CALCULATOR, the player's own (user, 2026-10-25: "features can be
-// toggled in real time through mod settings").
+// THE ARTY CALCULATOR, the player's own.
 [
     QEGVAR(tacpad_apps,artyMrsi), "CHECKBOX",
     ["ARTY: MRSI solutions", "The calculator lists up to three solutions from one gun, with the delay to fire each, so the rounds land together."],

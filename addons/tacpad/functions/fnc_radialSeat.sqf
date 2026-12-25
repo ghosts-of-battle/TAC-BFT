@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Where the player is, for the radial menu by situation (user, 2026-12-24:
- * "a pilot should get something different than a person driving a vehicle.
- * And an infantry person should get something different"): crew of an
+ * Where the player is, for the radial menu by situation: crew of an
  * aircraft, crew of any other vehicle, or on foot. A passenger, a gunner from
  * a cargo seat (a person turret) included, counts as on foot.
  *

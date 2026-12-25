@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * Arms an alarm that many seconds from now. The player's own, kept on this
- * machine (user, 2026-12-07: "it should be stand alone" - it was the hacking
- * addon's server roster). It rings through FUNC(alarmRing) when it comes due,
+ * machine (it was the hacking addon's server roster). It rings through FUNC(alarmRing) when it comes due,
  * unless it was deleted first (FUNC(alarmDelete)).
  *
  * Arguments:

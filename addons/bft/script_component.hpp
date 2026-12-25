@@ -25,7 +25,7 @@
 #define MEMBER_BLANK "#(argb,8,8,3)color(0,0,0,0)"
 #define MEMBER_OUTLINE_RGBA [0.13, 0.12, 0.11, 1]
 #define MEMBER_DOWN_ALPHA 0.5
-// What a squad mate's label says (tacbft_bft_memberLabel; user, 2026-12-20):
+// What a squad mate's label says (tacbft_bft_memberLabel):
 // his number and name, or his number only. No link to him greys it.
 #define MEMBER_LABEL_FULL 0
 #define MEMBER_LABEL_NUMBER 1
@@ -43,7 +43,7 @@
 #define MEMBER_SELF_EDGE 1.12
 // The ACE3 / vanilla fire team colours (FUNC(drawMembers)).
 #define TEAM_RGBA [["MAIN", [1, 1, 1, 1]], ["RED", [0.90, 0.22, 0.21, 1]], ["GREEN", [0.26, 0.63, 0.28, 1]], ["BLUE", [0.12, 0.53, 0.90, 1]], ["YELLOW", [0.99, 0.85, 0.21, 1]]]
-// YOUR FACING CONE (user, 2026-12-24): its length in px, half its angle, the
+// YOUR FACING CONE: its length in px, half its angle, the
 // inner brighter part's share of the length, and its alpha a layer.
 #define SELF_CONE_PX 70
 #define SELF_CONE_HALF 30
@@ -57,8 +57,8 @@
 #define MEMBER_KEY_PAD_PX 6
 #define MEMBER_KEY_SLACK 1.2
 #define MEMBER_KEY_MAX_LINES 16
-// At most this share of the map's height (user, 2026-12-24, ATAK: "the people
-// in the squad are taking up the entire screen"); the names past it fold into "+N".
+// At most this share of the map's height (ATAK: the people in the squad are
+// taking up the entire screen); the names past it fold into "+N".
 #define MEMBER_KEY_MAX_SHARE 0.35
 #define MEMBER_KEY_MORE "+%1"
 #define MEMBER_KEY_RGBA [0.059, 0.082, 0.071, 0.8]
@@ -69,21 +69,21 @@
 #define WOUNDED_TEXT "+"
 #define WOUNDED_OFFSET 0.55
 #define WOUNDED_RGBA [1, 0.337, 0.235, 1]
-// THE BUDDY (user, 2026-11-05: "buddy is picked with ace interact"): a star
+// THE BUDDY: a star
 // over the upper left of your buddy's circle (docs/DESIGN_PHONE_WALKING.md,
 // "Map"), as a share of MEMBER_SIZE - offset and size - in the BUDDY colour.
 #define BUDDY_STAR QPATHTOF(data\member_buddy_ca.paa)
 #define BUDDY_OFFSET 0.55
 #define BUDDY_SIZE 0.6
 #define BUDDY_RGBA [0.99, 0.85, 0.21, 1]
-// Who is talking, as FUNC(draw) records it: nothing, direct voice, a radio net.
+// Who is talking, as FUNC(memberTick) records it: nothing, direct voice, a radio net.
 #define VOICE_NONE 0
 #define VOICE_DIRECT 1
 #define VOICE_RADIO 2
 // tacbft_voice's net kind for direct speech, and the engine's Direct VON channel.
 #define VOICE_KIND_DIRECT "direct"
 #define VON_CHANNEL_DIRECT 5
-// Talking rings (user, 2026-12-24: red is only for bad): radio green, direct pale green.
+// Talking rings (red is only for bad): radio green, direct pale green.
 #define RING_RADIO [0.298, 0.702, 0.420, 1]
 #define RING_DIRECT [0.659, 0.878, 0.710, 1]
 
@@ -134,10 +134,10 @@
 #define LINK_WHITE_S 10
 #define LINK_COLOURS createHashMapFromArray [["white", [1, 1, 1, 1]], ["green", [0.30, 0.80, 0.35, 1]], ["red", [0.90, 0.20, 0.20, 1]]]
 
-// What makes a man a device carrier: the devices addon's handheld, RDC, flight
-// handheld and flight panels, the three ATAK items (user, 2026-12-24: NO LINK on the ATAK) and the Android.
-// The BMS tablet too (user, 2026-12-24: NO LINK with only the tablet carried).
-#define DEVICE_ITEMS [QEGVAR(devices,tablet), QEGVAR(devices,phone), QEGVAR(devices,rdc), QEGVAR(devices,flightPhone), QEGVAR(devices,flightSide), QEGVAR(devices,flightDualLeft), QEGVAR(devices,flightDualRight), QEGVAR(atak,s20), QEGVAR(atak,jugg), "ItemAndroid", "ItemAndroidMisc"]
+// What makes a man a device carrier: the devices addon's handheld, flight
+// handheld and flight panels, the three ATAK items (NO LINK on the ATAK) and the Android.
+// The NGBM tablet too (NO LINK with only the tablet carried).
+#define DEVICE_ITEMS [QEGVAR(devices,tablet), QEGVAR(devices,phone), QEGVAR(devices,flightPhone), QEGVAR(devices,flightSide), QEGVAR(devices,flightDualLeft), QEGVAR(devices,flightDualRight), QEGVAR(atak,s20), QEGVAR(atak,jugg), "ItemAndroid", "ItemAndroidMisc"]
 // A vehicle with nobody in it reports nothing; these never report at all.
 #define TRACK_VEHICLE_EXCLUDED ["StaticWeapon", "ParachuteBase"]
 
@@ -149,7 +149,7 @@
 #define TRACK_SLASH_PX 0.5
 #define NOLINK_TEXT_SIZE 0.05
 #define NOLINK_TOP 0.08
-// EVERY BFT MAP LABEL (FUNC(drawLabel); user, 2026-12-24: "cleaner, crisper"):
+// EVERY BFT MAP LABEL (FUNC(drawLabel)):
 // one font, drawIcon's outline shadow, the strip behind it - its padding each
 // side and its height against the text size, its colour (the screen token,
 // faint), its fill.
@@ -281,6 +281,23 @@
 #define TRAIL_WEIGHT_MIN 0
 #define TRAIL_WEIGHT_MAX 1
 #define TRAIL_WEIGHT_DEFAULT 0.75
+// Group marks (FUNC(groupTick), FUNC(groupMarks), FUNC(groupSpot)): how often the
+// slot is looked at, seconds; the icon of a group nobody gave one; how far from his leader a man still counts, metres;
+// the trackingMode, trailingMode and markerShape settings' values.
+#define GROUP_TICK 0.5
+#define GROUP_ICON_DEFAULT "inf"
+#define GROUP_SPREAD_M 500
+#define TRACKING_MIDDLE "weightedAverage"
+#define LAG_NONE "none"
+#define LAG_DELAYED "delayed"
+#define SHAPE_BY_SIDE "a"
+// The leader's menu (FUNC(leaderMenu), FUNC(leaderChoices)): its letter
+// tiles (tools/gen_menu_icons.py) and its three lists.
+#define MENU_LETTER QPATHTOF(data\menu\%1_ca.paa)
+#define MENU_LETTERS "abcdefghijklmnopqrstuvwxyz"
+#define CHOICE_NAME "name"
+#define CHOICE_ICON "icon"
+#define CHOICE_COLOUR "colour"
 // Helipads: metres, helipads this close are one mark (0: never).
 #define HELIPAD_CLUSTER_MIN 0
 #define HELIPAD_CLUSTER_MAX 500
@@ -334,8 +351,7 @@
 #define LAYERS_GAP_K 0.03
 #define LAYERS_ON_K 0.2
 #define LAYERS_CELL_INSET 0.15
-// A layer stands in under its heading (user, 2026-12-13: "indent the filters 3
-// spaces").
+// A layer stands in under its heading.
 #define LAYERS_INDENT_K 0.06
 #define LAYERS_TEXT TEXT_BODY
 // The pane on a list host (FUNC(layersList)): a heading's rows on, of all.
@@ -361,7 +377,7 @@
 
 // -------------------------------------------------------------- layers -----
 // What the map shows, on or off per device class (FUNC(setLayer)), kept in the
-// profile. There are no views (user, 2026-12-12: layers replace them).
+// profile. There are no views (layers replace them).
 #define PROFILE_LAYERS QGVAR(layersByDevice)
 // The vehicle tablet keeps its own layers.
 #define CLASS_VEHICLE "vehicle"
@@ -414,8 +430,8 @@
 // Off until switched on, on the phone and the side device. A row's layers go
 // together.
 #define LAYERS_OFF_SMALL [LAYER_THREAT, LAYER_IMPACT, LAYER_RUNWAYS, LAYER_HELIPADS, LAYER_SUSTAIN]
-// Off until switched on, on every device (FUNC(drawHeight): user, 2026-12-24,
-// "Default off, but able to turn on").
+// Off until switched on, on every device (FUNC(drawHeight):, Default off, but
+// able to turn on).
 #define LAYERS_OFF [LAYER_HEIGHT]
 // The layers the GROUPS filter rolls up, one icon per group.
 #define LAYERS_ROLLED [LAYER_SQUAD, LAYER_FRIENDLY]
@@ -471,7 +487,7 @@
 #define RUNWAY_CONE_LENGTH 4000
 #define RUNWAY_CONE_HALF_DEG 6
 // The runway's box: a colour of its own (tacbft_bft_colourRunway), not white
-// over the map's white strip (user, 2026-12-24), filled this faintly; each
+// over the map's white strip, filled this faintly; each
 // end's number this many half widths in from the end.
 #define RUNWAY_FILL_ALPHA 0.2
 #define RUNWAY_END_INSET 2
@@ -581,7 +597,7 @@
 #define RADIAL_PAGE_ACTS [ACT_DETAILS, ACT_MARKER]
 #define RADIAL_CALL "CALL"
 
-// HEIGHT SHADING (FUNC(drawHeight), user 2026-12-24). At most this many cells
+// HEIGHT SHADING (FUNC(drawHeight)). At most this many cells
 // across the screen; the cell is the smallest of these steps (metres) that
 // keeps under it. The ground's span in view is split into one band a colour,
 // low (green) through yellow to high (tan) - no red, it is not a warning.

@@ -14,7 +14,7 @@
  * Colours come in as theme token names and are resolved here, through
  * tacbft_tacpad_fnc_theme, so the page repaints with the scheme.
  *
- * ONE SIZE, ONE LINE PER ROW (user, 2026-12-24: overlapping text): every
+ * ONE SIZE, ONE LINE PER ROW (overlapping text): every
  * line is drawn at the one text size and never set smaller; a line too long
  * for its cell is cut to fit, and a head's right label and a row's label have
  * only what the words beside them leave.
@@ -82,8 +82,7 @@ if (_barLabelW + _barValueW > _barRoom && {_barLabelW + _barValueW > 0}) then {
     _barValueW = _barValueW * _k;
 };
 
-// ONE LINE IN ITS CELL, AT THE ONE SIZE (user, 2026-12-24 screenshot:
-// "overlapping text"): never set smaller to fit, and a line wider than its cell
+// ONE LINE IN ITS CELL, AT THE ONE SIZE (2026-12-24 screenshot: overlapping text): never set smaller to fit, and a line wider than its cell
 // is cut, letters off its end and VEHICLE_CUT_MARK, until it fits - a line that
 // wrapped showed its second half over the row below. Answers the control and
 // the width its words take.

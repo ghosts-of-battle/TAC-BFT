@@ -14,7 +14,7 @@ The TFAR app (DESIGN_OS.md 7.0b). There only when TFAR is loaded - the TeamSpeak
 
 With Task Force Radio Standalone the board also has MUTE MIC and MUTE SOUND. Its microphone, volume and server settings are its own CBA settings.
 
-Checked against the source of both (D:\Git\task-force-arma-3-radio, D:\Git\task-force-radio-standalone): every TFAR call's arguments, the bands, the rounding and the settings array. Not checked in game.
+Checked against the source of both: every TFAR call's arguments, the bands, the rounding and the settings array. Not checked in game.
 
 ## Reach
 
@@ -34,7 +34,7 @@ The default is what every player gets at start. A presave is a complete channel 
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_radio_tfar_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_radio_tfar_<name>`.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|

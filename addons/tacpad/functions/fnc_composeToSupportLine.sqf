@@ -10,10 +10,10 @@
  *   J. SMITH     CAS - PLAYER - AH-64D APACHE
  *   THUNDER      ARTY - IDLE - 12 HE, 6 SMOKE - ETA 1:20
  *
- * A BATTERY'S STOCK (user, 2026-11-02) rides in the row's field 9, where a
+ * A BATTERY'S STOCK rides in the row's field 9, where a
  * player crew's vehicle does (EFUNC(support,mailboxes)).
  *
- * A PLAYER CREW (decision D8, user 2026-11-01) reads PLAYER and the vehicle
+ * A PLAYER CREW (decision D8) reads PLAYER and the vehicle
  * he crews - no state or ETA from a provider; nothing acts on his box.
  *
  * A ROW THAT CANNOT TAKE A TASK IS DIM AND SAYS WHY - the reason after the

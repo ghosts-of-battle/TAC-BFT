@@ -38,7 +38,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDONS = os.path.join(ROOT, 'addons')
 STATE_DIR = os.path.join(ROOT, 'tools', 'sync_state')
-BACKUP_ROOT = r'D:\Git\_tacbft_sync_backup'
+GIT_ROOT = os.path.dirname(ROOT)  # the other mods' repos sit beside this one
+BACKUP_ROOT = os.path.join(GIT_ROOT, '_tacbft_sync_backup')
 
 # When TAC-BFT was copied from jmsb (Dec 3 2026, 12:20 local). Before a
 # target's first sync, a host file newer than this was edited after the copy.
@@ -49,24 +50,24 @@ TEXT_EXT = {'.sqf', '.hpp', '.cpp', '.inc', '.ext', '.h', '.txt', '.md', '.xml',
 
 TARGETS = {
     'jmsb': {
-        'path': r'D:\Git\jmsb-custom-mod',
+        'path': os.path.join(GIT_ROOT, 'jmsb-custom-mod'),
         'prefix': 'jmfsb', 'PREFIX': 'JMFSB', 'Prefix': 'Jmfsb', 'brand': 'JMSB',
         'fwd': [('1st Joint Multi-Functional Strike Battalion', 'TAC-BFT'), ('JMSB', 'TAC-BFT')],
         'rev': [],
     },
     'ghost': {
-        'path': r'D:\Git\ghost',
+        'path': os.path.join(GIT_ROOT, 'ghost'),
         'prefix': 'ghost', 'PREFIX': 'GHOST', 'Prefix': 'Ghost', 'brand': 'Ghost',
         'fwd': [('Ghosts of Battle', 'TAC-BFT'), ('Ghost', 'TAC-BFT')],
         'rev': [],
     },
     'diviner': {
-        'path': r'D:\Git\DIVINER',
+        'path': os.path.join(GIT_ROOT, 'DIVINER'),
         'prefix': 'ghostD', 'PREFIX': 'GHOST', 'Prefix': 'Ghost', 'brand': 'Ghosts of Battle',  # macros are GHOST_ (GHOST_CATEGORY)
         # radio_mesh and the mission contract still say ghost_ in DIVINER.
         # Its brand icon kept ghost's name: media\images\Icons\ghosticon.paa.
         'fwd': [('Ghosts of Battle', 'TAC-BFT'), ('ghosticon', 'tacbfticon'), ('ghost_', 'tacbft_'), ('GHOST_', 'TACBFT_')],
-        # DIVINER CLAUDE.md: mission-side globals stay ghost_, never ghostD_.
+        # DIVINER's rule: mission-side globals stay ghost_, never ghostD_.
         'rev': [('tacbfticon', 'ghosticon'), ('tacbft_missionConfig_', 'ghost_missionConfig_'), ('tacbft_radio_', 'ghost_radio_'),
                 ('TACBFT_Nets', 'GHOST_Nets')],
     },

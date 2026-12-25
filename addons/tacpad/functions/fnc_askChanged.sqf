@@ -4,8 +4,7 @@
  * The waiting questions changed: the walking view redraws its strip now, not
  * on its next tick (the devices listen to QGVAR(askChanged)).
  *
- * A YES / NO QUESTION SAYS ITS KEYS (user, 2026-12-06: "any yes no questions
- * has a pop up saying < f9 yes, > f10 no"): a question with two answers is on
+ * A YES / NO QUESTION SAYS ITS KEYS: a question with two answers is on
  * the device arrows - LEFT the first, RIGHT the second (FUNC(askKey)) - and a
  * popup names them with the keys as bound, once per question.
  *

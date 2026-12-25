@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Whether a unit leads, for which way his marks go (user, 2026-12-20: "map
- * layers markers are two way, leaders down and players send up"): he is his
+ * Whether a unit leads, for which way his marks go: he is his
  * group's leader, from the game; TAC-BFT has no roles. A leader's marks go to
  * everyone on the layer, anyone else's to his squad and the leaders on it
  * (FUNC(canRead)).

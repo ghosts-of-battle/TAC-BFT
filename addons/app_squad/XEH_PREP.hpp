@@ -1,5 +1,5 @@
 PREP(app);
-// Your own ACE report (user, 2026-12-13).
+// Your own ACE report.
 PREP(status);
 // His MEMBER page, the BFT mark on a row, his reach on DATA, his ammunition.
 PREP(member);

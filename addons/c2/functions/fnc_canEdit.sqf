@@ -3,8 +3,7 @@
  * Author: YonV
  * Who may create, edit and delete C2 measures and set the board: the leader of
  * a group and a BFT admin. TAC-BFT has no
- * roles of its own (user, 2026-12-13:
- * "buttons did not work for me").
+ * roles of its own.
  *
  * Arguments:
  * 0: Unit <OBJECT>

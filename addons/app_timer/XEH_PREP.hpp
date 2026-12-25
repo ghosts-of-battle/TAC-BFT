@@ -10,8 +10,7 @@ PREP(alarmAtDelay);
 PREP(tile);
 // The walking page's stop / start key (DESIGN_OS.md 7.3).
 PREP(pageKeys);
-// The alarms, this addon's own and the player's alone (user, 2026-12-07:
-// "it should be stand alone").
+// The alarms, this addon's own and the player's alone.
 PREP(alarmAdd);
 PREP(alarmDelete);
 PREP(alarmRing);

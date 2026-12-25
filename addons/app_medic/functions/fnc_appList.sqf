@@ -12,8 +12,7 @@
  * accent edge; a wounded man's state is set in accent text and a dead man is
  * dropped back to dim - the same grammar the squad table uses.
  *
- * THE STATE COLOUR IS A BLOCK, NOT A HAIRLINE (user, 2026-11-01: "the color on
- * the medical app on the left for state needs to be bigger"): the row's full
+ * THE STATE COLOUR IS A BLOCK, NOT A HAIRLINE: the row's full
  * height, STATE_BLOCK_PX wide, the columns moved over to clear it.
  *
  * THE TABS ON TOP: SQUAD (the player's group) and NEARBY (every man within
@@ -86,10 +85,8 @@ if (_units isEqualTo []) then {
 
 // Column edges as fractions of the width, so the header and every row are laid
 // out from one list and cannot disagree about where a column starts.
-// HR and SPO2 are the tablet's own EKG and pulse oximeter (FUNC(readVitals);
-// user, 2026-10-22: "put those medical status into the medic app").
-// BP and RR beside them (user, 2026-10-24: "bp resp rate and o2 need to be in
-// the medical app").
+// HR and SPO2 are the tablet's own EKG and pulse oximeter (FUNC(readVitals)).
+// BP and RR beside them.
 private _cols = [
     ["PATIENT", 0.000, "left"],
     ["STATE", 0.235, "left"],

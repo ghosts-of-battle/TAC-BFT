@@ -9,8 +9,7 @@
  *     compass           the heading line on or off (kept in the profile)
  *     home              the map alone: the open panel or app closes
  *     an app's id       its panel (FUNC(panel)) or the mod's app (FUNC(appRun));
- *                       pressed again, either closes (owner's test, 2026-12-24:
- *                       "I can't even close them")
+ *                       pressed again, either closes
  *
  * Arguments:
  * 0: The full screen <DISPLAY>

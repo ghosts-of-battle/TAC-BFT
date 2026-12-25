@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Opens the radial wheel on a press (docs/new/PLAN_ATAK_STYLE.md, step 2;
- * user, 2026-12-24: the ATAK tap wheel, "our goal here is usability and
- * playability in game"): a dark ring centred on the press, one segment an
+ * Opens the radial wheel on a press (docs/new/PLAN_ATAK_STYLE.md, step 2; the
+ * ATAK tap wheel, our goal here is usability and playability in game): a dark ring centred on the press, one segment an
  * item, one white line icon a segment and no words. The map is not dimmed:
  * the ring is dark enough to read on any map, and the map round it stays
  * readable.
@@ -128,9 +127,9 @@ private _gapY = RADIAL_GAP_PX * pixelH * _scale;
 private _padX = _gapX / 2;
 private _padY = _gapY / 2;
 private _title = [toUpper (_context getOrDefault ["title", ""]), RADIAL_POINT_NAME] select _isPoint;
-// ONE TEXT SIZE, THE BOX SIZED TO IT (user, 2026-12-24: the ATAK "there's
-// some wrap text, so I don't know what it's saying"; the vehicle tablet "it's
-// scrunched up ... The font goes from big to too big to too small to read"):
+// ONE TEXT SIZE, THE BOX SIZED TO IT (the ATAK there's some wrap text, so I don't
+// know what it's saying; the vehicle tablet "it's scrunched up ... The font goes
+// from big to too big to too small to read"):
 // every line at the one body size (FUNC(textH)), never set smaller to fit; the
 // box as wide as the longest line it will show - the title, the rows, the
 // idle line, every action's and choice's name - and one line high a row, kept
@@ -145,13 +144,10 @@ private _boxW = (_textNeed + 2 * _padX) min (_mw - 2 * _gapX);
 private _rowH = [RADIAL_TEXT] call FUNC(textH);
 // Name, the rows, a rule's gap, the name row.
 private _boxH = _rowH * (count _rows + 2) + _padY * 3;
-// ON THE LEFT, ABOVE THE SQUAD'S NAMES (FUNC(pointBoxAt); user, 2026-12-24:
-// "right now they're on the upper right ... put them on the left hand side
-// of the screen, maybe right above the squad names").
+// ON THE LEFT, ABOVE THE SQUAD'S NAMES (FUNC(pointBoxAt)).
 ([_map, [_mx, _my, _mw, _mh], _boxW, _boxH, [_gapX, _gapY]] call FUNC(pointBoxAt)) params ["_bx", "_by"];
 // Top right instead when the ring would lie over it, under a host's top row
-// (the ATAK's icons and MENU: user's screenshot, 2026-12-24, "a window ...
-// covering up the menu button").
+// (the ATAK's icons and MENU, which it covered).
 if (_cx - _rx < _bx + _boxW && {_cx + _rx > _bx} && {_cy - _ry < _by + _boxH} && {_cy + _ry > _by}) then {
     _bx = _mw - _gapX - _boxW;
     _by = _gapY;

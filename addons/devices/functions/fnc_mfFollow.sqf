@@ -23,8 +23,8 @@ params [["_display", displayNull, [displayNull]], ["_handle", -1, [0]]];
 if (isNull _display) exitWith {[_handle] call CBA_fnc_removePerFrameHandler};
 if !(profileNamespace getVariable [MF_FOLLOW_PROFILE, true]) exitWith {};
 
-// ONLY WHEN YOU MOVED (user, 2026-12-24, the ATAK: "I can't move the map ...
-// Scroll wheel should also zoom"): centred every frame, a drag was undone a
+// ONLY WHEN YOU MOVED (the ATAK: I can't move the map ... Scroll wheel should
+// also zoom): centred every frame, a drag was undone a
 // few pixels at a time and the wheel's zoom before it ran. A left drag lets
 // go of FOLLOW (tacbft_tacpad_fnc_mapDragBreak, FUNC(onLoad)).
 private _map = _display displayCtrl IDC_TABLET_MAP;

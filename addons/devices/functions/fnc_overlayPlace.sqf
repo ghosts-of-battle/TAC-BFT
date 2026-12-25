@@ -110,8 +110,8 @@ private _fade = 1 - (GVAR(overlayOpacity) max 0 min 1);
 // 0 x 0 at the top left (overlay.hpp), and a map moved with ctrlSetPosition
 // keeps that declared viewport for its world transform - so ctrlMapAnimAdd
 // centred the player on the old origin, not on the screen hole, and the phone
-// showed the squad's marks with the player off the edge (user screenshot,
-// 2026-10-20). ctrlMapSetPosition moves the control and its transform together.
+// showed the squad's marks with the player off the edge.
+// ctrlMapSetPosition moves the control and its transform together.
 // The view's map (OVERLAY_MAP_IDCS).
 // Open on the player at the player's zoom; FUNC(overlayFollow) keeps it there.
 {
@@ -119,22 +119,21 @@ private _fade = 1 - (GVAR(overlayOpacity) max 0 min 1);
     _map ctrlMapSetPosition (_rows get "map");
     // Where it stands, for the number key (tacbft_bft_fnc_drawMemberKey).
     _map setVariable [QEGVAR(bft,mapRect), _rows get "map"];
-    // ...at the walking view's text size (user, 2026-12-24: "too small",
-    // after half and then a quarter more), times the player's Squad names
-    // size (user, 2026-12-24: "Add a setting to change it").
+    // ...at the walking view's text size (too small, after half and then a
+    // quarter more), times the player's Squad names
+    // size.
     _map setVariable [QEGVAR(bft,memberKeySize), _textH * MEMBER_KEY_WALK_K * GVAR(squadNamesSize)];
-    // None on the flight panels (user, 2026-12-24: "not needed for flight").
+    // None on the flight panels.
     _map setVariable [QEGVAR(bft,memberKeyOff), _device in FLY_PANEL_FRAMES];
     [_map] call FUNC(overlayFollow);
 } forEach OVERLAY_MAP_IDCS;
 
-// THE COMPASS on the walking view's map, top left (user, 2026-12-24: "just a
-// simple arrow, no big box"; "always points north depending on where I
-// turn"), sized off the view's text. Shown over the map only
+// THE COMPASS on the walking view's map, top left,
+// sized off the view's text. Shown over the map only
 // (FUNC(sidePage)); it turns itself (tacbft_tacpad_fnc_compass).
 ctrlDelete (_display getVariable [QGVAR(walkCompass), controlNull]);
 (_rows get "map") params ["_mapX", "_mapY"];
-// 25% smaller on the handhelds (user, 2026-12-24).
+// 25% smaller on the handhelds.
 private _compassLineH = ([TEXT_BODY] call EFUNC(tacpad,textH)) * (_textH / ([] call EFUNC(tacpad,fontH))) * HANDHELD_COMPASS_K;
 ([_compassLineH] call EFUNC(tacpad,compassSize)) params ["_compassW", "_compassH"];
 private _compass = _display ctrlCreate [QEGVAR(tacpad,bodyPlain), -1];

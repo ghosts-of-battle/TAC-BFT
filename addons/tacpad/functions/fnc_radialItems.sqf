@@ -38,8 +38,8 @@ private _out = [];
 // BY SITUATION: on foot, vehicle crew and aircrew each lose the actions their
 // seat has no use for (RADIAL_SEAT_HIDE), and what they pressed - a point, a
 // track, a drawing or mark - the ones that state has no use for
-// (RADIAL_STATE_HIDE, user, 2026-12-24: "present me for each radial menu in
-// each state ... what you're putting on them").
+// (RADIAL_STATE_HIDE: present me for each radial menu in each state ... what
+// you're putting on them).
 private _seat = [] call FUNC(radialSeat);
 private _hide = ((createHashMapFromArray RADIAL_SEAT_HIDE) getOrDefault [_seat, []])
     + ((createHashMapFromArray RADIAL_STATE_HIDE) getOrDefault [format [RADIAL_STATE_KEY, _seat, _context getOrDefault ["kind", RADIAL_KIND_POINT]], []]);

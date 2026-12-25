@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * SEND SITREP from a TIC thread (user, 2026-11-02: "after contact a sitrep
- * should be sent"): the composer on the deck's SITREP card, filed INTO the TIC
+ * SEND SITREP from a TIC thread:
+ * the composer on the deck's SITREP card, filed INTO the TIC
  * thread, one press from the thread's row (FUNC(readerQuickTiles)) - the tile
  * the TIC's sender and his squad leader see, and the CONTACT OVER? line the
  * sender gets when the contact has gone quiet (FUNC(contactCheck)).

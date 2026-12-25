@@ -91,7 +91,7 @@
     {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
 ] call CBA_fnc_addSetting;
 
-// BUTTON COLOURS (user, 2026-12-12: "colours, define buttons"), over any scheme:
+// BUTTON COLOURS, over any scheme:
 // every framed button in the apps and on the tablet's map. Empty: the scheme's -
 // no fill, the scheme's text.
 [
@@ -157,9 +157,7 @@
     {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
 ] call CBA_fnc_addSetting;
 
-// THE COMPASS NEEDLE'S COLOURS (user, 2026-12-24: "during the daytime, a dark
-// arrow, and at night make it like a white arrow"; "add a user setting to set
-// compass arrow day color and compass arrow night color"). FUNC(compassTick)
+// THE COMPASS NEEDLE'S COLOURS. FUNC(compassTick)
 // picks one by the light (COMPASS_NIGHT_SUN).
 [
     QGVAR(compassDay), "COLOR",

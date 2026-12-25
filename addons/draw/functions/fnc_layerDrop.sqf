@@ -1,10 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The layer drop-down on the map itself (user, 2026-12-24: "There needs to
- * be a drop down on screen to pick your layer. And that drop down will be
- * where you draw this marker ... only the layers you have selected in the
- * filters"): one small box at a point over a host's map, LAYER and the layer
+ * The layer drop-down on the map itself:
+ * one small box at a point over a host's map, LAYER and the layer
  * everything is put on now - DRAW, DROP MARK, DROP HERE, ADD MEASURE all use
  * it (the bar's "channel", FUNC(quickState)). Pressed, the layers the player
  * may put things on and has ticked on in LAYERS open under it, in the LAYERS

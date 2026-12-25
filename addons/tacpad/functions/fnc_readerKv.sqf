@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A filed card's rows as one key/value column (user, 2026-11-02: "the 2 column
- * view in the message history is hard to read"): each line's label in the
+ * A filed card's rows as one key/value column: each line's label in the
  * quiet ink, its value right after it at the body size, top to bottom - never
  * a second column beside the first.
  *

@@ -42,8 +42,7 @@ private _me = call CBA_fnc_currentUnit;
 private _out = [];
 
 if (_system isEqualTo NET_SYSTEM_ACRE) exitWith {
-    // EVERY RADIO, THE VEHICLE'S RACKS TOO (user, 2026-12-24: "What good is it
-    // if I can only edit one channel?"; "including the vehicle mounts"): the
+    // EVERY RADIO, THE VEHICLE'S RACKS TOO: the
     // chips' own list (FUNC(netRadios)), each by its name and channel.
     private _current = [] call acre_api_fnc_getCurrentRadio;
     {

@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * FREES THE DEVICE ARROW KEYS (user, 2026-11-08: numpad 0 and . also fired
- * ACE and CBA weapon keybinds - CBA's manual reticle night switch is numpad 0
- * by default). Run once every addon has registered its keybinds: any other
+ * FREES THE DEVICE ARROW KEYS (numpad 0 and . also fired ACE and CBA weapon
+ * keybinds - CBA's manual reticle night switch is numpad 0 by default). Run once every addon has registered its keybinds: any other
  * addon's bind that sits on a key the device LEFT / RIGHT buttons
  * (KEYBIND_FREE_BUTTONS) are bound to, AND IS STILL THAT ADDON'S OWN DEFAULT,
  * is taken off - live (CBA's key handlers) and in the profile, so it stays

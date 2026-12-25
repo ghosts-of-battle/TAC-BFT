@@ -4,7 +4,7 @@ class CfgPatches {
     class ADDON {
         name = COMPONENT_NAME;
         units[] = {};
-        weapons[] = {QGVAR(phone), QGVAR(rdc), QGVAR(flightPhone), QGVAR(flightSide), QGVAR(flightDualLeft), QGVAR(flightDualRight), QGVAR(tablet)};
+        weapons[] = {QGVAR(phone), QGVAR(flightPhone), QGVAR(flightSide), QGVAR(flightDualLeft), QGVAR(flightDualRight), QGVAR(tablet)};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "tacbft_main",

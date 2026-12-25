@@ -35,8 +35,7 @@ if (!isNil QEFUNC(draw,barBusy) && {[] call EFUNC(draw,barBusy)}) exitWith {};
 // A press an armed quick drop puts its mark on (tacbft_draw_fnc_quickClick).
 if ((uiNamespace getVariable [QEGVAR(draw,quickArmed), 0]) isNotEqualTo 0) exitWith {};
 // What the tablet's own tap (tacbft_devices_fnc_mfTap) leaves to the map's
-// tools, the same on the ATAK's map, which has this tap (user, 2026-12-24:
-// "the draw app ... doesn't work", "Map tools, totally useless"): with the
+// tools, the same on the ATAK's map, which has this tap: with the
 // draw card up every press is its own - a MARKER press too, which barBusy
 // does not count; a range line or NAV taking points, a NAV point dragged; a
 // map tool running (tacbft_maptools).
@@ -53,9 +52,7 @@ if (_map getVariable [QEGVAR(tacpad,tapDetails), false]) exitWith {};
 [] call FUNC(menuClose);
 if (!GVAR(on)) exitWith {};
 
-// THE TAP WHEEL (user, 2026-12-24: "when you click on a spot on the map or an
-// icon, it brings up a menu. I want to get rid of that menu and replace it
-// with a radial"): a tap on a track or on bare map opens the wheel there
+// THE TAP WHEEL: a tap on a track or on bare map opens the wheel there
 // (tacbft_tacpad_fnc_radialOpen), the same one a held press opens. The old
 // track menu is left only for a build without the shell.
 if (!isNil QEFUNC(tacpad,radialOpen)) exitWith {[_map, [_mx, _my]] call EFUNC(tacpad,radialOpen)};

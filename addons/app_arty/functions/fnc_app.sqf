@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * ARTY - the artillery team's app, two tabs (user, 2026-12-13: "combine arty
- * and arty tables into a single tabs app"):
+ * ARTY - the artillery team's app, two tabs.
  *
  *     CALCULATOR     the gun, the target and the firing solution (FUNC(appCalc))
  *     RANGE TABLES   the gun's table, charge by charge (FUNC(appTables)); only

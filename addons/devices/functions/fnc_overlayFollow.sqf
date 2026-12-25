@@ -5,11 +5,10 @@
  * every frame. Hung on the map's own Draw event, which fires each frame the
  * map is drawn, so the man stays dead centre as he walks - the half-second
  * tick it used to ride on let him wander off the middle between updates
- * (user, 2026-10-19: "centre on the player, zoomed in, and follow the player -
- * this is very important").
  *
- * THE MIDDLE OF WHAT SHOWS (user, 2026-12-24, the flight panels' map: the
- * aircraft "needs to be in the center"): the map is aimed so the world under
+ *
+ * THE MIDDLE OF WHAT SHOWS (the flight panels' map: the aircraft needs to be in
+ * the center): the map is aimed so the world under
  * the middle of its rectangle - where FUNC(overlayPlace) put it,
  * tacbft_bft_mapRect - is the man. What the last aim (GVAR(followAim)) missed
  * by is taken off the next one; with the map's transform right it is nothing.

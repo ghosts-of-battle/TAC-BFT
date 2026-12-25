@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Autofill source "threadAnchor" (report-card review, user 2026-11-02, D33):
+ * Autofill source "threadAnchor" (report-card review, D33):
  * the point the thread being answered is anchored on - a BDA filed in a CAS
  * thread is about that thread's target; the SITREP sent after a TIC
  * (FUNC(sitrepAfterTic)) takes the TIC's grid from here. SALUTE was kept as

@@ -52,7 +52,7 @@ _targetMark params [["_markIcon", ""], ["_markColour", []], ["_markInk", []], ["
 
 // A MAP MAY ASK FOR ITS OWN FILLS BY KIND: its control carries
 // tacbft_bft_kindFills - kind -> [r, g, b], set by the ATAK (tacbft_atak:
-// MIL-STD-2525 fills, user 2026-12-24). A kind it does not name keeps its
+// MIL-STD-2525 fills). A kind it does not name keeps its
 // colour setting; the track's alpha (its stale fade) stays.
 private _kindFills = _map getVariable [QGVAR(kindFills), createHashMap];
 private _ownFills = _kindFills isNotEqualTo createHashMap;
@@ -69,8 +69,7 @@ private _ownFills = _kindFills isNotEqualTo createHashMap;
 {
     _x params ["_pos", "_icon", "_colour", "_label", "_gpsOk", "_tn", "_tnColour", "", ["_kind", ""], ["_object", objNull],
         "", "", ["_zoom", ZOOM_ANY], "", ["_echelon", ""], ["_shape", SHAPE_ICON], ["_ring", 0]];
-    // A FRIENDLY WITH A LIVE LINK MOVES IN REAL TIME (user, 2026-12-24: "The
-    // icons seem to be not really moving very well"): where he is now, every
+    // A FRIENDLY WITH A LIVE LINK MOVES IN REAL TIME: where he is now, every
     // frame. Stale (faded) or no GPS, he stays where he last reported.
     if (_gpsOk && {_kind in KINDS_LIVE} && {_object isEqualType objNull} && {alive _object} && {(_colour param [3, 1]) >= 1}) then {
         _pos = getPosATLVisual _object;
@@ -95,9 +94,8 @@ private _ownFills = _kindFills isNotEqualTo createHashMap;
         continue;
     };
 
-    // ONE ICON SIZE (user, 2026-12-24): every track the same; the label its
-    // own, outlined, no box behind it (user, 2026-12-24: "it's got a shading
-    // box behind it. Doesn't need to have it") (FUNC(drawLabel)).
+    // ONE ICON SIZE: every track the same; the label its
+    // own, outlined, no box behind it (FUNC(drawLabel)).
     private _px = TRACK_SIZE;
     _map drawIcon [_icon, _colour, _pos, _px, _px, 0, "", 0];
     [_map, _pos, _text, _colour, "right", _px, false] call FUNC(drawLabel);

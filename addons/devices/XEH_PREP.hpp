@@ -152,7 +152,7 @@ PREP(radioDraw);
 PREP(overlayGrid);
 PREP(netOutline);
 PREP(netSelect);
-// The eight net buttons, two pages of four (user, 2026-11-07).
+// The eight net buttons, two pages of four.
 PREP(netEntries);
 PREP(netButtons);
 PREP(netChannels);
@@ -171,10 +171,10 @@ PREP(deviceFacts);
 PREP(overlayStatus);
 PREP(overlayProviders);
 
-// A bound key named for a screen line (user, 2026-10-24).
+// A bound key named for a screen line.
 PREP(keyLabel);
 PREP(keyIcon);
-// Ctrl + the net's number mutes it (user, 2026-10-25).
+// Ctrl + the net's number mutes it.
 PREP(netMute);
 PREP(mfBuild);
 PREP(mfFloat);

@@ -54,17 +54,16 @@
 // button indices KEY_INDEX_F5 .. KEY_INDEX_F5 + 3.
 #define KEY_INDEX_F5 8
 #define KEY_NAME_INDEX [["F1", 0], ["F2", 1], ["F3", 2], ["F4", 3], ["LEFT", KEY_INDEX_LEFT], ["RIGHT", KEY_INDEX_RIGHT], ["UP", KEY_INDEX_UP], ["DOWN", KEY_INDEX_DOWN], ["F5", KEY_INDEX_F5], ["F6", KEY_INDEX_F5 + 1], ["F7", KEY_INDEX_F5 + 2], ["F8", KEY_INDEX_F5 + 3]]
-// WHAT EACH KEY OPENS, a set per device (user, 2026-12-12: "a place to configure
-// the fkeys in the tablet and side and phone devices"): the tablets' F1-F8, the
+// WHAT EACH KEY OPENS, a set per device: the tablets' F1-F8, the
 // phone's F1-F4, the side devices' F1-F4 (FUNC(keyValues)). A value is an app id,
 // or on the tablets TOOL_KEY_PREFIX and a map tool's id (FUNC(mfRegisterTool)).
 #define KEYS_TABLET [GVAR(tabF1), GVAR(tabF2), GVAR(tabF3), GVAR(tabF4), GVAR(tabF5), GVAR(tabF6), GVAR(tabF7), GVAR(tabF8)]
 #define KEYS_PHONE [GVAR(keyF1), GVAR(keyF2), GVAR(keyF3), GVAR(keyF4)]
 #define KEYS_SIDE [GVAR(sideF1), GVAR(sideF2), GVAR(sideF3), GVAR(sideF4)]
-// THE QUICK LOOKS (user, 2026-12-13): the app each of these arrows shows on a
+// THE QUICK LOOKS: the app each of these arrows shows on a
 // walking device while it is held, a set for the phone and one for the side
-// devices (FUNC(lookValues), FUNC(lookStart)). UP / DOWN zoom (user,
-// 2026-12-20; FUNC(overlayZoom)).
+// devices (FUNC(lookValues), FUNC(lookStart)). UP / DOWN zoom
+// (FUNC(overlayZoom)).
 #define LOOK_KEYS [KEY_INDEX_LEFT, KEY_INDEX_RIGHT]
 #define LOOK_KEY_NAMES ["LEFT", "RIGHT"]
 #define LOOKS_PHONE [GVAR(lookLeft), GVAR(lookRight)]
@@ -72,8 +71,7 @@
 // The pages a quick look may show that no app key opens.
 #define LOOK_PAGE_IDS [NAV_PAGE, "c2"]
 #define LOOK_PAGE_NAMES ["Navigation", "TAC//C2"]
-// FLIGHT (user, 2026-12-24, two flight panels: "Next one should be like flight
-// status info"): tacbft_flight's page, made for the 3:5 panel, while the
+// FLIGHT (two flight panels: Next one should be like flight status info): tacbft_flight's page, made for the 3:5 panel, while the
 // player crews an aircraft. A walking page only, so the walking keys offer it
 // (FUNC(appKeyChoices)) and the tablets' do not. The id is tacbft_flight's
 // FLIGHT_STATUS_APP.
@@ -94,8 +92,8 @@
 #define MAP_SCALE_OPEN 0.08
 
 // THE TABLET'S SCREEN (docs/DESIGN_TABLET.md, "Layout"), in design px of its
-// 1600 x 1000 screen (16:10 exact, owner 2026-12-06: "there are 3 ratios and
-// only 3 ratios"; 1364 x 1000 until then): the device bar, the notification
+// 1600 x 1000 screen (16:10 exact: there are 3 ratios and only 3 ratios; 1364 x
+// 1000 until then): the device bar, the notification
 // line, the live tiles and the rule under them, the map area (the rest) and
 // the net row. Every row is its design height over the design screen's, so
 // the tablet, vehicle and flight screens - one size - keep the proportions.
@@ -103,15 +101,11 @@
 #define TABLET_DESIGN_H 1000
 #define TABLET_ROW_BAR 34
 #define TABLET_ROW_NOTIFY 30
-// THE LIVE TILES (user, 2026-12-24: "the live tiles across the top that can be
-// configured. Clicking on the live tile takes you to the corresponding
-// application"): a row under the notification line, while Show live tiles is on
+// THE LIVE TILES: a row under the notification line, while Show live tiles is on
 // (tacbft_tacpad_apps_show_tiles; tacbft_tacpad_apps_fnc_panelTiles draws it).
 #define TABLET_ROW_TILES 96
 // Or a column down the map's left edge, this wide, with Live tiles at = Side
-// (tacbft_tacpad_apps_tilePlace; user, 2026-12-24). A third narrower than it was
-// (user, 2026-12-24: "that bar with the icons on the left does not need to be
-// that wide").
+// (tacbft_tacpad_apps_tilePlace). A third narrower than it was
 #define TABLET_COL_TILES 200
 // The ATAK's radio chips, stacked (FUNC(tabletNets) 3rd arg): one a radio, at most this many.
 #define TABLET_NET_STACK 2
@@ -127,8 +121,7 @@
 #define PICTURE_OFF "Save pictures is off"
 #define PICTURE_NONE "No phone or ATAK"
 #define TABLET_TILES_PERIOD 1
-// 40 (user, 2026-12-03: "needs to be less tall using up to much screen"; was
-// 56, notes 2026-10-30). 32 (user, 2026-12-04: "still too tall"): the row is
+// 40 (was 56, notes 2026-10-30). 32: the row is
 // its cells and TABLET_NET_GAP_Y of air each side.
 #define TABLET_ROW_NETS 32
 #define TABLET_NET_GAP_Y 4
@@ -137,8 +130,7 @@
 // ground's elevation there, and bearing and range to it from own position. It
 // replaced the info box over the map: own grid, heading, the date-time group
 // and the link pill is the device bar's (FUNC(tabletBar)).
-// Design units high: 2.6% of the screen (user, 2026-12-05: "the curser elev
-// bas does not need to be thaty tall"; it was 37, 3.7% per the layout doc).
+// Design units high: 2.6% of the screen (it was 37, 3.7% per the layout doc).
 #define TABLET_ROW_CURSOR 26
 // The air between a cell's label and its value, in screen pixels.
 #define CURSOR_LABEL_AIR_PX 6
@@ -169,29 +161,27 @@
 #define TABLET_BAR_ESC_W 0.09
 // The bar's right block - the device's name, with room for the battery - sits
 // just left of MENU and ESC CLOSES; the left block takes the rest.
-// (0.22 left the right-hand facts a tenth of the bar and they wrapped under
-// the clock - user, 2026-10-31: "wrapping?")
+// (0.22 left the right-hand facts a tenth of the bar and they wrapped under the
+// clock -: wrapping?)
 #define TABLET_BAR_DEVICE_W 0.12
-// MENU (user, 2026-10-30: "add a menu icon to get to each app and settings"):
+// MENU:
 // the word, a hotspot, opens the menu app (tacbft_tacpad_apps_fnc_appMenu).
 #define TABLET_BAR_MENU_W 0.05
 #define TABLET_BAR_MENU "MENU"
 #define TABLET_MENU_APP "menu"
-// PAC (user, 2026-11-01: "make pac a button between menu and esc closes, move
-// uav and menu left"): the word, a hotspot, between MENU and ESC CLOSES; it
+// PAC: the word, a hotspot, between MENU and ESC CLOSES; it
 // opens the PAC app, and the tablet's tile row no longer carries the PAC tile.
-// MY STATUS (user, 2026-12-13: "add a button for personal status"): a hotspot left
+// MY STATUS: a hotspot left
 // of the device's name; it opens tacbft_app_squad's own ACE report.
 #define TABLET_BAR_STATUS_W 0.06
 #define TABLET_BAR_STATUS "MY STATUS"
 #define TABLET_STATUS_APP "mystatus"
 // ADMIN, beside MY STATUS, for admins only: the admin panel is a button, not
-// an app (user, 2026-12-20: "a button on the top bar and not an app").
+// an app.
 #define TABLET_BAR_ADMIN_W 0.04
 #define TABLET_BAR_ADMIN "ADMIN"
 #define TABLET_ADMIN_APP "adminpanel"
-// SQUAD, beside MY STATUS: on the tablet a button, not an app (user, 2026-12-22:
-// "it needs to be a button up top and not an app"). Not in MENU, MORE or the
+// SQUAD, beside MY STATUS: on the tablet a button, not an app. Not in MENU, MORE or the
 // tablet's keys; the phone and side devices keep its page.
 #define TABLET_BAR_SQUAD_W 0.045
 #define TABLET_BAR_SQUAD "SQUAD"
@@ -199,8 +189,7 @@
 #define TABLET_BAR_PAC_W 0.035
 #define TABLET_BAR_PAC "PAC"
 #define TABLET_PAC_APP "pac"
-// The clock stands in the middle of the bar (user, 2026-10-30: "move time to
-// center"); the facts split either side of it.
+// The clock stands in the middle of the bar; the facts split either side of it.
 #define TABLET_BAR_CLOCK_W 0.13
 // The unseen count's cell: 42 design px, the accent block in the design.
 #define TABLET_NOTIFY_COUNT_W 0.031
@@ -214,17 +203,13 @@
 // Seconds after the tablet reopens that the app it had open comes back.
 #define REOPEN_APP_DELAY 0.3
 
-// MAP FIRST (docs/new/PLAN_ATAK_STYLE.md; owner 2026-12-12): THE tablet design,
-// the only one (user, 2026-12-12: "the old design is not part of the new
-// design"). On every 16:10 tablet (TABLET_DEVICES: large, UAV, vehicle with its
-// flight frame, RDC). The map fills the screen and everything else floats over
+// MAP FIRST (docs/new/PLAN_ATAK_STYLE.md): THE tablet design,
+// the only one. On every 16:10 tablet (TABLET_DEVICES: large, UAV, vehicle with its
+// flight frame). The map fills the screen and everything else floats over
 // it. The phone and the side devices keep their layout.
 // The hint strip on the key edge (the plan's screen zones): 56 design units
 // across, what each key does in it, always shown, over at most this many lines.
-// As wide as the owner's line on his screenshot (2026-12-13: "2 ch less wide ...
-// no wider than this"; was 168; 2026-12-20: "a little less wide 2 ch maybe";
-// was 126; 2026-12-24: "sidebar with the icons is too big", was 111), at any
-// text size. The frame prints the key's name, so the label does not.
+// Kept narrow (it was 168, 126, then 111), and the same at any text size. The frame prints the key's name, so the label does not.
 #define MAP_FIRST_STRIP_U 84
 // With the key labels icons only (KEY_STYLE_ICON): an icon and its margins.
 #define MAP_FIRST_STRIP_ICON_U 52
@@ -257,7 +242,7 @@
 #define MF_TEXT TEXT_BODY
 // THE MAP TOOLS (FUNC(mfRegisterTool)) open from the tablet's F keys; MORE turns
 // the keys to the apps and tools not on one (FUNC(keyPage)). There is no column
-// of buttons on the map (user, 2026-12-12). One pane at a time.
+// of buttons on the map. One pane at a time.
 #define MF_TOOL_MORE "more"
 // DRAW lays its bar out to the height it gets; every other pane scrolls.
 #define MF_TOOL_DRAW "draw"
@@ -268,15 +253,13 @@
 // App panes (FUNC(mfPaneRect)): SIDE about a third of the map, WIDE with a strip
 // of live map left of it.
 #define MF_PANE_SIDE_U 520
-// WIDE leaves the details drawer's width of map (user, 2026-12-13: "make wider";
-// was 1000).
+// WIDE leaves the details drawer's width of map (was 1000).
 #define MF_PANE_WIDE_U 1110
 // MSG, read or written, runs to the map's left edge: the whole screen
-// (FUNC(mfPaneRect); user, 2026-12-24).
+// (FUNC(mfPaneRect)).
 // UP / DOWN zoom the map by MF_ZOOM_K with no pane open (FUNC(mfKey)).
 #define MF_HINT_MORE "MORE"
-// "1/3": one of how many, short enough for a key (user, 2026-12-24: "it
-// should be like one of how many").
+// "1/3": one of how many, short enough for a key.
 #define MF_HINT_PAGE "%1/%2"
 #define MF_HINT_ZOOM ["ZOOM IN", "ZOOM OUT"]
 #define MF_ZOOM_K 0.7
@@ -330,7 +313,7 @@
 #define MF_CURSOR_CELLS [["ownGrid", "YOU", 1], ["alt", "ALT", 0.75], ["hdg", "HDG", 0.65], ["spd", "SPD", 0.9], ["grid", "CURSOR", 1.2], ["elev", "ELEV", 0.85], ["brg", "BRG", 1.15], ["rng", "RNG", 0.85]]
 #define MF_CURSOR_GROUP 4
 #define MF_CURSOR_GAP_K 0.04
-// THE WEATHER at the notification row's right (user, 2026-12-12), its share of
+// THE WEATHER at the notification row's right, its share of
 // the row.
 #define TABLET_NOTIFY_WX_W 0.3
 #define WEATHER_APP "weather"
@@ -339,7 +322,7 @@
 // THE FRAMES THE TABLET DIALOG WEARS. Each gets the tablet screen's rows; the
 // phone and the side devices are the walking view only (FUNC(open) refuses
 // them), and their settings live in the tablet's SETTINGS > PHONE.
-#define TABLET_DEVICES ["large", "uav", "vehicle", "rdc"]
+#define TABLET_DEVICES ["large", "uav", "vehicle"]
 #define VEHICLE_DEVICE "vehicle"
 // THE FLIGHT FRAME (docs/new/DESIGN_DEVICES.md view 5): the vehicle tablet
 // opened in an aircraft wears it (FUNC(frameClass)); same screen, keys along
@@ -347,8 +330,7 @@
 // 2026-12-06 frames: a stretched screen is not one of the three ratios.
 #define FLIGHT_FRAME "flight"
 // THE BOAT FRAME: the vehicle tablet in a boat or a sub wears the user's grey
-// maritime frame (user, 2026-12-24, art/boat_tablet: "device for boats and
-// subs"). Which boats have one: CfgTacbftVehicles.
+// maritime frame (art/boat_tablet: device for boats and subs). Which boats have one: CfgTacbftVehicles.
 #define BOAT_FRAME "boat"
 #define BOAT_KIND "Ship"
 // What is not a vehicle to the vehicle tablet, though the engine files it under
@@ -416,8 +398,8 @@
 // and the air under the last row.
 #define VEHICLE_APP_W 0.96
 #define VEHICLE_APP_SPARE_ROWS 3.5
-// THE COLUMNS ARE AS WIDE AS THEIR WORDS (user, 2026-12-24, flight tablet:
-// "the vehicle status screen is still too squished up"): DAMAGE + FUEL,
+// THE COLUMNS ARE AS WIDE AS THEIR WORDS (flight tablet: the vehicle status
+// screen is still too squished up): DAMAGE + FUEL,
 // AMMUNITION + COUNTERMEASURES, APS + VOICE NETS + CREW each measured
 // (FUNC(vehicleMeasure)), side by side while they fit, the next one under
 // them when it does not - the side pane is one column - and the page scrolls.
@@ -500,7 +482,7 @@
 #define VEHICLE_FUEL_MIN 0.05
 #define VEHICLE_FUEL_MAX 0.95
 // FUEL LOW and FUEL CRITICAL by default: green over 60%, yellow to 30%, red at
-// 30% and under (user, 2026-12-24).
+// 30% and under.
 #define VEHICLE_FUEL_LOW_DEFAULT 0.6
 #define VEHICLE_FUEL_CRITICAL_DEFAULT 0.3
 // The fuel's colours on the VEHICLE tile: the tiles' fixed green and amber, and red.
@@ -543,20 +525,12 @@
 #define UAV_TRAIT "UAVHacker"
 #define UAV_DEVICE "uav"
 #define LARGE_DEVICE "large"
-// THE RDC (user, 2026-10-30: "make an rdc"): Persistent Systems' Rugged
-// Display Controller, the MPU5's chest screen - a GPS-slot item like the phone
-// (its walking view sits where the phone's does) that is also the tablet the
-// carrier opens: a 16:9 screen, A B X Y for F1-F4, the two sticks for the
-// arrows. Its frame is the MPU5 asset's own paint (tools/gen_rdc_src.py).
-#define RDC_DEVICE "rdc"
-// Which frame the tablet wears (tacbft_devices_tabletFrame; user, 2026-10-21:
-// "a way to toggle between the large and uav tablet"): the carried RDC, else
-// the UAV skill's choice, or any frame outright.
+// Which frame the tablet wears (tacbft_devices_tabletFrame): the UAV skill's choice,
+// or either frame outright (the RDC is gone).
 #define TABLET_FRAME_AUTO "auto"
-#define TABLET_FRAME_IDS [TABLET_FRAME_AUTO, LARGE_DEVICE, UAV_DEVICE, RDC_DEVICE]
-#define TABLET_FRAME_NAMES ["Auto (carried RDC, else UAV skill decides)", "Large tablet", "UAV tablet (grips)", "RDC (MPU5 chest screen)"]
-// THE NIGHT FRAME (FUNC(frameTexture); user, 2026-12-20: "night version of
-// each device and tablet and make sure the f keys are back lit"): every frame
+#define TABLET_FRAME_IDS [TABLET_FRAME_AUTO, LARGE_DEVICE, UAV_DEVICE]
+#define TABLET_FRAME_NAMES ["Auto (UAV skill decides)", "Large tablet", "UAV tablet (grips)"]
+// THE NIGHT FRAME (FUNC(frameTexture)): every frame
 // has a dark copy with its keys lit (CfgTacbftDevices frameNight). Auto wears
 // it while the sun is down, as the watch's backlight goes on (wrist NIGHT_SUN).
 #define FRAME_LIGHT_AUTO "auto"
@@ -568,8 +542,7 @@
 
 // The walking view's map zoom is the player's: tacbft_devices_phoneZoom.
 // The player's own marker on that map is tacbft_bft's, like everyone else's:
-// the extra tan man icon this addon drew over it is gone (user, 2026-10-22:
-// "you added a second icon over the bft icon, remove the tan one").
+// the extra tan man icon this addon drew over it is gone.
 
 // THE WALKING VIEW: the phone and the side devices, as a title layer rather
 // than a dialog - read-only, over the world, up while the item is assigned.
@@ -579,16 +552,14 @@
 #define IDD_OVERLAY 8980
 #define IDC_OVERLAY_GROUND 8981
 #define IDC_OVERLAY_MAP 8982
-// The walking view's maps: one, the paper map in every scheme (user,
-// 2026-12-04: a dark one for the night schemes hid the terrain - removed).
+// The walking view's maps: one, the paper map in every scheme (a dark one for the
+// night schemes hid the terrain - removed).
 #define OVERLAY_MAP_IDCS [IDC_OVERLAY_MAP]
 #define IDC_OVERLAY_FRAME 8983
 // The call strip (rings, a live call, quick add) and the grid readout, both
-// over the map: there is no status row or notification line any more (user,
-// 2026-10-21).
+// over the map: there is no status row or notification line any more.
 #define IDC_OVERLAY_CALL 8985
-// THE QUICK-ANSWER STRIP (user, 2026-11-06: "the choice should be displayed on
-// the phone till answered"): what a support asset asks, and its answers on the
+// THE QUICK-ANSWER STRIP: what a support asset asks, and its answers on the
 // device keys, over the map above the call strip, while a question waits
 // (tacbft_tacpad_fnc_askView). Two lines: the question, then what was sent;
 // the answers are beside their keys (the key hints).
@@ -599,14 +570,12 @@
 #define ASK_VIEW_CREW "crew"
 #define ASK_CREW_HEAD "ASK %1"
 // THE STATUS ROW (back 2026-10-21: "more like your old top bar ... minus" the
-// notification line): NET (the custom channels still available, %; user: "no
-// net number", "reverse the % to available"), MESH, GPS (the grid), MSG. FIRES
+// notification line): NET (the custom channels still available, %), MESH, GPS (the grid), MSG. FIRES
 // and BATT went: placeholders that only ever said --. JAM and DRONES went
-// with EW (user, 2026-12-07); the row keeps room for seven, so another mod
+// with EW; the row keeps room for seven, so another mod
 // can add its own cells (GVAR(overlayProviders), GVAR(overlayOrder)).
-// SEVEN WITH BATT (user, 2026-10-30: "the battery % on the tablet and phone
-// display needs to work"): the battery of the device in use, from the power
-// addon (tacbft_power_fnc_level; user, 2026-12-24), amber at this share and
+// SEVEN WITH BATT: the battery of the device in use, from the power
+// addon (tacbft_power_fnc_level), amber at this share and
 // red at this one; -- with batteries off or no power addon.
 #define OVERLAY_STATUS_CELLS 7
 #define BATT_ICON "BATT"
@@ -650,11 +619,9 @@
 // Seconds between redraws. The rows are a glance, not a clock.
 #define OVERLAY_TICK 0.5
 
-// TWO WALKING DEVICES (user, 2026-12-06: "an option to have both left and
-// right devices up in a flying view, the side devices, also want a dual
-// device option"): slot 0 is the first device, slot 1 the second, each its
+// TWO WALKING DEVICES: slot 0 is the first device, slot 1 the second, each its
 // own title layer (overlay.hpp) - the second the same screen under its own
-// idd. Two only with a BMS Flight Panels item, one panel on each lower corner,
+// idd. Two only with a NGBM Flight Panels item, one panel on each lower corner,
 // the panel with the F keys in slot 0 (FUNC(overlayDevices)).
 #define IDD_OVERLAY2 8979
 #define OVERLAY_SLOTS 2
@@ -662,11 +629,10 @@
 #define OVERLAY_DISPLAY_VARS [QGVAR(overlayDisplay), QGVAR(overlayDisplay2)]
 // THE DEVICE ITEMS (CfgWeapons.hpp), "tacbft_devices_<id>", in the order one
 // wins over another (FUNC(overlayItem)), and the walking device each is
-// (FUNC(overlayDevice)). The flight items (user, 2026-12-22): the flight
+// (FUNC(overlayDevice)). The flight items: the flight
 // phone, one flight panel, and two flight panels with the F keys on the left
-// or on the right one (user, 2026-12-24; FUNC(overlayDevices)). The infantry
-// panels BMS Panel, BMS Panel 2 and BMS Panels (2) are gone (user,
-// 2026-12-24: "The flight panels should be the only ones").
+// or on the right one (FUNC(overlayDevices)). The infantry
+// panels BMS Panel, BMS Panel 2 and BMS Panels (2) are gone.
 #define DEVICE_ITEM_FLY_PHONE "flightPhone"
 #define DEVICE_ITEM_FLY_SIDE "flightSide"
 #define DEVICE_ITEM_FLY_DUAL_LEFT "flightDualLeft"
@@ -681,16 +647,15 @@
 #define TABLET_ITEM "tablet"
 // ESC (DIK), which puts an enlarged walking device back (XEH_postInit).
 #define DEVICE_KEY_ESC 1
-// The BMS Tablet's inventory weight (mass units): the vanilla UAV terminal's
-// 20 less 20 % (user, 2026-12-24: "reduce the weight of BMS tablet by 20%").
+// The NGBM Tablet's inventory weight (mass units): the vanilla UAV terminal's
+// 20 less 20 %.
 #define TABLET_ITEM_MASS 16
 #define NO_DEVICE_NOTE "No device carried."
 // The walking device enlarged, as a share of the screen's height (FUNC(overlayLayout)).
-// 0.6, not the whole screen (user, 2026-12-24: "it's too large ... doesn't need
-// to be that large").
+// 0.6, not the whole screen.
 #define OVERLAY_FULL_FILL 0.6
-#define DEVICE_ITEMS ["phone", "rdc", DEVICE_ITEM_FLY_PHONE, DEVICE_ITEM_FLY_SIDE, DEVICE_ITEM_FLY_DUAL_LEFT, DEVICE_ITEM_FLY_DUAL_RIGHT]
-#define DEVICE_ITEM_BASE [["phone", "phone"], ["rdc", RDC_DEVICE], [DEVICE_ITEM_FLY_PHONE, "phone"], [DEVICE_ITEM_FLY_SIDE, PANEL_DEVICE], [DEVICE_ITEM_FLY_DUAL_LEFT, PANEL_DEVICE], [DEVICE_ITEM_FLY_DUAL_RIGHT, PANEL_DEVICE]]
+#define DEVICE_ITEMS ["phone", DEVICE_ITEM_FLY_PHONE, DEVICE_ITEM_FLY_SIDE, DEVICE_ITEM_FLY_DUAL_LEFT, DEVICE_ITEM_FLY_DUAL_RIGHT]
+#define DEVICE_ITEM_BASE [["phone", "phone"], [DEVICE_ITEM_FLY_PHONE, "phone"], [DEVICE_ITEM_FLY_SIDE, PANEL_DEVICE], [DEVICE_ITEM_FLY_DUAL_LEFT, PANEL_DEVICE], [DEVICE_ITEM_FLY_DUAL_RIGHT, PANEL_DEVICE]]
 // THE FLYING VIEW (same message, "the flight devices need to have a fucused
 // view and a flying view"): in an aircraft's crew the walking view is the side
 // devices, carried or not (docs/DESIGN_AIR_DISPLAY.md: "by seat, automatically.
@@ -705,8 +670,7 @@
 #define FLIGHT_PHONE_FRAME "flightPhone"
 #define FLY_FRAMES_KEYS [["left", "airRight"], ["right", "airLeft"]]
 #define FLY_FRAMES_ARROWS [["left", "airArrowsRight"], ["right", "airArrowsLeft"]]
-// AN APP ON A WALKING DEVICE (user, 2026-12-06: "a way to display apps while
-// walking"; "either device, by key"): each device shows its map or one app's
+// AN APP ON A WALKING DEVICE: each device shows its map or one app's
 // page - the app's live tile drawn large (EFUNC(tacpad_apps,tileData)) - and
 // a key shows it (FUNC(overlayPageSet), FUNC(overlayPage)). The tiles are read again this
 // often while a device shows one.
@@ -740,8 +704,7 @@
 // portrait screen, 3:5.
 #define PHONE_DESIGN_W 1008
 #define PHONE_DESIGN_H 441
-// Rows as tall as what is in them (user, 2026-10-21: the status bar and the
-// net bar "too tall"): a status cell holds one line of text with its gutters
+// Rows as tall as what is in them (the status bar and the net bar too tall): a status cell holds one line of text with its gutters
 // (PHONE_ROW_STATUS is one row of cells; the phone has two, see
 // STATUS_LAYOUT_LANDSCAPE); a net chip is one text line, its row the chip
 // and a gutter.
@@ -758,12 +721,11 @@
 #define SIDE_NET_CELL_H 32
 // Nets on a portrait screen: two columns (2 x 3 in the design).
 #define NET_COLS_PORTRAIT 2
-// THE NET BUTTONS (user, 2026-11-07: "additional voip chips ... 4 quick
-// access and then 2 pages of 4 additional"; 2026-11-08: "only 8 radio chips
-// now"): eight buttons in two pages of four, page 1 the QUICK ACCESS page. The phone and the side devices
+// THE NET BUTTONS:
+// eight buttons in two pages of four, page 1 the QUICK ACCESS page. The phone and the side devices
 // show ONE page of four equal cells (an empty one a dim outline) and, while more than one page has nets, the page marker "<page>/<pages>"
-// (FUNC(netButtons), FUNC(overlayNets)); the tablet shows all eight (user,
-// 2026-12-13). The chips are numbered 1-8 straight, as their keys are.
+// (FUNC(netButtons), FUNC(overlayNets)); the tablet shows all eight.
+// The chips are numbered 1-8 straight, as their keys are.
 // Which net sits on which button is the player's, set on the tablet's RADIO
 // app, NETS > BUTTONS (FUNC(netAssign)), kept in his profile as an array of
 // NET_BUTTONS net ids, NET_BUTTON_AUTO for a button the nets he is on fill in
@@ -790,7 +752,7 @@
 #define TEXT_NO_NET "NO NET"
 // STATUS CELLS PER ROW, left to right then down, the cells of a row equal
 // shares of the content's width. The phone's seven in one row ran into each
-// other (user, 2026-10-30: "way too close together"): two rows now, four
+// other: two rows now, four
 // then three; a portrait screen keeps its three rows of three. A cell whose
 // text is wider than its inside is set smaller by the measured ratio
 // (ctrlTextWidth, FUNC(overlayDraw)) - never guessed.
@@ -801,8 +763,7 @@
 // The rule between two status cells of a row (the design's cell separators).
 #define OVERLAY_STATUS_SEPS 6
 #define IDC_OVERLAY_SEP(n) (9050 + (n))
-// THE STATUS CELLS' ICONS (user, 2026-12-04; docs/DESIGN_PHONE_WALKING.md,
-// phone_screen.png): a small line icon and the value, not the word. Provider
+// THE STATUS CELLS' ICONS (docs/DESIGN_PHONE_WALKING.md, phone_screen.png): a small line icon and the value, not the word. Provider
 // key -> texture, white on clear so the picture takes the cell's text colour
 // (tools/gen_status_icons.py draws them; GVAR(overlayIcons),
 // FUNC(overlayStatus)). A key with no texture here keeps its word.
@@ -816,8 +777,7 @@
 #define IDC_OVERLAY_CELLBACK(n) (9080 + (n))
 #define IDC_OVERLAY_CELLICON(n) (9090 + (n))
 // The squad list is a panel in the scheme's own ground at this opacity, the
-// names in its ink (user, 2026-12-04: "the ghost night has white in it" - it
-// was a light panel whatever the scheme); the phone sits this many pixels off
+// names in its ink (it was a light panel whatever the scheme); the phone sits this many pixels off
 // the screen's bottom.
 #define LIST_GROUND_ALPHA 0.92
 #define OVERLAY_BOTTOM_PX 4
@@ -841,33 +801,30 @@
 #define DESIGN_TALK_W 300
 // Every device's header bar opens with this (FUNC(tabletBar), FUNC(overlayDraw)).
 #define DEVICE_BRAND "TAC//APP"
-// The ACE self-interaction icon for the tablets: none by default (no branding,
-// user 2026-12-05). A host mod defines its own emblem above this line.
+// The ACE self-interaction icon for the tablets: none by default (no branding). A host mod defines its own emblem above this line.
 #ifndef TABLET_ACTION_ICON
 #define TABLET_ACTION_ICON ""
 #endif
-// The ACE self actions' names (user, 2026-12-24): your own tablet, and the
+// The ACE self actions' names: your own tablet, and the
 // system built into the vehicle you sit in - an aircraft's or any other's.
-// The item's own name (user, 2026-12-24: "the battlefield management tablet I have").
-#define ACTION_TABLET "BMS Tablet"
+// The item's own name.
+#define ACTION_TABLET "NGBM Tablet"
 #define ACTION_VEHICLE_SYSTEM "Vehicle System"
 #define ACTION_AIRCRAFT_SYSTEM "Aircraft System"
 #define ACTION_BOAT_SYSTEM "Boat System"
-#define ACTION_HANDHELD "BMS Handheld"
+#define ACTION_HANDHELD "NGBM Handheld"
 // Grid digits: an 8 or 10 figure grid (tacbft_devices_gridDigits), cut from
 // the ten-figure one; digits per axis are half.
 #define GRID_DIGIT_CHOICES [8, 10]
 #define GRID_DIGIT_NAMES ["8 figures", "10 figures"]
 #define GRID_AXIS_FULL 5
-// THE WALKING VIEW'S READABILITY (user, 2026-10-21: the side devices "are
-// hard to read"). Text is raised to at least this fraction of the safe
+// THE WALKING VIEW'S READABILITY (the side devices are hard to read). Text is raised to at least this fraction of the safe
 // zone's height, at most this many times the design's own size, and never so
 // far that the map keeps less than this share of the screen. A cell's text
 // never outgrows this share of its height.
-// THE BORDER IS ONE PIXEL on every walking-view device (user, 2026-10-30, the
-// phone: "the border should be 1px, give the rest of the space back to the
-// screen"; 2026-11-09, the side devices: "there is too much border" - they
-// had 0.05 of the hole's shorter side). The rows stand this many screen
+// THE BORDER IS ONE PIXEL on every walking-view device (the phone: the border
+// should be 1px, give the rest of the space back to the screen; the side devices:
+// there is too much border - they had 0.05 of the hole's shorter side). The rows stand this many screen
 // pixels in from the hole on all four sides. The frame's corner guards still lie over the screen's
 // corners (tools/gen_devices.py, the rubber kept); the cells' text is
 // centred, so it stays clear of the lobes.
@@ -888,7 +845,6 @@
 // single net is a chip rather than a bar from bezel to bezel.
 #define NET_CELL_MAX_W 260
 // A net cell's outline, in pixels - the net's state, so thick enough to read
-// (user, 2026-10-21: "put net state as a color around the net chips").
 #define NET_EDGE_PX 3
 // A net cell reads "<N> <name>", N its numpad select key; the design caps the
 // name at ten characters.
@@ -910,7 +866,7 @@
 // (tacbft_voice_fnc_blockLevel), so every radio net reads R; VEH and DIRECT
 // are not radio and never do.
 #define NET_RX_TAG "R"
-// SELECT NET 1-8 keybinds (user, 2026-12-06): Ctrl + F1-F8 (numpad layout:
+// SELECT NET 1-8 keybinds: Ctrl + F1-F8 (numpad layout:
 // Ctrl + numpad 1-8), each net button 1-8 straight, the chips numbered 1-8 to
 // match; Ctrl + Shift + the same key mutes it (KEY_LAYOUT_NETS_F / _PAD).
 #define NET_SELECT_KEYS 8
@@ -990,8 +946,8 @@
 #define HTML_BUDDY "#fcd936"
 
 // The range rings on the map, in metres, and the blank texture their labels
-// ride on. THE PAIR FOLLOWS THE ZOOM (user, 2026-12-05: "the rings are
-// missing"): the biggest pair whose outer ring fits RING_FILL of the map's
+// ride on. THE PAIR FOLLOWS THE ZOOM:
+// the biggest pair whose outer ring fits RING_FILL of the map's
 // half height. The design's zoom (~50 m radius fits the height) gives 25 / 50.
 #define RING_SETS [[10, 25], [25, 50], [50, 100], [100, 250], [250, 500], [500, 1000], [1000, 2500]]
 #define RING_FILL 0.9
@@ -1043,9 +999,8 @@
 // the indices before it hold; it has no walking page, a press opens the picker.
 #define REPORTS_APP "reports"
 // The flight panels' keys 1-4 by default (initSettings.inc.sqf,
-// FUNC(presetApply)): TAC//MSG, FLIGHT, RADIO, JUMP (user, 2026-12-24:
-// "for default, put the weather under F4").
-// Key 4 JUMP (user, 2026-12-24: "Change F4 to the jump app").
+// FUNC(presetApply)): TAC//MSG, FLIGHT, RADIO, JUMP.
+// Key 4 JUMP.
 #define SIDE_KEY_DEFAULTS [MSG_APP, FLIGHT_PAGE, "radio", JUMP_APP]
 #define JUMP_APP "jump"
 // The tablet map's ACE button: your own ACE report, MY STATUS (FUNC(mfTop)).
@@ -1055,7 +1010,7 @@
 // (2026-12-24: JUMP on key 4).
 #define SIDE_KEYS_FIXED "tacbft_devices_sideKeysFixed3"
 #define SOFT_KEY_IDS ["", MSG_APP, "squad", "radio", "weather", "timer", "settings", VEHICLE_APP, "medic", REPORTS_APP]
-#define SOFT_KEY_NAMES ["None", "TAC//MSG", "Squad", "Radio", "Weather", "Timer", "Settings", "Vehicle status (vehicle tablet only)", "Medic (CLS and Medic only)", "Reports (the report cards)"]
+#define SOFT_KEY_NAMES ["None", "TAC//MSG", "Squad", "Radio", "Weather", "Timer", "Settings", "Vehicle status (vehicle tablet only)", "Medic (CLS and Medic only)", "Reports (the report templates)"]
 // The apps with no walking page: a tablet key's only (FUNC(appKeyChoices)).
 #define TABLET_KEY_IDS ["c2", "arty", "log"]
 #define TABLET_KEY_NAMES ["TAC//C2", "Arty", "Log"]
@@ -1075,8 +1030,7 @@
 #define KEY_INDEX_DOWN 7
 // What the tablet frame's arrow keys do, for their tooltips (FUNC(softKey)).
 #define TABLET_ARROW_TIPS [["UP", "Zoom in"], ["DOWN", "Zoom out"], ["LEFT", "The app before"], ["RIGHT", "The app after"]]
-// A FRAME PRINTED WITH A POWER KEY (the vehicle tablet's; user, 2026-12-24:
-// "Power key closes it"): a press closes the device, as ESC does
+// A FRAME PRINTED WITH A POWER KEY (the vehicle tablet's): a press closes the device, as ESC does
 // (FUNC(keyButtons)). It is no soft key: no index, no label beside it
 // (FUNC(hintPlace)). Any frame whose keys[] names it gets it.
 #define KEY_POWER "POWER"
@@ -1084,9 +1038,8 @@
 // What the frame's tooltips call each button's key is the key it is bound to, read at open
 // (FUNC(keyLabel)); the fixed BUTTON_HINTS digits went with review
 // 2026-11-01, item 2.5 - a rebind made them wrong.
-// A PROFILE KEEPS THE FIRST DEFAULT IT SAW (user, 2026-10-31, the CONTROLS
-// screenshot: Device button F1-F4 still on numpad 1-4, where the nets are,
-// Open Tablet with no key). CBA writes a keybind's default into the profile
+// A PROFILE KEEPS THE FIRST DEFAULT IT SAW (the CONTROLS screenshot: Device
+// button F1-F4 still on numpad 1-4, where the nets are, Open Tablet with no key). CBA writes a keybind's default into the profile
 // (cba_keybinding registry) the first time it registers and never reads a
 // changed default again, so a new default reaches new profiles only. Each
 // entry: the action, the defaults earlier standards shipped, and today's -
@@ -1099,8 +1052,7 @@
 #define KEYBIND_MIGRATIONS [ \
     [QGVAR(tabletKey), [[DIK_NUMPAD5, KEYBIND_NO_MODS], [DIK_NUMPAD8, KEYBIND_NO_MODS], [DIK_HOME, [false, true, false]], [DIK_NUMPADENTER, KEYBIND_NO_MODS]], [KEY_NONE, KEYBIND_NO_MODS]] \
 ]
-// NUMPAD ENTER IS NEVER OURS (user, 2026-11-01: "numpad enter can not be a
-// tablet button or any button we use"): the tablet key has no default.
+// NUMPAD ENTER IS NEVER OURS: the tablet key has no default.
 // No default key, each rebindable: the tablet, the RADIO app on the phone, its
 // tabs.
 #define KEY_NONE -1
@@ -1108,7 +1060,7 @@
 #define KEY_LABEL_UNBOUND "UNBOUND"
 #define KEY_LABEL_NONE "--"
 #define BUTTON_F_COUNT 4
-// THE ARROW KEYS ARE THE DEVICE'S (user, 2026-11-08): another addon's
+// THE ARROW KEYS ARE THE DEVICE'S: another addon's
 // keybind still on its default and on the key these buttons have is taken
 // off (FUNC(keybindFree)) once every addon has registered, this long after
 // postInit. CBA's live keybind table.
@@ -1123,9 +1075,9 @@
 #define KEY_RADIO_APP KEY_NONE
 #define KEY_TAB_PREV KEY_NONE
 #define KEY_TAB_NEXT KEY_NONE
-// THE KEYS (user, 2026-12-06; TAC-BFT docs/new/DESIGN_OS.md section 3). The F
+// THE KEYS (TAC-BFT docs/new/DESIGN_OS.md section 3). The F
 // row by default, so laptop and tenkeyless players have every key. No AI to
-// command (user: "its all players"), so the engine's F1-F10 squad selection is
+// command, so the engine's F1-F10 squad selection is
 // never wanted:
 //
 //            F1 - F4    F5    F6     F7     F8      F9 / F10        F11
@@ -1190,7 +1142,7 @@
 // A panel's edges; the first is where it sits for a new profile.
 #define EDGES ["left", "right"]
 #define EDGE_NAMES ["Left", "Right"]
-// Where the one BMS Flight Panel sits by default: lower left. Two panels take
+// Where the one NGBM Flight Panel sits by default: lower left. Two panels take
 // both corners (FUNC(overlayDevices)).
 #define EDGE_INDEX_SIDE 0
 // A side device's body sits this many pixels of the design's 1080 px screen
@@ -1198,7 +1150,7 @@
 #define DESIGN_SCREEN_PX 1080
 #define SIDE_EDGE_PX 24
 // The walking devices that sit bottom centre like the phone (the rest take an edge).
-#define WALK_BOTTOM_DEVICES ["phone", RDC_DEVICE, FLIGHT_PHONE_FRAME]
+#define WALK_BOTTOM_DEVICES ["phone", FLIGHT_PHONE_FRAME]
 
 // THE WALKING VIEW'S SLIDERS as SETTINGS > PHONE steps them: the ranges
 // initSettings.inc.sqf declares (kept as literals there so docs/SETTINGS.md
@@ -1207,8 +1159,7 @@
 // shows them. The walking-view zoom buttons take the same step.
 #define PHONE_FILL_MIN 0.15
 #define PHONE_FILL_MAX 0.5
-// Three tenths of the screen's height, less 15 % (user, 2026-10-31: "make
-// the phone 15% smaller").
+// Three tenths of the screen's height, less 15 %.
 #define PHONE_FILL_DEFAULT 0.255
 // The design's 360 to 600 px of a 1080 px screen (default 480: 0.44).
 #define SIDE_FILL_MIN 0.33
@@ -1216,10 +1167,8 @@
 #define FILL_STEP 0.05
 #define FILL_DECIMALS 2
 #define ZOOM_MIN 0.005
-// Out to the whole map (user, 2026-12-24, flight map panel: "I need a lot
-// more than 200 meters").
-// Past the game map's own 1 (user, 2026-12-24: "I want to go further than
-// what it's capable of"): the walking map's scaleMax is this too (overlay.hpp).
+// Out to the whole map (flight map panel: I need a lot more than 200 meters).
+// Past the game map's own 1: the walking map's scaleMax is this too (overlay.hpp).
 #define ZOOM_MAX 4
 #define ZOOM_STEP 0.005
 #define ZOOM_DECIMALS 3
@@ -1230,11 +1179,10 @@
 // The screen sits in a dark recess, the key column's panel colour (sampled
 // from art/devices/large_frame.png). Every row is inset this many design px
 // from the screen hole, so nothing draws to the bezel's edge. No light rim:
-// "there is a light line around the screen that needs to go away" (user,
-// 2026-10-21).
-// MEASURED, NOT GUESSED (user, 2026-10-21: "use math"): the old frame's key
+// "there is a light line around the screen that needs to go away".
+// MEASURED, NOT GUESSED: the old frame's key
 // panel margin, 14 canvas px at 0.789 units a px = 11 units. Kept at 11 on
-// the 2026-12-06 frames (owner: today's values), where one canvas px is one
+// the 2026-12-06 frames (today's values), where one canvas px is one
 // unit. (40 was too wide: "gap is too big".)
 #define TABLET_RECESS 11
 #define COLOUR_RECESS [0.149, 0.153, 0.157, 1]
@@ -1278,12 +1226,12 @@
 #define KEY_LEGEND_NIGHT "#96eb73"
 #define HINT_APP_NAMES [[VEHICLE_APP, "VEHICLE"], [FLIGHT_PAGE, "FLIGHT"]]
 #define HINT_MAP "MAP"
-// The walking devices' map, by the owner's word for it (2026-12-13), and the
+// The walking devices' map, and the
 // tablet's LEFT / RIGHT.
 #define HINT_BFT "BFT"
 #define HINT_PREV_APP "PREV APP"
 #define HINT_NEXT_APP "NEXT APP"
-// BACK / DEEPER (user, 2026-12-24): left / right on two panels only
+// BACK / DEEPER: left / right on two panels only
 // (FUNC(sideKey)); up / down move the pick there. The tablets keep PREV / NEXT
 // APP; two panels have them on Shift + F3 / F4.
 #define HINT_BACK "BACK"
@@ -1293,8 +1241,7 @@
 #define HINT_PLAIN 0
 #define HINT_OPEN 1
 #define HINT_ALERT 2
-// KEY LABEL STYLE (user, 2026-12-24: "words, words and icon, icon. With icon
-// being the default"): tacbft_devices_keyLabels. A label with no icon - an
+// KEY LABEL STYLE: tacbft_devices_keyLabels. A label with no icon - an
 // answer, a net, an app without one - stays words.
 #define KEY_STYLE_WORDS 0
 #define KEY_STYLE_BOTH 1
@@ -1328,9 +1275,7 @@
 #define NET_SYSTEM_VOICE "voice"
 #define NET_SYSTEM_ACRE "acre"
 #define NET_SYSTEM_TFAR "tfar"
-// THE RADIO ROWS (user, 2026-12-20: "a second chip row if there is a second
-// radio, 3rd if 3 radios ... make the chips a little less wide ... say what the
-// radio is in a short form"; FUNC(netChannels)): one row per radio carried, its
+// THE RADIO ROWS (FUNC(netChannels)): one row per radio carried, its
 // short name in front, a chip per channel of the player's radio layout, by name.
 // A radio the layout leaves out shows its first channels as CH n. The tablet
 // shows RADIO_TABLET_CHIPS a row; the phone and side devices RADIO_OVERLAY_CHIPS,
@@ -1378,7 +1323,7 @@
 #define HINT_SHRINK_K 0.92
 #define HINT_SHRINK_MAX 12
 
-// ---- POP-UP HINTS (user, 2026-12-12) ----------------------------------------
+// ---- POP-UP HINTS ----------------------------------------
 // A card that says what you are looking at and which keys do what, the first
 // time each thing opens (FUNC(tipShow), FUNC(tips)). GOT IT keeps it closed for
 // good, HINTS OFF stops them all; both in the player's profile and settings.
@@ -1411,9 +1356,9 @@
 // Decoration: ghostOS with the ghost logo and Linux-like boot text, then a
 // TAC//BFT starting screen. Once per life per device: the first time it shows,
 // and again after a respawn (FUNC(boot)). Fixed length per device (3 to 6 s;
-// the lengths are Claude's pick), same text everywhere, no key skips it.
+// the lengths are the mod's own), same text everywhere, no key skips it.
 #define BOOT_LOGO QPATHTOF(data\ghost_logo.paa)
-#define BOOT_SECONDS [["large", 6], ["uav", 6], ["rdc", 6], ["vehicle", 6], [FLIGHT_FRAME, 6], [BOAT_FRAME, 6], ["phone", 3], [FLIGHT_PHONE_FRAME, 3], ["airLeft", 4], ["airRight", 4], ["airArrowsLeft", 4], ["airArrowsRight", 4]]
+#define BOOT_SECONDS [["large", 6], ["uav", 6], ["vehicle", 6], [FLIGHT_FRAME, 6], [BOAT_FRAME, 6], ["phone", 3], [FLIGHT_PHONE_FRAME, 3], ["airLeft", 4], ["airRight", 4], ["airArrowsLeft", 4], ["airArrowsRight", 4]]
 #define BOOT_SECONDS_DEFAULT 4
 // The ghostOS part's share of the boot; the TAC//BFT screen has the rest.
 #define BOOT_OS_SHARE 0.65
@@ -1483,13 +1428,12 @@
 #define PAGE_ARROW_NONE -1
 #define PAGE_TURN_FULL 360
 
-// ---- PRESETS AND FIRST BOOT SETUP (user, 2026-12-12) ---------------------------
+// ---- PRESETS AND FIRST BOOT SETUP ---------------------------
 // "preset of customizations, for sf units mech/armor and reg infantry"; "as
 // part of the first boot the text scroll, then a prompt to set the preset and
 // a role question ... leader, inf, medic, eng"; "once that is saved never ask
 // again but in settings have a reset device option to rerun it".
-// The unit is the server's or mission's setting (tacbft_devices_unit; user,
-// 2026-12-13), the role the player's pick: TAC-BFT has no roles (roles come from a
+// The unit is the server's or mission's setting (tacbft_devices_unit), the role the player's pick: TAC-BFT has no roles (roles come from a
 // separate PAC mod).
 // A preset sets the player's own choices (FUNC(presetApply)); he changes any
 // of them after.
@@ -1528,8 +1472,7 @@
 #define KEYS_PAGE_CYCLE 2
 #define KEYS_PAGE_PHONE 3
 #define KEYS_PAGE_SIDE 4
-// THE PLAYER'S OWN ORDERS (user, 2026-12-13: "players need to define the order of
-// all apps, also include a none"; FUNC(appOrder)): the pages MORE turns the F keys
+// THE PLAYER'S OWN ORDERS (FUNC(appOrder)): the pages MORE turns the F keys
 // to, and the apps Shift + F3 / F4 step through on two flight panels
 // (2026-12-24). Saved as ids with ORDER_NONE for an empty place; an empty
 // setting is the usual order. CYCLE_SLOTS: the places SETTINGS > KEYS shows
@@ -1551,9 +1494,7 @@
 #define SETUP_GAP_K 0.025
 #define SETUP_TOP_K 0.12
 
-// SIDE LAYOUT A (owner, 2026-12-23: "the side devices need a completely
-// different layout for apps, you can not take the phone layout and make it
-// fit"; design board A, LIST): a 3:5 panel's app page takes the whole room
+// SIDE LAYOUT A (design board A, LIST): a 3:5 panel's app page takes the whole room
 // between the status row and the radio chips - a one-line header (name,
 // qualifier, count), full-width rows (two lines an item, one a label / value
 // pair), the picked row outlined, a foot line with the Shift keys, the key
@@ -1594,19 +1535,15 @@
 #define SIDE_FOOT_DEEP "LEFT BACK - UP / DOWN SCROLL"
 // A message in full: the section its quick replies are under (FUNC(sidePage)).
 #define SIDE_REPLIES_HEAD "QUICK REPLIES"
-// TWO PANELS ARE ONE DEVICE (user, 2026-12-24: "the non-primary one is a map,
-// and the one with the F keys is an app"; "the screens are supposed to be like
-// an extension of each other"; FUNC(overlayPair)): the panel with the F keys
+// TWO PANELS ARE ONE DEVICE (FUNC(overlayPair)): the panel with the F keys
 // always shows an app, the other always the map, with no status row of its
 // own; the radio rows split between them, the first half (the odd one too)
 // under the app panel (FUNC(overlayRows)).
 #define PAIR_ROLE_MAIN "main"
-// Two panels' Shift + F3 / F4 (FUNC(sideKey); user, 2026-12-24: "scroll
-// through the apps on the active one with the F keys"), the F7 / F8 keybinds:
+// Two panels' Shift + F3 / F4 (FUNC(sideKey)), the F7 / F8 keybinds:
 // the F-key panel's app before / after. F1-F4 open the apps set for the
 // panels' keys, as on one panel. THE ARROW KEYS (F5-F8) ARE THE F-KEY PANEL'S
-// (user, 2026-12-24: "the message reader with the arrow keys being able to
-// expand it and read down, scroll up and down"); Shift + F1 / F2 zoom the map
+// Shift + F1 / F2 zoom the map
 // panel's map, and Alt + F1-F4 are the map panel's four keys (KEY_PANEL_ARROWS).
 #define SIDE_KEY_APP_PREV (KEY_INDEX_F5 + 2)
 #define SIDE_KEY_APP_NEXT (KEY_INDEX_F5 + 3)
@@ -1622,8 +1559,7 @@
 // Their keybinds are QGVAR(button) + "_" + the label; the label is this + the arrow.
 #define PANEL_KEY_PREFIX "panel"
 #define KEY_PANEL_ARROWS [["panelUp", KEY_INDEX_UP, "Flight panels: map zoom out"], ["panelDown", KEY_INDEX_DOWN, "Flight panels: map zoom in"], ["panelLeft", KEY_INDEX_LEFT, "Flight panels: map layer"], ["panelRight", KEY_INDEX_RIGHT, "Flight panels: map key app"]]
-// THE MAP PANEL'S LEFT KEY (user, 2026-12-24: "F7 customizable but default
-// height layer on"; tacbft_devices_mapKey3, FUNC(mapLayerToggle)): a BFT map
+// THE MAP PANEL'S LEFT KEY (tacbft_devices_mapKey3, FUNC(mapLayerToggle)): a BFT map
 // layer group turned on / off, [id, BFT layer ids, name]. Height shading by
 // default. The ids are BFT's (tacbft_bft LAYERS); SHOW_NO is its "off".
 #define MAP_KEY_LAYERS [["height", ["height"], "HEIGHT SHADING"], ["measures", ["measures", "airspace"], "CONTROL MEASURES"], ["threat", ["threat", "impact"], "DANGER AREAS"], ["runways", ["runways", "helipads"], "RUNWAYS AND HELIPADS"], ["friendly", ["friendly"], "FRIENDLY"], ["enemy", ["enemy", "numbers"], "ENEMY"], ["sustain", ["sustain"], "SUPPLY POINTS"], ["sensor", ["sensor"], "SENSORS"]]
@@ -1643,8 +1579,8 @@
 // The walking map's aim is corrected only for a miss of at least this many
 // metres (FUNC(overlayFollow)); less is the man moving between frames.
 #define FOLLOW_MISS_MIN 2
-// The flight panels' frames: their map has no squad name key (user,
-// 2026-12-24: "not needed for flight"; tacbft_bft_fnc_drawMemberKey).
+// The flight panels' frames: their map has no squad name key
+// (tacbft_bft_fnc_drawMemberKey).
 #define FLY_PANEL_FRAMES ["airLeft", "airRight", "airArrowsLeft", "airArrowsRight"]
 #define SIDE_THREAD "THREAD"
 #define SIDE_CLAIMED "CLAIMED"
@@ -1660,7 +1596,7 @@
 #define SIDE_NET_RISK "TX RISK"
 #define SIDE_NOBODY "NOBODY"
 
-// NET TRANSMIT RISK (owner, 2026-12-24): a colour on every net / channel chip,
+// NET TRANSMIT RISK: a colour on every net / channel chip,
 // green the channel is clear, yellow transmitting is risky, red dangerous.
 // TAC-BFT has no electronic-warfare source: another mod sets it
 // (FUNC(setNetRisk), FUNC(netRisk)); every net is clear until one does. The
@@ -1672,7 +1608,7 @@
 #define NET_RISK_WORDS ["CLEAR", "RISKY", "DANGER"]
 #define NET_RISK_PX 3
 // The squad's name key on the walking map, a share of its text size
-// (FUNC(overlayPlace)): the one text size (user, 2026-12-24: "too small").
+// (FUNC(overlayPlace)): the one text size.
 #define MEMBER_KEY_WALK_K 1
 // The player's Squad names size on it (tacbft_devices_squadNamesSize), a share of that.
 #define SQUAD_NAMES_SIZE_MIN 0.5

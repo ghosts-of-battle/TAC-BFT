@@ -25,8 +25,7 @@ if (isNull _vehicle || _word isEqualTo "") exitWith {false};
 
 _vehicle setVariable [QGVAR(last), [_word, dayTime], true];
 
-// NO AUTOMATIC MESSAGES (user, 2026-12-24: "there should not be any automated
-// messages like that"): one the aircraft says by itself is the air board's
+// NO AUTOMATIC MESSAGES: one the aircraft says by itself is the air board's
 // line only; only one the crew pressed is sent.
 if (_id isNotEqualTo "") exitWith {false};
 if (!EGVAR(messaging,on)) exitWith {false};

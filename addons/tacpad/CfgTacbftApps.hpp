@@ -1,5 +1,4 @@
-// APPS FROM ANY MOD (user, 2026-12-07: "make sure the bft mod is able to
-// accept apps from other mods"). A mod adds its app here, one class per app,
+// APPS FROM ANY MOD. A mod adds its app here, one class per app,
 // the class name being the app id it registers (tacbft_tacpad_fnc_registerApp):
 //
 //     class CfgTacbftApps {

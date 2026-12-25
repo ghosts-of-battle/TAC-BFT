@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * How big a placed mark is drawn on a map, a share of its S / M / L size (user,
- * 2026-12-24: "as I zoom out, they are not covering the entire map"): full
+ * How big a placed mark is drawn on a map, a share of its S / M / L size: full
  * size up to MARK_FULL_SCALE, then smaller with the map as it zooms out, never
  * under MARK_MIN_K.
  *

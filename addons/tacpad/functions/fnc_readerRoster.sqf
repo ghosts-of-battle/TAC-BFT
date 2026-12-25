@@ -3,8 +3,7 @@
  * Author: YonV
  * ON NET: every player under their own squad, own squad first and the rest
  * alphabetical. In the reader dialog it is the rail's foot (FUNC(readerRail));
- * in MAP FIRST it is the lower part of the traffic column (user, 2026-12-13:
- * "i would love to see the contacs list back in here").
+ * in MAP FIRST it is the lower part of the traffic column.
  *
  * A press on a squad folds it (remembered in QGVAR(readerNetFold)), MSG on it
  * writes to the whole squad, and a press on a man writes to him. A list longer
@@ -66,7 +65,7 @@ private _lineH = _rowH * 0.95;
 private _markW = READER_MARK_PX * pixelW;
 private _markH = READER_MARK_PX * pixelH;
 // His reach by radio, left of his role, when ACRE or TFAR gives one
-// (FUNC(reachBars); user, 2026-12-24).
+// (FUNC(reachBars)).
 private _hasReach = "reach" in GVAR(radioSpec);
 private _reachW = REACH_W_PX * pixelW;
 private _reachH = _lineH * REACH_H_SHARE;
@@ -94,8 +93,8 @@ private _rowY = 0;
     ] call FUNC(drawText);
     [_body, [_w * 0.55, _rowY, _w * 0.22, _lineH], format ["%1/%2", _up, count _men], _muted, READER_K_SIZE, true, "right"] call FUNC(drawText);
 
-    // MSG on the squad's row writes to the whole squad - its G: box (user,
-    // 2026-10-24: "or the group/squad"); the name and the count still fold it.
+    // MSG on the squad's row writes to the whole squad - its G: box;
+    // the name and the count still fold it.
     [_body, [_w * 0.78, _rowY, _w * 0.22 - _side, _lineH], "MSG", _accent, READER_K_SIZE, true, "right", true] call FUNC(drawText);
     private _msgHit = [_body, [_w * 0.78, _rowY, _w * 0.22, _lineH], {
         params ["_ctrl"];
@@ -134,7 +133,6 @@ private _rowY = 0;
         };
         [_body, [_roleX, _rowY, _w - _roleX - _side, _lineH], [_x] call FUNC(roleShort), _muted, READER_K_SIZE, true, "right", true] call FUNC(drawText);
         // A MAN IS A NET OF ONE: pressing him opens a message to him
-        // (user, 2026-10-24: "click on a player to send them a message").
         if (_x isNotEqualTo player) then {
             private _manHit = [_body, [0, _rowY, _w, _lineH], {
                 params ["_ctrl"];

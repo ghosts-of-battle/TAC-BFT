@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * One walking device's app page (user, 2026-12-06: "a way to display apps
- * while walking"): over the device's map, the app a key shows
+ * One walking device's app page: over the device's map, the app a key shows
  * (FUNC(overlayPageSet)) - the app's live tile drawn large, the screen's
  * ground under it:
  *
@@ -48,8 +47,7 @@ params [["_display", displayNull, [displayNull]], ["_rows", createHashMap, [crea
 if (isNull _display) exitWith {false};
 private _ctrls = _display getVariable [QGVAR(pageCtrls), []];
 
-// A SIDE PANEL (3:5) HAS ITS OWN LAYOUT (owner, 2026-12-23: "you can not take
-// the phone layout and make it fit"): layout A, FUNC(sidePage).
+// A SIDE PANEL (3:5) HAS ITS OWN LAYOUT: layout A, FUNC(sidePage).
 if (_rows getOrDefault ["portrait", false]) exitWith {
     {ctrlDelete _x} forEach _ctrls;
     _display setVariable [QGVAR(pageCtrls), []];

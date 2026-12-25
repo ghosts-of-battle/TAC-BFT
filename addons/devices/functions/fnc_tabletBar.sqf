@@ -37,8 +37,8 @@ if (GVAR(device) isEqualTo VEHICLE_DEVICE && {!isNull GVAR(vehicle)}) then {
 // the custom-channel gauge.
 private _f = [] call FUNC(deviceFacts);
 private _gridText = _f get "grid";
-// THE DATE-TIME GROUP IN THE MIDDLE (user, 2026-10-30: "move time to center";
-// docs/layout-cursor-strip, 2026-12-04: the full group, not the bare clock):
+// THE DATE-TIME GROUP IN THE MIDDLE (docs/layout-cursor-strip, 2026-12-04: the
+// full group, not the bare clock):
 // heading, the grid and who to its left; the link pill, the
 // channels, nav and battery to its right.
 private _clock = _f get "dtg";
@@ -50,25 +50,21 @@ private _hdg = format ["HDG %1%2", _f get "heading", toString [HDG_DEGREE_SIGN]]
 private _hdgCtrl = _body getVariable [QGVAR(barHdg), controlNull];
 // Three spaces between facts, not six: with the clock in the middle each
 // block has a third of the bar, and the wide gaps wrapped the facts under
-// it (user, 2026-10-31: "wrapping?").
+// it.
 private _left = format ["GRID %1   %2", _gridText, _f get "who"];
-// The battery first, so a short room cuts the channels, never it (user,
-// 2026-12-24: "there should be a power indicator somewhere in the tablet").
+// The battery first, so a short room cuts the channels, never it.
 private _right = [_f getOrDefault ["batt", ""], _f get "channels", _f getOrDefault ["nav", ""]] select {_x isNotEqualTo ""} joinString "   ";
 
-// THE PAC BUTTON (user, 2026-11-01: "make pac a button between menu and esc
-// closes"): wherever the PAC app is there, as the PAC tile it stands in for.
+// THE PAC BUTTON: wherever the PAC app is there, as the PAC tile it stands in for.
 private _pac = TABLET_PAC_APP in (missionNamespace getVariable [QEGVAR(tacpad,appHandlers), createHashMap]);
 
 // MY STATUS, wherever tacbft_app_squad is there.
 private _status = TABLET_STATUS_APP in EGVAR(tacpad,appHandlers);
-// SQUAD, wherever tacbft_app_squad is there and on (user, 2026-12-22: "a button
-// up top and not an app").
+// SQUAD, wherever tacbft_app_squad is there and on.
 private _squad = TABLET_SQUAD_APP in EGVAR(tacpad,appHandlers) && {[TABLET_SQUAD_APP] call EFUNC(tacpad,appAllowed)};
 
 // ADMIN, for admins only, wherever tacbft_app_adminpanel is there and on
-// (user, 2026-12-20: "a button on the top bar and not an app"; "only admins
-// see the button"). Its own check: on, and this player an admin.
+// Its own check: on, and this player an admin.
 private _admin = TABLET_ADMIN_APP in EGVAR(tacpad,appHandlers) && {[TABLET_ADMIN_APP] call EFUNC(tacpad,appAllowed)};
 
 private _text = +(["barText"] call EFUNC(tacpad,theme));
@@ -127,11 +123,11 @@ private _pillH = _h * TABLET_BAR_PILL_H;
 // The device's name first, right-aligned in its box; the channels, nav and
 // battery then have everything from the pills to the name. Held to the gap
 // between the pills and the name's box, they were squeezed into a sliver and
-// wrapped a letter to a line (user, 2026-12-05: the "B A -" beside LINK).
+// wrapped a letter to a line (the B A - beside LINK).
 private _deviceCtrl = [_body, [_deviceX, 0, _deviceW, _h], _device, _text, TEXT_BODY, true, "right"] call EFUNC(tacpad,drawText);
 private _rightEnd = _deviceX + _deviceW - (ctrlTextWidth _deviceCtrl) - 2 * _pad;
-// ADMIN, SQUAD, MY STATUS RUN RIGHT FROM THE PILL (user, 2026-12-24 screenshot:
-// ADMIN over LINK): laid from the device name leftwards they ran back over the
+// ADMIN, SQUAD, MY STATUS RUN RIGHT FROM THE PILL (2026-12-24 screenshot: ADMIN
+// over LINK): laid from the device name leftwards they ran back over the
 // pill on a long vehicle name. From the pill they cannot reach it; one that
 // would run into the name is left out.
 {
@@ -150,12 +146,11 @@ private _rightEnd = _deviceX + _deviceW - (ctrlTextWidth _deviceCtrl) - 2 * _pad
     [_status, TABLET_BAR_STATUS_W, TABLET_BAR_STATUS, TABLET_STATUS_APP]
 ];
 [_body, [_rightX, 0, (_rightEnd - _rightX) max 0, _h], _right, _text, TEXT_BODY, true, "left", false, FONT_MONO, true] call EFUNC(tacpad,drawText);
-// MENU: every app and the settings, one press (user, 2026-10-30: "add a menu
-// icon to get to each app and settings").
+// MENU: every app and the settings, one press.
 private _menuRect = [_w - _escW - _pacRoom - _menuW - 2 * _pad, 0, _menuW, _h];
 [_body, _menuRect, TABLET_BAR_MENU, _accent, TEXT_BODY, true, "right"] call EFUNC(tacpad,drawText);
 [_body, _menuRect, {[TABLET_MENU_APP, [], true] call EFUNC(tacpad,openApp)}] call EFUNC(tacpad,drawHit);
-// PAC: the app the map's PAC tile opens, the same way (user, 2026-11-01).
+// PAC: the app the map's PAC tile opens, the same way.
 if (_pac) then {
     private _pacRect = [_w - _escW - _pacW - 2 * _pad, 0, _pacW, _h];
     [_body, _pacRect, TABLET_BAR_PAC, _accent, TEXT_BODY, true, "right"] call EFUNC(tacpad,drawText);

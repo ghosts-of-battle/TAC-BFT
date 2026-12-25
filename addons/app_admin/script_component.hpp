@@ -18,7 +18,7 @@
 #include "\z\tacbft\addons\tacpad_apps\shared.inc.hpp"
 
 // The page's id in SETTINGS (tacbft_tacpad_apps_settingsSections), under the
-// rail's ADMIN heading (user, 2026-12-20).
+// rail's ADMIN heading.
 #define PAGE_ID_ADMINS "admins"
 
 // A row against the list row, and the text size.

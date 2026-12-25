@@ -16,8 +16,7 @@
 
 #include "\z\tacbft\addons\tacpad\shared.inc.hpp"
 
-// THE APP (user, 2026-12-24: "Jumpmaster should be all aircraft crew and ...
-// leaders"; "if they say yes, it turns into a red light, green light app").
+// THE APP.
 #define APP_ID "jump"
 #define APP_TITLE "JUMP"
 #define APP_W 0.3
@@ -30,10 +29,8 @@
 
 // THE LIGHT, one per aircraft, the server's (FUNC(srvLight)): off, red or
 // green, on the aircraft's variable for everyone aboard - shown on the JUMP
-// page and told by a popup, no light in the aircraft (user, 2026-12-24: "for
-// now, it will just be a screen notification"). RED is a warning,
-// the presser picks how long (user, 2026-12-24: "a 30-second warning or
-// 60-second warning, whatever they decide"); GREEN is go.
+// page and told by a popup, no light in the aircraft. RED is a warning,
+// the presser picks how long; GREEN is go.
 #define LIGHT_OFF ""
 #define LIGHT_RED "red"
 #define LIGHT_GREEN "green"

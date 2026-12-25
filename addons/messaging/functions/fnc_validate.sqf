@@ -45,8 +45,8 @@ if !(_template getOrDefault ["openFields", false]) then {
 
 private _why = "";
 private _seenExclusive = createHashMap;
-// A REQUIRED TICK GROUP (user, 2026-11-02: "with call for fire Warno1 is still
-// needed"): ticks sharing an exclusive group with "required" on them mean ONE
+// A REQUIRED TICK GROUP:
+// ticks sharing an exclusive group with "required" on them mean ONE
 // of them must be ticked, not each - group -> its line's label, checked after.
 private _groupsNeeded = createHashMap;
 
@@ -68,8 +68,7 @@ private _groupsNeeded = createHashMap;
         _groupsNeeded set [_field get "exclusive", _field get "lineLabel"];
     };
 
-    // A MAP MARKER, NOT A TYPED GRID (user, 2026-11-02: "REQUEST ON STATION
-    // should require a map marker"): a marker's pick is a position; text is
+    // A MAP MARKER, NOT A TYPED GRID: a marker's pick is a position; text is
     // typing. Empty and required, or typed: PICK A MAP MARKER FOR THE AREA.
     private _markerOnly = _type == "grid" && {_field getOrDefault ["markerOnly", false]};
     if (_markerOnly && !_empty && {!(_value isEqualType [] && {count _value >= MARKER_POS_MIN})}) exitWith {

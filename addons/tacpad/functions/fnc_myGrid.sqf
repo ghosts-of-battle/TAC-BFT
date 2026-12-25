@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * "MY GRID" and this player's grid, for MSG's MY GRID quick reply and the
- * compose MY GRID button (user, 2026-12-24: "a button to add my grid", "the
- * first quick reply should be my grid"). The ten-digit grid when the map tools
+ * compose MY GRID button. The ten-digit grid when the map tools
  * are loaded (tacbft_maptools_fnc_gridText), else the game's own.
  *
  * Arguments:

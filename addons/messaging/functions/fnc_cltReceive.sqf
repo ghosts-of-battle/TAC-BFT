@@ -154,8 +154,8 @@ if (_tags isEqualType []) then {
     _mine = _tags select {_x isEqualType "" && {[player, _x] call FUNC(tagMatch)}};
 };
 
-// ONE TAG ON THE BANNER, not every tag that happened to name him (user,
-// 2026-09-03: "do not double notify"). A leader who is also flagged ISR is
+// ONE TAG ON THE BANNER, not every tag that happened to name him.
+// A leader who is also flagged ISR is
 // named by two of the job chips, and the title read like two notifications
 // stacked. FUNC(tagCallout) picks the most specific -
 // his name, then his squad, then his platoon, then a job - because that is the

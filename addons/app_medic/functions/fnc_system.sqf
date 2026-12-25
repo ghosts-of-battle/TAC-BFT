@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Which medical system is loaded: ACM, KAT or ACE medical alone (user,
- * 2026-12-08: "it will only be one of the 3"). KAT and ACM both run on top of
+ * Which medical system is loaded: ACM, KAT or ACE medical alone.
+ * KAT and ACM both run on top of
  * ACE medical, so ACE is checked last. Should two of them be loaded at once,
  * the first found wins and the RPT says so.
  *

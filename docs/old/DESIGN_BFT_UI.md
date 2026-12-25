@@ -268,7 +268,7 @@ Sources are in RESEARCH.md.
 
 ## 14. The BFT bar (TODO)
 
-Not built. Plan only. Build steps for Code are in `TODO_BFT_DRAW_BAR.md`, icons in `ICONS_TO_MAKE.md`. Shareable copy: Claude doc "BFT bar: drawing, markers and icons" (https://claude.ai/artifact/PNLSPwqxHFFHFC7h59hTHK).
+Not built. Plan only. Build steps for Code are in `TODO_BFT_DRAW_BAR.md`, icons in `ICONS_TO_MAKE.md`. Shareable copy: "BFT bar: drawing, markers and icons".
 
 In BFT view on full-size devices, the existing map marker card (`ghost_maptools`, the MARK card) becomes a bar docked on the right of the map, always open. The TOOLS drop-down (`LAYOUT_CURSOR_STRIP.md`) moves into it as a row on top. The C2 DRAW drop-down goes: its job is done by the DRAW row and line tags. SHOW ALL stays at the map's top right.
 

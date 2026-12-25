@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The questions waiting for this player, in the order the walking view shows
- * them (user, 2026-11-06): FLASH first, then the newest. Takes down any whose
+ * them: FLASH first, then the newest. Takes down any whose
  * thread his index now reads as over, or whose own timeout has run out, so
  * a question he can no longer answer never holds the keys.
  *

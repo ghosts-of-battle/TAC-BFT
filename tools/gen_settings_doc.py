@@ -1,7 +1,6 @@
 """Write docs/SETTINGS.md: every CBA setting of the mod, read from the
 addons' initSettings*.sqf - its name, tab, who sets it, default, values and
-description. The same list goes into the game's diary (user, 2026-12-24:
-"all settings need to be listed and described in the diary"): a page per
+description. The same list goes into the game's diary: a page per
 tab in addons/devices/diary_settings.inc.sqf, read by fnc_diary.
 
     python tools/gen_settings_doc.py

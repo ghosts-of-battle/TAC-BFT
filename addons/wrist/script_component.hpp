@@ -28,7 +28,7 @@
 #define WRIST_STATUS_SCREENS [SCREEN_TIME, SCREEN_NAV]
 
 // The watch's own keys (FUNC(button)) - not the device keys, which are the
-// net chips (user, 2026-12-05: "the buttons conflict").
+// net chips.
 #define KEY_F1 0
 #define KEY_F2 1
 #define KEY_F3 2
@@ -36,7 +36,7 @@
 #define KEY_LEFT 4
 #define KEY_RIGHT 5
 // [keybind id, name, tooltip, button index, default [DIK, [shift, ctrl, alt]]].
-// The watch's four keys are F9 / F10 and Shift + F9 / F10 (owner, 2026-12-06);
+// The watch's four keys are F9 / F10 and Shift + F9 / F10;
 // the fifth, pin, stays on O with a modifier ("also use the + O where it does
 // not conflict"). With tacbft_devices loaded its key layout gives the default
 // (tacbft_devices_fnc_keyDefault: numpad 9 / 0 in the numpad layout); these

@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What floats over the ATAK's map (the owner's mock-up, 2026-12-24, "I like it
- * all"):
+ * What floats over the ATAK's map:
  *
  *     across the top   a grey bar: CENTRE ON ME at its left edge, the layer
  *                      drop-down, the heading, the battery, the app icons bare - CHAT with its unread dot, CONTACTS,
@@ -21,7 +20,7 @@
  * live parts are kept on the display for FUNC(chromeTick). The map is the
  * game's own; nothing here restyles it.
  *
- * NO GROUP OVER THE WHOLE MAP (owner's test, 2026-12-24: map tools, the tap
+ * NO GROUP OVER THE WHOLE MAP (it left map tools, the tap
  * wheel, dragging and the wheel zoom all dead, windows that would not close).
  * A controls group takes every mouse press inside its rectangle, drawn or not
  * (tacpad gui.hpp, the reply box's lesson), and this used to be one group the
@@ -91,8 +90,7 @@ private _fnc_alpha = {
     (_rgba select [0, 3]) + [_alpha]
 };
 private _boxGround = [_ground, READOUT_ALPHA] call _fnc_alpha;
-// The top bar's words and icons, lifted toward white on a night scheme (user,
-// 2026-12-24: "at night, I need that text to be a brighter color"); a night
+// The top bar's words and icons, lifted toward white on a night scheme; a night
 // scheme's ground is darker than its ink (tacbft_tacpad_fnc_theme).
 private _night = ((_ground # 0) + (_ground # 1) + (_ground # 2)) < ((_ink # 0) + (_ink # 1) + (_ink # 2));
 private _barInk = [_ink, ([0, 1, 2] apply {(_ink # _x) + (1 - (_ink # _x)) * BAR_NIGHT_LIFT}) + [1]] select _night;
@@ -126,7 +124,7 @@ private _fnc_hit = {
         [ctrlParent _ctrl, _ctrl getVariable [QGVAR(id), ""]] call FUNC(press);
     }] call EFUNC(tacpad,drawHit);
     _hit setVariable [QGVAR(id), _id];
-    // Its name after a rest of HELP_WAIT (user, 2026-12-24: icons give help).
+    // Its name after a rest of HELP_WAIT (icons give help).
     [_hit, _label] call EFUNC(tacpad,hoverHelp);
 };
 // A button's box in UI units from its design-px box.
@@ -142,42 +140,35 @@ private _bms = _interactive && GVAR(bms);
 private _rowTopU = _tbU + TOOL_TOP_U;
 private _rowMidU = _rowTopU + MENU_BOX_U / 2;
 private _lineH = [TEXT_BODY] call EFUNC(tacpad,textH);
-// THE ATAK'S ONE TEXT SIZE (user, 2026-12-24, S20: "All same font and font
-// size"; "the largest fucking font known to man"; S23: "too small now"):
+// THE ATAK'S ONE TEXT SIZE (one font and one size on both phones, not too large
+// on the S20, not too small on the S23):
 // ATAK_TEXT_U of the screen's design units, so it scales with each phone's
 // screen, for the top bar's heading and battery, the readout, the radio chip
 // and the squad list (FUNC(walkTick), FUNC(onLoad)).
 private _atakFontH = ATAK_TEXT_U * ATAK_TEXT_K * _uy;
 _live set ["textH", _atakFontH];
-// The readout and the squad list (user, 2026-12-24: "The where I'm pointing at
-// is fine. But the squad text is too huge. The where I'm at is too huge").
+// The readout and the squad list.
 private _listFontH = ATAK_LIST_U * ATAK_TEXT_K * _uy;
 private _listLineH = _lineH * _listFontH / ([] call EFUNC(tacpad,fontH));
 // The compass column: as wide as the wider of the needle and a button. The
-// needle HANDHELD_COMPASS_K of its size (user, 2026-12-24: "Make it 25%
-// smaller on all the handheld devices").
+// needle HANDHELD_COMPASS_K of its size.
 private _compassLineH = _lineH * HANDHELD_COMPASS_K;
 ([_compassLineH] call EFUNC(tacpad,compassSize)) params ["_compassW", "_compassH"];
 private _compassWU = _compassW / _ux;
 private _compassHU = _compassH / _uy;
 private _colU = BTN_U max _compassWU;
 
-// THE LINE OF CONTROLS (user, 2026-12-24: "make sure they're aligned. They're
-// all very crooked"): CENTRE ON ME and the layer drop-down centred on the
+// THE LINE OF CONTROLS: CENTRE ON ME and the layer drop-down centred on the
 // bar's middle.
 private _ctlMidU = _rowMidU;
-// THE COMPASS UNDER THE BAR, top left, on the map where it can be seen (user,
-// 2026-12-24: "Compass needs to move down so it can be seen", the dark needle
-// on the dark bar); on the BMS handheld under its status bar.
+// THE COMPASS UNDER THE BAR, top left, on the map where it can be seen (Compass
+// needs to move down so it can be seen, the dark needle on the dark bar); on the NGBM handheld under its status bar.
 private _compassTopU = _rowTopU + MENU_BOX_U + BMS_ROW_GAP_U;
-// CENTRE ON ME at the bar's left edge (user, 2026-12-24: "That button could go
-// right to the edge"); on the BMS handheld right of the compass.
+// CENTRE ON ME at the bar's left edge; on the NGBM handheld right of the compass.
 private _centreLeftU = _leftU + (MENU_BOX_U - BTN_U) / 2;
 if (_bms) then {
-    // THE BMS HANDHELD WEARS ITS WALKING VIEW'S STATUS BAR (user, 2026-12-24:
-    // "I want the bar that is being used in game"; "the only thing that needs
-    // to be added ... below that bar, is the center on me, the compass, and
-    // the layer"): the status row's cells (tacbft_devices_fnc_overlayStatus),
+    // THE BMS HANDHELD WEARS ITS WALKING VIEW'S STATUS BAR:
+    // the status row's cells (tacbft_devices_fnc_overlayStatus),
     // icon and value, equal cells across the top, filled by FUNC(chromeTick).
     private _statusHU = _lineH * BMS_STATUS_K / _uy;
     private _strip = [_leftU, _rowTopU, _widthU - _leftU - _rightU, _statusHU] call _fnc_box;
@@ -188,8 +179,7 @@ if (_bms) then {
     for "_i" from 0 to (BMS_STATUS_CELLS - 1) do {
         private _rectIn = [_i * _cellW, 0, _cellW, _strip # 3];
         // Made here: tacpad's drawIcon makes nothing for no picture, and
-        // the cell's picture comes later (FUNC(chromeTick); user, 2026-12-24:
-        // "all the icons are missing from it").
+        // the cell's picture comes later (FUNC(chromeTick)).
         private _icon = _display ctrlCreate [QEGVAR(tacpad,icon), -1, _group];
         private _text = [_group, _rectIn, "", _ink, TEXT_BODY, false, "left", false, ""] call EFUNC(tacpad,drawText);
         _icon ctrlShow false;
@@ -197,8 +187,7 @@ if (_bms) then {
         _cells pushBack [_icon, _text, _rectIn];
     };
     _live set ["status", [_cells, ""]];
-    // Close under the bar (user, 2026-12-24: "can move up a bit. We're
-    // wasting a lot of screen space there"; "still too far below"): the row
+    // Close under the bar: the row
     // as tall as what is drawn in it - the needle, CENTRE ON ME's icon, the
     // layer box - not the button's whole press box.
     private _rowHU = selectMax [_compassHU, BTN_U * BTN_ICON_K, LIST_ROW_ONE / _uy];
@@ -206,8 +195,7 @@ if (_bms) then {
     _compassTopU = _ctlMidU - _compassHU / 2;
     _centreLeftU = _leftU + _colU + BTN_GAP_U;
 } else {
-    // THE TOP BAR (user, 2026-12-24, S20 and S23: "put a little gray bar there
-    // so all the text is a little highlighted"): one strip on the readout's
+    // THE TOP BAR: one strip on the readout's
     // ground under CENTRE ON ME, the layer, the heading, the battery and the
     // icons, drawn first so they stand on it, each centred on its middle.
     private _bar = [_leftU, _rowTopU, _widthU - _leftU - _rightU, MENU_BOX_U] call _fnc_box;
@@ -215,17 +203,14 @@ if (_bms) then {
     [_group, [_bar] call _fnc_in, _boxGround] call EFUNC(tacpad,drawFill);
 };
 
-// THE COMPASS (user, 2026-12-24: "just a simple arrow, no big box"; "always
-// points north depending on where I turn", tacbft_tacpad_fnc_compass; the
-// degrees are in the top bar). A press on it still turns the heading line on
+// THE COMPASS (always points north depending on where I turn,
+// tacbft_tacpad_fnc_compass; the degrees are in the top bar). A press on it still turns the heading line on
 // or off.
 [[_leftU - PART_PAD_U, _compassTopU - PART_PAD_U, _colU + 2 * PART_PAD_U, _compassHU + 2 * PART_PAD_U] call _fnc_box] call _fnc_part;
 [_group, [(_leftU + (_colU - _compassWU) / 2) * _ux - _ox, _compassTopU * _uy - _oy], _compassLineH] call EFUNC(tacpad,compass);
 BTN_COMPASS params ["_compassId", "_compassLabel"];
 [[_leftU, _compassTopU, _colU, _compassHU] call _fnc_box, _compassId, _compassLabel] call _fnc_hit;
-// ACE, YOUR OWN ACE REPORT (user, 2026-12-24: "put it between the compass and
-// the center on all handheld devices, that way Private Joe can click on that
-// and do his own ACE report"): MY STATUS. On the BMS handheld between the
+// ACE, YOUR OWN ACE REPORT: MY STATUS. On the NGBM handheld between the
 // compass and CENTRE ON ME; on the phones, whose compass is under the bar,
 // right of CENTRE ON ME.
 BTN_ACE params ["_aceId", "_aceLabel"];
@@ -248,9 +233,8 @@ private _layerLeftU = (_centreLeftU max _aceLeftU) + BTN_U + EDGE_U;
 // Under the line and the compass: the zoom pill, the notifications.
 private _ctlBottomU = (_ctlMidU + BTN_U / 2) max (_compassTopU + _compassHU);
 
-// THE ZOOM PILL, OFF BY DEFAULT (user, 2026-12-24: "I don't need the minus and
-// plus sign. I want to be able to use the scroll wheel"; "make it a setting
-// ... off by default", tacbft_atak_zoomButtons): an outline, + over -, a
+// THE ZOOM PILL, OFF BY DEFAULT (make it a setting ... off by default,
+// tacbft_atak_zoomButtons): an outline, + over -, a
 // button's height under the bar down the left; on a panel's portrait screen
 // right under it. The wheel zooms either way, FUNC(follow) keeps it.
 if (ZOOM_BUTTONS_NOW) then {
@@ -269,7 +253,7 @@ if (ZOOM_BUTTONS_NOW) then {
     } forEach BTN_ZOOM;
 };
 
-// NO CAMERA DOT (user, 2026-12-24: "Again, big black dot"): the front
+// NO CAMERA DOT: the front
 // camera's dot drawn at the opening's left edge was that dot.
 
 // ACROSS THE TOP, right to left: MENU on its dark square, then the icons bare.
@@ -283,8 +267,8 @@ if (!_bms) then {
     private _count = count TOOL_ROW;
     private _rowXU = _menuXU - TOOL_GAP_U - _count * (TOOL_U + TOOL_GAP_U);
     // THE HEADING AND THE BATTERY'S PERCENT AS WIDE AS THEIR WIDEST TEXT at the
-    // one text size (user, 2026-12-24, S20: "some of them are not readable" -
-    // a fixed width cut them to ".." on the small phones).
+    // one text size (S20: some of them are not readable - a fixed width cut them
+    // to .. on the small phones).
     private _fnc_fitU = {((_this getTextWidth [FONT_LABEL_BOLD, _atakFontH]) / TOP_TEXT_FIT_K + TEXT_SIDES) / _ux};
     private _battTextU = (format [BATT_FORMAT, PERCENT, "%"]) call _fnc_fitU;
     private _hdgTextU = (format [TOP_HDG, HDG_WIDEST]) call _fnc_fitU;
@@ -312,14 +296,12 @@ if (!_bms) then {
     // addon reports a level.
     private _battIcon = [(_battXU + TOOL_U / 2) * _ux, _rowMidU * _uy, TOOL_U * TOOL_ICON_K, BATT_ICON, _barInk] call _fnc_icon;
     private _battText = [_group, [[(_battXU + TOOL_U) * _ux, _rowMidU * _uy - _lineH / 2, _battTextU * _ux, _lineH]] call _fnc_in, "", _barInk, TEXT_BODY, true, "left", false, ""] call EFUNC(tacpad,drawText);
-    // THE TEXT ON THE ICONS' LINE (user, 2026-12-24: "The header and the
-    // battery percent are not in line with the rest of the icons").
+    // THE TEXT ON THE ICONS' LINE.
     [_battText, _atakFontH] call EFUNC(tacpad,textAt);
     _battIcon ctrlShow false;
     _battText ctrlShow false;
     _live set ["battery", [_battIcon, _battText]];
-    // THE HEADING, left of the battery (user, 2026-12-24: "put the degrees on
-    // the top menu bar of all devices"), written by FUNC(chromeTick). The BMS
+    // THE HEADING, left of the battery, written by FUNC(chromeTick). The BMS
     // handheld's status bar carries its own heading and battery.
     private _hdgXU = _battXU - TOOL_GAP_U - _hdgTextU;
     [[_hdgXU - PART_PAD_U, _rowTopU - PART_PAD_U, _hdgTextU + 2 * PART_PAD_U, MENU_BOX_U + 2 * PART_PAD_U] call _fnc_box] call _fnc_part;
@@ -329,22 +311,18 @@ if (!_bms) then {
 };
 
 // BOTTOM RIGHT, your readout: grid; MSL; speed. NO NAME, NO
-// CALLSIGN (user, 2026-12-24: "I don't need you telling me my own name ...
-// what squad I'm in"). Left out
+// CALLSIGN. Left out
 // when the screen is too small for it at the one text size, and on the BMS
-// handheld: its top bar has it (user, 2026-12-24).
+// handheld: its top bar has it.
 private _padX = READOUT_PAD_U * _ux;
 private _padY = READOUT_PAD_U * _uy;
 private _boxH = READOUT_LINES * _listLineH + 2 * _padY;
 // The readout's width, for the radio chips to stay clear of.
 private _readoutWU = 0;
 if (!_bms && {_boxH <= READOUT_MAX_K * _sh}) then {
-    // ONE FONT ON THE SCREEN, the squad list's bold condensed (user,
-    // 2026-12-24: "Why are there six different fonts on one fucking screen?"):
+    // ONE FONT ON THE SCREEN, the squad list's bold condensed:
     // the top bar's heading and battery and this readout.
-    // AS WIDE AS ITS WORDS (user, 2026-12-24, S20 and S23: "should only be
-    // about the size of the green box"; "You also never made the where am I
-    // box smaller"): grid, MSL, speed - the heading is in the top bar - in
+    // AS WIDE AS ITS WORDS: grid, MSL, speed - the heading is in the top bar - in
     // the narrow label face, the widest of the three at the one text size.
     private _wordsW = selectMax [
         (format [READOUT_GRID, [] call EFUNC(devices,overlayGrid)]) getTextWidth [FONT_LABEL_BOLD, _listFontH],
@@ -370,7 +348,7 @@ if (!_bms && {_boxH <= READOUT_MAX_K * _sh}) then {
     _live set ["readout", _texts];
 };
 
-// THE RADIO CHIPS, bottom centre (owner, 2026-12-24), drawn by
+// THE RADIO CHIPS, bottom centre, drawn by
 // tacbft_devices_fnc_tabletNets (FUNC(chromeTick)): with TFAR or ACRE only,
 // a chip a radio - SR over LR, radio 1 over radio 2 - each its channel and
 // transmit-risk bar, the second only with a second radio; F1 / F2 and F3 / F4
@@ -378,11 +356,9 @@ if (!_bms && {_boxH <= READOUT_MAX_K * _sh}) then {
 // chips high, clear of the readout. Not on the handheld's full screen: its
 // F1-F4 are app keys.
 if (!_bms && {!isNil QEFUNC(devices,tabletNets)}) then {
-    // NEVER SHRUNK (user, 2026-12-24: "Radio chip is shrunk so it's
-    // unreadable"): its own width, centred, moved left of the readout where
+    // NEVER SHRUNK: its own width, centred, moved left of the readout where
     // they would meet.
-    // WALKING, smaller and at the bottom (user, 2026-12-24: "in walking mode,
-    // the chips cover the entire fucking screen. Lower them to the bottom"):
+    // WALKING, smaller and at the bottom, so the chips do not cover the screen
     // rows as tall as the chips' own text (_atakFontH), not the suite's.
     private _netsW = NET_CHIP_U * _ux;
     private _netsH = ((NETS_ROW_U * _uy) max ([_atakFontH, _lineH] select _interactive) * ROW_MIN_LINES) * NET_CHIP_ROWS;
@@ -395,10 +371,9 @@ if (!_bms && {!isNil QEFUNC(devices,tabletNets)}) then {
     };
 };
 
-// THE LAYER DROP-DOWN (tacbft_draw_fnc_layerDrop; user, 2026-12-24: "a drop
-// down on screen to pick your layer"): in the bar, right of CENTRE ON ME.
+// THE LAYER DROP-DOWN (tacbft_draw_fnc_layerDrop): in the bar, right of CENTRE ON ME.
 // THE NUMBER KEY (tacbft_bft_fnc_drawMemberKey) and the POINT box stand at
-// the left edge (user, 2026-12-24: arrows left).
+// the left edge (arrows left).
 _display setVariable [QEGVAR(bft,memberKeyLeft), _sx + _leftU * _ux];
 if (_interactive && {!isNil QEFUNC(draw,layerDrop)}) then {
     [_display, [_sx + _layerLeftU * _ux, _sy + _ctlMidU * _uy - LIST_ROW_ONE / 2]] call EFUNC(draw,layerDrop);

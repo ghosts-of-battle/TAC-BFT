@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * VEHICLE STATUS: the vehicle tablet's own app (user, 2026-10-19: "there
- * should be a vehicle status app only on the vehicle term"). One page for the
+ * VEHICLE STATUS: the vehicle tablet's own app. One page for the
  * vehicle the tablet was opened from:
  *
  *   DAMAGE + FUEL              every part group green / amber / red, the tank
@@ -15,8 +14,8 @@
  * Over them a strip: the vehicle's callsign and type (the type only when the
  * callsign is not already it), speed and engine.
  *
- * NOTHING SQUEEZED (user, 2026-12-24, flight tablet: "the vehicle status
- * screen is still too squished up"): rows are a text line plus air, the three
+ * NOTHING SQUEEZED (flight tablet: the vehicle status screen is still too
+ * squished up): rows are a text line plus air, the three
  * columns as wide as their words (FUNC(vehicleMeasure)) - side by side where
  * they fit, under each other in the side pane - and the page scrolls when it
  * is taller than its pane, kept where it was over the timer's redraw.
@@ -145,7 +144,7 @@ private _state = switch (true) do {
 private _title = [format ["%1  %2  %3", _name, MIDDOT, _type], _type] select (_name isEqualTo _type || _name isEqualTo "");
 private _dead = !isNull _vehicle && {!alive _vehicle};
 
-// MEASURED, AT THE ONE SIZE (user, 2026-12-24): the callsign and type on one
+// MEASURED, AT THE ONE SIZE: the callsign and type on one
 // line when they fit, else the callsign over the type; the speed after the
 // last of them when it fits beside it, else on a line of its own.
 private _inner = _w - 2 * _pad;

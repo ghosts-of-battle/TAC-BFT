@@ -24,7 +24,7 @@
 params [["_number", 0, [0]], ["_key", false, [false]]];
 
 // ACRE or TFAR (no suite voice): the number is a chip of the first radio's row
-// (FUNC(radioChip); user, 2026-12-20).
+// (FUNC(radioChip)).
 if (isNil QEFUNC(voice,setActive)) exitWith {[0, _number] call FUNC(radioChip)};
 
 private _entry = [_number] call FUNC(netChip);

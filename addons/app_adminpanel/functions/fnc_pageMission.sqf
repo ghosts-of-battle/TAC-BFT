@@ -51,7 +51,7 @@ _top = [_body, _top, _w, _rowH, [
 ]] call FUNC(buttons);
 
 // Every map marker: to the clipboard as script, or kept in this admin's
-// profile for this map and put back later (user, 2026-12-24).
+// profile for this map and put back later.
 _top = [_body, _top + PAD * HOST_H, _w, _rowH, "MARKERS"] call FUNC(heading);
 [_body, _top, _w, _rowH, [
     ["COPY", {["copy"] call FUNC(markers)}],

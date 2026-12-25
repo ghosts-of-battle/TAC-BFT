@@ -3,8 +3,7 @@
  * Author: YonV
  * How many passenger seats a vehicle has, empty ones included: cargo seats and
  * seats to fire from (person turrets) - never the driver, commander, gunner or
- * any other crew turret (user, 2026-12-24: "counting passenger seats, not
- * driver and commander seats"). ALL IN? is for a vehicle with more than
+ * any other crew turret. ALL IN? is for a vehicle with more than
  * ALL_IN_SEATS_OVER of them (FUNC(allInRadial), FUNC(srvAllIn)).
  *
  * Arguments:

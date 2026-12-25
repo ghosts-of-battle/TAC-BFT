@@ -4,15 +4,14 @@
  * The settings workspace (docs/new/DESIGN_OS.md section 8, build step 5).
  *
  * WHAT WAS WRONG (O44): a setting was hard to find, a value was hard to
- * change, and the screen was ugly or crowded. So:
+ * change, and the screen was crowded. So:
  *
  * - FINDING. Short pages in one order (SETTINGS_SECTIONS): SETUP, KEYS, LAYERS,
  *   BFT, MARKS, RADIO, PHONE, SCREEN, THEME, ALERTS, for admins the ADMIN
  *   heading over ADMINS - and, only
  *   when the suite is on the game's own map, MAP PANELS and LIVE TILES
  *   (SETTINGS_NATIVE). One
- *   short line at the head of each says what it holds (user, 2026-12-13:
- *   "seem to have settings that no longer apply ... a wall of text").
+ * short line at the head of each says what it holds.
  * - CHANGING. Every row is the same shape: its name on the left, its value
  *   and control on the right. A switch flips on a press anywhere on the row; a
  *   list steps < >; a number steps - +; a long list is a drop-down. A change
@@ -263,8 +262,7 @@ if (_section isEqualTo "colour") exitWith {
         ] call _fnc_cards;
     };
 
-    // Half a row clear of the cards and of the heading under it (user, 2026-12-13:
-    // "puish down to make room for customs").
+    // Half a row clear of the cards and of the heading under it.
     _y = _y + _rowH * 0.5;
     [_pane, [_px, _y, _pw, RULE_THIN * pixelH], _line] call EFUNC(tacpad,drawFill);
     _y = _y + _rowH * 0.5;
@@ -326,7 +324,7 @@ if (_section isEqualTo "colour") exitWith {
     ];
     _y = _y + _padY;
 
-    // BUTTONS (user, 2026-12-12), over whichever scheme.
+    // BUTTONS, over whichever scheme.
     [_pane, [_px, _y, _pw, _rowH], "BUTTONS", _mute, TEXT_BODY, true, "left", true] call EFUNC(tacpad,drawText);
     _y = _y + _rowH;
     {
@@ -420,13 +418,15 @@ private _rows = switch (_section) do {
     case "tiles": {
         private _list = [
             ["SHOW LIVE TILES", GVAR(show_tiles) call _fnc_onOff, {[QGVAR(show_tiles), !GVAR(show_tiles)] call FUNC(setSetting)}],
-            // Top or side: a press turns it to the other (user, 2026-12-24).
+            // Top or side: a press turns it to the other.
             ["LIVE TILES AT", ["TOP", "SIDE"] select (GVAR(tilePlace) isEqualTo "side"), {[QGVAR(tilePlace), ["side", "top"] select (GVAR(tilePlace) isEqualTo "side")] call FUNC(setSetting)}]
         ];
-        // ONE ROW PER POSITION, each showing the tile standing there now (user,
-        // 2026-10-25 / 2026-10-30); picking another moves it here and the one it
+        // ONE ROW PER POSITION, each showing the tile standing there now;
+        // picking another moves it here and the one it
         // displaces goes back to the default order (FUNC(tileLayoutSet));
-        // positions past TILE_SLOTS are the band's next pages.
+        // positions past a page (the tablet's row or side column, the map's band)
+        // are the next pages.
+        private _perPage = [TILE_SLOTS, [TILE_SLOTS_DEVICE, TILE_SLOTS_SIDE] select (GVAR(tilePlace) isEqualTo "side")] select HOST_DEVICE;
         private _layout = [] call FUNC(tileLayout);
         private _choices = [] call FUNC(tileChoices);
         private _order = [_choices apply {_x # 0}] call FUNC(tileOrder);
@@ -435,7 +435,7 @@ private _rows = switch (_section) do {
             private _here = _choices findIf {(_x # 0) isEqualTo (_order param [_pos - 1, ""])};
             if (_here < 0) then {_here = count _choices};
             _list pushBack [
-                format ["POSITION %1%2", _pos, ["", format [" (PAGE %1)", ceil (_pos / TILE_SLOTS)]] select (_pos > TILE_SLOTS)], "",
+                format ["POSITION %1%2", _pos, ["", format [" (PAGE %1)", ceil (_pos / _perPage)]] select (_pos > _perPage)], "",
                 {
                     params ["_tag", "_index"];
                     private _choices = [] call FUNC(tileChoices);
@@ -451,7 +451,7 @@ private _rows = switch (_section) do {
             _off sort true;
             [QGVAR(tileLayout), (_off apply {format ["%1:off", _x]}) joinString ","] call FUNC(setSetting);
         }];
-        // ...and each tile ON or OFF (user, 2026-10-24).
+        // ...and each tile ON or OFF.
         {
             _x params ["_tileId", "_tileName"];
             private _off = (_layout getOrDefault [_tileId, TILE_SLOT_AUTO]) isEqualTo TILE_SLOT_OFF;
@@ -487,7 +487,7 @@ private _rows = switch (_section) do {
             [] call EFUNC(messaging,seedTest);
         }];
         // One row per shared net: subscribed or not, on the player's profile
-        // (user, 2026-12-24). Every net still badges; FLASH and being called by
+        // Every net still badges; FLASH and being called by
         // name break through.
         if (!isNil QEFUNC(messaging,subscribe)) then {
             _list pushBack ["NETS YOU SUBSCRIBE TO", "", {}];
@@ -529,7 +529,7 @@ private _rowH = _rowH * SETTINGS_ROW_K;
         continue;
     };
 
-    // A DROPDOWN (user, 2026-10-24): picking calls the row's press with
+    // A DROPDOWN: picking calls the row's press with
     // [tag, index] a frame later, because the write rebuilds the screen.
     if (_combo isNotEqualTo []) then {
         _combo params [["_items", [], [[]]], ["_sel", 0, [0]], ["_tag", "", [""]]];

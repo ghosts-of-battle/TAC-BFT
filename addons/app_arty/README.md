@@ -15,7 +15,7 @@ App id `arty`. Not checked in game, nor how long the first table of a long-range
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_arty_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_arty_<name>`.
 
 | Name | Type | Default | What |
 |---|---|---|---|
@@ -23,7 +23,7 @@ CBA settings, global: the server's value goes to every player. Addon Options (th
 
 ## Player settings
 
-CBA settings, the player's own, in Addon Options (TAC-BFT Player).
+CBA settings, the player's own, in Addon Options (TAC-BMS Player).
 
 | Setting | Type | Name |
 |---|---|---|

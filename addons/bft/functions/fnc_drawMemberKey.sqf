@@ -3,12 +3,10 @@
  * Author: YonV
  * The number key: a small panel in the map's lower left corner, one line per
  * squad member drawn by number, "2  NAME", in his team colour, so a number on
- * the map says who it is (user, 2026-12-24: "the window that says 2 is this
- * person, 3 is that person ... whether it's AI or human players"). A screen
+ * the map says who it is. A screen
  * control over the map, not drawn on it, so its text is one size at every
- * zoom and the panel is as big as its names (user, 2026-12-24: "as I zoom out,
- * they just disappear ... as I zoom in, they just get bigger ... That font
- * should just stay one size"). Called every frame by FUNC(drawMembers); the
+ * zoom and the panel is as big as its names.
+ * Called every frame by FUNC(drawMembers); the
  * panel is rebuilt only when its lines change.
  *
  * Where: a host that moves its map with ctrlMapSetPosition says where in the
@@ -34,25 +32,21 @@ params [["_map", controlNull, [controlNull]], ["_lines", [], [[]]]];
 
 if (isNull _map) exitWith {};
 private _panel = _map getVariable [QGVAR(memberKeyCtrl), controlNull];
-// A host may turn it off on its map (QGVAR(memberKeyOff): the flight panels;
-// user, 2026-12-24: "not needed for flight").
-// NONE IN A VEHICLE (user, 2026-12-24: "I do not need to know where my squad
-// is in the aircraft"; "I probably don't need it in the vehicle either"; "That
-// window is for tracking players on the map"): every device, every vehicle.
+// A host may turn it off on its map (QGVAR(memberKeyOff): the flight panels).
+// NONE IN A VEHICLE: every device, every vehicle.
 if (_lines isEqualTo [] || {_map getVariable [QGVAR(memberKeyOff), false]} || {!isNull objectParent ACE_player}) exitWith {
     if (!isNull _panel) then {_panel ctrlShow false};
 };
 _lines sort true;
-// At most MEMBER_KEY_MAX_LINES names, standing on the map's foot (user,
-// 2026-12-24: "Give it a maximum height of 16").
+// At most MEMBER_KEY_MAX_LINES names, standing on the map's foot.
 if (count _lines > MEMBER_KEY_MAX_LINES) then {_lines resize MEMBER_KEY_MAX_LINES};
 
 private _size = if (isNil QEFUNC(tacpad,fontH)) then {LABEL_SIZE_ALONE} else {([] call EFUNC(tacpad,fontH)) max LABEL_SIZE_MIN};
 // A host with its own text size gives it (the walking view, FUNC(overlayPlace)).
 _size = _map getVariable [QGVAR(memberKeySize), _size];
 private _rect = _map getVariable [QGVAR(mapRect), ctrlPosition _map];
-// NO MORE THAN MEMBER_KEY_MAX_SHARE OF THE MAP (user, 2026-12-24, ATAK: "the
-// people in the squad are taking up the entire screen"): the names past it
+// NO MORE THAN MEMBER_KEY_MAX_SHARE OF THE MAP (ATAK: the people in the squad are
+// taking up the entire screen): the names past it
 // fold into a last line, "+N".
 private _fit = floor ((_rect # 3) * MEMBER_KEY_MAX_SHARE / (_size max pixelH)) max 1;
 if (count _lines > _fit) then {
@@ -102,8 +96,7 @@ private _parts = [];
 } forEach _texts;
 _panel ctrlSetStructuredText parseText (_parts joinString "<br/>");
 // A line a font height at least, with air under the last one: as tall as
-// measured, the last names were cut on the tablets (user, 2026-12-24,
-// screenshots).
+// measured, the last names were cut on the tablets (screenshots).
 private _h = (((ctrlTextHeight _panel) max (count _texts * _size)) + 2 * MEMBER_KEY_PAD_PX * pixelH) min _mh;
 _panel ctrlSetPosition [_mx + MEMBER_KEY_INSET_PX * pixelW, _my + _mh - _h - MEMBER_KEY_INSET_PX * pixelH, _w, _h];
 _panel ctrlCommit 0;

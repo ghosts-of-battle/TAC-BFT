@@ -45,10 +45,7 @@ private _out = [["RANGE LINE FROM ME", {
     params ["_context"];
     [[_context] call FUNC(radialEnd)] call FUNC(navSet);
 }, true, false]];
-// ADD TO NAV beside NAV TO, always (user, 2026-12-24: "Why isn't that button
-// next to the nav too?"; "instead of putting the nav2 and the additional nav
-// marker next to each other, you completely remove the additional nav
-// marker" - it was only there with a route already set). With no route it
+// ADD TO NAV beside NAV TO, always (it was only there with a route already set). With no route it
 // starts one (FUNC(navAdd)).
 _out pushBack ["ADD TO NAV", {
     params ["_context"];
@@ -70,8 +67,7 @@ if (_kind isEqualTo RADIAL_KIND_POINT) then {
     _out pushBack ["DROP HERE", {
         params ["_context"];
         private _pos = _context get "pos";
-        // A list host (HOST_LIST: the ATAK; user, 2026-12-24: "The drop here
-        // should at least open up the drop menu thing") opens DROP MARK on
+        // A list host (HOST_LIST: the ATAK) opens DROP MARK on
         // this point (FUNC(quickPanel)); elsewhere it drops at once.
         if (HOST_LIST) exitWith {
             uiNamespace setVariable [QGVAR(quickAt), [_pos # 0, _pos # 1]];
@@ -100,7 +96,7 @@ if (_kind isEqualTo RADIAL_KIND_DRAW) then {
             [_context get "target"] call FUNC(barOpenWith);
         }, _mine, false];
     };
-    // A marker: tasking against it (user, 2026-12-24) - CALL FOR FIRE and
+    // A marker: tasking against it - CALL FOR FIRE and
     // MEDEVAC open their card on its grid, TEMPLATE opens the picker and the
     // card picked takes its grid.
     private _target = _context getOrDefault ["target", createHashMap];

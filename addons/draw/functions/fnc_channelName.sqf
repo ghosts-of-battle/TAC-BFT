@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * A channel's name and note, the same in the LAYERS pane, DRAW ON LAYER and
- * DROP MARK (user, 2026-12-20: layout B, "named from the mission's own
- * names"): MY MAP is ME, only you; a channel read by its squad is named after
+ * DROP MARK (layout B, named from the mission's own names): MY MAP is ME, only you; a channel read by its squad is named after
  * the player's group, one read by its platoon after his platoon; the rest keep
  * their name and say who is on them (their who[]).
  *

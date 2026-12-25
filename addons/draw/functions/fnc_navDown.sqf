@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * A press on the map while NAV's pane is up: what is under it can be dragged
- * (user, 2026-12-13: "add ability to shape the line") - a point of the route,
+ * - a point of the route,
  * or the line itself, which bends at a new point there. Nothing moves until
  * the mouse does (FUNC(navMove)), so a plain press is still a press.
  *

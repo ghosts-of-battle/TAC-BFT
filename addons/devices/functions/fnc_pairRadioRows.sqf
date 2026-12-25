@@ -3,9 +3,8 @@
  * Author: YonV
  * The radio chip rows (FUNC(netChannels)) a walking-view slot shows: every
  * radio on both of two flight panels, which split each row's CHANNELS
- * instead (FUNC(overlayRadioRows); user, 2026-12-24: "two chips on the left,
- * two chips on the right. Because right now they're too small to see" - split
- * by radio, one radio put every chip on one panel). One device shows them all.
+ * instead (FUNC(overlayRadioRows); split by radio, one radio put every chip on
+ * one panel). One device shows them all.
  *
  * Arguments:
  * 0: The radio rows <ARRAY>

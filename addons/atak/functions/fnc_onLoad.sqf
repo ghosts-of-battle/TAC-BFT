@@ -40,17 +40,15 @@ _frameCtrl ctrlCommit 0;
 // handheld's own on its full screen, FUNC(bmsOpen)).
 // ctrlMapSetPosition: a map moved with ctrlSetPosition keeps its declared viewport.
 // The map fills the case's opening, not past it: laid on the larger screen it
-// drew over the case (user, 2026-12-24: "The screen is overlapping the
-// corners ... the frame should be on top of the screen").
+// drew over the case.
 private _bms = GVAR(bms);
 private _map = _display displayCtrl IDC_HOST_MAP;
 _map ctrlMapSetPosition _holePos;
 // Where it stands, for the number key (tacbft_bft_fnc_drawMemberKey).
 _map setVariable [QEGVAR(bft,mapRect), _holePos];
 // The squad list at the one text size, as the bar, the readout and the radio
-// chip (user, 2026-12-24: "All same font and font size"). The BMS handheld's
-// is its status bar's, the suite's (user, 2026-12-24: "the where I'm pointing
-// ... should be the same font size as the squad").
+// chip. The NGBM handheld's
+// is its status bar's, the suite's.
 _map setVariable [QEGVAR(bft,memberKeySize), [ATAK_LIST_U * ATAK_TEXT_K * (([_screenPos] call FUNC(unit)) # 1), [] call EFUNC(tacpad,fontH)] select _bms];
 _map ctrlMapAnimAdd [0, [ZOOM_NOW, missionNamespace getVariable [QEGVAR(devices,phoneZoom), ZOOM_DEFAULT]] select _bms, getPosASL (call CBA_fnc_currentUnit)];
 ctrlMapAnimCommit _map;
@@ -114,8 +112,8 @@ uiNamespace setVariable [QEGVAR(tacpad,paneHandler), {
 _display displayAddEventHandler ["KeyDown", {_this call FUNC(keyDown)}];
 // SHIFT, CTRL AND ALT FOLLOWED HERE TOO (tacbft_devices_fnc_altTrack): a Ctrl
 // let go over this screen never reached the mission display, so the walking
-// view kept showing the radio channels after it closed (user, 2026-12-24: "a
-// weird P", the platoon channel, "it's not supposed to be there").
+// view kept showing the radio channels after it closed (a weird P, the platoon
+// channel, it's not supposed to be there).
 if (!isNil QEFUNC(devices,altTrack)) then {
     _display displayAddEventHandler ["KeyDown", {[_this, true] call EFUNC(devices,altTrack); false}];
     _display displayAddEventHandler ["KeyUp", {[_this, false] call EFUNC(devices,altTrack); false}];

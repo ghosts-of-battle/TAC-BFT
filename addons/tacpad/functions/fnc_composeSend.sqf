@@ -52,8 +52,8 @@ private _payload = [];
     };
 
     _payload pushBack [_x, _value];
-    // A grid picked from a map marker takes the marker's name with it (user,
-    // 2026-11-05), under its own key + the suffix - the template's order
+    // A grid picked from a map marker takes the marker's name with it,
+    // under its own key + the suffix - the template's order
     // does not know that key.
     private _marker = GVAR(composeValues) getOrDefault [_x + MARKER_NAME_SUFFIX, ""];
     if (_value isEqualType [] && _marker isEqualType "" && _marker isNotEqualTo "") then {
@@ -168,14 +168,14 @@ if (_addressees isNotEqualTo [] && !isNil QEFUNC(support,mailboxFiled)) then {
 // this screen is a dialog, so the one message explaining why nothing happened
 // was drawn behind the screen it was about. It is put beside SEND, where the
 // press that failed was, as NOT SENT - <reason>; the submit itself says NOT SENT
-// upper right and logs it (user, 2026-11-02: "arty never replied").
+// upper right and logs it.
 if (!_ok) exitWith {
     GVAR(composeError) = format [NOT_SENT_LINE, _why];
     {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
     false
 };
 
-// A SUPPORT CARD TO NO ASSET (user, 2026-11-02: "arty never replied"). A call
+// A SUPPORT CARD TO NO ASSET. A call
 // for fire filed on a net goes in, and no battery answers it: only an asset's
 // own box (an @ mention, or the TO picker's SUPPORT group) or a player crew's
 // reaches somebody who fires. Sent all the same - men on the net may answer -

@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Starts watching the sender's own TIC thread for the contact ending (user,
- * 2026-11-02: "after contact a sitrep should be sent"). Called on his machine
+ * Starts watching the sender's own TIC thread for the contact ending.
+ * Called on his machine
  * when his TIC comes back filed (FUNC(contactTraffic)) - the TIC key, the map
  * panel and a card filled by hand alike, since all three are the same filed
  * card.

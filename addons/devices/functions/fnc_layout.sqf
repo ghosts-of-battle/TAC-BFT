@@ -50,9 +50,8 @@ private _availW = (safeZoneW / pixelW) * (_fill max 0.1);
 private _availH = (safeZoneH / pixelH) * (_fill max 0.1);
 private _side = (_availW / (_bw * _aspect)) min (_availH / _bh);
 
-// ONE SCREEN SIZE FOR THE MATCHED DEVICES (user, 2026-10-21: "two different
-// frames but the screen in the center is the same size"; owner 2026-12-06:
-// tablet, vehicle and flight the same size). Every SCREEN_MATCH frame is
+// ONE SCREEN SIZE FOR THE MATCHED DEVICES (tablet, vehicle and flight the same
+// size). Every SCREEN_MATCH frame is
 // fitted by its own body, and each takes the smallest screen that gives - so
 // the screens are pixel for pixel the same and the largest frame still fits.
 if (_device in SCREEN_MATCH) then {

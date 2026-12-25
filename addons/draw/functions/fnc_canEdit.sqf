@@ -3,7 +3,7 @@
  * Author: YonV
  * Who may change, move or delete an item (DESIGN_BFT_UI.md section 14, "Who
  * may edit"): its owner and admins always; anyone of its side unless
- * the item is LOCKED (user, 2026-12-20: "can every one").
+ * the item is LOCKED.
  *
  * Arguments:
  * 0: Unit <OBJECT>

@@ -25,10 +25,10 @@ without knowing which one it is on.
 
 ## The tablet screen: MAP FIRST
 
-Every tablet - large, UAV, vehicle (with its flight frame) and RDC - is MAP
+Every tablet - large, UAV and vehicle (with its flight frame) - is MAP
 FIRST (docs/new/PLAN_ATAK_STYLE.md), the one tablet design: the old layout
 (live tiles, side panels, BFT ONLY, the view chip, the talking chip) was
-removed 2026-12-12 (user: "the old design is not part of the new design").
+removed 2026-12-12.
 `fnc_tabletRows` cuts the screen (design px of 1600 x 1000, 16:10):
 
 - **Device bar** (34) - TAC//APP, heading, grid, callsign and group; the
@@ -74,10 +74,9 @@ two devices, is the player's order too, NONE for an empty place (`moreOrder`,
 devices (`sideF1`..`4`) have their own. F5-F8 on the keyboard are the arrows;
 Shift + F1-F4 are the tablet's keys 5-8.
 
-**Zoom on the large tablets** (BMS Tablet, vehicle and flight tablets): the
+**Zoom on the large tablets** (NGBM Tablet, vehicle and flight tablets): the
 frame's UP / DOWN with no app open (`fnc_softKey` -> `fnc_mfKey`, `MF_ZOOM_K`).
-No on-screen zoom (user, 2026-12-24: "It does not need an on-screen zoom. It
-needs its zoom and zoom out buttons to actually work"). The keybinds **Map zoom
+No on-screen zoom. The keybinds **Map zoom
 in** / **Map zoom out** (`tacbft_devices_mapZoomIn` / `mapZoomOut`) do the same,
 with no key until the player sets one (`fnc_keyDown`); they are the two-panel
 map zoom keybinds too. The handhelds and panels zoom on their keys as before.
@@ -157,14 +156,9 @@ centred, with the background and the screen interior cut to transparent.
 `frames.hpp` carries, per device, where the device body sits inside the canvas
 and where its screen is, as canvas fractions. Both files are **generated** by
 `tools/gen_devices.py` from the renders in `art/devices`; the screen
-rectangle is measured off the image rather than typed. The RDC's render is
-not a render: `tools/gen_rdc_src.py` cuts its front face out of the MPU5
-asset's own texture (gitignored, like the radios' sources), repaints the
-screen white in a black ring, and finds its round keys - A B X Y by their
-letters, the sticks as the discs above them - into `rdc_src.json`, which
-`gen_devices.py` takes instead of looking for printed keys. The hole is cut square out to the
+rectangle is measured off the image rather than typed. The hole is cut square out to the
 frame's straight inner edge, through the black bezel band, so the screen meets the frame on
-four sides with no dark gap and no rounded corner over it (user, 2026-10-20). Re-run the
+four sides with no dark gap and no rounded corner over it. Re-run the
 generator after replacing a render; never hand-edit either output.
 A key named POWER in `frames_layout.json` (the vehicle frame's) is written into
 `keys[]` like the others (`KEY_ORDER`); it closes the device rather than
@@ -184,7 +178,7 @@ two thirds of the size it could be.
 
 ## Keys and the way in
 
-THE DEVICE KEYS ARE THE F ROW (the numpad layout is gone, user 2026-12-24). Every key is a CBA keybind in the
+THE DEVICE KEYS ARE THE F ROW (the numpad layout is gone). Every key is a CBA keybind in the
 TAC-BFT category, rebindable in Configure Addons. The source is `KEY_LAYOUT_TABLE` in
 `script_component.hpp`; the plan is `docs/new/DESIGN_OS.md` section 3 (2026-12-06).
 
@@ -233,9 +227,9 @@ and shows the app; the other is the map (below).
 
 Tablet open (the full screen tablet, the vehicle tablet, the flight tablet): the app keys open
 the app each is set to; up / down scroll the open app (no app: zoom, or the live tiles' page);
-left / right step to the app before / after (user, 2026-12-24: on the large tablets "next and
-previous app"; `tacbft_devices_fnc_workspaces`: the map, then the player's F3 / F4 order
-when he set one, else every tile that is an app). A two-answer question waiting takes left /
+left / right step to the app before / after (on the large tablets next and
+previous app; `tacbft_devices_fnc_workspaces`: the map, then the player's F3 / F4
+order when he set one, else every tile that is an app). A two-answer question waiting takes left /
 right as yes / no first. TAC-VOIP's call window takes left / right while
 one is up (the "arrows" call hook).
 
@@ -252,10 +246,9 @@ every key, numpad digits included.
 
 - The F1-F8 and arrow keys printed on the frame are mouse buttons over the
   art, and the device keys press them: F1-F8 open the app or tool each is set
-  to (SETTINGS > KEYS), the arrows turn the live tiles' page, or with one page scroll the open screen (`fnc_softKey`; user, 2026-10-31). The
+  to (SETTINGS > KEYS), the arrows turn the live tiles' page, or with one page scroll the open screen (`fnc_softKey`). The
   keyboard's own arrows and F1-F4 are not taken any more.
-- **The bind is on hover** (user, 2026-11-01: "way too small, put the F1 F2
-  etc back, then the keybind on hover"): the frame's printed F1-F4 and arrows
+- **The bind is on hover**  the frame's printed F1-F4 and arrows
   show, and each key's tooltip names its CBA bind as RADIO > Nets > KEYS
   writes it (`fnc_keyLabel`) - NUM 6 by default, the new key after a rebind,
   the next time the tablet opens. The four app settings read
@@ -266,14 +259,10 @@ every key, numpad digits included.
 
 ## The walking view: phone and flight panels
 
-Six GPS-slot items - `tacbft_devices_phone`, `_rdc`, `_flightPhone` (BMS Flight Handheld), `_flightSide` (BMS Flight Panel, one) and `_flightDualLeft` / `_flightDualRight` (BMS Flight Panels (Left) / (Right), two; user, 2026-12-24: the infantry side devices are gone, "the flight panels should be the only ones") - each
+Five GPS-slot items - `tacbft_devices_phone`, `_flightPhone` (NGBM Flight Handheld), `_flightSide` (NGBM Flight Panel, one) and `_flightDualLeft` / `_flightDualRight` (NGBM Flight Panels (Left) / (Right), two; the infantry side devices are gone, the flight panels should be the only ones) - each
 the vanilla `ItemGPS` under a TAC-BFT name, so they replace the vanilla GPS in the
-slot and keep its behaviour. The RDC (user, 2026-10-30) is Persistent Systems'
-Rugged Display Controller, the MPU5's chest screen: its walking view sits
-where the phone's does. Its tablet frame - a 16:9 screen, A B X Y as F1-F4,
-the two sticks as the arrows - is worn only when the Tablet frame setting
-forces it: the tablet opens in the large frame whatever is carried, and in an
-aircraft in the flight frame (user, 2026-12-22). While one is **assigned** and the display mode is
+slot and keep its behaviour. The RDC is gone. The tablet opens in the large frame whatever is carried, and in an
+aircraft in the flight frame. While one is **assigned** and the display mode is
 TABLET, its frame is drawn on screen as a **title layer** (`overlay.hpp`,
 `tacbft_devices_overlay`): read-only, no clicks, over the world. The phone is
 bottom centre at the **Phone size** setting; a flight panel sits in a lower
@@ -284,7 +273,7 @@ fitted, canvas square via pixelW/pixelH, screen rect from `CfgTacbftDevices`.
 On the screen, rows cut from the design's units (`fnc_overlayRows`;
 docs/DESIGN_PHONE_WALKING.md, DESIGN_SIDE_DEVICES.md):
 
-- **No status cells and no notification line** (user, 2026-10-21). The rows
+- **No status cells and no notification line** The rows
   sit inside a rim, clear of the frame's corner bumpers.
 - **Header bar** on top, the tablet bar's facts (`fnc_deviceFacts`, shared
   with `fnc_tabletBar`): TAC//APP, time, the grid (`fnc_overlayGrid`: 6 or 8
@@ -296,8 +285,7 @@ docs/DESIGN_PHONE_WALKING.md, DESIGN_SIDE_DEVICES.md):
   a ring, dialling, a callback, the quick-add list, a call's last word).
   Without TAC-VOIP it is never shown; notifications pop up top right only.
 - **Map** - centred on the player every frame at **Phone map zoom**, which
-  UP / DOWN zoom in / out (`fnc_overlayZoom`; user, 2026-12-20; LEFT / RIGHT
-  stay the quick looks), his own
+  UP / DOWN zoom in / out (`fnc_overlayZoom`; LEFT / RIGHT stay the quick looks), his own
   icon, BFT's member icons, 25 m / 50 m rings, and Point Man's route
   (`tacbft_pointman_fnc_attach`, hung by `fnc_overlayOpen`; 2026-11-01):
   numbered dots and legs, and while navigating the leg from you to the next
@@ -321,7 +309,7 @@ docs/DESIGN_PHONE_WALKING.md, DESIGN_SIDE_DEVICES.md):
   at the cell's left on a receive-only net (EMCON 3, as on the tablet); a RING
   cell in the alert colour while a call rings, only from TAC-VOIP (the
   "netRing" call hook). Two columns on a flight panel.
-- **Net buttons** (user, 2026-11-07) - eight net
+- **Net buttons** - eight net
   buttons, two pages of four (`fnc_netButtons`). The tablets show all eight.
   The phone and the flight panels show one page and the page marker `1/2` while
   both have nets: at the phone row's right end, in its own row under a flight
@@ -383,8 +371,8 @@ that decides.
 
 - **Toggle Device** - CBA keybind, Ctrl+End by default (no numpad key was
   given to it). Hides and shows.
-- **No ACE actions.** The phone and flight panels have no ACE menu (user,
-  2026-10-20); everything about them is on the tablet, in SETTINGS. This addon
+- **No ACE actions.** The phone and flight panels have no ACE menu;
+  everything about them is on the tablet, in SETTINGS. This addon
   gives it six pages (`fnc_settingsRows`, registered into tacpad_apps' settings
   app): **SETUP** (one press sets the keys and marks for a job; hints), **KEYS**
   (what each key opens, one page a device), **LAYERS** (the layers each device
@@ -468,7 +456,7 @@ monitor-size geometry on both hosts.
 ## Quick answers on the app keys
 
 While a support asset asks this player something, the walking view shows it
-above the call strip (user, 2026-11-06). The first line is who asks, red when
+above the call strip. The first line is who asks, red when
 FLASH, and what. The second is each app key (F1-F4, numpad 1-4 in the numpad
 layout) with its answer; a yes / no is on left / right. Shift + up / down
 (`fnc_replyPage`) page when there are more than four answers. The strip stays
@@ -477,9 +465,7 @@ while it is open. The data is tacbft_tacpad's `askView`.
 
 ## Side panels: app pages in layout A
 
-Owner, 2026-12-23: "the side devices need a completely different layout for
-apps, you can not take the phone layout and make it fit"; layout A (LIST) on
-the design board. The flight panels (3:5) draw an app's
+The side devices have their own app layout, A (LIST) on the design board. The flight panels (3:5) draw an app's
 page with `fnc_sidePage` / `fnc_sideDraw`; the phone keeps `fnc_overlayPage`.
 The side MAP screen is unchanged.
 
@@ -517,10 +503,9 @@ line, no view at all shows the live tile.
 
 ## Two flight panels: one map, one app
 
-User, 2026-12-24: "when it's dual panels, the one is going to be map, one is going to be
-app" (`fnc_overlayPair`); for a pilot, the map on one, messages and apps on the other.
+With two panels one is the map and one is an app (`fnc_overlayPair`); for a pilot, the map on one, messages and apps on the other.
 The item picks the side of the F keys (`FLY_DUAL_KEYS_EDGE`, `fnc_overlayKeysEdge`):
-**BMS Flight Panels (Left)** has the F-key panel in the lower left, **(Right)** in the
+**NGBM Flight Panels (Left)** has the F-key panel in the lower left, **(Right)** in the
 lower right. The F-key panel always shows an app (`fnc_pairApp`: the first of its F1-F4
 apps, else the first of the Shift + F3 / F4 order; TAC//MSG first); the other panel is always the map,
 centred on the aircraft, with no status row and no squad key.
@@ -600,7 +585,7 @@ default keys; a key change in Configure Addons is not reflected there.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_devices_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_devices_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|

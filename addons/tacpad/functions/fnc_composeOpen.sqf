@@ -22,7 +22,7 @@
  * 3: Addressees for a new message, "" for the current net <STRING> (optional, default "")
  * 4: Answers to start with, as [key, value] pairs <ARRAY> (optional, default [])
  * 5: A point the template picked next takes as its location (its anchor),
- *    [] for none - a marker's TEMPLATE (user, 2026-12-24) <ARRAY> (optional, default [])
+ * [] for none - a marker's TEMPLATE <ARRAY> (optional, default [])
  *
  * Return Value:
  * Opened <BOOL>

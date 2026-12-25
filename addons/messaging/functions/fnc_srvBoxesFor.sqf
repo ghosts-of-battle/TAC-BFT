@@ -27,8 +27,7 @@ private _out = [
     format ["G:%1", groupId (group _unit)]
 ];
 
-// No role decides what he reads (user, 2026-12-20: "there are no roles in
-// bft").
+// No role decides what he reads.
 
 // Shared boxes are readable by everyone. cTab called them file boxes and filed
 // them side-wide; a box only one person can read is a personal box with extra
@@ -39,7 +38,7 @@ private _out = [
     };
 } forEach GVAR(boxes);
 
-// AND SO IS EVERY DECLARED SQUAD'S NET - the user's rule, asked three times:
+// AND SO IS EVERY DECLARED SQUAD'S NET:
 // squad traffic is the platoon's to read, not private mail. DELIVERY is still
 // to the squad's own members; reading a net is not membership of it.
 {

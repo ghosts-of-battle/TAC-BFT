@@ -2,7 +2,7 @@
 
 `tacbft_atak`
 
-A second device beside the battle management system (user, 2026-12-24: "an ATAK that at least ties into the messaging system"). Map first, its own UI, the owner's mock-up (https://claude.ai/artifact/GhdyXQbCrrNArAd5jBRjns, page ATAK). The battle management system is unchanged.
+A second device beside the battle management system. Map first, its own UI. The battle management system is unchanged.
 
 ## Items
 
@@ -39,7 +39,7 @@ Zoom: the +/- pill, the mouse wheel over the map, or up / down.
 
 ## Apps
 
-Every app in the pane is laid out for it (user, 2026-12-24: "All apps on the ATAK need a redesign to fit on the ATAK"): the full screen turns on the shell's list host (`tacbft_tacpad_paneList`, `HOST_LIST`), and each app draws layout A, LIST - one column, full-width rows, two lines a list item, one line a label and its value, the picked row outlined, the pane scrolls, the one text size. The tablet's layouts are unchanged. A second host (the BMS handheld's enlarged view) can use the same layouts by setting the flag and a paneHandler.
+Every app in the pane is laid out for it: the full screen turns on the shell's list host (`tacbft_tacpad_paneList`, `HOST_LIST`), and each app draws layout A, LIST - one column, full-width rows, two lines a list item, one line a label and its value, the picked row outlined, the pane scrolls, the one text size. The tablet's layouts are unchanged. A second host (the NGBM handheld's enlarged view) can use the same layouts by setting the flag and a paneHandler.
 
 - CHAT: TAC//MSG, the shell's reader laid out for the 16:7 screen (`tacbft_tacpad_fnc_readerPhone`), opened as an app across the opening right of the left buttons. A header line: NEW, CANCEL (writing) or BACK (a picker), the channel or the card, X. Three columns: CHANNELS (`tacbft_tacpad_fnc_readerChannels`: subscribe box, name, unread; ALL NETS last; a press picks the channel, or the addressee while writing), MESSAGES (`tacbft_tacpad_fnc_readerThreads`: tabs ALL / OPEN / MINE / UNREAD, the filter box, the channel's threads newest first, two lines each), and the rest: the channel's conversation with quick replies and a message line with SEND / Enter (`tacbft_tacpad_fnc_readerNetList`), the picked thread with NOTIFY / PIN TO MAP / ACK, the report, the messages, the quick-reply tiles, + TEMPLATE / + GRID / + MARKER / CALL and the message line (`tacbft_tacpad_fnc_readerThreadList`), or the composer. Keys with CHAT open: up / down the thread before / after, left / right the channel before / after.
 - CONTACTS: two-line rows, MSG to one player.
@@ -54,15 +54,15 @@ Every app in the pane is laid out for it (user, 2026-12-24: "All apps on the ATA
 
 The tool panes are the tablet's MAP FIRST ones (`tacbft_devices_mfTools`) with a list-host branch.
 
-## The BMS handheld and panels big
+## The NGBM handheld and panels big
 
-With a battle management walking device up and no BMS Tablet, the tablet key and ACE TABLET open this full screen wearing that device's frame, big (`tacbft_atak_fnc_bmsOpen`, from `tacbft_devices_fnc_fullScreen`; `tacbft_atak_bms` while up):
+With a battle management walking device up and no NGBM Tablet, the tablet key and ACE TABLET open this full screen wearing that device's frame, big (`tacbft_atak_fnc_bmsOpen`, from `tacbft_devices_fnc_fullScreen`; `tacbft_atak_bms` while up):
 
 | Carried | Frame |
 |---|---|
-| BMS Handheld, BMS Flight Handheld, BMS RDC | its own (landscape) |
-| BMS Flight Panel | its own, stood up (portrait 3:5) |
-| BMS Flight Panels (Left), BMS Flight Panels (Right) | the panel with the F keys: the left one or the right one, by the item |
+| NGBM Handheld, NGBM Flight Handheld | its own (landscape) |
+| NGBM Flight Panel | its own, stood up (portrait 3:5) |
+| NGBM Flight Panels (Left), NGBM Flight Panels (Right) | the panel with the F keys: the left one or the right one, by the item |
 
 On a panel's portrait screen (`tacbft_atak_bmsPortrait`) the design is the handheld's stood on its end (a design px is the screen's width over 588), so buttons and text are the handheld's size. The pane is layout A, LIST across the whole width, the lower 60% of the screen, sliding up; the map stays live above it, CENTRE ON ME and the zoom pill top left. Without the ATAK addon the walking view enlarges as before.
 
@@ -73,7 +73,7 @@ On a panel's portrait screen (`tacbft_atak_bmsPortrait`) the design is the handh
 
 ## Device up
 
-With an ATAK and a battle management device both carried, one is up: SETTINGS > DEVICE UP, or the Switch key (no default). ACE self has Open ATAK and BMS Tablet, no switch. Battle management by default. The full screens are each their own: the tablet key opens the battle management tablet, the Open ATAK key the ATAK.
+With an ATAK and a battle management device both carried, one is up: SETTINGS > DEVICE UP, or the Switch key (no default). ACE self has Open ATAK and NGBM Tablet, no switch. Battle management by default. The full screens are each their own: the tablet key opens the battle management tablet, the Open ATAK key the ATAK.
 
 ## Settings
 

@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A squad's name in four characters for a map label (user, 2026-12-13): its
+ * A squad's name in four characters for a map label: its
  * first letters, with the figures of its name kept at the end - "NOMAD" is
  * NOMA, "Alpha 1-2" AL12.
  *

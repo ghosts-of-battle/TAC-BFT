@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Autofill source "wind" (report-card review, user 2026-11-02, D27): the
+ * Autofill source "wind" (report-card review, D27): the
  * wind as the game has it, for an HLZ's WIND line - where it blows FROM, in
  * three figures, and how hard. The engine's wind is a velocity (where the air
  * goes), so the bearing is turned round.

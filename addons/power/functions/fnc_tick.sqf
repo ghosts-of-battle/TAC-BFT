@@ -23,8 +23,7 @@ private _gone = _now - GVAR(tickLast);
 GVAR(tickLast) = _now;
 
 if (GVAR(batteryTime) <= 0 || _gone <= 0 || isNull player) exitWith {};
-// IN A VEHICLE THE DEVICES CHARGE OFF IT (user, 2026-12-24: "It charges off
-// the vehicle, so just put it always at like 100"): full, no drain.
+// IN A VEHICLE THE DEVICES CHARGE OFF IT: full, no drain.
 if (!isNull objectParent player) exitWith {
     {[_x, LEVEL_FULL] call FUNC(setLevel)} forEach ([] call FUNC(carried));
 };

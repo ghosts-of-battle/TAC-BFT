@@ -1,5 +1,4 @@
-"""Draws the BFT bar's graphic-tab icons (user, 2026-12-05: "word for icons
-why ... i only want to see icons not words"): one icon per AXIS arrow and per
+"""Draws the BFT bar's graphic-tab icons: one icon per AXIS arrow and per
 ATTACK, DEFEND and OBSTACLE task graphic, white on clear, tinted by the cell.
 
 The task icons are drawn from the graphic's own parts[] in

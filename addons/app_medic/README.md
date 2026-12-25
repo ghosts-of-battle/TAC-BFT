@@ -2,7 +2,7 @@
 
 `tacbft_app_medic`
 
-MEDIC (its own addon, O29). Ported from ghost's `medic` addon and widened to read one of three medical systems (user, 2026-12-08: "need the medic app for ace, kat, and acm. it will only be one of the 3").
+MEDIC (its own addon, O29). Ported from ghost's `medic` addon and widened to read one of three medical systems.
 
 ## Which system
 
@@ -37,7 +37,7 @@ App id `medic`. Not checked in game.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_medic_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_medic_<name>`.
 
 | Name | Type | Default | What |
 |---|---|---|---|

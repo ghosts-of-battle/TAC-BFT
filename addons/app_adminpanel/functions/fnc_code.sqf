@@ -30,7 +30,7 @@ _w = _w - ([] call EFUNC(tacpad,scrollW));
 
 [_body, [0, 0, _w, _rowH], "PRESS A MAN: PICK HIM · SHIFT: SEND HIM THERE · SHIFT + CTRL: HIS GROUP · ALT: GO TO HIM", _dim, TEXT_LABEL] call EFUNC(tacpad,drawText);
 private _top = _rowH + _gy;
-// What the box is (user, 2026-12-20: "label so folks know its code").
+// What the box is.
 [_body, [0, _top, _w, _rowH], CODE_TITLE, ["ink"] call EFUNC(tacpad,theme), TEXT_LABEL, true] call EFUNC(tacpad,drawText);
 _top = _top + _rowH;
 

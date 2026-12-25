@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 
 // Everything once the settings are in: the part's switch is a CBA setting
-// (TAC-BFT Server: 1 Parts), the server's value for every player, and is
+// (TAC-BMS Server: 1 Parts), the server's value for every player, and is
 // not known before (docs/new/SETTINGS_CONFIG.md).
 [{
     // THE SWITCH (the setting tacbft_c2_on): off, nothing of C2 starts - the
@@ -48,7 +48,7 @@
 
     [APP_ID, FUNC(app)] call EFUNC(tacpad,registerApp);
 
-    // THE VIEW KEY (user, 2026-12-24): flips C2 between PLATOON and SQUAD view.
+    // THE VIEW KEY: flips C2 between PLATOON and SQUAD view.
     // Unbound until the player sets it.
     [
         TACBFT_CATEGORY,

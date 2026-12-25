@@ -1,8 +1,7 @@
-"""Draws the TAC-BFT billboards (user, 2026-12-13: "make bilboards use the ghost
-branding but put TAC//BFT on them"): Ghost's brown board and logo, as ghost's
+"""Draws the TAC-BFT billboards: Ghost's brown board and logo, as ghost's
 tools/gen_signs.py draws it, with TAC//BFT over the title.
 
-NO APP IS NAMED on a key (user, 2026-12-13: "no hard coded apps"): what a key
+NO APP IS NAMED on a key: what a key
 opens is the player's pick. The words are the default keys in the code. When one of these changes, change the
 board and run this again:
   addons/devices/script_component.hpp    KEY_LAYOUT_TABLE
@@ -138,9 +137,7 @@ def key_cell(d, x, y, w, h, num, caption, group):
         put(d, x + w / 2, top + num_h + step * (i + 0.5), line, F_BOLD, size, ink, w - 10, "center")
 
 
-# The F keys boards (user, 2026-12-24: "label that for single device, phone
-# device, handheld device ... then make a second sign for dual devices"; the
-# ATAK's own). Each is the F row, then a row per modifier, then notes.
+# The F keys boards: one device, two flight panels, the ATAK's own. Each is the F row, then a row per modifier, then notes.
 WATCH_TIC = [("F9", "WATCH\nBACK", "watch"), ("F10", "WATCH\nNEXT", "watch"), ("F11", "TROOPS IN\nCONTACT", "tic")]
 SHIFT_WATCH = [("WATCH\nOPTION", "watch"), ("WATCH\nLIGHT", "watch")]
 CTRL_ROWS = [
@@ -194,13 +191,12 @@ def f_keys():
         ("TABLET", "full screen, vehicle", [None] * 4
          + [("SCROLL\nUP", "arrow"), ("SCROLL\nDOWN", "arrow"), ("PREV APP\nYES", "arrow"), ("NEXT APP\nNO", "arrow")]),
     ]
-    return f_board("F keys: one device", "BMS Handheld, BMS Flight Handheld, BMS Flight Panel",
+    return f_board("F keys: one device", "NGBM Handheld, NGBM Flight Handheld, NGBM Flight Panel",
                    plain, rows, ["Hold F7 / F8 for a quick look at the app you set. YES / NO only while a question is up."])
 
 
 def f_keys_dual():
-    """Two flight panels: F1-F8 the app on the F-key panel (user, 2026-12-24:
-    "the message reader with the arrow keys"), Shift + F1 / F2 and Alt + F1-F4
+    """Two flight panels: F1-F8 the app on the F-key panel, Shift + F1 / F2 and Alt + F1-F4
     the map on the other. No notes: the Alt row takes their room."""
     plain = [("F%d" % i, "APP %d" % i, "app") for i in range(1, 5)] + [
         ("F5", "UP", "arrow"), ("F6", "DOWN", "arrow"),
@@ -211,7 +207,7 @@ def f_keys_dual():
          + SHIFT_WATCH),
         ("ALT +", "the map", [("ZOOM\nOUT", "arrow"), ("ZOOM\nIN", "arrow"), ("LAYER", "arrow"), ("MAP KEY\nAPP", "arrow")]),
     ] + CTRL_ROWS
-    return f_board("F keys: two flight panels", "BMS Flight Panels (Left) / (Right): the F keys on that side",
+    return f_board("F keys: two flight panels", "NGBM Flight Panels (Left) / (Right): the F keys on that side",
                    plain, rows, [])
 
 
@@ -381,7 +377,7 @@ def flight_tablet():
 
 
 def flying_devices():
-    im, d = board("Flying devices", "BMS Flight Panels (Left) / (Right): the F keys on that side", PICK)
+    im, d = board("Flying devices", "NGBM Flight Panels (Left) / (Right): the F keys on that side", PICK)
     y, w = ROWS_Y - 10, 900
     crop = (52, 575, 1996, 1472)
     h = w * (crop[3] - crop[1]) / (crop[2] - crop[0])
@@ -399,10 +395,9 @@ def flying_devices():
 
 
 def flight_panels():
-    """The two flight panels (user, 2026-12-24: "make a sign for the dual flight
-    devices"): both drawn as the (Left) item has them - the F-key panel on the
+    """The two flight panels: both drawn as the (Left) item has them - the F-key panel on the
     left, the map on the right, keys facing each other - and what each key does."""
-    im, d = board("Two flight panels", "BMS Flight Panels (Left) / (Right)", PICK)
+    im, d = board("Two flight panels", "NGBM Flight Panels (Left) / (Right)", PICK)
     y, h = ROWS_Y - 10, 400
     crop = (264, 16, 1784, 2032)
     x0 = MARGIN

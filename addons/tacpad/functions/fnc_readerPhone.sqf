@@ -1,10 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * TAC//MSG laid out for a list host (HOST_LIST: the ATAK phones' 16:7 screen,
- * the BMS handheld's big screen; user, 2026-12-24: "The messaging app should
- * have chat channels, a message preview and a message column like it does on
- * every device"). The same reader as the tablet's - its data, its presses,
+ * TAC//MSG laid out for a list host (HOST_LIST: the ATAK phones' 16:7 screen, the
+ * NGBM handheld's big screen). The same reader as the tablet's - its data, its presses,
  * its composer - redesigned for a short, wide screen at the one text size:
  *
  *   +-------------------------------------------------------------------+

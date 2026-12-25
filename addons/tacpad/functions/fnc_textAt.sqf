@@ -2,9 +2,8 @@
 /*
  * Author: YonV
  * Sets a FUNC(drawText) line at another font height and centres the text
- * itself - not its box - on a height on the screen (user, 2026-12-24, the
- * ATAK: "The header and the battery percent are not in line with the rest of
- * the icons"). Later FUNC(retext) calls keep the height.
+ * itself - not its box - on a height on the screen (the ATAK: The header and the
+ * battery percent are not in line with the rest of the icons). Later FUNC(retext) calls keep the height.
  *
  * Arguments:
  * 0: The line <CONTROL>

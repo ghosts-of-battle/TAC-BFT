@@ -5,7 +5,7 @@
  * labelled with its radius at its top. Drawn every frame on the map's Draw
  * event, after FUNC(overlayFollow) has centred it, so they stay on him.
  *
- * THE RADII FOLLOW THE ZOOM (user, 2026-12-05: "the rings are missing"): fixed
+ * THE RADII FOLLOW THE ZOOM: fixed
  * at 25 m and 50 m they fell outside the map at a closer zoom than the design's.
  * The biggest pair of RING_SETS whose outer ring fits the map's half height is
  * drawn - 25 / 50 at the design's zoom.

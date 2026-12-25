@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * One tablet net or channel cell's transmit-risk bar (owner, 2026-12-24;
- * FUNC(netRisk)): along the cell's inside bottom, inside its outline,
+ * One tablet net or channel cell's transmit-risk bar (FUNC(netRisk)): along the cell's inside bottom, inside its outline,
  * NET_RISK_PX screen pixels high, green clear, yellow risky, red dangerous.
  *
  * Arguments:

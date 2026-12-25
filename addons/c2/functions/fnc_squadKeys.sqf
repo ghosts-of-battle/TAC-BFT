@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What one squad tracks in each board column (user, 2026-12-20: "each unit
- * will need a different marker for each control"): its own measure or map
+ * What one squad tracks in each board column: its own measure or map
  * marker for that column when one is picked (the board's "tracks",
  * FUNC(srvBoardTrack)), else the column's.
  *

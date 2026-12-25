@@ -21,7 +21,7 @@ params [["_net", "", [""]]];
 
 if (_net == "" || {isNil QEFUNC(messaging,subscribe)}) exitWith {};
 
-// Subscribed or not (user, 2026-12-24): one switch per net.
+// Subscribed or not: one switch per net.
 [_net] call EFUNC(messaging,subscribe);
 
 {["settings", ["alerts"]] call EFUNC(tacpad,openApp)} call CBA_fnc_execNextFrame;

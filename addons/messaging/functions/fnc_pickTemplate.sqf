@@ -47,7 +47,7 @@ if (count _there > 1) then {
             private _over = GVAR(templatesOver);
             GVAR(templatesOver) = [];
             private _overText = _over joinString ", ";
-            INFO_2("%1 card(s) stand over another of the same id: %2",count _over,_overText);
+            INFO_2("%1 template(s) stand over another of the same id: %2",count _over,_overText);
         }] call CBA_fnc_execNextFrame;
     };
     GVAR(templatesOver) pushBackUnique format ["%1 (%2)", _id, _there # 0];

@@ -75,8 +75,7 @@ if (_tracked) then {
     };
 };
 
-// FITTED TO ITS BOX (user, 2026-12-04: "text overflowing to under the bottom of
-// the tile, compress to fix"; 2026-12-13: "wraped text hidden"): the box is one
+// FITTED TO ITS BOX: the box is one
 // line high, so whatever wraps is not seen. A label or a value that is too wide
 // is set smaller by the ratio, never below TEXT_FIT_MIN_K; a sentence keeps the
 // one text size. What is still too wide ends in TEXT_FIT_CUT.

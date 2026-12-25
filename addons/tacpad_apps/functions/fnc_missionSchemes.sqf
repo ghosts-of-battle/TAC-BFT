@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The mission's own colour presets: the two themes (user, 2026-12-20: "limit
- * it to two themes"), class Theme1 and Theme2 of CfgTacbftThemes - the mod's
+ * The mission's own colour presets: the two themes,
+ * class Theme1 and Theme2 of CfgTacbftThemes - the mod's
  * (CfgTacbftThemes.hpp), each field the mission's tac\bft\themes.hpp gives over
  * it. Each a name and five colours - ground, ink, accent, button, button text.
  * An empty name: no such theme.

@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * HEIGHT SHADING (user, 2026-12-24: "That's something definitely we want for
- * the pilots"; a layer, "Default off, but able to turn on"). Tints the map by
+ * HEIGHT SHADING (a layer, "Default off, but able to turn on"). Tints the map by
  * the height of the ground, low to high, under every other mark. The game's
  * map is not restyled: this is a see-through layer on top of it.
  *

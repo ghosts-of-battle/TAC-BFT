@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A support question now waits for this player (user, 2026-11-06: "the
- * choice should be displayed on the phone till answered"): the walking view
+ * A support question now waits for this player: the walking view
  * puts it on the device keys, numpad 6-9 (FUNC(askView), FUNC(askKey)). Text
  * "" takes the thread's question down.
  *

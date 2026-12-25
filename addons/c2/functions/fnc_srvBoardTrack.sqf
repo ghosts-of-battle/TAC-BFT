@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Sets one squad's own measure or map marker for a board column (user,
- * 2026-12-20: "each unit will need a different marker for each control"):
+ * Sets one squad's own measure or map marker for a board column:
  * the cell then tracks that key, and shows its name over its status. "" goes
  * back to the column's key. A member of the squad or a leader (FUNC(canEdit));
  * the board is the side's. A client sends it by remoteExecCall to the server;

@@ -33,14 +33,12 @@ private _total = 0;
         private _kind = toLowerANSI getText (configFile >> "CfgAmmo" >> _ammo >> "simulation");
         if (_ammo isEqualTo "" || {_kind in ARMS_SKIP}) then {""} else {
             private _shown = getText (_cfg >> "displayName");
-            // SHORT, SO THE ROUNDS FIT (user, 2026-12-24: "7.62 millimeter
-            // minigun belt left door gun ... shorten that down").
+            // SHORT, SO THE ROUNDS FIT.
             ((toUpper ([_shown, _magazine] select (_shown isEqualTo ""))) splitString " " select {!(_x in ARMS_NAME_DROP)}) joinString " "
         }
     }, true];
     if (_name isEqualTo "") then {continue};
-    // EACH GUN ITS OWN (user, 2026-12-24: "There's a left and right minigun
-    // that have separate ammos"): a kind per turret, named by its seat when
+    // EACH GUN ITS OWN: a kind per turret, named by its seat when
     // two turrets carry it.
     private _on = _seats getOrDefault [_name, []];
     _on pushBackUnique _turret;

@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Gives a control help text that shows when the mouse rests on it for
- * HELP_WAIT seconds (user, 2026-12-24: buttons and icons, "hovering over it for
- * more than 2 or 3 seconds causes helper text"). Called again, it only changes
+ * HELP_WAIT seconds (buttons and icons, hovering over it for more than 2 or 3
+ * seconds causes helper text). Called again, it only changes
  * the text. Code in place of the text is called with [control] when the help
  * shows and gives the text then, for help that must say what is true now.
  *

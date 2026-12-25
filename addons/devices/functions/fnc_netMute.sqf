@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Mutes or unmutes the net whose chip carries this number (user, 2026-10-25:
- * "Ctrl and press 1-6 make a toggle mute"). The same numbering as
+ * Mutes or unmutes the net whose chip carries this number. The same numbering as
  * FUNC(netSelect) (FUNC(netChip)); the
  * active net does not change. With TFAR or ACRE the number is a chip of the
  * second radio's row instead (FUNC(radioChip)).
@@ -22,7 +21,7 @@
 params [["_number", 0, [0]]];
 
 // TFAR and ACRE (no suite voice): the number is a chip of the second radio's
-// row (FUNC(radioChip); user, 2026-12-20).
+// row (FUNC(radioChip)).
 if (isNil QEFUNC(voice,setMute) || {isNil QEFUNC(voice,netState)}) exitWith {[1, _number] call FUNC(radioChip)};
 
 private _entry = [_number] call FUNC(netChip);

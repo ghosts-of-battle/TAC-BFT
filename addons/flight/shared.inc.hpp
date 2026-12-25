@@ -1,6 +1,6 @@
 // What tacbft_flight shares with the four flight apps (tacbft_app_airboard,
-// _task, _airspace, _threat; STATE removed, user 2026-12-24: "The state app is
-// useless. When I have the vehicle app"). Included from each one's
+// _task, _airspace, _threat; STATE removed: The state app is useless. When I have
+// the vehicle app). Included from each one's
 // script_component.hpp after tacbft_tacpad_apps' shared.inc.hpp. Defines only.
 
 // The apps' ids (each CfgTacbftApps.hpp has the class).

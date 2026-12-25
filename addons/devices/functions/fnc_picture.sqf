@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * Takes a picture with the phone or the ATAK and saves it to the player's own
- * disk (user, 2026-12-24: "I would like pictures to be able to save to disk";
- * sending them in game is not possible, so they are not sent). The walking
+ * disk (sending them in game is not possible, so they are not sent). The walking
  * views are hidden first (GVAR(pictureTaking), one of GVAR(overlayHiders)),
  * so the picture is the world, then come back.
  *

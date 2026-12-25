@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A man's reach by radio, as three bars rising left to right (user,
- * 2026-12-24: "a little bar graph, just three preset positions"): the bars he
+ * A man's reach by radio, as three bars rising left to right: the bars he
  * is reached with in the ink, the rest dim; all three red when he is out of
  * reach; all dim while it is not known yet. Only when the voice mod's addon
  * gives a reach (its spec's "reach", FUNC(radioRegister)); nothing otherwise.

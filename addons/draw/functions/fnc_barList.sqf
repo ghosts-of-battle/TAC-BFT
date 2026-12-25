@@ -7,15 +7,12 @@
  * FUNC(barSet), FUNC(barEdit), FUNC(layerPick), FUNC(barPlace), FUNC(undo)),
  * laid out for the 16:7 screen: wide and short, so side by side, meant to
  * need little or no scroll at the default text size (not checked in game),
- * the map left of it (user, 2026-12-24: "It needs to be similar in
- * functionality to the big tablet", "redesign the window to fit the new
- * format of the screen ... not just cram them in", "what you've been doing is
- * just taking shit away"). One text size; the picked cell outlined.
+ * the map left of it (nothing taken away). One text size; the picked cell outlined.
  *
  *     top row     the tools LINE SQUARE CIRCLE FREE MARKER as icons and the
  *                 picked tool's name; MARK or EDIT and the grid at the right
- *     MARKER      left: the tabs BAR_LIST_TAB_COLS across (one a row ran the
- *                 card off the screen, user 2026-12-24), under them the picked
+ * MARKER      left: the tabs BAR_LIST_TAB_COLS across (one a row ran the card
+ * off the screen), under them the picked
  *                 icon's name, an air control's altitude band, the tab's
  *                 icons (a unit in the side's shape); under those DRAW ON
  *                 LAYER, NAME OR NUMBER (Enter places), PLACE CANCEL UNDO
@@ -107,7 +104,7 @@ private _fnc_squares = {
     _rowY = _rowY + _rows * _cellH;
 };
 // Word cells, each as wide as its word and some (a one-letter S, M, L sized to
-// its measured letter showed an empty sliver, user 2026-12-24), as many to a
+// its measured letter showed an empty sliver), as many to a
 // row as fit.
 private _fnc_flow = {
     params ["_cells", "_picked", "_key"];
@@ -199,8 +196,7 @@ private _fnc_tabs = {
 };
 // CONTROL: a drop-down of the control types the tool can carry, and the
 // picked one's altitude band. On a marker it shows the control the icon
-// carries by itself until another is picked (user, 2026-12-24: "where is the
-// choice to make a control measure of the icon"); NONE takes it off.
+// carries by itself until another is picked; NONE takes it off.
 private _fnc_control = {
     params [["_own", "", [""]]];
     ["CONTROL"] call _fnc_head;
@@ -314,8 +310,7 @@ private _fnc_size = {
     }, -1, "", MOVE_COLS] call _fnc_grid;
 };
 // No DRAW ON LAYER: it draws on the layer picked in the map's LAYER drop-down
-// (FUNC(layerDrop); user, 2026-12-24: "what you pick in that top corner
-// should be what you do").
+// (FUNC(layerDrop)).
 // NAME OR NUMBER: typed over the one a control would be given; Enter places.
 private _fnc_text = {
     [_body, [_cx, _rowY, _cw, _rowH], "text", BAR_TEXT_HINT, TEXT_MAX, true] call FUNC(barEdit);

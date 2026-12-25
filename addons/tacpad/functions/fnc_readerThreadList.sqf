@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The picked thread in a list host's third column (FUNC(readerPhone): the ATAK
- * phones, the BMS handheld's big screen) - the tablet's thread view
+ * phones, the NGBM handheld's big screen) - the tablet's thread view
  * (FUNC(readerThreadView), FUNC(readerQuick)) at the one text size, one block
  * under the other:
  *

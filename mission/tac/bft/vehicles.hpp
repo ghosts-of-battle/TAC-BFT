@@ -1,4 +1,4 @@
-// TAC-BFT: which vehicles have a vehicle tablet, and which seats open it.
+// TAC-BMS: which vehicles have a vehicle tablet, and which seats open it.
 // The mod already has every vehicle: land vehicles (driver, gunner,
 // commander, turret, front), helicopters and planes (driver, copilot), boats
 // and subs (driver, gunner, commander, turret). A class here wins over the mod's; the closest class

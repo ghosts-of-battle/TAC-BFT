@@ -5,7 +5,7 @@
  *
  *   the tablet     its dialog is open in any frame but the vehicle's, and
  *                  the [TAC-BFT] Tablet is carried
- *   walking view   the phone, side devices, RDC or flight item in use
+ *   walking view   the phone, side devices or flight item in use
  *                  (tacbft_devices_overlayUp, tacbft_devices_fnc_overlayItem),
  *                  or its full screen (tacbft_atak_bms)
  *   ATAK           its walking view or full screen is up (tacbft_atak_up),

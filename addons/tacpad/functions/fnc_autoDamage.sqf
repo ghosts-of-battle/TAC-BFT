@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Autofill source "vehicleDamage" (report-card review, user 2026-11-02, D17):
+ * Autofill source "vehicleDamage" (report-card review, D17):
  * the state of the vehicle the sender is in, as the DEFREP's DAMAGE line
  * words it - the engine knows it exactly. The player may tick another.
  *

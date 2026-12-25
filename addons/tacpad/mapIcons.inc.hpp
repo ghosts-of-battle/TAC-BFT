@@ -1,6 +1,5 @@
-// THE MAP'S OWN ICONS AT ONE SIZE (user, 2026-12-24: "I want the map icons to
-// stay one single size. Not grow to be the entire size of the map as I zoom
-// out"). RscMapControl grows these up to 4x zoomed out (coefMax 4); here they
+// THE MAP'S OWN ICONS AT ONE SIZE.
+// RscMapControl grows these up to 4x zoomed out (coefMax 4); here they
 // keep their size (coefMin = coefMax = 1), with the game's own icon, size and
 // colour. Included inside every device's map class (devices dialog.hpp,
 // overlay.hpp, atak screen.hpp).

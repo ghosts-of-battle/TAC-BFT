@@ -31,9 +31,9 @@ private _clean = [toLower _id, trim _title, trim _short, _lines, _options];
 private _why = switch (true) do {
     case !(_id regexMatch CARD_ID_PATTERN): {"THE ID TAKES LETTERS, NUMBERS AND _"};
     case (_hidden): {""};
-    case (trim _title isEqualTo ""): {"THE CARD NEEDS A TITLE"};
+    case (trim _title isEqualTo ""): {"THE TEMPLATE NEEDS A TITLE"};
     // An answer may be the word alone, as ROGER is.
-    case (_lines isEqualTo [] && {!(["kind", KIND_REPLY] in _options)}): {"THE CARD NEEDS A LINE"};
+    case (_lines isEqualTo [] && {!(["kind", KIND_REPLY] in _options)}): {"THE TEMPLATE NEEDS A LINE"};
     case (count _lines > CARD_LINES_MAX): {format ["AT MOST %1 LINES", CARD_LINES_MAX]};
     default {
         private _bad = _lines findIf {

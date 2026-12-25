@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Whether a man sees a named net on his rail (user, 2026-12-24): MEDICAL and
+ * Whether a man sees a named net on his rail: MEDICAL and
  * MIST for medics only - the ACE medic class or the medic trait (the medic app's
  * test when it is loaded); C2 and the nets under it for group leaders only;
  * every other net, MEDEVAC among them, for everyone. A leader tag of the

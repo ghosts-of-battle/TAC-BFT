@@ -6,8 +6,8 @@
     if (!GVAR(on)) exitWith {};
 
     // The first radio layout as ACRE's preset, on every machine, before the
-    // radios carried get their ids (user, 2026-12-20; ACRE: "change the default
-    // preset before giving the radio"; FUNC(presets)). The ones carried are set
+    // radios carried get their ids (ACRE: "change the default preset before
+    // giving the radio"; FUNC(presets)). The ones carried are set
     // by FUNC(planSet).
     if (!isNil "acre_api_fnc_setPreset") then {
         [] call FUNC(presets);

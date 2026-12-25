@@ -136,7 +136,7 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] Flight tablet, VEHICLE STATUS: rows not squeezed, each row taller than its text; DAMAGE + FUEL, then AMMUNITION + COUNTERMEASURES, then APS / VOICE NETS / CREW under each other; no word cut; the page scrolls with the wheel and stays where it was over the 2 s refresh.
 - [ ] Ground vehicle tablet, VEHICLE STATUS: same, nothing over anything; rows no smaller than before.
 - [ ] Strip at the top: a long callsign + type goes to two lines; the speed moves under them when it does not fit beside.
-- [ ] STATE in an aircraft (flight tablet, BMS Tablet, handheld big): the buttons say SEND STATE and CALL RTB. Rest the mouse 2 s on each: a help line says what it does.
+- [ ] STATE in an aircraft (flight tablet, NGBM Tablet, handheld big): the buttons say SEND STATE and CALL RTB. Rest the mouse 2 s on each: a help line says what it does.
 - [ ] SEND STATE: an AIR net message "<callsign> <state> - FUEL n%, n MIN, WEAPONS ..." arrives; a "Sent:" note shows.
 - [ ] CALL RTB in the air: the button turns CANCEL RTB (filled), the AIR BOARD shows RTB, an "RTB - FUEL n%" message goes out. CANCEL RTB: EN ROUTE again, nothing sent. On the ground the button is grey.
 - [ ] AIRSPACE with nothing drawn: a note at the top says what it is; the list says NOTHING DRAWN and how to draw one; FILTER, NEXT, MAP, REQUEST grey. The tile says NONE / NO AIRSPACE DRAWN.
@@ -151,15 +151,15 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] Ctrl+F1-F8 select a net, Ctrl+Shift mute it; the chip shows it. F11 = TIC.
 - [ ] Walking view: up/down change the zoom; an app key brings the full screen up on that app. In a dialog or chat the keys do nothing.
 - [ ] CHAT: NET line, CHANGE lists the nets with unread counts; pick one. Traffic newest at the bottom, YOU on the right. Type, Enter or SEND: it goes out and shows. A quick reply answers the newest thread. New traffic shows without reopening; typing is not lost.
-- [ ] Carry an ATAK and a BMS tablet: the tablet key opens the tablet; Open ATAK (bind it) and ACE self > Open ATAK open the ATAK. Switch key still swaps the walking view; the two walking views never show together.
+- [ ] Carry an ATAK and a NGBM tablet: the tablet key opens the tablet; Open ATAK (bind it) and ACE self > Open ATAK open the ATAK. Switch key still swaps the walking view; the two walking views never show together.
 - [ ] Change the colours on SETTINGS with an app open: the app stays on top of the buttons.
 
 ## Test notes from 0.1.0.67
 
 - [ ] ATAK carried: no NO LINK. One radio chip with your net; a pane or app hides the chip and the readout.
-- [ ] Carry an ATAK and a BMS Tablet: Open Tablet opens the tablet; Open ATAK opens the ATAK.
+- [ ] Carry an ATAK and a NGBM Tablet: Open Tablet opens the tablet; Open ATAK opens the ATAK.
 - [ ] Enlarge the handheld (no tablet carried): 0.6 of the screen high; the same key shrinks it.
-- [ ] Carry a BMS Flight Handheld on foot: the flight frame shows.
+- [ ] Carry a NGBM Flight Handheld on foot: the flight frame shows.
 - [ ] Live tiles: no overlapping lines; 8 across the top, 6 down the side.
 - [ ] Top bar on the vehicle tablet: ADMIN does not cover LINK.
 - [ ] Handheld key labels: each bar only as wide as its words.
@@ -169,16 +169,16 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] ATAK with TFAR, SR + LR carried: two chips, SR over LR. Only an SR: one chip. No TFAR / ACRE: no chips. F1 / F2 step the SR channel, F3 / F4 the LR; F5 / F6 zoom with a pane open too.
 - [ ] ATAK Tablet: the printed keys read F1-F4 and step the radios like the keyboard; a 2 s hover says what each does.
 - [ ] JUMP: as a pilot and as a group leader in back of a Ghost Hawk, take off past 50 m: JUMP? on F7 / F8. NO: gone. YES: JUMP opens, light OFF. RED 60: page RED, everyone aboard gets the warning. GREEN: page GREEN, everyone gets GO. Land: page OFF; next take-off asks again.
-- [ ] ACE self menu in a truck: VEHICLE SYSTEM and TABLET; in a helicopter: AIRCRAFT SYSTEM and TABLET. TABLET opens your own BMS Tablet in both.
+- [ ] ACE self menu in a truck: VEHICLE SYSTEM and TABLET; in a helicopter: AIRCRAFT SYSTEM and TABLET. TABLET opens your own NGBM Tablet in both.
 - [ ] Vehicle tablet in a car, an APC, a tank and a boat: the tan frame, screen in its hole, F1-F8 and the arrows click; at night the keys glow green. In a helicopter: the flight frame.
 - [ ] ATAK radial: only NAV TO, ADD TO NAV, RANGE LINE FROM ME, POINT HERE, DROP HERE, the draw items, MESSAGE, CALL FOR FIRE, MEDEVAC, DETAILS. Opening MSG any way on the ATAK or a big handheld lands in CHAT, never the tablet's net view.
 - [ ] MSG list: the ROUTINE / PRIORITY / FLASH chip frame clears its word. ATAK: the radial's info box sits under the icon row, MENU stays clear.
-- [ ] In a car or APC as driver, gunner or commander: ACE self menu shows VEHICLE SYSTEM (no item needed); in a helicopter's crew, AIRCRAFT SYSTEM. As a passenger: neither. TABLET shows in a vehicle only with a BMS Tablet carried. In a crew seat with no tablet, the tablet key opens the vehicle system. On foot, the tablet key with only a BMS Panel opens it big (see the panel big lines below).
-- [ ] On foot with only a BMS Handheld: the tablet key (and ACE TABLET) opens it big in its own frame, a mouse cursor, the view does not turn. The map follows you; drag it, CENTRE ON ME brings it back; + / - zoom. No icon row, no MENU, no radio chips; the readout bottom right. ESC closes it; open again, the tablet key closes it.
-- [ ] Same with a BMS Flight Handheld (flight phone frame) and a BMS RDC (RDC frame).
-- [ ] On foot with only a BMS Panel: the tablet key opens it big, standing up, in its own frame, a mouse cursor, the view does not turn. CENTRE ON ME and + / - together top left; the readout bottom right. Same with BMS Panel 2 and a BMS Flight Panel (flight panel frame, keys on its edge).
+- [ ] In a car or APC as driver, gunner or commander: ACE self menu shows VEHICLE SYSTEM (no item needed); in a helicopter's crew, AIRCRAFT SYSTEM. As a passenger: neither. TABLET shows in a vehicle only with a NGBM Tablet carried. In a crew seat with no tablet, the tablet key opens the vehicle system. On foot, the tablet key with only a BMS Panel opens it big (see the panel big lines below).
+- [ ] On foot with only a NGBM Handheld: the tablet key (and ACE TABLET) opens it big in its own frame, a mouse cursor, the view does not turn. The map follows you; drag it, CENTRE ON ME brings it back; + / - zoom. No icon row, no MENU, no radio chips; the readout bottom right. ESC closes it; open again, the tablet key closes it.
+- [ ] Same with a NGBM Flight Handheld (flight phone frame) and a NGBM RDC (RDC frame).
+- [ ] On foot with only a BMS Panel: the tablet key opens it big, standing up, in its own frame, a mouse cursor, the view does not turn. CENTRE ON ME and + / - together top left; the readout bottom right. Same with BMS Panel 2 and a NGBM Flight Panel (flight panel frame, keys on its edge).
 - [ ] Panel big: F1-F4 (keyboard and clicked on the frame) open the apps set for the side devices' keys in SETTINGS > KEYS, in a pane across the whole width over the lower part, sliding up; the map stays live above it and takes drags, the wheel zoom and the radial. Rows full width, the picked row outlined, the same text size as the handheld big. UP / DOWN zoom, LEFT / RIGHT step the apps; ESC the pane, then the screen.
-- [ ] BMS Panels (2) and BMS Flight Panels (2): the tablet key opens one big screen in the frame of the panel set in Device keys on; set it to the other edge and open again: the other panel's frame. Close it: both walking panels come back as before.
+- [ ] BMS Panels (2) and NGBM Flight Panels (2): the tablet key opens one big screen in the frame of the panel set in Device keys on; set it to the other edge and open again: the other panel's frame. Close it: both walking panels come back as before.
 - [ ] Handheld big: F1-F4 on the keyboard and clicked on the frame open the keys' apps in one pane on the right, again to close; 2 s hover on a frame key shows F1: and its app. Set a key to TAC//MSG: MSG opens on its channels (the shared CHAT); arrows move in it. A map tool key opens its pane. UP / DOWN zoom. LEFT / RIGHT step map, MSG, MARKS, DRAW, ROUTES, LAYERS, MAP TOOLS, C2 (squad view), TIMER, REPORTS; with a yes / no up they answer it. ESC with a pane open closes the pane only.
 - [ ] Handheld big: hold on the map: the radial; DROP HERE opens MARKS, ADD MEASURE HERE opens DRAW. Marks in the BMS colours. Notifications pop up inside its screen.
 - [ ] ATAK full screen after the handheld big: icon row, MENU, compass, radio chips and battery all back; F1-F4 step the radios as before.
@@ -186,17 +186,17 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] In a helicopter: no marker of your own, only the aircraft's. With no device carried, no walking view.
 - [ ] Radial RANGE LINE FROM ME: the line goes on your next map press and when the screen closes. ADD TO NAV sits next to NAV TO. ATAK radial: no RANGE CARD.
 - [ ] MSG rail: subscribe boxes in one column at the left; ticking MEDICAL ticks MIST and MEDEVAC. Not a medic: no MEDICAL / MIST, MEDEVAC shows. Not a group leader: no C2.
-- [ ] Arsenal: BMS Tablet under Misc items, with a handheld in the GPS slot; no missing-picture error. The tablet key opens the tablet.
+- [ ] Arsenal: NGBM Tablet under Misc items, with a handheld in the GPS slot; no missing-picture error. The tablet key opens the tablet.
 - [ ] Flight tablet: the key labels sit above the radio chips and read clearly; the chips are not cut by the frame.
-- [ ] Handheld map: squad numbers with no dark box; no white dot over you. Get in a helicopter with a BMS Handheld: it stays the handheld frame.
+- [ ] Handheld map: squad numbers with no dark box; no white dot over you. Get in a helicopter with a NGBM Handheld: it stays the handheld frame.
 - [ ] Rest the mouse 2 s on a radial action, a frame key and an ATAK icon: a help line shows; moving off hides it.
-- [ ] Two BMS Panels (2) on foot, then two BMS Flight Panels (2) flying: one panel shows the map, the one set in Device keys shows the app (AROUND YOU first). F1 / F2 zoom the map; F3 / F4 step the apps; F5 / F6 pick in a list, scroll a page; F8 opens the picked line; F7 goes back, then to AROUND YOU. In MSG: F8 opens the message, F7 back to the list.
+- [ ] Two BMS Panels (2) on foot, then two NGBM Flight Panels (2) flying: one panel shows the map, the one set in Device keys shows the app (AROUND YOU first). F1 / F2 zoom the map; F3 / F4 step the apps; F5 / F6 pick in a list, scroll a page; F8 opens the picked line; F7 goes back, then to AROUND YOU. In MSG: F8 opens the message, F7 back to the list.
 - [ ] Two panels: Addon Options > Device keys on, change it: the map and the app swap panels.
 - [ ] One handheld or panel, walking and flying: F1-F4 apps, F5 / F6 zoom, hold F7 / F8 for the quick look, as before.
-- [ ] Full screen BMS Tablet and vehicle tablet: F5 / F6 scroll. F7 / F8 step to the app before / after: the map, then every app (or your order from SETTINGS > KEYS); the key labels read PREV APP / NEXT APP.
+- [ ] Full screen NGBM Tablet and vehicle tablet: F5 / F6 scroll. F7 / F8 step to the app before / after: the map, then every app (or your order from SETTINGS > KEYS); the key labels read PREV APP / NEXT APP.
 - [ ] Two panels: bind Map zoom in / Map zoom out; they zoom the map panel, and its UP / DOWN show ZOOM labels. Unbound: no labels.
-- [ ] BMS Tablet, vehicle tablet and flight tablet: a + over a - at the map's foot right, clear of the live tiles (top and side), the net chips, the key labels and the readout. + zooms in, - out. Open an app: they go; close it: they are back. 2 s hover: ZOOM IN (UNBOUND) / ZOOM OUT (UNBOUND).
-- [ ] Bind Map zoom in / Map zoom out, open the BMS Tablet: the keys zoom the map; with an app open they do nothing. The hover help shows the keys.
+- [ ] NGBM Tablet, vehicle tablet and flight tablet: a + over a - at the map's foot right, clear of the live tiles (top and side), the net chips, the key labels and the readout. + zooms in, - out. Open an app: they go; close it: they are back. 2 s hover: ZOOM IN (UNBOUND) / ZOOM OUT (UNBOUND).
+- [ ] Bind Map zoom in / Map zoom out, open the NGBM Tablet: the keys zoom the map; with an app open they do nothing. The hover help shows the keys.
 - [ ] Handheld and side panels: zoom on F5 / F6 as before; no + / - on them.
 - [ ] Vehicle tablet: click the POWER key left of the screen: the tablet closes. 2 s hover: POWER: close. No label beside it.
 - [ ] A two-answer question up on the tablet, a handheld and two panels: F7 yes, F8 no; with no question F7 / F8 do their usual job.
@@ -207,7 +207,7 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] ATAK DRAW: LINE / SQUARE / CIRCLE / FREE / MARKER draw on the map; a marker's icons one a row with their names; PLACE puts it on its layer.
 - [ ] ATAK radial: ADD MEASURE HERE, CONTROL and EDIT open DRAW with the item loaded. DROP HERE opens MARKS on that point: "AT <grid>", pick a mark, DROP ... HERE drops it there.
 - [ ] ATAK MENU: one row an app, icon and name. SETTINGS: each setting its name, then its choices across the pane. CONTACTS: two-line rows with MSG.
-- [ ] ATAK C2 (squad view), TIMER, CALL FOR FIRE, MEDEVAC, REPORTS: header with the name and X; one column; nothing cut off at the pane's right; long ones scroll. On the BMS tablet the same apps look as before.
+- [ ] ATAK C2 (squad view), TIMER, CALL FOR FIRE, MEDEVAC, REPORTS: header with the name and X; one column; nothing cut off at the pane's right; long ones scroll. On the NGBM tablet the same apps look as before.
 
 ## List-host leftovers (2026-12-24)
 
@@ -215,25 +215,25 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] Same thread: BACK closes it and CHAT opens in the thread's channel. X closes it to the map.
 - [ ] ATAK REPORTS, pick a card, type a long text in a field: the MESSAGE PREVIEW grows as you type, nothing cut; SUBJ and SEND move down; the field keeps the cursor.
 - [ ] Handheld big up: SETTINGS > KEYS, change phone key 1; rest the mouse 2 s on F1 on the frame: the new app's name.
-- [ ] SETTINGS > KEYS: Reports (the report cards) is in the phone, side and tablet key lists, not in the quick looks. On a handheld big and on the ATAK (app key) it opens REPORTS, again closes it; on the BMS Tablet it opens TAC//MSG on the cards, again closes it; on a walking phone it opens the cards.
-- [ ] C2 LIST on the ATAK and on the BMS Tablet: DELETE is outlined, not red.
-- [ ] BMS Tablet: arsenal picture is landscape; BATT shows first in the top bar's right side.
+- [ ] SETTINGS > KEYS: Reports (the report cards) is in the phone, side and tablet key lists, not in the quick looks. On a handheld big and on the ATAK (app key) it opens REPORTS, again closes it; on the NGBM Tablet it opens TAC//MSG on the cards, again closes it; on a walking phone it opens the cards.
+- [ ] C2 LIST on the ATAK and on the NGBM Tablet: DELETE is outlined, not red.
+- [ ] NGBM Tablet: arsenal picture is landscape; BATT shows first in the top bar's right side.
 - [ ] MSG card on the tablet: the form is wider, the preview narrower; template fields do not wrap. On a handheld/ATAK the preview starts at 2 lines.
 - [ ] Tablet map panels (LAYERS, CONTACTS, MAP TOOLS, MARKS, NAV): an X top right closes the panel, also after scrolling.
 - [ ] No ATAK Tablet in the arsenal.
 - [ ] No RANGE CARD item on the radial, on any device.
 - [ ] BMS / vehicle / flight tablet: no + / - on the map; the frame's UP / DOWN zoom the map with or without an app open.
-- [ ] BMS Tablet with live tiles on top: each key label on the right sits level with its key (F1 does not cover F2).
+- [ ] NGBM Tablet with live tiles on top: each key label on the right sits level with its key (F1 does not cover F2).
 - [ ] Live tiles at SIDE: the column is narrower.
 - [ ] Tablet SETTINGS lists LIVE TILES: show, top/side, positions, each tile on/off.
-- [ ] In an aircraft with a BMS Tablet: ACE self > BMS Tablet opens the BMS Tablet; AIRCRAFT SYSTEM opens the flight tablet; no Switch entries.
+- [ ] In an aircraft with a NGBM Tablet: ACE self > NGBM Tablet opens the NGBM Tablet; AIRCRAFT SYSTEM opens the flight tablet; no Switch entries.
 - [ ] ATAK MENU: tiles, not a list.
 - [ ] Ground vehicle, front passenger seat: ACE self shows VEHICLE SYSTEM; a rear seat does not.
 - [ ] Vehicle tablet: a squad's label has no dark box and is readable.
 - [ ] Tablets: the key-label strip on the key edge is narrower; labels still readable.
 - [ ] ATAK S20/S23: the map stays inside the case's opening, the case's corners not covered; the walking view is 20% bigger.
 
-## Radial (2026-12-24): every host - BMS Tablet, vehicle tablet, flight tablet, handheld big, panel big, ATAK
+## Radial (2026-12-24): every host - NGBM Tablet, vehicle tablet, flight tablet, handheld big, panel big, ATAK
 
 - [ ] With no route set, hold on the map: ADD TO NAV is on the ring, the segment right after NAV TO (clockwise). Press it: nav starts to that point. Again on another point: it is added to the end. Same on a track.
 - [ ] Ring with more than 8 actions (a track on the tablet): NAV TO and ADD TO NAV are on the same page.
@@ -243,12 +243,12 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] Press CALL FOR FIRE - GRID: the composer opens on that card, its target grid the pressed point. Same for CAS (line 6) and INSERTION (the LZ line). MESSAGE: a plain message pinned on the point. OTHER CARD: the picker; the card picked takes the point.
 - [ ] A press on MSG ABOUT itself opens the same list, it does not send anything.
 - [ ] In a ground vehicle crew seat: the same three cards. In a pilot / aircrew seat: SALUTE, BATTLE DAMAGE ASSESSMENT, AIRFRAME CHECK-IN, then MESSAGE and OTHER CARD; no CALL FOR FIRE, CAS, FIRE MISSION HERE, DROP HERE, MEDEVAC, MEDIC, SQUAD, TEMPLATE on the ring.
-- [ ] ACE self menu: on foot with only an ATAK, no BMS Tablet entry, only Open ATAK; with a tablet, BMS Tablet opens it (on foot, vehicle, aircraft); crew seat adds VEHICLE / AIRCRAFT SYSTEM.
-- [ ] Battery: BMS Tablet bar shows BATT nn% first on the right; BMS handheld big screen shows it top right; walking handheld status row shows BATT; ATAK top row shows it. Vehicle/flight tablet: none (vehicle powered).
+- [ ] ACE self menu: on foot with only an ATAK, no NGBM Tablet entry, only Open ATAK; with a tablet, NGBM Tablet opens it (on foot, vehicle, aircraft); crew seat adds VEHICLE / AIRCRAFT SYSTEM.
+- [ ] Battery: NGBM Tablet bar shows BATT nn% first on the right; NGBM handheld big screen shows it top right; walking handheld status row shows BATT; ATAK top row shows it. Vehicle/flight tablet: none (vehicle powered).
 - [ ] ATAK S20 and S23: no black dot at the left edge of the screen.
-- [ ] ATAK (S20, S23) and BMS handheld big screen: MARKS, DRAW, LAYERS, CONTACTS panels are narrow (about a fifth of the screen) and only as tall as their rows; the map shows around them. MARKS: eight tiles 2 across, label box, layer + DROP HERE in one row. Radial DROP HERE: pick a tile, type a label, DROP HERE (or Enter) puts it on the radial's point with the label and MARKS closes. MARKS app: pick a tile (ARMED line), press the map: the mark lands there with the label, no wheel opens. DRAW: tool icons, words, swatches compact; PLACE CANCEL UNDO REDO one row. LAYERS: tick rows under folding headers. A LAYER drop-down top left of the map (tablet: right of the crosshair) lists only ticked-on layers; a pick changes the layer DRAW and MARKS put things on.
+- [ ] ATAK (S20, S23) and NGBM handheld big screen: MARKS, DRAW, LAYERS, CONTACTS panels are narrow (about a fifth of the screen) and only as tall as their rows; the map shows around them. MARKS: eight tiles 2 across, label box, layer + DROP HERE in one row. Radial DROP HERE: pick a tile, type a label, DROP HERE (or Enter) puts it on the radial's point with the label and MARKS closes. MARKS app: pick a tile (ARMED line), press the map: the mark lands there with the label, no wheel opens. DRAW: tool icons, words, swatches compact; PLACE CANCEL UNDO REDO one row. LAYERS: tick rows under folding headers. A LAYER drop-down top left of the map (tablet: right of the crosshair) lists only ticked-on layers; a pick changes the layer DRAW and MARKS put things on.
 
-## ATAK apps from the MENU (2026-12-24): ATAK S20 / S23 and the BMS handheld big screen
+## ATAK apps from the MENU (2026-12-24): ATAK S20 / S23 and the NGBM handheld big screen
 
 - [ ] MENU > MEDEVAC: the 9-line card opens in the pane (the card's name and X in the header), not CHAT. Fill it, SEND: it is sent and the pane closes to the map.
 - [ ] MENU > CALL FOR FIRE: the CALL FOR FIRE - GRID card opens in the pane.
@@ -258,12 +258,12 @@ Setup: a dedicated server (or a hosted one) and a second player, both on the sam
 - [ ] MENU > CHAT, CONTACTS, MARKS from the MENU tiles: each opens with its rows showing.
 - [ ] MARKS: pick a mark - the pane redraws with the mark picked (ARMED), not a grey pane. Press the map: the mark lands there.
 - [ ] Each app's icon / tile pressed again closes it.
-- [ ] BMS Tablet: MSG > NEW, a template card, the FLASH banner's OPEN, a task's thread: each opens as before.
+- [ ] NGBM Tablet: MSG > NEW, a template card, the FLASH banner's OPEN, a task's thread: each opens as before.
 - [ ] Vehicle tablet seats: Hunter/Ifrit/Strider front passenger gets VEHICLE SYSTEM, back seats do not; HEMTT/Tempest cab yes, bed no; helicopter pilot + co-pilot get AIRCRAFT SYSTEM, door gunner and passengers do not (a passenger's tablet key opens his own device); Offroad, quad, boat: none.
 - [ ] tac\bft\vehicles.hpp: add `class C_Offroad_01_F {seats[] = {"driver", "front"};};` - Offroad driver and front passenger get VEHICLE SYSTEM, back seats do not; `class B_MRAP_01_F {seats[] = {};};` - the Hunter has none.
 - [ ] Boat: driver of an armed boat and of an SDV gets ACE self > Boat System; it opens in the grey maritime frame (night frame with Device frame light); passengers get none.
 
-## DRAW, MARKS, MAP TOOLS on the ATAK (2026-12-24): ATAK S20 / S23, then the same on the BMS handheld big screen
+## DRAW, MARKS, MAP TOOLS on the ATAK (2026-12-24): ATAK S20 / S23, then the same on the NGBM handheld big screen
 
 DRAW (the ATAK's DRAW icon):
 - [ ] The pane opens on the right in two columns, the map left of it; one text size; no row cut off.
@@ -312,13 +312,13 @@ MAP TOOLS (the ATAK's MAP TOOLS icon):
 - [ ] Close the pane (X or ESC): a running tool stops, its drawings stay.
 
 The tablets:
-- [ ] BMS Tablet, vehicle and flight tablet: DRAW, DROP MARK, MAP TOOLS and RANGE LINE look and work as before.
-- [ ] ATAK and BMS handheld big screen, CHAT: three columns (CHANNELS, MESSAGES, the conversation or thread) across the screen, nothing over the case or the left buttons, no text cut or wrapped; pick a channel - its threads and its conversation show; type in the line and press SEND (and Enter) - the message shows on the channel; open a thread - its report, messages, quick replies, + TEMPLATE / + GRID / + MARKER, the line and SEND work; NEW opens the composer beside the lists, CANCEL leaves it; up / down step the threads, left / right the channels; X and CHAT again close it. The tablet's TAC//MSG looks and works as before.
+- [ ] NGBM Tablet, vehicle and flight tablet: DRAW, DROP MARK, MAP TOOLS and RANGE LINE look and work as before.
+- [ ] ATAK and NGBM handheld big screen, CHAT: three columns (CHANNELS, MESSAGES, the conversation or thread) across the screen, nothing over the case or the left buttons, no text cut or wrapped; pick a channel - its threads and its conversation show; type in the line and press SEND (and Enter) - the message shows on the channel; open a thread - its report, messages, quick replies, + TEMPLATE / + GRID / + MARKER, the line and SEND work; NEW opens the composer beside the lists, CANCEL leaves it; up / down step the threads, left / right the channels; X and CHAT again close it. The tablet's TAC//MSG looks and works as before.
 
 Test 2026-12-24, round 3:
-- [ ] BMS Tablet, vehicle, flight and boat tablets: the key icons beside F1-F8 and the arrows are whole, not cut in half.
+- [ ] NGBM Tablet, vehicle, flight and boat tablets: the key icons beside F1-F8 and the arrows are whole, not cut in half.
 - [ ] Hold the radio modifier: the keys read the channel names, not PRC 152 on each.
-- [ ] LAYER drop-down on the tablets, the BMS handheld and the ATAK: its words on one line, the open list too.
+- [ ] LAYER drop-down on the tablets, the NGBM handheld and the ATAK: its words on one line, the open list too.
 - [ ] VEHICLE STATUS (ground vehicle and helicopter): opens wide, its columns side by side, nothing squeezed.
 - [ ] MSG on the tablets takes the whole screen, reading and writing; a template's REQ / 0-9 / AUTO / MARKER read whole.
 - [ ] Battery icon on the ATAK, the handheld big screen and the walking BATT cell matches the percentage (99% = full).
@@ -342,24 +342,24 @@ Test 2026-12-24, round 3:
 - [ ] Press the BFT tile with an app open: the app closes, the map shows.
 - [ ] ATAK DROP MARK: the note under the eight marks reads in full (wraps), nothing cut.
 - [ ] Tablet MARK (BMS, vehicle, flight, boat, handheld big screen): rows taller, labels clear of their buttons, no empty space under UNDO / REDO.
-- [ ] BMS handheld walking: the squad name key is half the size it was, still readable.
+- [ ] NGBM handheld walking: the squad name key is half the size it was, still readable.
 - [ ] Tablet MARK: no DRAW label, no DRAW ON LAYER; icons big enough to read; the card fits the map without scrolling.
 - [ ] Draw something with the map's LAYER drop-down on a layer: it lands on that layer.
-- [ ] Open the BMS tablet from the ACE self menu: F1-F5 show the app icons after the boot, not radio channels.
+- [ ] Open the NGBM tablet from the ACE self menu: F1-F5 show the app icons after the boot, not radio channels.
 - [ ] Move the mouse over the map (tablets, handheld, ATAK): the what-is-here box follows, on the left above the squad names; a press still opens the radial with its box there.
 - [ ] Squad of more than 16: the name key shows 16.
 - [ ] Flight tablet in a helicopter: Ctrl + F2 changes the radio channel, Ctrl + Shift + F mutes; neither opens an app. If the channel does not change, send the RPT lines starting "radio chip".
 - [ ] ATAK walking view: the round corners cover the map; nothing shows through the case; the squad names are inside the opening.
 - [ ] Vehicle tablet: no small grey boxes beside the left arrow keys.
-- [ ] Compass beside CENTRE ON ME on the tablet, vehicle/flight/boat tablets, BMS handheld and both ATAK phones: the arrow turns as you turn, degrees under it, N at the top; the layer drop-down and the details drawer do not overlap it.
+- [ ] Compass beside CENTRE ON ME on the tablet, vehicle/flight/boat tablets, NGBM handheld and both ATAK phones: the arrow turns as you turn, degrees under it, N at the top; the layer drop-down and the details drawer do not overlap it.
 - [ ] Map screen (M): a TAC-BMS diary subject with 12 pages, Start here at the top; after a respawn it is still there, once.
 - [ ] Eden > Billboards > TAC-BMS - Two Flight Panels: the board shows both panels and their keys.
 - [ ] Compass needle: turn on the spot - it keeps pointing north (facing east it points left). Dark by day, white at night; Addon Options > Compass day / night colour change it. On the handheld's walking map, the tablet map and the ATAK top left; gone on the walking map while an app page shows.
-- [ ] Heading in degrees in the top bar of the handheld, the tablet (HDG 005°), the ATAK and the BMS handheld full screen.
+- [ ] Heading in degrees in the top bar of the handheld, the tablet (HDG 005°), the ATAK and the NGBM handheld full screen.
 - [ ] Handheld top bar: HDG with your heading.
 - [ ] Squad names on the handheld at the same size as the top bar text; SETTINGS > SQUAD NAMES SIZE changes them at once.
 - [ ] Open the handheld big with Ctrl in the key, close it: no channel names ("P") left on the walking view.
-- [ ] BMS Tablet weight 16.
+- [ ] NGBM Tablet weight 16.
 - [ ] In any vehicle: no squad names box on any device.
 - [ ] ACRE in an aircraft with racks: the rack radios show as VEH ... chips.
 - [ ] Two flight panels: each radio's channels split 2 + 2 across the panels; the F-key panel opens on messages; no squad or radio page by default.
@@ -375,7 +375,7 @@ Test 2026-12-24, round 3:
 - [ ] No radio.hpp in the mission: PRC-343 chips B1 CH1 to B1 CH8, Ctrl + F1 = channel 1, Ctrl + F2 = channel 2 on the radio itself; PRC-152 / 117 chips its preset's channel names, else frequencies; TFAR chips frequencies. With radio.hpp names: those names.
 - [ ] Radio chips: 8 a radio on the tablet, vehicle and flight devices (ACRE and TFAR), no mission radio.hpp.
 - [ ] ACRE vehicle with a 117 in a rack your seat reaches: a VEH 117 chip row; Ctrl + F key on it uses the radio and sets the channel.
-- [ ] Only the BMS tablet carried: LINK green, tracks live.
+- [ ] Only the NGBM tablet carried: LINK green, tracks live.
 - [ ] Vehicle tablet: no grey boxes at the map's left edge; VEHICLE STATUS closed on open, the VEHICLE tile opens it.
 - [ ] ATAK with a big squad: names box no taller than about a third of the map, "+N" for the rest.
 - [ ] S20: both right corners rounded like the left, no lip, no step under the clip.
@@ -394,8 +394,8 @@ Test 2026-12-24, round 3:
 - [ ] Side panel / phone chips: the lit chip's name the same size as the others, no B beside it.
 - [ ] Chips on tablet, ATAK, phone, side panels: L / R / B letter at the chip's end, same size as the name; flight panels: names not cut.
 - [ ] ATAK S20 and S23, full screen and held: compass where it was, not under the bar; grey bar right of it; CENTRE ON ME and LAYER level with the bar's icons; names and POINT box at the left edge. Night colour scheme: bar text brighter.
-- [ ] BMS handheld full screen: the walking view's status bar across the top; compass, CENTRE ON ME, LAYER in a line under it.
-- [ ] ATAK and BMS handheld full screen: no + / - buttons by default; turn on Zoom buttons (ATAK > Map): they show under the bar; wheel zooms and stays; right-drag or left-drag pans and stays.
+- [ ] NGBM handheld full screen: the walking view's status bar across the top; compass, CENTRE ON ME, LAYER in a line under it.
+- [ ] ATAK and NGBM handheld full screen: no + / - buttons by default; turn on Zoom buttons (ATAK > Map): they show under the bar; wheel zooms and stays; right-drag or left-drag pans and stays.
 - [ ] Held S20: squad names smaller.
 - [ ] Vehicle tablet: the bound key (F5-F8) beside each printed arrow, no grey box.
 - [ ] Two flight panels: F2 opens FLIGHT, not SQUAD, without touching settings (once-only fix); F3 RADIO.
@@ -404,13 +404,13 @@ Test 2026-12-24, round 3:
 - [ ] Arrows on every device: bound key printed ON THE FRAME under each arrow, whole, one line, nothing in the screen; rebind to CTRL+F1: still one line; night frame: green.
 - [ ] ATAK S20 / S23: compass under the bar, CENTRE ON ME at the bar's left end, bar items level; readout box narrow, MSL not squeezed.
 - [ ] CASEVAC read by the crew: ACCEPT, EN ROUTE, ON STATION only; ACCEPT takes it (ON TASK). A mission replies.hpp casevac receiver[] replaces them.
-- [ ] BMS handheld full screen: top bar shows the walking bar's icons (NET, MESH, GPS, HDG, MSG, BATT); compass, CENTRE ON ME, layer right under it.
+- [ ] NGBM handheld full screen: top bar shows the walking bar's icons (NET, MESH, GPS, HDG, MSG, BATT); compass, CENTRE ON ME, layer right under it.
 - [ ] Two flight panels reading a CASEVAC: no REPLY CASEVAC on the map panel. Popups clear the status bar. Map tap wheel MSG: 9-LINE CASEVAC listed.
-- [ ] BMS handheld full screen: compass, CENTRE ON ME, layer just under the status bar, no empty band; ATAK: compass just under the grey bar.
+- [ ] NGBM handheld full screen: compass, CENTRE ON ME, layer just under the status bar, no empty band; ATAK: compass just under the grey bar.
 - [ ] Flight panels and phones, key labels off: open a CASEVAC, no quick replies or other words beside the keys in the screen; only the arrow keys' binds on the frame. Map panel line: grid, heading, battery icon + %, one line, no words.
 - [ ] S20 and S23 walking: top bar heading (HDG 048°) and battery % read in full, no "..".
-- [ ] BMS handheld full screen: no where-am-I box bottom right.
-- [ ] BMS handheld full screen top bar: grid, SPD km/h, heading, battery at the far right.
+- [ ] NGBM handheld full screen: no where-am-I box bottom right.
+- [ ] NGBM handheld full screen top bar: grid, SPD km/h, heading, battery at the far right.
 - [ ] S20 / S23 walking and full screen: squad list, top bar heading + battery, where-am-I box, radio chip all the same font and size; chip name not shrunk.
 - [ ] ACRE, aircraft tablet RADIO app: the vehicle's rack radios listed as VEH ...; set a channel on one.
 - [ ] Flight status in a helicopter with two door miniguns: two rows, each its own rounds.
@@ -430,14 +430,16 @@ Test 2026-12-24, round 3:
 - [ ] Zoomed out, in a vehicle: no group mark over your squad; each man his own mark.
 - [ ] Flight panels: F4 opens JUMP.
 - [ ] Place OBJ and a few marks, zoom out to the whole island: they cover no more ground than up close; the map shows.
-- [ ] BMS handheld full screen: squad list the same size as the heading in the status bar.
+- [ ] NGBM handheld full screen: squad list the same size as the heading in the status bar.
 - [ ] Alt + F1-F4, Ctrl + F1-F4, F1-F10 as squad leader with men: no command menu, nobody selected.
-- [ ] ACE: on the tablet, BMS handheld, S20 and S23 an ACE button beside CENTRE ON ME opens MY STATUS. Text size in settings up 10%: the ATAK bar, readout and squad list grow with it.
+- [ ] ACE: on the tablet, NGBM handheld, S20 and S23 an ACE button beside CENTRE ON ME opens MY STATUS. Text size in settings up 10%: the ATAK bar, readout and squad list grow with it.
 - [ ] DRAW > MARKER on the infantry tablet, every tab (PLACES, POINTS most icons): no scroll bar, all on one screen, icons their usual size (two columns when needed). RANGE CARD and ATRAGMX open: no ACE errors in the RPT.
 - [ ] S20 / S23 walking with TFAR or ACRE: the radio chips small, at the screen's bottom. A long MSG on the flight panels: its card shows all of it. Delete AI from your squad: their marks go. Game map click: no radial. Press a TIC mark on a device map: DELETE takes it off every map of your side.
+- [ ] Arsenal and ACE self menu: the devices read NGBM Tablet, NGBM Handheld, NGBM Flight Handheld, NGBM Flight Panel, NGBM Flight Panels (Left) / (Right), NGBM Watch; the F keys billboards say the same.
+- [ ] No RDC: not in the arsenal; Addon Options, Tablet frame offers Auto, Large tablet and UAV tablet only. The handheld, the flight items and both ATAK phones still show their walking view and report on BFT.
 - [ ] MARK on the tablet and the ATAK: an icon shows CONTROL with its own control picked (LZ icon > LZ); pick another or NONE and place: the mark carries what was picked.
-- [ ] Arsenal: no BMS Panel, BMS Panel 2 or BMS Panels (2); BMS Flight Panels (Left) and (Right) are there with the two-panel picture.
-- [ ] BMS Flight Panels (Left) in a UH-80: the F-key panel lower left, the map panel lower right. (Right): the other way round.
+- [ ] Arsenal: no BMS Panel, BMS Panel 2 or BMS Panels (2); NGBM Flight Panels (Left) and (Right) are there with the two-panel picture.
+- [ ] NGBM Flight Panels (Left) in a UH-80: the F-key panel lower left, the map panel lower right. (Right): the other way round.
 - [ ] Two flight panels: the F-key panel shows an app from the start (TAC//MSG by default), never the map; no AROUND YOU, ON AIR or QUIET anywhere.
 - [ ] Two flight panels: F1-F4 open the apps set in Flight panel key 1-4 opens; Shift + F3 / F4 step the app before / after.
 - [ ] Two flight panels: F5 / F6 move the message pick, F8 opens the message in full, F5 / F6 scroll it, F7 goes back.

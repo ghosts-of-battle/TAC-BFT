@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The time to a NAV point at your own ground speed now, m:ss (user,
- * 2026-12-24: the ATAK manual's GO TO, "put that into our navigation
- * system"). Straight line, like the range beside it. "" when you are not
+ * The time to a NAV point at your own ground speed now, m:ss (the ATAK manual's
+ * GO TO, put that into our navigation system). Straight line, like the range beside it. "" when you are not
  * moving faster than NAV_ETA_MIN, or there is no point.
  *
  * Arguments:

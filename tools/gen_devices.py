@@ -7,25 +7,23 @@ What it does, per device class:
     (screen hole and each printed key, fractions of the texture, measured off the art);
   - finds the device body (what the shell fits to the monitor) from the alpha;
   - fits the screen canvas: the largest rectangle of the class's exact ratio
-    (full 16:10, landscape 16:7, portrait 3:5 - the only three, owner 2026-12-06)
+    (full 16:10, landscape 16:7, portrait 3:5 - the only three)
     centred in the hole, and paints the rest of the hole the recess colour, so a
     hole drawn off-ratio (flight panels 1174 x 1744, phone 1754 x 766) still shows
     an exact-ratio screen;
-  - takes the NET 1-8 words printed under the keys off the frame (owner,
-    2026-12-12: the key labels inside the screen say the nets while a radio
+  - takes the NET 1-8 words printed under the keys off the frame (the key labels inside the screen say the nets while a radio
     modifier is held), filling each row from the bezel either side of them;
   - pads the texture to a power of two (the engine needs one) and writes the
     texture's aspect, so the shell draws a 4096 x 2048 texture 2:1;
   - converts it to PAA with `hemtt utils paa convert`;
-  - writes a night copy of it, <name>_night.paa (user, 2026-12-20: "night
-    version of each device and tablet and make sure the f keys are back
-    lit"): the body dimmed and greyed, and each key's legend lit from behind
+  - writes a night copy of it, <name>_night.paa: the body dimmed and greyed, and
+    each key's legend lit from behind
     with a soft halo round it;
   - writes every class into addons/devices/frames.hpp.
 
-The UAV tablet and the RDC were not redrawn: their source is art/devices/uav.png
-and rdc.png (exported once from the shipped PAA when missing) and their rectangles
-are the ones the old generator measured, kept below.
+The UAV tablet was not redrawn: its source is art/devices/uav.png (exported once
+from the shipped PAA when missing) and its rectangles are the ones the old
+generator measured, kept below.
 """
 
 import json
@@ -92,12 +90,10 @@ KEY_ORDER = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "UP", "DOWN", "LEFT
 # DESIGN_DEVICES section 4: DH 0.758).
 DEVICES = [
     ("large", "large_frame_round.png", "large", "full", None),
-    # The vehicle tablet: the user's tan frame (user, 2026-12-24,
-    # art/vehicle_tablet_tan), the art as he made it. Every land vehicle wears
-    # it; an aircraft's tablet wears the flight frame, a boat's the boat frame.
+    # The vehicle tablet: the tan frame (art/vehicle_tablet_tan). Every land
+    # vehicle wears it; an aircraft's tablet wears the flight frame, a boat's the boat frame.
     ("vehicle", "vehicle_frame_tan.png", "vehicle", "full", None),
-    # The boat and sub tablet: the user's grey maritime frame (user,
-    # 2026-12-24, art/boat_tablet: "device for boats and subs"), day and his
+    # The boat and sub tablet: the grey maritime frame (art/boat_tablet), with its
     # own night art.
     ("boat", "boat_frame.png", "boat", "full", None),
     ("flight", "flight_large.png", "flight", "full", None),
@@ -107,8 +103,7 @@ DEVICES = [
     ("airRight", "air_bezel_right.png", "air_right", "portrait", None),
     ("airArrowsLeft", "air_bezel_arrows_left.png", "air_arrows_left", "portrait", None),
     ("airArrowsRight", "air_bezel_arrows_right.png", "air_arrows_right", "portrait", None),
-    # THE ATAK DEVICES (user, 2026-12-24: tacbft_atak): the two phones. No ATAK
-    # tablet (user, 2026-12-24: "There should be no such thing as that").
+    # THE ATAK DEVICES (tacbft_atak): the two phones. No ATAK tablet.
     ("atakS20", "atak_s20.png", "atak_s20", "landscape", None),
     ("atakJugg", "atak_jugg.png", "atak_jugg", "landscape", None),
 ]
@@ -117,8 +112,7 @@ DEVICES = [
 # art there (blank_words would smear the bezel under each key).
 NO_WORDS = {"atakS20", "atakJugg", "vehicle", "boat"}
 
-# Frames whose screen fills the whole hole (owner, 2026-12-24, the ATAK:
-# "gaps ... between the case and the screen"): the canvas is the smallest
+# Frames whose screen fills the whole hole, no gap to the case: the canvas is the smallest
 # rectangle of the ratio that covers the hole, the overflow under the case, and
 # no recess band is painted. The hole is written too (hole[]), so the shell
 # keeps its content inside the opening.
@@ -138,20 +132,6 @@ LEGACY = {
             ("F4", [0.867676, 0.478516, 0.028320, 0.027832]),
             ("LEFT", [0.867676, 0.521484, 0.028320, 0.027344]),
             ("RIGHT", [0.867676, 0.563477, 0.028320, 0.027832]),
-        ],
-    },
-    "rdc": {
-        "png": "rdc.png",
-        "class": "full",
-        "body": [0.024414, 0.210938, 0.951172, 0.577637],
-        "hole": [0.145996, 0.297363, 0.710938, 0.419922],
-        "keys": [
-            ("F1", [0.898438, 0.440430, 0.046387, 0.046387]),
-            ("F2", [0.898438, 0.494141, 0.043945, 0.043945]),
-            ("F3", [0.899902, 0.543945, 0.048340, 0.048340]),
-            ("F4", [0.895508, 0.596680, 0.051758, 0.051758]),
-            ("LEFT", [0.033203, 0.324219, 0.087891, 0.087891]),
-            ("RIGHT", [0.874512, 0.317383, 0.097656, 0.097656]),
         ],
     },
 }
@@ -288,7 +268,7 @@ def to_paa(img, name, tmp):
 
 def build(name, img, hole_px, ratio, body, keys_px, tmp, paa_name, night_img=None):
     """Pads, paints, converts; returns the class's fields. A hand-made night
-    frame (night_img, <art>_night.png beside the day art; user, 2026-12-24)
+    frame (night_img, <art>_night.png beside the day art)
     is used as it is, else the night copy is made from the day art."""
     tw, th = img.size
     canvas = fit_canvas(hole_px, ratio, name in COVER)

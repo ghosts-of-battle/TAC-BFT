@@ -15,7 +15,7 @@
 
 // The rest are the player's own choices.
 
-// The units are the player's (user, 2026-12-13).
+// The units are the player's.
 [
     QGVAR(units), "LIST",
     ["Flight units", "What the flight apps say heights, speeds and ranges in."],

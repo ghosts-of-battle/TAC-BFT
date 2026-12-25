@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Shift + up / down: what the up / down of the page shown do
- * (FUNC(overlayPageKey)); while a question waits, pages the quick replies on the walking view (owner,
- * 2026-12-06: "key bind and up down to page the quick replies"), when a
+ * (FUNC(overlayPageKey)); while a question waits, pages the quick replies on the walking view,
+ * when a
  * question has more answers than the four app keys hold
  * (tacbft_tacpad_fnc_askKey).
  *

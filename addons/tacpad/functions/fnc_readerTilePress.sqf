@@ -28,9 +28,8 @@ if (isNull _ctrl) exitWith {};
 private _act = _ctrl getVariable [QGVAR(quickAct), ""];
 private _id = _ctrl getVariable [QGVAR(quickId), ""];
 private _payload = _ctrl getVariable [QGVAR(quickPayload), []];
-// THE THREAD STAYS OPEN WITH THE REPLY IN IT (user, 2026-12-24: "why did it
-// just make the message disappear? They should have just attached the message
-// to the thread"), as a reply from the composer does (FUNC(composeSend)).
+// THE THREAD STAYS OPEN WITH THE REPLY IN IT,
+// as a reply from the composer does (FUNC(composeSend)).
 private _fnc_reopen = {
     [GVAR(readerThread), {{[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame}] call EFUNC(messaging,open);
 };
@@ -55,7 +54,7 @@ switch (_act) do {
         GVAR(readerAdjust) = [];
         {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
     };
-    // SEND SITREP on a TIC thread (user, 2026-11-02): the SITREP in
+    // SEND SITREP on a TIC thread: the SITREP in
     // the composer, in this thread, its location and ACE state filled.
     case QUICK_SITREP: {
         [GVAR(readerThread)] call FUNC(sitrepAfterTic);

@@ -3,15 +3,13 @@
  * Author: YonV
  * The nets one man may see on a rail, in the order they are drawn.
  *
- * THE RAIL WAS SHOWING EVERY SQUAD IN THE TASK FORCE (user, 2026-09-03, having
- * asked repeatedly: "there is a nets section in the config this is not that
- * this is every fucking thing"). Fifteen squad nets he cannot read, on a
+ * THE RAIL WAS SHOWING EVERY SQUAD IN THE TASK FORCE (having asked repeatedly:
+ * the rail shows the nets section of the config, not every net). Fifteen squad nets he cannot read, on a
  * fifteen-row rail, above the three or four he can.
  *
  * Every declared squad's net was appended, for everybody. That was once the
  * ask and is not any more: a man sees the MSG nets and HIS OWN squad, no other.
- * No role decides which nets are his (user, 2026-12-20: "there are no roles in
- * bft").
+ * No role decides which nets are his.
  *
  * ONE FUNCTION, THREE CALLERS. The reader rail, the tacpad panel's tab strip
  * and the compose target list each built this by hand, and the three had

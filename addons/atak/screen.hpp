@@ -77,8 +77,7 @@ class RscTitles {
     };
     // THE CASE OVER THE WALKING MAP, its own layer above it (FUNC(walkTick)):
     // in the walking layer the map drew over the case's round corners and
-    // over the squad's name list (user, 2026-12-24: "square corners", "see
-    // through the device", "I do not see my squad members on the ATAK").
+    // over the squad's name list.
     class GVAR(walkTop) {
         idd = IDD_WALK_TOP;
         movingEnable = 0;

@@ -33,8 +33,7 @@
 // An app frame docked as a full-height column on the host's right edge, the
 // host's map left of it in view (FUNC(appFrame), argument 5).
 #define APP_DOCK_RIGHT "right"
-// A drop-down hung under the tablet bar's MENU word (user, 2026-12-03: "the menu
-// need to be a smaller drop down not a full page"): its own width and measured
+// A drop-down hung under the tablet bar's MENU word: its own width and measured
 // height, top at the host's top, right edge at MENU_DROP_RIGHT of the host's
 // width - under the word (devices TABLET_BAR_* widths; not measured in game).
 #define APP_DOCK_MENU "menu"
@@ -48,8 +47,8 @@
 // MSG while a message is written: WIDE, stretched left over the map
 // (FUNC(readerGround)).
 #define PANE_COMPOSE "compose"
-// MSG's own window: WIDE and, left of it, the nets kept open (user, 2026-12-20:
-// "add the nets here"; FUNC(readerGround)).
+// MSG's own window: WIDE and, left of it, the nets kept open
+// (FUNC(readerGround)).
 #define PANE_MSG "msg"
 // Where the apps' own radial items sit (step 17): after the BFT's and the
 // draw addon's, before the default.
@@ -64,8 +63,8 @@
 #define HOST_DISPLAY (call EFUNC(tacpad,hostDisplay))
 #define HOST_NATIVE (EGVAR(tacpad,displayMode) isEqualTo "native")
 #define HOST_DEVICE (EGVAR(tacpad,displayMode) isNotEqualTo "native")
-// THE LIST HOST (user, 2026-12-24, the ATAK: "All apps on the ATAK need a
-// redesign to fit on the ATAK"): the host's pane is narrow and short, and
+// THE LIST HOST (the ATAK: All apps on the ATAK need a redesign to fit on the
+// ATAK): the host's pane is narrow and short, and
 // every app in it is laid out as the approved narrow layout A, LIST - the
 // whole pane, a one-line header (name and X), full-width rows, two lines a
 // list item, one line a label and its value, the picked row outlined, a
@@ -84,7 +83,7 @@
 #define LIST_PAD_X (LIST_PAD_PX * pixelW)
 #define LIST_GAP_Y (LIST_GAP_PX * pixelH)
 // A list host's compact rows and section headers (tacbft_tacpad_fnc_listRow,
-// fnc_listHead; user, 2026-12-24: "It is not space conscious"): the picked
+// fnc_listHead): the picked
 // row's accent bar (screen px), the icon and the tick box as shares of the
 // row's height, a header this many text lines high, the words a folding
 // header shows shut and open, where a row keeps its value, and the event a
@@ -176,8 +175,7 @@
 #define ROW_H 0.021
 #define PAD 0.004
 
-// THE ONE TEXT SIZE (user, 2026-12-13: "set one font size for the whole ui on all
-// devices"): the share of the screen's height every word of the suite is set
+// THE ONE TEXT SIZE: the share of the screen's height every word of the suite is set
 // at with the Text size setting at its default, 15 px of 1080
 // (tacbft_tacpad_fnc_fontH). It is the size rows and values had; the labels were
 // 12, the titles 12, a tile's value 23, the key labels 18.
@@ -209,10 +207,9 @@
 #define TEXT_MONO FONT_MONO
 // What a structured text control keeps clear at its two sides together, in
 // screen units: words wider than the box less this wrap onto a line nobody sees.
-// Read off the user's screenshot (2026-12-13), 0.008 a side.
+// Measured on a screenshot, 0.008 a side.
 #define TEXT_SIDES 0.016
-// The compass on every handheld, this share of its size (user, 2026-12-24:
-// "Make it 25% smaller on all the handheld devices").
+// The compass on every handheld, this share of its size.
 #define HANDHELD_COMPASS_K 0.75
 
 // THE ROW RHYTHM (notes, 2026-10-30): a row is this many screen pixels on a
@@ -238,9 +235,8 @@
 // tracked monospace glyph's advance against the line height (FUNC(chipWidth)).
 #define CHIP_H_K 0.75
 #define CHIP_PAD_PX 10
-// (0.55 cut the third letter of ALL and the last of GHOST on the reader's
-// tabs - the structured text keeps a margin each side; user, 2026-10-31:
-// "overlapping text")
+// (0.55 cut the third letter of ALL and the last of GHOST on the reader's tabs -
+// the structured text keeps a margin each side)
 #define CHIP_GLYPH 0.68
 #define CHIP_OUTLINE "outline"
 #define CHIP_ACCENT_OUTLINE "accentOutline"
@@ -260,7 +256,7 @@
 // see TILE_W, which was trimmed by four thousandths to make them.
 // Expanded LEFT over the free space above the squad rail (the rail starts at
 // y 0.20; nothing lives left of the old band edge at tile height) to seat the
-// SUPPORT tile - the user's call: compress a little, expand left if needed.
+// SUPPORT tile: compress a little, expand left if needed.
 // 0.60, and the band ALSO self-clamps against the reader's placed edge in
 // FUNC(panelTiles) - because placement multiplies width by the player's UI
 // scale, and every constant that cleared the reader at scale 1 ran back

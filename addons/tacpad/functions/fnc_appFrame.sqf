@@ -63,7 +63,7 @@ private _pad = PAD * HOST_W;
 // into the body's first row - the app's tab row - by the difference. A press
 // that started on that spill and released a few pixels lower fired neither
 // the close nor the tab: "the my record button is hard to click / nothing
-// happens" (user, 2026-09-05). FUNC(appIdle) already sizes the band this way.
+// happens". FUNC(appIdle) already sizes the band this way.
 private _headerH = (HEADER_H * GVAR(textScale) * GVAR(uiScale) * HOST_H) max ([TEXT_TITLE] call FUNC(textH));
 
 // CLAMPED TO THE SCREEN. An app that asks for more height than there is gets

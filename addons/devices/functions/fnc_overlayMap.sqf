@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * The walking view's map, shown or hidden. It is the paper map in every
- * colour scheme: a dark map for the night schemes hid the terrain (user,
- * 2026-12-04) and was removed.
+ * colour scheme: a dark map for the night schemes hid the terrain and was removed.
  *
  * Arguments:
  * 0: The walking view's display <DISPLAY>

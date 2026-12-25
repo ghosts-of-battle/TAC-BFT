@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Two flight panels up as one device (BMS Flight Panels (Left) / (Right);
- * user, 2026-12-24: "the non-primary one is a map, and the one with the F keys
- * is an app"): the panel with the F keys (FUNC(overlayKeysEdge)) shows the
+ * Two flight panels up as one device (NGBM Flight Panels (Left) / (Right)): the panel with the F keys (FUNC(overlayKeysEdge)) shows the
  * apps, the other the map. The radio rows split between them
  * (FUNC(pairRadioRows)); the keys are FUNC(sideKey)'s.
  *

@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Where to meet a moving NAV target (user, 2026-12-24: the heading and time to
- * meet it, not just range and bearing). The target's ground velocity held
+ * Where to meet a moving NAV target (the heading and time to meet it, not just
+ * range and bearing). The target's ground velocity held
  * steady; you at your own speed now, never under INTERCEPT_OWN_MIN (a man
  * standing still still has legs). Solves |D + V t| = s t for the first t > 0.
  *

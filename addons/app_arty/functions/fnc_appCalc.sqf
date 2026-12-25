@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * ARTY's CALCULATOR tab (user, 2026-10-25: "a good arty
- * calculator that works with ACE built in"; reference: the ITC BCS). The gun
+ * ARTY's CALCULATOR tab (reference: the ITC BCS). The gun
  * is the one the player crews or stands at (FUNC(gun)); the target is a
  * typed grid (6, 8 or 10 digits) or the counter-battery radar's last fix
  * (tacbft_reaction's report to the team, GVAR(artyFix)). Out come the azimuth,
@@ -108,7 +107,7 @@ if (_fix isNotEqualTo []) then {
 };
 _y = _y + _rowH * 1.3;
 
-// A MAP MARKER AS THE TARGET (user, 2026-10-25: "map-marked targets"): the
+// A MAP MARKER AS THE TARGET: the
 // markers on the map - the players' own and the mission's named ones - nearest
 // the gun first.
 [_body, [_pad, _y, _w * 0.14, _rowH], "MARKER", _mute, TEXT_BODY, true, "left", true] call EFUNC(tacpad,drawText);
@@ -198,7 +197,7 @@ private _fnc_tof = {params ["_v"]; ["--", format ["%1 S", round _v]] select (_v 
 _y = _y + count _rows * _rowH;
 
 // ------------------------------------------------------------- MRSI ----
-// MULTIPLE ROUNDS, SIMULTANEOUS IMPACT (user, 2026-10-25): up to ARTY_MRSI_MAX
+// MULTIPLE ROUNDS, SIMULTANEOUS IMPACT: up to ARTY_MRSI_MAX
 // solutions from this one gun whose times of flight differ by at least the
 // reload gap, fired longest flight first, each after the delay shown, so
 // they land together. A player's setting turns it off and sets the gap.

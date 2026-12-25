@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 
-// THE APP'S SWITCH (the CBA setting tacbft_app_arty_on, TAC-BFT Server: 2 Apps;
+// THE APP'S SWITCH (the CBA setting tacbft_app_arty_on, TAC-BMS Server: 2 Apps;
 // read once the settings are in, so a change waits for a restart): off, the
 // app is not registered, so no menu row, key, tile or background work.
 [{
@@ -14,8 +14,8 @@
 
     if (!hasInterface) exitWith {};
 
-    // ARTY, the artillery team's calculator (user, 2026-10-25; DESIGN_OS.md 7.4
-    // step 11: its own addon, O29), and the counter-battery radar's last fix,
+    // ARTY, the artillery team's calculator (DESIGN_OS.md 7.4 step 11: its own
+    // addon, O29), and the counter-battery radar's last fix,
     // which tacbft_reaction sends the team with its TAC//MSG report: kept here
     // for the tile and the calculator's RADAR FIX.
     [APP_ID, FUNC(app)] call EFUNC(tacpad,registerApp);

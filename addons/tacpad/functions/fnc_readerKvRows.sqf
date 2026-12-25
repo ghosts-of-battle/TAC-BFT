@@ -5,8 +5,7 @@
  * [label, value, critical] per filled line, off the template's own line
  * definitions - so a card added to the deck reads here for free.
  *
- * EMPTY LINES ARE LEFT OUT (user, 2026-11-02: "the 2 column view in the
- * message history is hard to read"). An optional line nobody filled is not a
+ * EMPTY LINES ARE LEFT OUT. An optional line nobody filled is not a
  * row with a dash in it. A ticked box reads as its own word; a one-letter
  * code as its hint (Possible enemy troops, not P) - and a grid at the player's own digit count
  * (tacbft_devices_fnc_overlayGrid), the engine's square without devices.
@@ -64,9 +63,9 @@ private _rows = [];
             case "bool": {
                 private _on = _v isEqualTo true;
                 if (_v isEqualType "") then {_on = (toLower _v) in READER_KV_TICKED};
-                // Its words, not its letter (user, 2026-12-24, 9-line line 6:
-                // "a P ... Security pickup site. That needs to be a full word",
-                // "for all 4 options there").
+                // Its words, not its letter (9-line line 6: a P ... Security
+                // pickup site. That needs to be a full word, for all 4 options
+                // there).
                 // A word (GREEN, LAND) stays as it is.
                 private _hint = trim (_x getOrDefault ["hint", ""]);
                 private _code = count _prefix isEqualTo 1 && _hint isNotEqualTo "";
@@ -82,8 +81,8 @@ private _rows = [];
                         _grid = if (isNil QEFUNC(devices,overlayGrid)) then {mapGridPosition _v} else {[_v] call EFUNC(devices,overlayGrid)};
                     };
                 };
-                // Picked from a map marker: its name beside the grid (user,
-                // 2026-11-05), from the payload's sibling key.
+                // Picked from a map marker: its name beside the grid,
+                // from the payload's sibling key.
                 private _marker = _payload getOrDefault [(_x getOrDefault ["key", ""]) + MARKER_NAME_SUFFIX, ""];
                 if (_grid isNotEqualTo "" && _marker isEqualType "" && _marker isNotEqualTo "") then {
                     _grid = format ["%1 (%2)", _grid, _marker];

@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Autofill source "vehicleFuel" (report-card review, user 2026-11-02, D18):
+ * Autofill source "vehicleFuel" (report-card review, D18):
  * the fuel of the vehicle the sender is in, as the DEFREP's FUEL line words
  * it - GREEN at least half, YELLOW at least a quarter, RED any, BLACK empty.
  * A vehicle that carries no fuel (a static weapon) gives none.

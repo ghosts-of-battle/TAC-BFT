@@ -4,9 +4,7 @@
  * Does the device own its keys outright? Yes: every device keybind answers
  * true even when it had nothing to do, and calls this after every press, so
  * the engine's own F1-F10 action - selecting squad members, the command menu -
- * never stays (user, 2026-11-08: "we do not need to select team members no ai
- * its all players"; 2026-12-24: "whatever keybinds we put in should override
- * whatever's in the game"): the next frame closes the command menu and drops
+ * never stays: the next frame closes the command menu and drops
  * any man the press selected.
  *
  * Arguments:

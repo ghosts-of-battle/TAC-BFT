@@ -1,10 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The tablet's net band with TFAR or ACRE: one row per radio carried (user,
- * 2026-12-20: "a second chip row if there is a second radio, 3rd if 3 radios
- * make the chips a little less wide need to say what the radio is in a short
- * form"; FUNC(netChannels)). The row starts with the radio's short name, then a
+ * The tablet's net band with TFAR or ACRE: one row per radio carried
+ * (FUNC(netChannels)). The row starts with the radio's short name, then a
  * chip per channel of the player's radio layout, RADIO_TABLET_CHIPS places a
  * row. The band is a row high per radio (FUNC(tabletRows)); radios picked up
  * while the tablet is open share the band until it is opened again.
@@ -46,7 +44,7 @@ private _unitW = _w / TABLET_DESIGN_W;
 private _gapX = TABLET_GAP * _unitW;
 private _rowH = _h / count _rows;
 private _gapY = _rowH * TABLET_NET_GAP_Y / TABLET_ROW_NETS;
-// The name cell takes the widest name shown (PRC152, user 2026-12-22), never
+// The name cell takes the widest name shown (PRC152), never
 // less than RADIO_LABEL_U.
 private _labelW = RADIO_LABEL_U * _unitW;
 {_labelW = _labelW max (([_x # 0, true] call EFUNC(tacpad,textWidth)) + 2 * _gapX)} forEach _rows;

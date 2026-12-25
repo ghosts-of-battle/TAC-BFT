@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Runs code once a left drag on a map has gone MAP_DRAG_BREAK_PX from where
- * it was pressed: what lets go of a map's FOLLOW (user, 2026-12-24, the ATAK:
- * "I should be able to left click and move the map around"). A press that
+ * it was pressed: what lets go of a map's FOLLOW (the ATAK: I should be able to
+ * left click and move the map around). A press that
  * does not move is left to the map's other handlers.
  *
  * Arguments:

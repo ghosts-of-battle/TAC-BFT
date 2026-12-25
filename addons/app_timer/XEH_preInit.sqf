@@ -22,7 +22,7 @@ GVAR(timerTarget) = 0;
 GVAR(alarmCustom) = 900;
 GVAR(alarmAt) = 4 * 3600 + 30 * 60;
 
-// THE ALARMS, THE PLAYER'S OWN (user, 2026-12-07: "it should be stand alone").
+// THE ALARMS, THE PLAYER'S OWN.
 // Each [id, mission time it rings, who set it]; the next id; when the ring
 // stops; the beep loop (FUNC(alarmAdd), FUNC(alarmRing), FUNC(alarmSilence)).
 GVAR(alarms) = [];

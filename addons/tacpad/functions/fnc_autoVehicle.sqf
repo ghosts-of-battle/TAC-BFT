@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Autofill source "vehicle" (report-card review, user 2026-11-02, D16): the
+ * Autofill source "vehicle" (report-card review, D16): the
  * vehicle the sender is in, as its crew's call sign and its type - the
  * VEHICLE line of a DEFREP, which he had to type on every report.
  *

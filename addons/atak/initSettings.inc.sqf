@@ -1,5 +1,4 @@
-// THE ATAK'S SETTINGS, the player's own (user, 2026-12-24: "All ATAK settings
-// should be in an ATAK screen"): changed on the ATAK's SETTINGS panel
+// THE ATAK'S SETTINGS, the player's own: changed on the ATAK's SETTINGS panel
 // (FUNC(settingsDraw)), here too in Addon Options. The colours are the battle
 // management system's own (its SETTINGS > COLOUR, opened from the ATAK's).
 
@@ -48,12 +47,11 @@
     0
 ] call CBA_fnc_addSetting;
 
-// ZOOM BUTTONS ON THE SCREEN (user, 2026-12-24: "make it a setting that people
-// can turn it on, but turn it off by default"): the wheel zooms either way.
+// ZOOM BUTTONS ON THE SCREEN: the wheel zooms either way.
 [
     ZOOM_BUTTONS_SETTING,
     "CHECKBOX",
-    ["Zoom buttons", "+ and - over the map of the ATAK and the BMS handheld full screen. Off: the mouse wheel zooms."],
+    ["Zoom buttons", "+ and - over the map of the ATAK and the NGBM handheld full screen. Off: the mouse wheel zooms."],
     [CAT_ATAK, "Map"],
     false,
     0

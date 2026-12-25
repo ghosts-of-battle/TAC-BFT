@@ -71,8 +71,8 @@ _txt ctrlSetStructuredText parseText format [
     [_text] call _fnc_safe
 ];
 
-// AS TALL AS ITS TEXT (user, 2026-12-24, the flight panels: "the message
-// doesn't fit in the card. It cut the text off"): placed again taller when
+// AS TALL AS ITS TEXT (the flight panels: the message doesn't fit in the card. It
+// cut the text off): placed again taller when
 // the wrapped text needs it; past the screen's bottom it keeps ROW_LINES.
 _txt ctrlCommit 0;
 private _fh = ctrlFontHeight _txt;

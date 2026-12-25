@@ -2,13 +2,12 @@
 /*
  * Author: YonV
  * Brings up the battle management handheld's full screen, or puts it away
- * (user, 2026-12-24: "what you redesign for the ATAK can also be used for the
- * BMS handheld"). The ATAK's own full screen (FUNC(onLoad)) wearing the
+ * The ATAK's own full screen (FUNC(onLoad)) wearing the
  * handheld's frame, big: a dialog, so the mouse is the screen's and the view
  * stops turning. tacbft_devices_fnc_fullScreen calls it for the walking
  * device up; the frame is the one its walking view wears - a handheld's, a
  * side or flight panel's (portrait: the pane under the map, FUNC(paneRect)),
- * of two panels the one with the keys (user, 2026-12-24: "finish").
+ * of two panels the one with the keys.
  *
  * Arguments:
  * 0: The handheld's frame in CfgTacbftDevices <STRING>

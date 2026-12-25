@@ -1,9 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Fills the card's autofill fields from what the game knows (report-card
- * review, user 2026-11-02, decision 5: "build the autofill sources the review
- * lists ... as composer autofills"). Called by FUNC(composeCard) before every
+ * Fills the card's autofill fields from what the game knows (report-card review,
+ * decision 5: build the autofill sources the review lists ... as composer
+ * autofills). Called by FUNC(composeCard) before every
  * draw, so a field that follows something - the thread's point, the vehicle
  * the sender is in - follows it as it changes.
  *

@@ -2,9 +2,8 @@
 /*
  * Author: YonV
  * The rows of the TO picker's SUPPORT group: the support assets this player
- * may address, each with its state and its ETA to him (user, 2026-11-01:
- * "make the cas units selectable as message receivers";
- * docs/DESIGN_SUPPORT_MESSAGING.md sections 3 and 6.1).
+ * may address, each with its state and its ETA to him
+ * (docs/DESIGN_SUPPORT_MESSAGING.md sections 3 and 6.1).
  *
  * THE SUPPORT CORE ANSWERS, THIS ONLY ASKS. Which assets, of which types, in
  * which state and how far out is EFUNC(support,mailboxes); this addon does

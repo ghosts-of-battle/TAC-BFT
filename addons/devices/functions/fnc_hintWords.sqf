@@ -6,14 +6,14 @@
  *
  * THE TABLET: the nets while a radio modifier is held (FUNC(keyNets)). THE
  * WALKING VIEW, only with tacbft_devices_hintsSmall on (off: nothing in the
- * screen, user 2026-12-24): the nets on the device that has the keys, a
+ * screen): the nets on the device that has the keys, a
  * question waiting on the keys (tacbft_tacpad_fnc_askView) its answers beside
  * F1-F4, or a yes / no beside LEFT / RIGHT, and Shift + up / down paging beside
  * UP / DOWN when the answers run over a page.
  *
  * WITH THE KEY LABELS SETTINGS, on keys left free - tacbft_devices_hintsBasic
  * the tablet's, tacbft_devices_hintsSmall the phone's and the side devices', off
- * unless the player turns it on (user, 2026-12-13):
+ * unless the player turns it on:
  *     tablet   app keys: the app or map tool each opens (FUNC(keyWord)), the
  *              open one HINT_OPEN, one with an alert HINT_ALERT, MORE for an app
  *              on another page and the page shown under it; UP /
@@ -29,7 +29,7 @@
  *              DOWN PICK or SCROLL, LEFT BACK, RIGHT DEEPER; the map panel's
  *              ZOOM OUT, ZOOM IN, its map layer and its app
  *
- * Each label carries its icon (FUNC(keyIcon), user 2026-12-24); an answer, a
+ * Each label carries its icon (FUNC(keyIcon)); an answer, a
  * net or a page key has none and stays words.
  *
  * With the walking RADIO app open the screen labels its own keys: no labels.
@@ -118,8 +118,7 @@ if (_tablet) exitWith {
 // The walking view. The RADIO app shows on the first device (FUNC(overlayDraw)).
 if (GVAR(radioOpen) && _slot isEqualTo 0) exitWith {_words};
 // NO LABELS IN THE SCREEN unless the player turns them on, not even a
-// question's answers or the nets (user, 2026-12-24: "There were never supposed
-// to be any hints"); the arrows' keys are on the frame (FUNC(hintDraw)).
+// question's answers or the nets; the arrows' keys are on the frame (FUNC(hintDraw)).
 if (!GVAR(hintsSmall)) exitWith {_words};
 private _edge = (GVAR(overlayUp) param [_slot, ["", ""]]) param [1, ""];
 private _keysDevice = count GVAR(overlayUp) < OVERLAY_SLOTS || {_edge isEqualTo ([] call FUNC(overlayKeysEdge))};

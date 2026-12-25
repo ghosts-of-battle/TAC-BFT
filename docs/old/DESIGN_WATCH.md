@@ -8,7 +8,7 @@ Pictures: DESIGN_WATCH_MOCKUPS.html.
 
 Status: built Dec 3 2026 as `addons/wrist` (TAC//WRIST), synced to jmsb, ghost and DIVINER. Nothing here has been tested in game. Built differences: a tap keeps the watch up and a hold is a look (not double-tap; vanilla timing not checked); the local clock is mission time plus a "Local time offset" setting, mission time being Zulu as TAC//MSG writes it; the art is drawn by `tools/gen_wrist_art.py`.
 
-Naming: `D:\Git\jmsb-custom-mod\addons\watch` already exists. That is the Watch HUD and it owns the context action key. This is a different thing. Call it the wrist watch, or TAC//WRIST, in code and settings. Do not name the addon `watch`.
+Naming: `jmsb-custom-mod\addons\watch` already exists. That is the Watch HUD and it owns the context action key. This is a different thing. Call it the wrist watch, or TAC//WRIST, in code and settings. Do not name the addon `watch`.
 
 ## 1. What it is
 
@@ -20,7 +20,7 @@ This reverses an earlier decision to drop the wrist tier. That was dropped becau
 
 ## 2. How the ACE altimeter does it
 
-Read from `D:\Git\ACE3\addons\parachute` and `addons\common`.
+Read from `ACE3\addons\parachute` and `addons\common`.
 
 | Part | What it does |
 |---|---|
@@ -58,7 +58,7 @@ The hold and double-tap behaviour is from memory of the vanilla watch. Match wha
 
 The first version of this doc said the face was square. That was wrong. The ACE altimeter watch is round, and this follows it.
 
-What the ACE picture is (`D:\Git\ACE3\addons\parachute\UI\watch_altimeter.paa`, 512 x 512, opened and looked at): a round sports watch with a compass bezel marked N, E, S, W and degrees, a rubber strap top and bottom, two buttons on each side, and a round screen.
+What the ACE picture is (`ACE3\addons\parachute\UI\watch_altimeter.paa`, 512 x 512, opened and looked at): a round sports watch with a compass bezel marked N, E, S, W and degrees, a rubber strap top and bottom, two buttons on each side, and a round screen.
 
 Ours:
 

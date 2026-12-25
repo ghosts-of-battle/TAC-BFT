@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * Server: one of a player's changes to the shared drawings, kept for UNDO
- * (user, 2026-12-24: undo and redo whole shapes). The item before and after
+ * (undo and redo whole shapes). The item before and after
  * - the very records in the store, [] for none - on the player's undo list
  * (UNDO_MAX at most); his redo list is emptied. His machine is told, so its
  * own list keeps the order of his changes, MY MAP's among them

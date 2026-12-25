@@ -3,7 +3,7 @@
  * Author: YonV
  * The ONE tag to put on a man's notification, out of every tag that named him.
  *
- * A MAN IS CALLED OUT ONCE (user, 2026-09-03: "do not double notify"). The
+ * A MAN IS CALLED OUT ONCE. The
  * notification used to carry every matching tag joined together, so a team lead
  * flagged ISR, on a CASEVAC tagged LEADERS and ISR, read
  * "LEADERS ISR CASEVAC TAC-BMS 6" - one banner that looks like two, and the

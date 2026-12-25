@@ -54,7 +54,7 @@ private _fnc_pct = {
 };
 private _fnc_rounds = {
     params ["_rounds", "_mags"];
-    // Short, to fit its row (user, 2026-12-24): "2000 RDS", "x3" only past one mag.
+    // Short, to fit its row: "2000 RDS", "x3" only past one mag.
     format ["%1%2",
         [format ["%1 %2", _rounds, ["RDS", "RD"] select (_rounds isEqualTo 1)], WORD_EMPTY] select (_rounds <= 0),
         ["", format [" x%1", _mags]] select (_mags > 1)
@@ -103,7 +103,7 @@ if (_fuel < GVAR(vehicleFuelCritical)) then {
 };
 _left pushBack ["gap"];
 _left pushBack ["head", "FUEL", ""];
-// The word FUEL in the fuel's colour, the number plain (user, 2026-12-24).
+// The word FUEL in the fuel's colour, the number plain.
 _left pushBack ["bar", "FUEL", _fuel, _fuelTone, _fuelValue, true];
 _left pushBack ["row", "RANGE",
     ["MEASURING", format ["~%1 KM", round (_range / METRES_PER_KM)]] select (_range >= 0),

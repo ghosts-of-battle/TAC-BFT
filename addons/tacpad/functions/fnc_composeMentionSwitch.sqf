@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * Puts the composer on the card an @ mention asks for, keeping what was typed
- * (user, 2026-11-01: "need to have the proper template also for the type of
- * unit").
+ *
  *
  * NOTHING TYPED IS LOST WITHOUT ASKING. Every filled field of the card being
  * written (the plain message's one box when there is none) is looked at:

@@ -8,8 +8,8 @@
  * from these and its refresh writes the next ones into the same controls
  * (EFUNC(tacpad,liveApply)).
  *
- * THE STATE'S COLOUR ALL ROUND THE TILE (user, 2026-10-30, the TAC//APP
- * mockup: "I like the colours around the tiles based on status"): the
+ * THE STATE'S COLOUR ALL ROUND THE TILE (the TAC//APP mockup: I like the colours
+ * around the tiles based on status): the
  * outline, a tint over the ground, the value and the qualifier's badge in it
  * - amber warn, green ok; alert the inverted accent block (review
  * 2026-11-01); rest is ink on the ground, stale the line with dim text. Never
@@ -32,8 +32,7 @@ params [["_tile", [], [[]]]];
 _tile params ["", "_kicker", "_qualifier", "_value", "_detail", ["_state", "rest"], "", ["_wordRGBA", [], [[]]]];
 // A provider's own colour for the qualifier's word (the 8th element): the
 // FUEL word's green, yellow or red on VEHICLE, the number under it plain
-// (user, 2026-12-24: "I did not want the 100% be colored. I want the word
-// fuel to be colored"). Not on the alert block, where every word is the ground.
+// Not on the alert block, where every word is the ground.
 private _own = count _wordRGBA isEqualTo 4 && {!(_state in ["alert", "stale"])};
 
 ([] call EFUNC(tacpad,theme)) params ["_ground", "_ink", "_accent", "_line"];

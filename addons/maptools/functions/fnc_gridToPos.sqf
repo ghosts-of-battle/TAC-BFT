@@ -5,7 +5,7 @@
  * on this terrain, the centre of the square it names. The inverse of
  * FUNC(gridText), on the same calibration (FUNC(gridCalibrate)), so it is
  * right whichever way the terrain's grid counts. For the ARTY calculator
- * (user, 2026-10-25: "a good arty calculator").
+ *
  *
  * Arguments:
  * 0: Grid reference <STRING>

@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * ALL IN? on the server (user, 2026-12-24: "First answer counts for everyone.
- * We'll have to have some discipline. And it should be like some banner that
- * pops across the pilot's device briefly for a few seconds").
+ * ALL IN? on the server.
  *
  * - ASKED by a crewman of a vehicle with more than ALL_IN_SEATS_OVER passenger
  *   seats: every player in a passenger seat gets it (FUNC(allInShow)).

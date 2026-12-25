@@ -12,11 +12,11 @@
  * reading and nothing more. A new placement (FUNC(overlayPlace), whose key is
  * part of every section's) sets every section again.
  *
- * THE STATUS ROW IS THE TOP BAR, NO NOTIFICATION LINE (user, 2026-10-21).
+ * THE STATUS ROW IS THE TOP BAR, NO NOTIFICATION LINE.
  * Notifications pop up top right on the game screen only. The cells are
  * FUNC(overlayProviders)': NET is the custom channels in use, GPS the grid.
  *
- * NET CELLS ARE SQUARE (user, 2026-10-19), ONE PER VOICE NET THE PLAYER IS
+ * NET CELLS ARE SQUARE, ONE PER VOICE NET THE PLAYER IS
  * ON (FUNC(overlayNets), docs/DESIGN_VOICE.md "Nets on the devices"), each
  * "<N> <NAME>" with N its SELECT NET key. The outline is a block in the net's
  * state colour (FUNC(netOutline): green good, amber weak, red no
@@ -78,10 +78,9 @@ private _base = [GVAR(overlayKeys) param [_slot, ""], _rows, _ground, _ink];
 private _radio = GVAR(radioOpen) && _slot isEqualTo 0;
 
 // ------------------------------------------------------------ status ----
-// THE OLD TOP BAR (user, 2026-10-21): icon and value; dim when the source
+// THE OLD TOP BAR: icon and value; dim when the source
 // is absent, amber on a warning, the whole cell red on an alert.
-// AN ICON, NOT THE WORD (user, 2026-12-04; docs/DESIGN_PHONE_WALKING.md,
-// phone_screen.png): a cell whose key has a texture (GVAR(overlayIcons),
+// AN ICON, NOT THE WORD (docs/DESIGN_PHONE_WALKING.md, phone_screen.png): a cell whose key has a texture (GVAR(overlayIcons),
 // FUNC(overlayStatus)) shows that small picture and the value, the picture
 // in the text's colour; a cell with none keeps its word. The picture is a
 // square of pixels STATUS_ICON_K of the type's height, and the pair is
@@ -89,29 +88,26 @@ private _radio = GVAR(radioOpen) && _slot isEqualTo 0;
 // left and centres its text, so the icon sits that far left of the text.
 private _status = [] call FUNC(overlayStatus);
 // A FLIGHT PANEL'S LINE: THE GRID, THE HEADING, THE BATTERY, ONE LINE, NO
-// WORDS (user, 2026-12-24: "I don't need you to put the word grid next to
-// the grid ... the battery icon on there with the percent next to it"): the
+// WORDS: the
 // values only, the battery with its icon - always, "--" with no level (an
-// aircraft's crew, user 2026-12-24: "The battery icon is now gone"); another
+// aircraft's crew: The battery icon is now gone); another
 // cell with nothing to say ("--") left out.
 if (_portrait) then {
     _status = (_status select {(_x # 0) in PANEL_STATUS_CELLS && {(_x # 1) isNotEqualTo STATUS_NO_VALUE || (_x # 0) isEqualTo BATT_ICON}}) apply {
         ["", _x # 1, _x # 2, ["", _x # 3] select ((_x # 0) isEqualTo BATT_ICON)]
     };
 };
-// THE STATUS LINE ON THE MAP PANEL, over its map (user, 2026-12-24: "the grid
-// and the heading. That should be the top of the map"); none on the app panel.
+// THE STATUS LINE ON THE MAP PANEL, over its map; none on the app panel.
 if ((_rows getOrDefault ["role", ""]) isEqualTo PAIR_ROLE_MAIN) then {_status = []};
 private _statusRects = _rows get "status";
-// ONE LINE, ONE SIZE (user, 2026-10-31: "one line ... the same font in a
-// single line"; then "font too small"): every cell is measured at the row's
+// ONE LINE, ONE SIZE (then "font too small"): every cell is measured at the row's
 // size first, and the one size they all get is the row's shrunk only as far
 // as the WHOLE line needs - on the phone's one row each cell is as wide as
 // its own text (BATT wide, MSG narrow), so the shrink is the line's overflow,
 // not the widest cell's share; a portrait screen keeps its grid of equal
 // cells and shrinks by the worst cell. A gutter in from each edge either
 // way, so neighbours never touch.
-// EVEN SPACING (user, 2026-11-01: "Drop GPS, space the rest"): on the one row
+// EVEN SPACING: on the one row
 // the strip's spare width is one equal air between every two words and at
 // both ends, each cell its word plus that air, word centred.
 if ([_display, "status", [_base, _status]] call EFUNC(tacpad,changed)) then {
@@ -211,15 +207,14 @@ if ([_display, "call", [_base, _voiceLine, _app]] call EFUNC(tacpad,changed)) th
 };
 
 // -------------------------------------------------------- quick answers ----
-// WHAT A SUPPORT ASSET ASKS, ON THE KEYS (user, 2026-11-06): above the call
+// WHAT A SUPPORT ASSET ASKS, ON THE KEYS: above the call
 // strip until it is answered (FUNC(overlayAsk)). The RADIO app keeps the keys
 // while it is open, so the strip waits under it.
 private _askLine = [] call FUNC(overlayAsk);
 if ([_display, "ask", [_base, _askLine, _app]] call EFUNC(tacpad,changed)) then {
     private _askCtrl = _display displayCtrl IDC_OVERLAY_ASK;
     _askCtrl ctrlSetStructuredText parseText _askLine;
-    // Not on the map panel of two flight panels (user, 2026-12-24: "REPLY
-    // CASEVAC ... should not be on the map screen"): the replies are on the
+    // Not on the map panel of two flight panels: the replies are on the
     // panel reading the message (FUNC(sidePage)).
     _askCtrl ctrlShow (_askLine isNotEqualTo "" && !_app && {(_rows getOrDefault ["role", ""]) isNotEqualTo PAIR_ROLE_EXT});
 };
@@ -232,8 +227,8 @@ if ([_display, "ask", [_base, _askLine, _app]] call EFUNC(tacpad,changed)) then 
 if (_slot isEqualTo 0) then {[] call FUNC(tipSmall)};
 
 // ------------------------------------------------------ squad and chip ----
-// The list hugs its lines over the map, on every device (user, 2026-11-09:
-// the side devices' map fills the screen).
+// The list hugs its lines over the map, on every device (the side devices' map
+// fills the screen).
 private _perColumn = _rows get "squadRows";
 private _members = [_rf] call FUNC(overlaySquad);
 // THE SAME FLAGS ON THE MAP'S MEMBER ICONS (the design, "Map": red + wounded,
@@ -242,8 +237,8 @@ if (!isNil QEFUNC(bft,drawMembers)) then {
     {[_display displayCtrl _x, _rf] call FUNC(overlayMarks)} forEach OVERLAY_MAP_IDCS;
 };
 private _lineH = _rows get "lineH";
-// NOT ON THE FLIGHT DEVICES (user, 2026-12-22: on the flight phone "the squad
-// window needs to not be here ... taking up too much of my screen").
+// NOT ON THE FLIGHT DEVICES (on the flight phone the squad window needs to not be
+// here ... taking up too much of my screen).
 private _noSquad = _app || {[] call FUNC(overlayFlying)};
 if ([_display, "squad", [_base, _members, _noSquad]] call EFUNC(tacpad,changed)) then {
     {
@@ -271,13 +266,12 @@ if ([_display, "talk", [_base, _chip, _app]] call EFUNC(tacpad,changed)) then {
     _talk ctrlShow (_chip isNotEqualTo "" && !_app);
 };
 // The map, hidden while an app covers it (FUNC(overlayMap)), and while the
-// device boots: the map control draws over the boot screen (user, 2026-12-06:
-// "the phone boot up was hidden behind the map"; FUNC(boot)).
+// device boots: the map control draws over the boot screen (FUNC(boot)).
 private _map = [_display, !_app && CBA_missionTime >= GVAR(bootUntil)] call FUNC(overlayMap);
 
 // ---------------------------------------------------------------- nets ----
 // One row of equal cells on the phone, two columns on a portrait screen.
-// ONE PAGE OF THE EIGHT NET BUTTONS (user, 2026-11-07; FUNC(netButtons)):
+// ONE PAGE OF THE EIGHT NET BUTTONS (FUNC(netButtons)):
 // the page's four chips (FUNC(overlayNets)), and while more
 // than one page has nets the page marker "2/3" - at the phone row's right
 // end, in its own row under a portrait screen's 2 x 2 cells. The device
@@ -302,7 +296,7 @@ private _paged = (count _pages > 1) && !_netsOff && !_radioMode && _role isNotEq
 private _mark = [format [NET_PAGE_MARK, (_pages find _page) + 1, count _pages], ""] select !_paged;
 (_rows get "nets") params ["_nx", "_ny", "_nw", "_nh"];
 // EQUAL CELLS ACROSS THE FULL WIDTH whatever the count (notes, 2026-10-30):
-// a page's four on the phone's one row (user, 2026-10-31), two columns of two
+// a page's four on the phone's one row, two columns of two
 // on a portrait screen; an empty one is a dim outline. The RADIO app takes
 // the row (no nets) and every cell hides.
 private _cols = [NET_PAGE_SIZE, NET_COLS_PORTRAIT] select _portrait;
@@ -401,8 +395,8 @@ for "_i" from 0 to ([-1, OVERLAY_NET_CELLS - 1] select _netsFresh) do {
     _edge ctrlSetBackgroundColor _outline;
     _cell ctrlSetPosition [_bx, _by, _bw, _bh];
     _cell ctrlSetBackgroundColor _fill;
-    // THE LABEL STOPS SHORT OF THE EAR TAG (user, 2026-10-31: "overlapping
-    // text" - "1 GHOST" ran under its B): the label's room ends where the
+    // THE LABEL STOPS SHORT OF THE EAR TAG (overlapping text - 1 GHOST ran under
+    // its B): the label's room ends where the
     // tag begins, the tag's own box carries the fill on to the cell's edge.
     private _tagW = [0, _textH + _edgeW] select (_ear isNotEqualTo "");
     private _labelW = _bw - _tagW;
@@ -455,14 +449,14 @@ for "_i" from 0 to ([-1, OVERLAY_NET_CELLS - 1] select _netsFresh) do {
     _cell ctrlShow true;
     _rx ctrlShow (_ear isNotEqualTo "");
     _ro ctrlShow _receiveOnly;
-    // THE TRANSMIT RISK (owner, 2026-12-24; FUNC(setNetRisk)): a bar along the
+    // THE TRANSMIT RISK (FUNC(setNetRisk)): a bar along the
     // chip's inside bottom, green clear, yellow risky, red dangerous. Not on a
     // RING cell, which is no net.
     if (!_ring) then {
         [_display, _i, [_bx, _by, _bw, _bh], [(_nets select _i) param [3, ""], (_nets select _i) param [11, ""]] call FUNC(netRisk)] call FUNC(netRiskBar);
     };
-    // A MUTED NET IS STRUCK THROUGH (user, 2026-11-01: "red line through
-    // muted channels"): a red bar the outline's thickness across the cell's
+    // A MUTED NET IS STRUCK THROUGH:
+    // a red bar the outline's thickness across the cell's
     // middle, over the dimmed name - as the tablet's row strikes it
     // (FUNC(tabletNets)). Not on a TX cell, which is already that red.
     if (_muted && !_tx) then {

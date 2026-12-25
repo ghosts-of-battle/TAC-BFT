@@ -11,7 +11,7 @@ Control measures, plain drawings, the status board per side, and the reports and
 - **Who draws:** plain drawings anyone. Measures, and the board's columns, a group's leader or a BFT admin (`fnc_canEdit`), air measures too. Phones and side devices place only points and labels.
 - **Names on the map** (`fnc_measureLabel`): the control's short word goes in front of the name only when the name does not already have it: "LZ7", not "LZ LZ7".
 - **Owner:** a squad, a platoon, or shared. Everyone on the side sees every measure on the map; a squad's HUD, warnings and board triggers use its own, its platoon's and the shared ones. Air measures default to shared.
-- **Controls** (DESIGN_OS.md 7.2): the owner's list of control types is in the same table. A BFT drawing or marker with a control is a measure here; a marker is a point, drawn with its own icon. MAP AND DRAW picks the control from a drop-down.
+- **Controls** (DESIGN_OS.md 7.2): the list of control types is in the same table. A BFT drawing or marker with a control is a measure here; a marker is a point, drawn with its own icon. MAP AND DRAW picks the control from a drop-down.
 - **Filters** (O45): GROUND PLATOON, GROUND SQUAD, ALL GROUND, AIR, EVERYONE, on the LIST tab. The pick is kept in the profile and carried to the small devices' C2 page (`fnc_pageView`: the measures nearest first, distance and bearing).
 - **View** (2026-12-24): PLATOON or SQUAD, a row under the tabs on BOARD and LIST, kept in the profile (`fnc_viewNow`). SQUAD: the board shows only your squad's row and LIST only your squad's measures, with no filter row ("you only see your squad"). PLATOON: your platoon's squads when a platoon source (`tacbft_players_fnc_platoonOf`) is loaded, else the whole side's board. Another addon forces one with `tacbft_c2_viewForced` ("squad" on the ATAK); the row is hidden then. The key "C2 view: platoon / squad" (TAC-BFT keys, unbound until set) flips it (`fnc_viewToggle`).
 - **Map:** through the BFT layers (measures, airspace, impact, threat, runways, sustain), no engine markers.
@@ -69,7 +69,7 @@ Each man still gets his own warnings: LOA within 50 m and past it, boundary cros
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_c2_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_c2_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|
@@ -85,9 +85,9 @@ The player's own, in Addon Options.
 
 | Setting | Type | Name | Tab |
 |---|---|---|---|
-| `tacbft_c2_hud` | CHECKBOX | HUD: C2 measures | TAC-BFT Player: Map BFT > C2 |
-| `tacbft_c2_ticTop` | CHECKBOX | C2 board: TIC rows first | TAC-BFT Player: Map BFT > C2 |
-| `tacbft_c2_distanceTick` | SLIDER | C2 board: distance refresh (s) | TAC-BFT Player: Map BFT > C2 |
+| `tacbft_c2_hud` | CHECKBOX | HUD: C2 measures | TAC-BMS Player: Map BFT > C2 |
+| `tacbft_c2_ticTop` | CHECKBOX | C2 board: TIC rows first | TAC-BMS Player: Map BFT > C2 |
+| `tacbft_c2_distanceTick` | SLIDER | C2 board: distance refresh (s) | TAC-BMS Player: Map BFT > C2 |
 
 ## Functions
 

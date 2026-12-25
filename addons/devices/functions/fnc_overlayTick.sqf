@@ -47,7 +47,7 @@ private _up = [];
 private _mode = missionNamespace getVariable [QEGVAR(tacpad,displayMode), "native"];
 if (!isNull player && GVAR(overlayShown) && _mode isNotEqualTo "native") then {
     _up = [] call FUNC(overlayDevices);
-    // A FLAT DEVICE stays down (tacbft_power_fnc_flat; user, 2026-12-24). In
+    // A FLAT DEVICE stays down (tacbft_power_fnc_flat). In
     // an aircraft's crew the aircraft powers it.
     if (_up isNotEqualTo [] && {!([] call FUNC(overlayFlying))} && {POWER_FLAT([] call FUNC(overlayItem),false)}) then {_up = []};
 };
@@ -55,7 +55,7 @@ if (!isNull player && GVAR(overlayShown) && _mode isNotEqualTo "native") then {
 private _wanted = _up isNotEqualTo [] && {!dialog} && {!visibleMap} && {!([] call FUNC(overlayHidden))};
 if (!_wanted) then {_up = []};
 GVAR(overlayUp) = _up;
-// The screen notifications pop up on (tacbft_notify_fnc_layout, user 2026-12-24):
+// The screen notifications pop up on (tacbft_notify_fnc_layout):
 // the first device's, set at its placement below; none while the view is down.
 // The ATAK up keeps the place it published (tacbft_atak).
 if (_up isEqualTo [] && {!(missionNamespace getVariable [QEGVAR(atak,up), false])}) then {GVAR(notifyRect) = []};
@@ -65,8 +65,7 @@ for "_i" from (count _up) to (OVERLAY_SLOTS - 1) do {
 };
 if (_up isEqualTo []) exitWith {false};
 
-// TWO FLIGHT PANELS: the F-key panel always shows an app (user, 2026-12-24:
-// "the one with the F keys is an app"; FUNC(pairApp)), the other the map.
+// TWO FLIGHT PANELS: the F-key panel always shows an app (FUNC(pairApp)), the other the map.
 private _pair = [] call FUNC(overlayPair);
 if (_pair isNotEqualTo [] && {(GVAR(pages) param [_pair # 0, PAGE_MAP]) isEqualTo PAGE_MAP}) then {
     if (GVAR(pageTiles) isEqualTo []) then {GVAR(pageTiles) = [] call FUNC(pageTiles)};
@@ -94,8 +93,7 @@ private _placed = false;
         GVAR(overlayKeys) set [_forEachIndex, _key];
         [_displays select _forEachIndex, _device, _edge] call FUNC(overlayPlace);
         if (_forEachIndex isEqualTo 0) then {
-            // UNDER THE STATUS BAR (user, 2026-12-24: "a little bit lower in
-            // the device so that they clear the menu bar"): from the map's top.
+            // UNDER THE STATUS BAR: from the map's top.
             private _screen = ([_device, _edge] call FUNC(overlayLayout)) select 1;
             _screen params ["_nx", "_ny", "_nw", "_nh"];
             private _mapY = (([_screen] call FUNC(overlayRows)) getOrDefault ["map", _screen]) param [1, _ny];

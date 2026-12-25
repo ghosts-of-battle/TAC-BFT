@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The device's arrow keys on a list host's TAC//MSG (FUNC(readerPhone); the
- * ATAK's and the BMS handheld's big screen's keys, tacbft_atak_fnc_fkey and
+ * ATAK's and the NGBM handheld's big screen's keys, tacbft_atak_fnc_fkey and
  * tacbft_atak_fnc_bmsKey; "Up / Down move the pick"):
  *
  *     up / down     the thread before / after in MESSAGES, opened

@@ -1,6 +1,4 @@
-"""Draws the control points' own markers (user, 2026-12-13: "same with any marker
-named after its control point, if there are any markers missing we can make
-them"): white on clear, tinted by the draw call, in the two frames the set
+"""Draws the control points' own markers: white on clear, tinted by the draw call, in the two frames the set
 already has - the pin of the downed aircrew mark for a point on the ground, the
 ring of the drop zone mark for a zone or an air point.
 

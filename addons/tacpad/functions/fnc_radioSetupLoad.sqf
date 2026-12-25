@@ -3,8 +3,7 @@
  * Author: YonV
  * Puts a saved setup on the radios the player carries, and says how many took
  * it. From the board's SETUP LOAD and the ACE self menu. Every player may
- * load his own (user, 2026-12-22: "change it so a player can make their own
- * setups"); typing a frequency stays the admins' (EFUNC(common,canSetRadio)).
+ * load his own; typing a frequency stays the admins' (EFUNC(common,canSetRadio)).
  *
  * Arguments:
  * 0: Setup name <STRING>

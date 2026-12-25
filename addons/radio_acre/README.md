@@ -12,7 +12,7 @@ The ACRE app (DESIGN_OS.md 7.0b). There only when ACRE is loaded. It is the RADI
 - ACTIVE makes it the current radio. SPEAKER on the PRC-148, PRC-152, SEM 70 and SEM 52 SL.
 - SETUP: one drop-down with DEFAULT, the mission's presaves and the player's own setups. Picking one changes nothing; LOAD puts it on the radios. Every player names his own and SAVEs it; DELETE takes one of his own away. Radios are matched by type. LAST is kept by itself when the board closes after a change. Setups are only here, not in the ACE self menu.
 
-How it sets a frequency, checked against ACRE2's source (D:\Git\acre2):
+How it sets a frequency, checked against ACRE2's source:
 
 | Radio | Set by |
 |---|---|
@@ -51,7 +51,7 @@ A presave is a complete channel layout a player picks in SETUP and LOADs, or a m
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_radio_acre_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_radio_acre_<name>`.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|

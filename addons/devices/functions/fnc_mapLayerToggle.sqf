@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * Turns a map layer on or off on the flight panels' map, the map panel's left
- * key on two flight panels (user, 2026-12-24: "F7 customizable but default
- * height layer on"; tacbft_devices_mapKey3, FUNC(sideKey)). The layers are
+ * key on two flight panels (tacbft_devices_mapKey3, FUNC(sideKey)). The layers are
  * BFT's (tacbft_bft_fnc_setLayer), kept in the profile for the panels' class.
  *
  * Arguments:

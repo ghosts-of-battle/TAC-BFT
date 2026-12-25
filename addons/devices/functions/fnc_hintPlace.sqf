@@ -8,14 +8,13 @@
  *
  * - THE TABLETS: in the strip on the key edge (FUNC(tabletRows)), centred by its
  *   key. A press on a label is a press on its
- *   key. Keys 5-8 that a frame does not print (the UAV tablet, the RDC) get
+ *   key. Keys 5-8 that a frame does not print (the UAV tablet) get
  *   theirs under the printed ones, so every app key can be pressed. A key on the
  *   other edge (the vehicle frame's arrows) has no label: its print says it.
  * - THE SMALL DEVICES: in the screen beside the key, one line.
  * - EVERY FRAME'S ARROWS: the key each is bound to, on the frame under the
  *   arrow, in the bezel the old printed words were taken off
- *   (tools/gen_devices.py blank_words; user, 2026-12-24: "I wanted text on
- *   the frame"); FUNC(hintDraw) writes them.
+ * (tools/gen_devices.py blank_words); FUNC(hintDraw) writes them.
  *
  * Arguments:
  * 0: The device's display (the tablet dialog or a walking-view layer) <DISPLAY>
@@ -124,12 +123,10 @@ private _to = _from + ([_th, _tw] select _along);
     if (_name in ["", KEY_POWER] || _name in _ctrls) then {continue};
     // NOT ON A TABLET WITH A STRIP: the keys on the other edge (the vehicle
     // frame's printed arrows) had a label on the map beside them, small grey
-    // boxes at the map's left edge (user, 2026-12-24: "little gray boxes on the
-    // left side ... Why haven't you removed them yet?"); their bound keys are
+    // boxes at the map's left edge; their bound keys are
     // on the frame (below).
     if (_hasStrip) then {continue};
-    // NO WORDS BY THE ARROWS (user, 2026-12-24: "You don't need to label it ...
-    // I only wanted the keybinds next to the arrows"): their bound keys are on
+    // NO WORDS BY THE ARROWS: their bound keys are on
     // the frame (below).
     if (_name in HINT_ARROW_KEYS) then {continue};
     private _keyY = _ky + _kh / 2;

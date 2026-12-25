@@ -10,7 +10,7 @@
 // The admins of the CBA setting Admins (2026-12-13).
 if (isServer) then {
     ["CBA_settingsInitialized", {[] call FUNC(adminsLoad)}] call CBA_fnc_addEventHandler;
-    // ZEUS IS AN ADMIN (user, 2026-12-20: "zeus always has access to admin"),
+    // ZEUS IS AN ADMIN,
     // and Zeus comes and goes, so the flags are set again every few seconds.
     [{[] call FUNC(adminFlags)}, ADMIN_FLAGS_PERIOD] call CBA_fnc_addPerFrameHandler;
 };
@@ -83,7 +83,7 @@ if (hasInterface) then {
 // could raise (review S7).
 GVAR(alerts) = [];
 
-// ONE VOICE MOD (owner, 2026-12-06, DESIGN_OS.md 7.0b): two loaded is a broken
+// ONE VOICE MOD (DESIGN_OS.md 7.0b): two loaded is a broken
 // setup, a hard error - logged, and told to the player once - not a case the
 // radio apps try to serve.
 if (hasInterface) then {
@@ -103,7 +103,7 @@ if (hasInterface) then {
 
 // --- A player's radio presave stays with him through a respawn --------------
 // The mission maker sets it in the unit's init field
-// (FUNC(radioPresaveSet), user, 2026-12-20: "player init field"), and the
+// (FUNC(radioPresaveSet): player init field), and the
 // editor does not run that field again for the new body. So it is carried
 // over from the corpse, where the unit is local.
 ["CAManBase", "Respawn", {

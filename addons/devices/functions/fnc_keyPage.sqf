@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What the tablet's F keys open now (user, 2026-12-13: MORE "should not pop up a
- * window, it should cycle the F keys"): page 1 is the player's own keys
+ * What the tablet's F keys open now (MORE should not pop up a window, it should
+ * cycle the F keys): page 1 is the player's own keys
  * (FUNC(keyValues)); each further page what the player put there, or the apps and
  * map tools that are on none of them (FUNC(appOrder)), MORE staying on its key to
  * turn to the next page and round to the first.

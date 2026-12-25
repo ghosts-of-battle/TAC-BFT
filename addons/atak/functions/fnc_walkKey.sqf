@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The battle management system's device keys while the ATAK's walking view is
- * up (owner, 2026-12-24: the same F keys on the ATAK): an app key brings the
+ * up (the same F keys on the ATAK): an app key brings the
  * full screen up on that key's app, up / down zoom the walking map
  * (FUNC(fkey)). Hung on the mission display; with no ATAK walking view, or
  * under a dialog, it does nothing and takes nothing.

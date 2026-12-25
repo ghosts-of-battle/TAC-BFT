@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * Whether an item shows on the device that is open: its channel's layer is on
- * (MY MAP's too, the ME row: user, 2026-12-20), and the layer it belongs to -
+ * (MY MAP's too, the ME row:), and the layer it belongs to -
  * its control's (CfgTacbftMeasures layer), or its marker's
  * (tacbft_bft_fnc_markerLayer: IP, AP and the other air points AIRSPACE).
  *

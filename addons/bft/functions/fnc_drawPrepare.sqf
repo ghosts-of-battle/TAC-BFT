@@ -6,7 +6,7 @@
  * (docs/DESIGN_BFT_FUNCTIONS.md section 10):
  *
  * - the open device's layers (FUNC(layerShow)): a track shows when its side's
- *   layer is on; aircraft and boats go with their side (user, 2026-12-20).
+ * layer is on; aircraft and boats go with their side.
  *   Friendly aircraft show altitude and heading (KINDS_ALT) and are never
  *   rolled up. GROUPS rolls friendlies up, RANGE leaves far tracks out
  * - colour by kind from the colour settings; stale tracks at the stale fade

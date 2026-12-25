@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Registers the mission's cards, the mission's source (CARD_MISSION): its
- * tac\bft\cards.hpp, description.ext CfgTacbftCards (user, 2026-12-20: "ok
- * lets move back to having config files"; docs/new/SETTINGS_CONFIG.md).
+ * tac\bft\cards.hpp, description.ext CfgTacbftCards
+ * (docs/new/SETTINGS_CONFIG.md).
  * Every machine, in preInit (XEH_preInit), so the registry is the same
  * everywhere.
  *
@@ -47,7 +47,7 @@ private _made = 0;
     // No text in these lines has a comma: one inside a macro argument reads as
     // an argument separator.
     if ((_code select [0, 1]) isNotEqualTo "[") then {
-        WARNING_1("cards.hpp %1: the code is empty or not a card - skipped",_class);
+        WARNING_1("cards.hpp %1: the code is empty or not a template - skipped",_class);
         continue;
     };
 
@@ -59,7 +59,7 @@ private _made = 0;
         || {!((_card select [0, 3]) isEqualTypeArray ["", "", []])}
         || {!((_card param [3, []]) isEqualType [])}
     ) then {
-        WARNING_1("cards.hpp %1: the code does not read as a card from the card maker - skipped",_class);
+        WARNING_1("cards.hpp %1: the code does not read as a template from the card maker - skipped",_class);
         continue;
     };
 
@@ -81,7 +81,7 @@ private _made = 0;
 } forEach ("true" configClasses (missionConfigFile >> CFG_TACBFT_CARDS));
 
 if (_made > 0) then {
-    INFO_1("%1 card(s) from the mission's cards.hpp",_made);
+    INFO_1("%1 template(s) from the mission's cards.hpp",_made);
 };
 
 _made

@@ -4,7 +4,7 @@
  * Every ACRE radio the player carries, the active one first, as the radio
  * board shows them (tacbft_tacpad_fnc_radioBoard).
  *
- * Checked against ACRE2's source (D:\Git\acre2). Volume, ear, keys, speaker
+ * Checked against ACRE2's source. Volume, ear, keys, speaker
  * and power come from its public API. The channel's name is the radio's own
  * "getChannelDescription" (every radio answers it) and the frequency is
  * FUNC(frequency): both go through acre_sys_data_fnc_dataEvent, which ACRE
@@ -27,8 +27,8 @@
 
 private _current = [[] call acre_api_fnc_getCurrentRadio] param [0, "", [""]];
 private _radios = ([] call acre_api_fnc_getCurrentRadioList) select {_x isEqualType ""};
-// AND THE VEHICLE'S RACKS the seat reaches, in use or not (user, 2026-12-24,
-// the aircraft tablet: "I need to edit the racks that are in the vehicle"),
+// AND THE VEHICLE'S RACKS the seat reaches, in use or not (the aircraft tablet: I
+// need to edit the racks that are in the vehicle),
 // named VEH.
 private _racks = [] call EFUNC(common,acreSeatRacks);
 _radios = _radios + (_racks - _radios);
@@ -54,8 +54,8 @@ private _keyCount = PTT_KEYS min count _radios;
         _power = ["OFF", "ON"] select (([_radio] call acre_api_fnc_getRadioOnOffState) in [1, true]);
     };
 
-    // A button per channel the player's radio layout names (user, 2026-12-22:
-    // "put the channels across the top"). An ACRE radio has more channels than
+    // A button per channel the player's radio layout names.
+    // An ACRE radio has more channels than
     // fit, so the CHANNEL line stays under them.
     private _channels = [];
     if (_ready && {_base in BASES_STEPPED}) then {

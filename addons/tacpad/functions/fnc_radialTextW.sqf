@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * How wide a radial line's box must be for its words to stand at the one text
- * size, neither set smaller nor cut nor wrapped (user, 2026-12-24: "there's
- * some wrap text, so I don't know what it's saying"): the words measured in
+ * size, neither set smaller nor cut nor wrapped: the words measured in
  * their face, with the room FUNC(retext) keeps spare and the control's own side
  * margins. The tapped-point box (FUNC(radialOpen)) and the choices beside a
  * segment (FUNC(radialSub)) are sized by it.

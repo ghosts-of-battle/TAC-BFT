@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The ATAK's walking view, the size of the phone's (user, 2026-12-24: "a version
- * that's the same size as the phone displays that we have"), bigger or smaller
+ * The ATAK's walking view, the size of the phone's, bigger or smaller
  * on SETTINGS: decides whether it is up, raises or cuts the title layer, lays it
  * out again when its frame, size, place or look changed, and draws the live
  * parts.
@@ -12,7 +11,7 @@
  * no dialog is open and the map is not up; nothing hides the devices' view
  * (tacbft_devices_fnc_overlayHidden: dead, an arsenal, a spectator, a sight).
  *
- * NOTIFICATIONS POP UP ON IT (user, 2026-12-24): its screen, less the buttons
+ * NOTIFICATIONS POP UP ON IT: its screen, less the buttons
  * and the tool row, is published as tacbft_devices_notifyRect, where the
  * notify addon stacks them; GVAR(up) tells the devices' tick to leave it be.
  *
@@ -95,16 +94,14 @@ if (_key isNotEqualTo GVAR(walkKey)) then {
         _map setVariable [QEGVAR(bft,memberKeyDisplay), _top];
     };
     // Where it stands, for the number key (tacbft_bft_fnc_drawMemberKey), at
-    // the player's Squad names size as on the handheld (user, 2026-12-24,
-    // the held ATAK: "the names taking up way too much of the screen"); the
+    // the player's Squad names size as on the handheld (the held ATAK: the names
+    // taking up way too much of the screen); the
     // key keeps itself to a share of the map, "+N" for the rest.
     _map setVariable [QEGVAR(bft,mapRect), _holePos];
-    // THE ONE TEXT SIZE, as the top bar, the readout and the radio chip (user,
-    // 2026-12-24, S20: "All same font and font size").
+    // THE ONE TEXT SIZE, as the top bar, the readout and the radio chip.
     _map setVariable [QEGVAR(bft,memberKeySize), ATAK_LIST_U * ATAK_TEXT_K * (([_screenPos] call FUNC(unit)) # 1)];
-    // THE CHROME ON THE LAYER OVER THE MAP (user, 2026-12-24, the held S20 /
-    // S23: "no compass ... There should also be some kind of menu bar up top
-    // with time and header"): drawn on the map's own layer, the map covered
+    // THE CHROME ON THE LAYER OVER THE MAP (the held S20 / S23: no compass ...
+    // There should also be some kind of menu bar up top with time and header): drawn on the map's own layer, the map covered
     // it, as it did the names.
     GVAR(walkNotify) = [[_top, _display] select (isNull _top), _screenPos, false, _frame, _holePos] call FUNC(chrome);
 };

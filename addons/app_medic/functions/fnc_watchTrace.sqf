@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What the watch HUD's EKG trace draws for one patient (user, 2026-11-08:
- * "make this fancier with maybe a ekg"; tacbft_watch_fnc_trace). THE TABLET IS
- * AN EKG (user, 2026-10-22), so the rate and rhythm are live on every man ACE
+ * What the watch HUD's EKG trace draws for one patient (tacbft_watch_fnc_trace). THE TABLET IS
+ * AN EKG, so the rate and rhythm are live on every man ACE
  * medical has set up: ACE's heart rate, and KAT's or ACM's cardiac rhythm when
  * one is loaded. A dead man, asystole, or no rate is a flat line. Each man has his
  * own phase (the seed), and the pleth his pulse strength.
@@ -23,7 +22,7 @@
 
 params [["_unit", objNull, [objNull]]];
 
-// HIS OWN TRACE (user, 2026-11-08: "looks the same on every one"): a phase
+// HIS OWN TRACE: a phase
 // and R height kept on the man for this machine, and his pulse strength -
 // the pulse pressure over TRACE_PULSE_FULL mmHg - for the pleth.
 private _seed = _unit getVariable [QGVAR(traceSeed), -1];

@@ -49,8 +49,7 @@
 // Who an airspace request goes to, where the mission has that net.
 #define NET_REQUEST "C2"
 
-// SAID PLAINLY (user, 2026-12-24: "I don't know what the airspace app does.
-// That makes no sense to what the airspace clear means."): the line at the top,
+// SAID PLAINLY: the line at the top,
 // what stands in the list with nothing drawn, the tile then, and each button's
 // help on a rest of the mouse.
 #define AIRSPACE_NOTE "Air controls your side drew on the map (ROZ, no-fly, corridor, kill box) against your height. CLEAR: you are inside none. Red: you are inside one. Press a row, then MAP or REQUEST."

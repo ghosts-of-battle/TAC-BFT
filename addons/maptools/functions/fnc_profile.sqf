@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * The ground's height along an LOS line, for the profile drawn under it
- * (FUNC(drawProfile); user, 2026-12-24: a height strip under the line that
- * shows where the view is blocked). PROFILE_SAMPLES heights from the first
+ * (FUNC(drawProfile); a height strip under the line that shows where the view is
+ * blocked). PROFILE_SAMPLES heights from the first
  * point to the second, and the sight line's two ends at the LOS heights
  * (VS_EYE, VS_TARGET).
  *

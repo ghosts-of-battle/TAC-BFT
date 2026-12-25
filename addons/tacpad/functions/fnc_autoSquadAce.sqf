@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Autofill source "squadAce:<letter>" (report-card review, user 2026-11-02,
- * D21, D22): the worst of the sender's squad's ACE letter - A ammunition, C
+ * Autofill source "squadAce:<letter>" (report-card review, D21, D22): the worst of the sender's squad's ACE letter - A ammunition, C
  * casualties, E equipment - for a SITREP's STATUS. Each man's letters are the
  * ones tacbft_tacpad_apps' Squad app publishes on him, [A, C, E], 0 best to 3
  * worst; a man who has not reported reads best, as the Squad app reads him.

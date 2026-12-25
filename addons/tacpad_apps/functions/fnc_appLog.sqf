@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The LOG app (user, 2026-11-09: "we also need to add back in the logs app"):
+ * The LOG app:
  * the notices log - every notification that scrolled past - as an app of its
  * own in the MENU and on a live tile, not only behind SETTINGS > NETS &
  * ALERTS, the MSG tile's long press and the notification line. It is the

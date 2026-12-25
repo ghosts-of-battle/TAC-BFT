@@ -1,13 +1,13 @@
 // THE WALKING VIEW. The phone and the two side devices are one title layer:
 // a ground the colour of the scheme, the status cells, a map with the squad
 // list, the talking chip and the call strip over it, a row of net cells and
-// the frame over the lot. No status row and no notification line (user,
-// 2026-10-21). Nothing here has a position -
+// the frame over the lot. No status row and no notification line.
+// Nothing here has a position -
 // FUNC(overlayPlace) lays every control out from CfgTacbftDevices at runtime,
 // the way FUNC(layout) does for the tablet, because a square texture cannot
 // be placed on a monitor whose aspect is not known until it is up.
 //
-// A TITLE LAYER, NOT A DIALOG (user, 2026-10-19): the walking view is read
+// A TITLE LAYER, NOT A DIALOG: the walking view is read
 // only and takes no input. The map control is declared here rather than
 // ctrlCreate'd because the engine hosts a map properly only when it is part
 // of the display's own definition - see dialog.hpp.
@@ -20,9 +20,8 @@ class RscStructuredText;
 // A net cell, one per net button on the page shown (OVERLAY_NET_CELLS): the outline (a coloured block), the label inset over it so the
 // block shows round it as the outline, the ear tag (L / B / R; netRx, which
 // was the receive-only R before the ear took it) at its right end and the
-// receive-only R (netRo) at its left. Square, no rounded corners (user,
-// 2026-10-19). Last, over them, the red strike of a muted net (user,
-// 2026-11-01: "red line through muted channels").
+// receive-only R (netRo) at its left. Square, no rounded corners.
+// Last, over them, the red strike of a muted net.
 #define OVERLAY_NET_CELL(N) \
     class DOUBLES(netEdge,N): RscText { \
         idc = IDC_OVERLAY_NETEDGE(N); \
@@ -87,7 +86,7 @@ class RscStructuredText;
 
 // A status cell: its icon and value (the word and value where the provider
 // has no icon), one line, centred; red ground when it alerts - the old top
-// bar (user, 2026-10-21), with the design's icons (2026-12-04). Three
+// bar, with the design's icons (2026-12-04). Three
 // controls: the block under it that carries the alert red across the whole
 // cell, the value's text, and the icon's picture - white on clear, tinted the
 // text's colour by FUNC(overlayDraw).

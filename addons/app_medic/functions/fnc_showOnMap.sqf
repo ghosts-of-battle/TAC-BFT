@@ -9,8 +9,7 @@
  * The map is the host display's own - idc 51 on the vanilla map, or whatever
  * map control a device host carries.
  *
- * THE TEAM IS ON IT (user, 2026-11-01: "the medical app show on map should
- * have the team markers on it"). tacbft_bft hangs its member icons on the
+ * THE TEAM IS ON IT. tacbft_bft hangs its member icons on the
  * vanilla map only, so the tablet's map showed the casualty's ground and
  * nobody on it. The same draw - tacbft_bft_fnc_drawMembers, under BFT's own
  * settings and GPS denial - is hung on this map once, flagged on the control

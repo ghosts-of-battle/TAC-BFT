@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Sets a unit preset and a role on top of it (user, 2026-12-12; the first
- * boot setup, FUNC(setup), SETTINGS > SETUP, and a mission with another unit,
- * FUNC(presetUnit)): the player's own choices, each of which he changes after.
+ * Sets a unit preset and a role on top of it (the first boot setup, FUNC(setup),
+ * SETTINGS > SETUP, and a mission with another unit, FUNC(presetUnit)): the player's own choices, each of which he changes after.
  * The unit is the mission's (tacbft_devices_unit), the role the player's pick -
  * TAC-BFT has no roles.
  *
@@ -64,8 +63,7 @@ if (!isNil QEFUNC(tacpad_apps,setSetting)) then {
     {
         [format ["%1%2", QGVAR(keyF), _forEachIndex + 1], _x, false] call EFUNC(tacpad_apps,setSetting);
     } forEach _keys;
-    // THE FLIGHT PANELS KEEP THEIR OWN KEYS (user, 2026-12-24: "F2 is still
-    // not the vehicle status ... It shows me my squad"): the phone's keys put
+    // THE FLIGHT PANELS KEEP THEIR OWN KEYS: the phone's keys put
     // SQUAD on them; here they get the flight panels' defaults.
     {
         [format ["%1%2", QGVAR(sideF), _forEachIndex + 1], _x, false] call EFUNC(tacpad_apps,setSetting);

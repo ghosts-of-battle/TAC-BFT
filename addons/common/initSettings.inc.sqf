@@ -11,7 +11,7 @@
     true
 ] call CBA_fnc_addSetting;
 
-// WHO IS AN ADMIN (user, 2026-12-13), by Steam id. Read once by the server when
+// WHO IS AN ADMIN, by Steam id. Read once by the server when
 // the settings load (FUNC(adminsLoad)), so a change waits for a restart.
 [
     QGVAR(admins), "EDITBOX",

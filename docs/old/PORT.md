@@ -1,7 +1,7 @@
 # PORT
 
 How TAC-BFT is built from the suite, and where the port stands. Dec 3 2026.
-Audience: Claude Code and the owner.
+Audience: the mod's developers.
 
 ## Owner decisions (Dec 3 2026)
 
@@ -12,7 +12,7 @@ Audience: Claude Code and the owner.
 | P3 | Same code inside ghost, jmsb and DIVINER, each under its own prefix. TAC-BFT is the master. A sync tool copies out with the prefix renamed. Host mods only add integrations |
 | P4 | Devices: large tablet, vehicle tablet, phone and side devices, UAV tablet and RDC, plus the new aircraft display (DESIGN_AIR_DISPLAY.md) |
 | P5 | All tablet apps except PAC. The systems they run on come too: hacking, ew, jamming, rf, support, support_air, support_fires, support_logistics, cas |
-| P6 | Voice is a separate mod (D:\Git\TAC-VOIP), the source of truth for all voice. It requires TAC-BFT and names its addons `tacbft_voice`, `tacbft_adapter_livekit` (the game VON adapter was removed 2026-12-05); their files sit under `\z\tacvoip`. TAC-BFT ships no voice. The net row reads ACRE, TFAR or the suite voice, whichever is loaded |
+| P6 | Voice is a separate mod (TAC-VOIP), the source of truth for all voice. It requires TAC-BFT and names its addons `tacbft_voice`, `tacbft_adapter_livekit` (the game VON adapter was removed 2026-12-05); their files sit under `\z\tacvoip`. TAC-BFT ships no voice. The net row reads ACRE, TFAR or the suite voice, whichever is loaded |
 | P7 | A BFT track is a device carrier or a vehicle, not a group. Commander view rolls up |
 | P8 | Four precedences: FLASH, IMMEDIATE, PRIORITY, ROUTINE |
 | P9 | Every "proposed, not approved" item in README.md is approved. All five Hatchet extras (DESIGN_HATCHET_BRIDGE.md section 6) are approved |
@@ -69,8 +69,8 @@ New code calling an optional addon uses `OPTFUNC`, never `EFUNC`.
 - Host-owned, never written: `media`, `loading`, `main_menu` (art, signs, servers); `main/script_mod.hpp`, `script_version.hpp`, `config.cpp` (brand, version, the ACE requirement); `compatibility` root files; addon `README.md` (each host regenerates); `vehicle/config.cpp` where the host has the Aegis import; `common/gui.hpp`'s brand class line.
 - The brand icon is `media\images\Icons\<prefix>icon.paa` (`tacbfticon`, `jmfsbicon`, `ghosticon`). DIVINER kept `ghosticon`; the DIVINER map says so.
 - Conflicts: a host file changed since the last sync (hashes in `tools/sync_state/<target>.json`), or before the first sync changed after the copy (Dec 3 2026 12:20), is listed and not written.
-- Backups of every overwritten file: `D:\Git\_tacbft_sync_backup\<target>\<time>\`.
-- DIVINER: upper prefix is `GHOST` (`GHOST_CATEGORY`); mission globals stay `ghost_` (`ghost_missionConfig_*`, `ghost_radio_*`, `GHOST_Nets`), per DIVINER's CLAUDE.md.
+- Backups of every overwritten file: `_tacbft_sync_backup\<target>\<time>\`.
+- DIVINER: upper prefix is `GHOST` (`GHOST_CATEGORY`); mission globals stay `ghost_` (`ghost_missionConfig_*`, `ghost_radio_*`, `GHOST_Nets`), per DIVINER's rules.
 
 | Host | State (Dec 3 2026) |
 |---|---|

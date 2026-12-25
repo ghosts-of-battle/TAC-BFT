@@ -1,14 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The radio set-up for the loaded radio mod (user, 2026-12-20: "basic channel
- * set up with extra info, with some presaves a player can apply"; "default
- * which is what folks get at start, the presaves they can apply in game via the
- * tablet"; "the save plans are a complete channel layout"; no groups, no radios
- * given): the PAC's when it gave some (FUNC(radioPlanSet)), else a TAC-Web
+ * The radio set-up for the loaded radio mod (no groups, no radios given): the PAC's when it gave some (FUNC(radioPlanSet)), else a TAC-Web
  * set-up's (tacbft_db_web "tfar" / "acre"), else the mission's tac\bft\radio.hpp
- * (description.ext CfgTacbftRadio; user, 2026-12-20: "ok lets move back to
- * having config files"):
+ * (description.ext CfgTacbftRadio).
  *
  *     class Default     tfarSr, tfarLr, acre343, acre152, acre117: a line each
  *     class Presaves    any number of classes, each a name and the same lines
@@ -60,8 +55,7 @@ private _mission = missionConfigFile >> CFG_TACBFT_RADIO;
 
 // One whole channel set-up from a class's lines: [kind, 0, 0, "", -1,
 // channels] per radio. A line the class does not give is the fallback's
-// (configNull: none). Channels only (user, 2026-12-20: "why are you setting
-// ears", "don't do that").
+// (configNull: none). Channels only.
 private _fnc_setup = {
     params ["_class", "_fallback"];
     private _radios = [];

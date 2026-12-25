@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * FLIGHT, the aircraft's status on the phone, the side devices and the flight
- * panels (user, 2026-12-24, two flight panels: "Next one should be like flight
- * status info. Make sure it fits on the screen"). Made for the 3:5 panel, not
+ * panels (two flight panels: Next one should be like flight status info. Make
+ * sure it fits on the screen). Made for the 3:5 panel, not
  * a tablet page cut down: one label / value per line, which the panel draws in
  * its own text size and scrolls (FUNC(viewLines), tacbft_devices_fnc_sideDraw).
  *
@@ -50,7 +50,7 @@ private _rows = [
 
 // The fuel.
 ([_vehicle] call FUNC(limits)) params ["_joker", "_bingo"];
-// The word FUEL coloured, the number plain (user, 2026-12-24).
+// The word FUEL coloured, the number plain.
 _rows pushBack ["FUEL", format ["%1%2", round (fuel _vehicle * PERCENT), "%"], [], [_vehicle] call FUNC(fuelColour)];
 private _minutes = [_vehicle] call FUNC(burn);
 _rows pushBack ["ENDURANCE", [format [FLIGHT_MINUTES, floor _minutes], FLIGHT_MEASURING] select (_minutes isEqualTo BURN_UNKNOWN), []];

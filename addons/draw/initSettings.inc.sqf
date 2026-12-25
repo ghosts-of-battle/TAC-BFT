@@ -46,9 +46,7 @@
     [CAT_DRAW, "Draw bar"], true, 0, {GVAR(catalogCache) = nil}
 ] call CBA_fnc_addSetting;
 
-// NAV's line (user, 2026-12-13: "nav line need to be brighter make it ghost orange
-// for now, and add a setting for player to define active leg and remain legs
-// color"). On the tablet: SETTINGS > MARKS.
+// NAV's line. On the tablet: SETTINGS > MARKS.
 ([] call FUNC(navColours)) params ["_navValues", "_navNames"];
 [
     QGVAR(navActive), "LIST",
@@ -65,8 +63,7 @@
     0
 ] call CBA_fnc_addSetting;
 
-// DROP MARK's eight buttons (user, 2026-12-13: "need to be player defined in
-// settings give them 8 choices"). On the tablet: SETTINGS > MARKS.
+// DROP MARK's eight buttons. On the tablet: SETTINGS > MARKS.
 ([] call FUNC(quickChoices)) params ["_markValues", "_markNames"];
 [
     QGVAR(mark1), "LIST",

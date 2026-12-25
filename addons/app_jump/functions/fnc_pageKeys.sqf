@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The JUMP page's keys on the walking devices and the flight panels
- * (tacbft_devices_pageKeys; user, 2026-12-24: "make it a jump app"): UP RED
+ * (tacbft_devices_pageKeys): UP RED
  * 60, again RED 30; DOWN GREEN. Only for a player who may work the light
  * (FUNC(allowed)).
  *

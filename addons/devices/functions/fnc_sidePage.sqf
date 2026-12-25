@@ -2,12 +2,11 @@
 /*
  * Author: YonV
  * A side panel's page (3:5: the side devices and the flight panels), layout A
- * (owner, 2026-12-23; FUNC(sideDraw)) - the side MAP screen stays as it is:
+ * (FUNC(sideDraw)) - the side MAP screen stays as it is.
  *
  *     alone                  the page's list (FUNC(sideList)); the map's
  *                            page draws nothing
- *     two panels, the map    always the map (user, 2026-12-24: "the
- *                            non-primary one is a map")
+ * two panels, the map    always the map
  *     two panels, the app    always an app (FUNC(pairApp)): the page's list,
  *                            or after DEEPER its pick in full. Its keys are
  *                            FUNC(sideKey)'s

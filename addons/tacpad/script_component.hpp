@@ -19,8 +19,7 @@
 #define READER_APP "reader"
 // TAC-BFT's own apps that open as a SIDE pane in MAP FIRST (the plan's app
 // table); every other app is WIDE unless its CfgTacbftApps class says pane.
-// VEHICLE STATUS is WIDE (user, 2026-12-24: "still squinched up. It needs to
-// be wider").
+// VEHICLE STATUS is WIDE.
 #define PANE_SIDE_APPS ["medic", "radio", "c2", "arty", "log"]
 
 // THE SCHEME IDS A PROFILE MAY STILL HOLD (XEH_postInit): the one renamed on
@@ -35,13 +34,11 @@
 #define EDIT_STYLE 512
 #define EDIT_STYLE_MULTI 528
 
-// THE NEW MESSAGE FORM (FUNC(composePane); user, 2026-12-13: "mashed together",
-// "make the message box a bit smaller"): the air between two rows, in pads, and
+// THE NEW MESSAGE FORM (FUNC(composePane)): the air between two rows, in pads, and
 // the share of what is left that the message box takes.
 #define COMPOSE_GAP_K 2
 #define COMPOSE_BOX_K 0.75
-// THE FORM ON A LIST HOST (HOST_LIST, the ATAK's pane; user, 2026-12-24: "All
-// apps on the ATAK need a redesign to fit on the ATAK"): one column, the whole
+// THE FORM ON A LIST HOST (HOST_LIST, the ATAK's pane): one column, the whole
 // pane scrolling under a fixed one-line header - BACK while a picker is up,
 // the card's name, X. A choice's buttons and the tags at most this many to a
 // row; the message box this many text lines; the preview under the form at
@@ -71,9 +68,8 @@
 // docs/PLAN_MESSAGING_UI.md phase 2. Sizes are text sizes for FUNC(drawText);
 // widths are fractions of the card column.
 // The composer card's form column, a share of the width; the preview has the
-// rest (user, 2026-11-10: "make the template area just a bit wider"; was 0.5;
-// 2026-12-24, with MSG across the whole screen: "You still have not adjusted
-// the size of the message preview").
+// rest (was 0.5; with MSG across the whole screen: You still have not adjusted
+// the size of the message preview).
 #define CARD_FORM_SHARE 0.55
 #define CARD_TAG_SIZE TEXT_LABEL
 #define CARD_TITLE_SIZE TEXT_TITLE
@@ -89,7 +85,6 @@
 #define CARD_TAG_MAX_W 0.3
 // The least a box leaves for the answer, as the words it must take: a number's
 // and a text's. Fields that cannot have it side by side go on more rows
-// (user, 2026-12-13: "text not fitting in the box").
 // A label keeps at most this share of its cell.
 #define CARD_BOX_NUMBER "0000"
 #define CARD_BOX_TEXT "0000000000"
@@ -102,8 +97,7 @@
 // The field-meta word on a field a map marker answers.
 #define CARD_META_MARKER "MARKER"
 
-// A CHOICE FILLED AT RUNTIME (user, 2026-11-02: "we have pre made crates so the
-// requested items should be a drop down of them"; FUNC(composeChoices)): a
+// A CHOICE FILLED AT RUNTIME (FUNC(composeChoices)): a
 // field's choicesFrom names one of these, [source, the function that answers
 // it with [addressees] - the picks, strings]. An addon not loaded answers
 // nothing, and the field is typed.
@@ -123,12 +117,11 @@
 // round the group while SEND found none ticked - not a mark on every tick.
 #define GROUP_REQ_TEXT "REQ - TICK ONE"
 
-// THE COMPOSER'S AUTOFILLS (report-card review, user 2026-11-02, decision 5;
+// THE COMPOSER'S AUTOFILLS (report-card review, decision 5;
 // FUNC(composeAutoFill), FUNC(autoValue)). A field's autoFill names a source;
 // one with an argument carries it after AUTO_SEP ("squadAce:A"). ownCallsign,
 // missionTime and pac: stay with FUNC(composeCard), which shows them in their
 // box. The CAS 9-line's heading, distance and elevation went with the card
-// (user, 2026-11-02: "CAS REQUEST and CAS 9-line do not need both").
 #define AUTO_SEP ":"
 #define AUTO_VEHICLE "vehicle"
 #define AUTO_DAMAGE "vehicleDamage"
@@ -192,11 +185,11 @@
 // FUNC(drawText); _PX values are real screen pixels, like the rules.
 #define READER_RAIL_W 0.161
 #define READER_LIST_W 0.27
-// The list on the tablet's MSG pane, of the WIDE pane's width (user, 2026-12-20:
-// "make wider" - to the line he drew, 0.27 before).
+// The list on the tablet's MSG pane, of the WIDE pane's width (to the line he
+// drew, 0.27 before).
 #define READER_PANE_LIST_W 0.365
 // The nets column on the tablet's MSG pane, a share of the room MSG has left of
-// the WIDE pane (user, 2026-12-22: "can be a little bit narrower"); the message
+// the WIDE pane; the message
 // gets the rest.
 #define READER_PANE_RAIL_K 0.75
 // MAP FIRST's pane header: NEW's width as a part of the list's (FUNC(readerDraw)).
@@ -226,7 +219,7 @@
 // The roster's online square and the selected row's left bar.
 #define READER_MARK_PX 7
 #define READER_BAR_PX 4
-// THE REACH BARS beside a man (FUNC(reachBars), user 2026-12-24): a bar's
+// THE REACH BARS beside a man (FUNC(reachBars)): a bar's
 // width and the gap, in screen pixels; the whole as a share of the row's
 // height; how often it is asked again (seconds); the red for out of reach,
 // the one red there is (red means bad).
@@ -244,33 +237,30 @@
 #define READER_TILES 6
 // A tile is this many button heights tall (the design's 44 px).
 #define READER_TILE_H 1.3
-// QUICK REPLIES FOR SUPPORT (docs/DESIGN_SUPPORT_MESSAGING.md 6.2 and 7, user
-// 2026-11-01: "per the doc i want to use the messaging system to call ai
-// support"). A support card's thread offers its own row: [root card,
+// QUICK REPLIES FOR SUPPORT (docs/DESIGN_SUPPORT_MESSAGING.md 6.2 and 7: per the
+// doc i want to use the messaging system to call ai support). A support card's thread offers its own row: [root card,
 // [[reply card, the word on its tile - "" for the card's short name], ...]].
 // The row may run onto READER_TILE_ROWS rows of tiles; the first keeps the
 // VOICE MSG slot. See FUNC(readerQuickTiles).
-// 2026-11-02 (user): the three calls for fire answer alike, and the
-// EXTRACTION as the LIFT REQUEST. The JUMP REQUEST (user, 2026-11-02): ABORT
+// 2026-11-02: the three calls for fire answer alike, and the
+// EXTRACTION as the LIFT REQUEST. The JUMP REQUEST: ABORT
 // and RTB stand the jump aircraft down; GO comes with its hold prompt.
 // 2026-11-02: EVERY SUPPORT CARD HAS ITS SENDER'S ROW. REQUEST ON STATION,
 // RESUPPLY and QRF had none, so the issuer got the general row and its ON
 // TASK - his own request moved to IN_PROGRESS. RESUPPLY's RECEIVED / NOT
 // FOUND come with its prompt. A BDA is a report (ROGER), not a request.
-// 2026-11-02 (user: "troop load, all in" ... "1) on station 2) extraction"):
+// 2026-11-02:
 // the LIFT REQUEST and the EXTRACTION offer ALL IN, the EXTRACTION also
 // EXTRACT - the server takes each only at its step. The JUMP REQUEST offers
-// BOARD (user, 2026-11-02: "have team leader send a board message then move
-// the team to cargo") - taken while the aircraft waits on station for it.
-// ALL ATTACK beside CLEARED HOT on the CAS REQUEST (user, 2026-11-02: "add an
-// all attack for the fixed flight where the drones also attack the target or
-// targets in the area") - a fixed-wing flight with escorts takes it; any other
+// BOARD - taken while the aircraft waits on station for it.
+// ALL ATTACK beside CLEARED HOT on the CAS REQUEST
+// - a fixed-wing flight with escorts takes it; any other
 // CAS asset answers NO ESCORTS - USE CLEARED HOT.
 // THE MESSAGE TEMPLATES (docs/DESIGN_MESSAGE_TEMPLATES.md, 2026-11-09): every
 // asset thread carries FRAGO, STATUS, HOLD, ABORT, RTB; EXECUTE replaced
 // CONFIRM; the landing's GO AROUND, the drop's NO DROP, the CAS flight's
 // CLEARED TO ENGAGE and CONTINUE; MOVE where the asset moves; ESCORT in every
-// transport's (user, 2026-11-09: "no mater the phase or tasking"). A tile
+// transport's. A tile
 // whose card the thread does not take now is not drawn (FUNC(threadLegal)).
 #define QUICK_SUPPORT [ \
     ["cas", [["clearedhot", ""], ["clearedengage", "ENGAGE"], ["continue", ""], ["allattack", ""], ["abort", ""], ["move", ""], ["status", ""], ["hold", ""], ["frago", ""], ["rtb", ""], ["close", ""]]], \
@@ -314,7 +304,7 @@
 #define QUICK_PICK "pick"
 #define QUICK_BACK "back"
 #define QUICK_PHRASE "phrase"
-// MY GRID (user, 2026-12-24): the first quick reply, and its words (FUNC(myGrid)).
+// MY GRID: the first quick reply, and its words (FUNC(myGrid)).
 #define QUICK_GRID "grid"
 #define QUICK_GRID_WORD "MY GRID"
 #define MY_GRID_TEXT "MY GRID %1"
@@ -333,9 +323,8 @@
 #define QUICK_PROMPT_TEXT "Text"
 #define QUICK_PROMPT_ANSWERS "Answers"
 #define QUICK_ANSWER_SEP ","
-// QUICK ANSWERS ON THE PHONE (user, 2026-11-06: "the 6-9 are for fast replys
-// with out opening the tablet, the choice should be displayed on the phone till
-// answered"). A support question waiting for this player - an asset's `prompt`
+// QUICK ANSWERS ON THE PHONE.
+// A support question waiting for this player - an asset's `prompt`
 // (FUNC(askTraffic), FUNC(askLocal)) - is put on the walking view with its
 // answers on the device keys F1-F4 (numpad 1-4), ASK_KEYS a page, Shift + up /
 // down paging (2026-12-06). FLASH first, then the newest; answering shows the
@@ -346,8 +335,7 @@
 // KEY_INDEX_DOWN): Shift + up / down.
 #define ASK_KEY_PAGE_UP 6
 #define ASK_KEY_PAGE_DOWN 7
-// A YES / NO QUESTION (user, 2026-12-06: "any yes no questions has a pop up
-// saying < f9 yes, > f10 no"): one with two answers, on the device arrows -
+// A YES / NO QUESTION: one with two answers, on the device arrows -
 // LEFT the first, RIGHT the second - and a popup that names the keys as bound
 // (FUNC(askChanged)). The marks are the arrows' when the devices are absent.
 #define ASK_YES_NO 2
@@ -359,15 +347,14 @@
 // How long a press reads SENT on the strip when nothing comes back to clear it
 // (a crew's question, which nobody answers on this machine).
 #define ASK_SENT_S 4
-// A HUMAN CREW ASKS THE SAME QUESTIONS (user, 2026-11-06: "quick replays for
-// human units to ask the same questions"; chose the step list by type). A
+// A HUMAN CREW ASKS THE SAME QUESTIONS (chose the step list by type). A
 // player crew a support card was addressed to (its P:<uid> box) gets, while no
 // question waits for him, the questions of the card's type on the keys, in flow
 // order: [root cards, [[word on the key, text, answers, card], ...]]. Card ""
 // files the `prompt` card with the text and the answers - the requester's
 // phone then puts them on his keys; a card id files that card (SHOT, IN).
 // The texts are the AI assets' own (support, support_air, support_fires).
-// ALL IN? (user, 2026-12-24): a crew's question to every passenger aboard, the
+// ALL IN?: a crew's question to every passenger aboard, the
 // first answer settles it for all and pops on the crew's devices
 // (FUNC(srvAllIn), FUNC(allInShow), FUNC(allInRadial)). Only in a vehicle with
 // more than ALL_IN_SEATS_OVER passenger seats (FUNC(allInSeats)). The answers
@@ -417,8 +404,7 @@
 #define ASK_MODE_THREAD "thread"
 #define ASK_THREAD_WHO "REPLY"
 // A thread's quick replies on the keys: the cards, MY GRID and the player's
-// own phrases (WAIT ONE, SMOKE OUT; user, 2026-12-24: "the only quick
-// response you gave me for medevac was close").
+// own phrases (WAIT ONE, SMOKE OUT).
 // A card's quick replies per side (CfgTacbftReplies.hpp, FUNC(replyList)).
 #define REPLY_CONFIG "CfgTacbftReplies"
 #define REPLY_SENDER "sender"
@@ -426,8 +412,8 @@
 #define ASK_THREAD_ACTS [QUICK_GRID, QUICK_FILE, QUICK_OPEN, QUICK_TASK, QUICK_PHRASE]
 #define ASK_LOCAL_ACT "local"
 #define ASK_LOCAL_PREFIX "local:"
-// AFTER CONTACT, A SITREP (user, 2026-11-02: "after contact a sitrep should be
-// sent"). A TIC thread - its root card carries the template's `broadcast` flag
+// AFTER CONTACT, A SITREP.
+// A TIC thread - its root card carries the template's `broadcast` flag
 // CONTACT_BROADCAST - offers SEND SITREP first on its row to the TIC's sender
 // and his squad leader (FUNC(readerQuickTiles)); the tile opens the deck's
 // SITREP card in the composer, in the thread (FUNC(sitrepAfterTic)). Line
@@ -439,9 +425,9 @@
 #define SITREP_TILE_WORD "SEND SITREP"
 #define SITREP_LOCATION_LINE "Location"
 #define SITREP_REMARKS_LINE "Remarks"
-#define SITREP_NO_CARD "The deck has no SITREP card."
+#define SITREP_NO_CARD "There is no SITREP template."
 #define SITREP_AFTER_TIC "SITREP AFTER TIC %1 - THREAD %2"
-#define SITREP_OWN_THREAD "THE DECK'S SITREP OPENS ITS OWN THREAD - THE TIC IS IN REMARKS"
+#define SITREP_OWN_THREAD "THIS SITREP OPENS ITS OWN THREAD - THE TIC IS IN REMARKS"
 // The sender's watch for the contact ending (FUNC(contactArm)): no new TIC from
 // his group (one anchored within CONTACT_NEAR_M of one of his men) and none of
 // CONTACT_EVENTS on his group's units for CONTACT_QUIET_S seconds, then
@@ -454,8 +440,7 @@
 #define CONTACT_CLOSED ["CLOSED", "ABORTED"]
 #define CONTACT_PROMPT "CONTACT OVER? SEND SITREP"
 #define CONTACT_PROMPT_TEXT "TIC %1 - TAC//MSG, the TIC thread: SEND SITREP"
-// A FILED CARD READS IN ONE COLUMN (FUNC(readerKv), FUNC(readerKvRows); user,
-// 2026-11-02: "the 2 column view in the message history is hard to read").
+// A FILED CARD READS IN ONE COLUMN (FUNC(readerKv), FUNC(readerKvRows)).
 // tacbft_tacpad_apps_fnc_kvRow's layout, which this addon cannot call: the label
 // column is its longest label plus READER_KV_GAP_PX, at most READER_KV_LABEL_MAX
 // of the width; values at the tile detail size, never smaller (review
@@ -511,8 +496,7 @@
 #define TO_SECS_PER_MIN 60
 #define TO_VALUE_SIZE TEXT_BODY
 
-// @ MENTIONS OF SUPPORT ASSETS (user, 2026-11-01: "want to use an @[unit] to
-// enable ai support units"). The CC line's @ list offers the assets as well
+// @ MENTIONS OF SUPPORT ASSETS. The CC line's @ list offers the assets as well
 // (FUNC(composeCcDrop)), CC_DROP_ROWS deep, assets first; the name column
 // takes CC_DROP_NAME_K of a target row and TO_SUPPORT_NAME_W of an asset's.
 // A mention addresses the asset and opens its card (FUNC(composeMention)).
@@ -527,12 +511,12 @@
 #define MENTION_TEXT_TYPES ["text", "textarea"]
 #define MENTION_ASK_BTN_K 0.15
 // The status line beside SEND, when the deck has no card for the asset's type.
-#define MENTION_NO_CARD "THE DECK HAS NO %1 CARD - CARD KEPT"
-// A card the asset's type takes is kept on a mention (user, 2026-11-02: "on
-// station is not a fire mission"): a mentioned row's field 10 lists them.
+#define MENTION_NO_CARD "THERE IS NO %1 TEMPLATE - YOURS IS KEPT"
+// A card the asset's type takes is kept on a mention:
+// a mentioned row's field 10 lists them.
 #define MENTION_ROW_CARDS 10
 
-// WHY A SEND WENT NOWHERE (user, 2026-11-02: "arty never replied"). A refused
+// WHY A SEND WENT NOWHERE. A refused
 // SEND reads this beside SEND (EFUNC(messaging,submit) says it upper right and
 // in the RPT); a support card sent with no asset on TO is filed on a net that
 // no AI answers - said upper right and in the RPT (FUNC(composeSend)).
@@ -551,7 +535,7 @@
 // TEXT_FIT_LABEL_CHARS letters is set against the one size, and how a line that
 // is still too wide ends. TEXT_FIT_ROUND allows for the ratio's rounding.
 // TEXT_FIT_SPARE: the engine draws a line a little wider than it measures it, and
-// a line that only just fits wraps (user, 2026-12-13: "text wrapping issues").
+// a line that only just fits wraps.
 #define TEXT_FIT_BOX_K 0.5
 #define TEXT_FIT_SPARE 0.95
 #define TEXT_FIT_MIN_K 0.6
@@ -561,8 +545,8 @@
 // Air in a box measured for its words (FUNC(textWidth)).
 #define TEXT_WIDTH_SLACK 1.02
 
-// AN APP ON A DEVICE TAKES THE WHOLE MAP AREA (user, 2026-10-21: "apps should
-// be more full screen"). The device's own rows - bar, tiles, nets - stay, and
+// AN APP ON A DEVICE TAKES THE WHOLE MAP AREA.
+// The device's own rows - bar, tiles, nets - stay, and
 // the app fills everything between them, edge to edge. On the vanilla map the
 // app keeps the size it asked for.
 #define APP_DEVICE_FILL 1
@@ -570,9 +554,8 @@
 #define READER_FILL_W 0.97
 #define READER_FILL_H 0.90
 
-// A GRID PICKED FROM A MAP MARKER keeps the marker's name (user, 2026-11-05: "if
-// a marker was used keep the name of the marker in the message along with the
-// grid"): the position stays the field's value - every reader of a position
+// A GRID PICKED FROM A MAP MARKER keeps the marker's name:
+// the position stays the field's value - every reader of a position
 // is untouched - and the name rides beside it under the field's key + this
 // suffix. Written by tacpad's composer, read by messaging's render / subject /
 // srvForward and tacpad's readerKvRows. The same word in both addons.
@@ -640,7 +623,7 @@
 // not a pane, the share of the body its rows take (the rest is the scrollbar),
 // its columns in design units, the box's type size against its height, how
 // often it is read again, and how long after a press it is drawn again.
-// Wider for the channel buttons (user, 2026-12-22: "make the window wider").
+// Wider for the channel buttons.
 #define RADIO_APP_W 0.66
 #define RADIO_APP_H 0.8
 // The game's scroll bar (FUNC(scrollW)): its width when the config gives none, and
@@ -683,7 +666,7 @@
 #define RADIO_SETUP_NO_MATCH "Setup %1: none of its radios are carried."
 #define RADIO_ACT_SAVE "save"
 #define RADIO_ACT_DROP "drop"
-// THE SETUP LIST (user, 2026-12-22: a drop-down, LOAD to apply): the mission's
+// THE SETUP LIST (a drop-down, LOAD to apply): the mission's
 // DEFAULT and presaves (tacbft_common_fnc_radioLayoutPick), then the player's
 // own setups. An item's key is its kind's mark and its id or name.
 #define RADIO_ACT_LIST "list"
@@ -710,8 +693,8 @@
 // A tap is not a tap this soon after the radial opened or closed (the press
 // that opened it is still being released).
 #define RADIAL_SETTLE_S 0.35
-// THE WHEEL (user, 2026-12-24: "get rid of that menu and replace it with a
-// radial", the ATAK tap wheel): a dark ring round the press cut in one segment
+// THE WHEEL (get rid of that menu and replace it with a radial, the ATAK tap
+// wheel): a dark ring round the press cut in one segment
 // an item, one white icon a segment, no words. This many segments a page, the
 // last becoming MORE when there are more. Its outer and inner radius, an
 // icon's size, the slack round the ring a press still counts on it, and the
@@ -756,9 +739,7 @@
 #define RADIAL_POINT_NAME "POINT"
 // The box of what the mouse is on is drawn again at most this often, seconds (FUNC(pointBox)).
 #define POINT_BOX_S 0.15
-// THE COMPASS (FUNC(compass), FUNC(compassTick); user, 2026-12-24: "just a
-// simple arrow, no big box"; "a compass that always points north depending on
-// where I turn"): a needle this many text lines tall (tools/gen_compass_art.py),
+// THE COMPASS (FUNC(compass), FUNC(compassTick)): a needle this many text lines tall (tools/gen_compass_art.py),
 // turned to north from where you face; dark by day, white at night by default
 // (tacbft_tacpad_compassDay / compassNight), night under this sunOrMoon.
 #define COMPASS_TEXT_K 1.6
@@ -780,37 +761,33 @@
 #define RADIAL_LINE_GRID "GRID"
 #define RADIAL_MORE "MORE"
 // Pairs a page of the wheel never splits, by label: the second always next to
-// the first (user, 2026-12-24: "Why isn't that button next to the nav too?").
+// the first.
 #define RADIAL_TOGETHER [["NAV TO", "ADD TO NAV"]]
 // AN ITEM'S CHOICES (FUNC(radialSub)): a row is the box's row this many times
 // over; the list goes to the side of the segment when the segment's direction
 // is more than this (its cosine or sine) to that side, else it is centred.
 #define RADIAL_SUB_ROW_K 1.4
 #define RADIAL_SUB_SIDE 0.3
-// MSG ABOUT's choices (FUNC(readerRadialItems); user, 2026-12-24: "Call for
-// Fire, CAS, LZ ... some kind of app that we can define what template is being
-// sent"; "I'm in an aircraft. I should have radial menu choices that work for
-// me"): by seat (FUNC(radialSeat)), these cards by id, each named by its own
+// MSG ABOUT's choices (FUNC(readerRadialItems)): by seat (FUNC(radialSeat)), these cards by id, each named by its own
 // title and opened with its location line on the point (the card's anchor) -
 // only those the deck has; then the plain message pinned there, then the card
 // picker on the point. Aircrew report what they see (SALUTE), the strike's
 // result (BDA) and themselves (CHECK-IN); the ground asks for fire, CAS, an LZ
-// and a CASEVAC (user, 2026-12-24: "there should be a CASEVAC option too").
+// and a CASEVAC.
 #define RADIAL_MSG_CARDS [ \
     [RADIAL_SEAT_FOOT, ["callforfire", "cas", "hlz", "casevac"]], \
     [RADIAL_SEAT_CREW, ["callforfire", "cas", "hlz", "casevac"]], \
     [RADIAL_SEAT_AIR, ["contactrep", "bda", "checkin"]] \
 ]
 #define RADIAL_MSG_PLAIN "MESSAGE"
-#define RADIAL_MSG_OTHER "OTHER CARD"
+#define RADIAL_MSG_OTHER "OTHER TEMPLATE"
 // What the press landed on when no target provider claimed it.
 #define RADIAL_KIND_POINT "point"
 // A provider's place in the order when it gives none; lower asks first.
 #define RADIAL_ORDER_DEFAULT 50
 // The radial item that opens a host's details drawer (FUNC(radialItems)).
 #define RADIAL_DETAILS "DETAILS"
-// HOVER HELP (user, 2026-12-24: "mouse over a button for 2 seconds ... pop up
-// helper text"; icons the same): the wait, the line's look and place
+// HOVER HELP (icons the same): the wait, the line's look and place
 // (FUNC(helpShow)), and the radial actions' help by label (FUNC(radialHover)).
 #define HELP_WAIT 2
 // The reader's every-net view (GVAR(readerNet)).
@@ -822,8 +799,7 @@
 // (FUNC(radialOpen)).
 #define RADIAL_BOX_PANE "side"
 #define READER_ENTRY_K 3.5
-// RADIAL BY SITUATION (user, 2026-12-24; vehicle crew keep FIRE MISSION
-// HERE): the actions each seat does not get (FUNC(radialSeat),
+// RADIAL BY SITUATION (vehicle crew keep FIRE MISSION HERE): the actions each seat does not get (FUNC(radialSeat),
 // FUNC(radialItems)). An action not named here - another mod's - shows in all.
 #define RADIAL_SEAT_FOOT "foot"
 #define RADIAL_SEAT_CREW "crew"
@@ -836,7 +812,7 @@
 // RADIAL BY STATE: the actions left out for a seat and what was pressed -
 // "point" (the map), "track" (a unit, a vehicle, a runway or helipad), "draw"
 // (a drawing, a measure or a mark) - keyed "<seat>/<kind>" (FUNC(radialItems)),
-// on top of RADIAL_SEAT_HIDE. Empty until the user's picks are in.
+// on top of RADIAL_SEAT_HIDE. Empty: none.
 #define RADIAL_STATE_KEY "%1/%2"
 #define RADIAL_STATE_HIDE [ \
     ["foot/point", []], ["foot/track", []], ["foot/draw", []], \
@@ -857,9 +833,9 @@
     ["ADD MEASURE HERE", "Puts a control measure here."], \
     ["EDIT", "Changes this drawing."], \
     ["CONTROL", "Makes this drawing a control measure."], \
-    ["CALL FOR FIRE", "A call for fire card on this mark's grid."], \
-    ["MEDEVAC", "A 9-line MEDEVAC card on this mark's grid."], \
-    ["TEMPLATE", "Pick a message card; it takes this mark's grid."], \
+    ["CALL FOR FIRE", "A call for fire template on this mark's grid."], \
+    ["MEDEVAC", "A 9-line MEDEVAC template on this mark's grid."], \
+    ["TEMPLATE", "Pick a message template; it takes this mark's grid."], \
     ["DELETE", "Removes this drawing."], \
     ["FIRE MISSION HERE", "Starts a fire mission on this point in ARTY."], \
     ["MEDIC", "Opens this man in MEDIC."], \
@@ -873,9 +849,7 @@
 ]
 
 // TAC//MSG ON A LIST HOST (HOST_LIST: the ATAK phones' 16:7 screen, the BMS
-// handheld's big screen; user, 2026-12-24: "The messaging app should have chat
-// channels, a message preview and a message column like it does on every
-// device"): FUNC(readerPhone) lays the reader out for that shape at the one
+// handheld's big screen): FUNC(readerPhone) lays the reader out for that shape at the one
 // text size - a one-line header (NEW, CANCEL or BACK, the channel or the card,
 // X), then three columns: CHANNELS (FUNC(readerChannels)) as wide as its
 // longest name, MESSAGES (FUNC(readerThreads)) as wide as its tabs and at

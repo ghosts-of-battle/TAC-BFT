@@ -1,6 +1,4 @@
-"""Draws the compass needle (user, 2026-12-24: "The arrow is supposed to be a
-compass that always points north depending on where I turn"; the old arrow was
-"kind of ugly ... hard to see"): a navigation arrow pointing up, white on
+"""Draws the compass needle: a navigation arrow pointing up, white on
 clear, tinted in game by the player's day / night compass colour
 (tacbft_tacpad_compassDay / compassNight) and turned to north by
 tacbft_tacpad_fnc_compassTick.

@@ -2,9 +2,7 @@
 /*
  * Author: YonV
  * An @ mention of a support asset on the CC line, picked from the @ list or
- * typed in full (user, 2026-11-01: "want to use an @[unit] to enable ai
- * support units"; "need to have the proper template also for the type of
- * unit").
+ * typed in full.
  *
  * THE ASSET IS ADDRESSED. Its own box, "B:SUPPORT:<assetId>", goes on the TO
  * line beside what is there - the box the server answers as the asset, so the
@@ -19,8 +17,7 @@
  * `qrf`. Several mentioned at once:
  * the last one's. A card the deck does not carry keeps the card being written,
  * and the status line beside SEND says which one is missing. A CARD THE ASSET
- * TAKES IS KEPT (user, 2026-11-02: "on station is not a fire mission its just
- * an order to get in the air"): REQUEST ON STATION written, then @HAWK, went as
+ * TAKES IS KEPT: REQUEST ON STATION written, then @HAWK, went as
  * HAWK's `cas` card - a strike, refused DANGER CLOSE. The row's field 10 lists
  * what it answers now; the card being written stays when it is one. What was typed
  * goes across (FUNC(composeMentionSwitch)); what would not, is asked about

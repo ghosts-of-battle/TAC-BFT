@@ -25,30 +25,27 @@
     #define CT_EDIT 2
 #endif
 
-// THE ATAK (user, 2026-12-24: "an ATAK that at least ties into the messaging
-// system"): a second device beside the battle management system, map first,
+// THE ATAK: a second device beside the battle management system, map first,
 // round buttons on the left, a tool row top right, panels from the right.
 
 // THE ITEMS (CfgWeapons.hpp), "tacbft_atak_<id>", and the frame each wears in
 // CfgTacbftDevices (tools/gen_devices.py writes the frames into the devices
 // addon). With two carried the first wins.
 #define ATAK_ITEMS [["s20", "atakS20"], ["jugg", "atakJugg"]]
-// The phones' openings have round corners the case covers (owner, 2026-12-24:
-// the apps button and the info box were clipped): what is drawn over the map
+// The phones' openings have round corners the case covers (the apps button and
+// the info box were clipped): what is drawn over the map
 // keeps this far in from the opening's sides and from its top and bottom
 // (design px; the mock-up's 32 and 8 px at half the texture's scale).
 #define ATAK_CORNERS [["atakS20", [46, 12]], ["atakJugg", [46, 12]]]
-// The squad names on the held phone, a share of the one text size (FUNC(walkTick);
-// user, 2026-12-24, S20: "still a little too big"; S23 at 0.45: "too small now").
+// The squad names on the held phone, a share of the one text size
+// (FUNC(walkTick); S23 at 0.45: "too small now").
 
-// THE ATAK SETTINGS (user, 2026-12-24: "All ATAK settings should be in an ATAK
-// screen"): the player's own CBA settings (initSettings.inc.sqf; owner,
-// 2026-12-24: every single value is a CBA setting), changed on the ATAK's
+// THE ATAK SETTINGS: the player's own CBA settings (initSettings.inc.sqf; every single
+// value is a CBA setting), changed on the ATAK's
 // SETTINGS panel (FUNC(setting)) and nowhere in the battle management system.
 #define CAT_ATAK "TAC-BMS Player: ATAK"
 
-// WHICH DEVICE IS UP for a player carrying both (user, 2026-12-24: "the option
-// to bring up their ATAK device or their battle management device"). BMS by
+// WHICH DEVICE IS UP for a player carrying both. BMS by
 // default: carrying both changes nothing until he switches.
 #define PICK_SETTING QGVAR(pick)
 #define PICK_ATAK "atak"
@@ -65,8 +62,7 @@
 #define SIZE_MIN 0.15
 #define SIZE_MAX 0.6
 #define SIZE_STEP 0.05
-// 20% up on 0.255 (user, 2026-12-24: "both the S20 and 23 could be a bit
-// bigger. I would say about 20% larger").
+// 20% up on 0.255.
 #define SIZE_DEFAULT 0.305
 #define SIZE_NOW ((missionNamespace getVariable [SIZE_SETTING, SIZE_DEFAULT]) max SIZE_MIN min SIZE_MAX)
 // Where it sits along the bottom.
@@ -94,8 +90,7 @@
 #define MARK_FILLS_NOW ([createHashMap, createHashMapFromArray MARKS_2525] select MARKS_NOW)
 #define MARKS_2525 [["squad", [0.502, 0.878, 1]], ["friendly", [0.502, 0.878, 1]], ["friendlyAir", [0.502, 0.878, 1]], ["hostile", [1, 0.502, 0.502]], ["neutral", [0.667, 1, 0.667]], ["unknown", [1, 1, 0.502]]]
 
-// THE FULL SCREEN (user, 2026-12-24: "a full screen view ... if that's all
-// somebody has"): the body this share of the safe zone's height, centred.
+// THE FULL SCREEN: the body this share of the safe zone's height, centred.
 #define FULL_FILL 0.96
 // The walking view's body off the bottom of the safe zone (px) and off its side
 // (share of the safe zone's width).
@@ -104,8 +99,7 @@
 // The world behind the full screen, dimmed like the tablet's.
 #define BACKDROP_ALPHA 0.6
 
-// THE SCREEN'S DESIGN (the owner's mock-up, 2026-12-24, "I like it all":
-// https://claude.ai/artifact/GhdyXQbCrrNArAd5jBRjns, page ATAK): a 16:7 screen
+// THE SCREEN'S DESIGN: a 16:7 screen
 // 1344 px across; every size below is in its px, scaled to the screen's width
 // (the tablet's 16:10 screen is as wide, and taller). The theme is the battle
 // management system's own (SETTINGS > COLOUR), so both devices look alike.
@@ -146,10 +140,9 @@
 #define HDG_WIDEST "000"
 #define TOP_TEXT_FIT_K 0.9
 // The ATAK's one text size, in the screen's design px (FUNC(chrome)): half a
-// 64 px button, so every phone's screen has the same share (24: "too small",
-// S20 and S23, user 2026-12-24).
+// 64 px button, so every phone's screen has the same share.
 #define ATAK_TEXT_U 32
-// The readout and the squad list (32: "too huge", user 2026-12-24).
+// The readout and the squad list.
 #define ATAK_LIST_U 24
 // Both follow the player's Text size (tacbft_tacpad_textScale), 1 at its default.
 #define ATAK_TEXT_K (EGVAR(tacpad,textScale) / TEXT_SCALE_DEFAULT)
@@ -162,7 +155,7 @@
 // a line, the air after it a share of the icon. An alert's value is red, a
 // warning's amber, an empty cell dim.
 #define BMS_STATUS_K 1.6
-// The gap between the BMS handheld's status bar and the compass row under it.
+// The gap between the NGBM handheld's status bar and the compass row under it.
 #define BMS_ROW_GAP_U 2
 #define BMS_STATUS_CELLS 7
 #define BMS_STATUS_ICON_K 0.9
@@ -208,21 +201,18 @@
 // bottom: this share of the width, near-black (the theme's ground at this
 // opacity), ruled rows.
 #define PANE_K 0.6
-// The panels laid out as a phone's list (user, 2026-12-24, DROP HERE's MARKS:
-// "that's way too wide"; DRAW, LAYERS: "not space conscious"; "The contact
-// app is not scaled right"; on the S20 screenshot: "way to wide poor use of
-// space"): each one's pane is as many text heights across as its rows need
+// The panels laid out as a phone's list (DROP HERE's MARKS: that's way too wide;
+// DRAW, LAYERS: "not space conscious"; on the S20 screenshot: "way to wide poor
+// use of space"): each one's pane is as many text heights across as its rows need
 // (tacbft_tacpad_fnc_fontH, so it follows the text size; a capital is about
 // 0.36 of one) - LAYERS RUNWAYS AND HELIPADS and its tick, CONTACTS a
 // callsign and name and MSG; MARKS, DRAW and MAP TOOLS in two columns for the
-// 16:7 screen (user, 2026-12-24: "redesign the window to fit the new format of
-// the screen"; tacbft_draw LIST_COLUMN_EM): MARKS the eight marks beside the
+// 16:7 screen (tacbft_draw LIST_COLUMN_EM): MARKS the eight marks beside the
 // label, layer and FROM ME; DRAW the tabs and icons beside the colours and
 // sizes; MAP TOOLS the tools beside GO TO GRID - at most PANE_K; and only as
 // tall as what is in it (FUNC(panelFit)).
 #define PANE_NARROW [["marks", 30], ["draw", 42], ["tools", 30], ["layers", 15], ["contacts", 16]]
-// TAC//MSG (CHAT; user, 2026-12-24: "channel, a message preview and a message
-// column like it does on every device") asks for its pane as PANE_MSG and, while
+// TAC//MSG (CHAT) asks for its pane as PANE_MSG and, while
 // a message is written, PANE_COMPOSE (tacbft_tacpad_fnc_readerGround): the
 // opening's whole width right of the left buttons, its three columns side by
 // side (FUNC(paneRect)).
@@ -254,8 +244,7 @@
 #define FKEY_MSG_APP "msg"
 #define FKEY_OPEN_WAIT 2
 
-// THE BMS HANDHELD BIG (user, 2026-12-24: "what you redesign for the ATAK can
-// also be used for the BMS handheld"): with a battle management handheld the
+// THE BMS HANDHELD BIG: with a battle management handheld the
 // only device up, the tablet key opens this full screen wearing the
 // handheld's own frame (FUNC(bmsOpen), from tacbft_devices_fnc_fullScreen);
 // GVAR(bms) is true while it is up. Over its map only CENTRE ON ME and the
@@ -265,7 +254,7 @@
 #define BMS_PHONE_KEY_VARS [QEGVAR(devices,keyF1), QEGVAR(devices,keyF2), QEGVAR(devices,keyF3), QEGVAR(devices,keyF4)]
 #define BMS_SIDE_KEY_VARS [QEGVAR(devices,sideF1), QEGVAR(devices,sideF2), QEGVAR(devices,sideF3), QEGVAR(devices,sideF4)]
 #define BMS_KEY_VARS ([BMS_PHONE_KEY_VARS, BMS_SIDE_KEY_VARS] select GVAR(bmsPortrait))
-// THE PANELS BIG (user, 2026-12-24: "finish"): a BMS Flight Panel or two
+// THE PANELS BIG: a NGBM Flight Panel or two
 // flight panels open the same full screen, wearing the panel's frame stood up
 // (two panels: the one with the F keys, on the item's side). A 3:5 screen
 // is the 16:7 design stood on its end: a design px is its width over the
@@ -329,7 +318,7 @@
 #define APP_C2 "c2"
 #define APP_TIMER "timer"
 #define APP_READER "reader"
-// TAC//C2 on the ATAK is the squad view only (user, 2026-12-24); tacbft_c2_fnc_viewNow honours it.
+// TAC//C2 on the ATAK is the squad view only; tacbft_c2_fnc_viewNow honours it.
 #define C2_VIEW_SQUAD "squad"
 
 #define KEY_BUTTON_CLASS QEGVAR(devices,keyButton)

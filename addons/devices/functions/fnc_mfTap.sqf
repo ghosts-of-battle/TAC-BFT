@@ -35,8 +35,8 @@ if ((uiNamespace getVariable [QEGVAR(draw,quickArmed), 0]) isNotEqualTo 0
     || {(uiNamespace getVariable [QEGVAR(draw,rbArm), false]) isNotEqualTo false}
     || {uiNamespace getVariable [QEGVAR(draw,navArm), false]}) exitWith {};
 
-// THE TAP WHEEL (user, 2026-12-24: "get rid of that menu and replace it with
-// a radial", on the BMS and the ATAK device): a tap closes the drawer and
+// THE TAP WHEEL (get rid of that menu and replace it with a radial, on the BMS
+// and the ATAK device): a tap closes the drawer and
 // opens the wheel there; the wheel's DETAILS item opens the drawer.
 [ctrlParent _map, createHashMap] call FUNC(mfDetails);
 [_map, [_mx, _my]] call EFUNC(tacpad,radialOpen);

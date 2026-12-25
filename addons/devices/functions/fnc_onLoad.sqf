@@ -55,9 +55,8 @@ _display setVariable [QGVAR(mapFirst), true];
 GVAR(keyPageNow) = 0;
 _display setVariable [QGVAR(deviceClass), _class];
 _display setVariable [QGVAR(rows), _rows];
-// NO MODIFIER HELD AT OPENING (user, 2026-12-24: "as soon as I open it ... I
-// see platoon, squad ... and not the icons. I hit control once and the icons
-// show up"): the Ctrl of ACE's self menu went down before this display and
+// NO MODIFIER HELD AT OPENING:
+// the Ctrl of ACE's self menu went down before this display and
 // came up where its KeyUp never reached FUNC(altTrack).
 GVAR(modsHeld) = [false, false, false];
 private _host = _rows get "map";
@@ -70,15 +69,13 @@ private _host = _rows get "map";
 private _map = _display displayCtrl IDC_TABLET_MAP;
 _map ctrlMapSetPosition _host;
 // Where it stands for the number key (tacbft_bft_fnc_drawMemberKey): above
-// the cursor line that runs along the map's foot (user, 2026-12-24: "it's cut
-// off. It's too low").
+// the cursor line that runs along the map's foot.
 _host params ["_hostX", "_hostY", "_hostW", "_hostH"];
 _map setVariable [QEGVAR(bft,mapRect), [_hostX, _hostY, _hostW, _hostH - ((_rows getOrDefault ["cursor", [0, 0, 0, 0]]) # 3)]];
 _map ctrlMapAnimAdd [0, MAP_SCALE_OPEN, getPos (call CBA_fnc_currentUnit)];
 ctrlMapAnimCommit _map;
 
-// YOU AND YOUR TEAM ON THE TABLET'S MAP (user, 2026-11-05: "on the tablet bft
-// i do not see my self, i should see myself and my team"). BFT hangs its
+// YOU AND YOUR TEAM ON THE TABLET'S MAP. BFT hangs its
 // member icons on the vanilla map only (and the phone's); this map got them
 // only after a medic SHOW ON MAP. And the engine draws no own-position icon
 // on a dialog's map, so BFT is told to draw you here too (drawSelf).
@@ -153,8 +150,8 @@ _display displayAddEventHandler ["MouseZChanged", {_this call FUNC(wheelScroll)}
 uiNamespace setVariable [QEGVAR(tacpad,appCurrent), ""];
 [_host, _display] call EFUNC(tacpad,setHost);
 
-// BUILT ONE FRAME LATER, NOT INSIDE onLoad. The first tablet (user screenshot,
-// 2026-10-19) showed the map in its frame and none of the eight panels the log
+// BUILT ONE FRAME LATER, NOT INSIDE onLoad. The first tablet
+// showed the map in its frame and none of the eight panels the log
 // said were built on it. A control created while the display's own onLoad is
 // still running is the one thing this host does that the vanilla map never
 // does, so the suite now goes up on the next frame, when the dialog is live;
@@ -176,8 +173,7 @@ uiNamespace setVariable [QEGVAR(tacpad,appCurrent), ""];
     // life (FUNC(boot)).
     (_display getVariable [QGVAR(hintArgs), []]) params [["_bootFrame", ""], "", ["_bootScreen", [0, 0, 0, 0]]];
     [_display, _bootFrame, _bootScreen] call FUNC(boot);
-    // VEHICLE STATUS IS NOT OPENED BY ITSELF (user, 2026-12-24: "don't default
-    // open the vehicle status screen ... somebody has to click on the vehicle"):
+    // VEHICLE STATUS IS NOT OPENED BY ITSELF:
     // the VEHICLE tile or its key opens it.
     // The first boot setup after it, until an answer is saved (FUNC(setup)).
     if (isNil {profileNamespace getVariable PRESET_PROFILE}) then {

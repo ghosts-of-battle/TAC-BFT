@@ -97,7 +97,7 @@ PREP(readerGround);
 PREP(readerInput);
 PREP(readerThreadView);
 PREP(readerThreadList);
-// A list host's layout of the reader (the ATAK phones, the BMS handheld big).
+// A list host's layout of the reader (the ATAK phones, the NGBM handheld big).
 PREP(readerPhone);
 PREP(readerChannels);
 PREP(readerThreads);
@@ -193,7 +193,7 @@ PREP(autoAnchor);
 // and the drop-down they are chosen from.
 PREP(composeChoices);
 PREP(composeDrop);
-// After contact, a SITREP (user, 2026-11-02): SEND SITREP on a TIC thread, and
+// After contact, a SITREP: SEND SITREP on a TIC thread, and
 // the sender's watch for the contact ending.
 PREP(sitrepAfterTic);
 PREP(contactArm);

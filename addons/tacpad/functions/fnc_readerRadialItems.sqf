@@ -6,7 +6,7 @@
  * the RADIAL_MSG_CARDS cards for the player's seat (FUNC(radialSeat)) - on the
  * ground CALL FOR FIRE, CAS, LZ, CASEVAC; aircrew SALUTE, BDA, CHECK-IN - with their
  * location on what was pressed; MESSAGE, a new message with its MAP PIN there
- * (GVAR(composePin)); OTHER CARD, the card picker on the point. All open in
+ * (GVAR(composePin)); OTHER TEMPLATE, the template picker on the point. All open in
  * the reader (FUNC(readerRadialSend)). Only with messaging loaded.
  *
  * Arguments:
@@ -24,8 +24,7 @@
 params [["_context", createHashMap, [createHashMap]]];
 
 if (isNil QEFUNC(messaging,submit)) exitWith {[]};
-// ITS CHOICES (user, 2026-12-24: "mousing over that button should open up into
-// a couple of choices that are relevant. Call for Fire, CAS, LZ"): the seat's
+// ITS CHOICES: the seat's
 // RADIAL_MSG_CARDS the deck has, by their own titles, then the plain message,
 // then the card picker - all on what was pressed (FUNC(readerRadialSend)).
 private _choices = [];

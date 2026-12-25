@@ -7,7 +7,7 @@
  * flags.
  *
  * You are not on it, so alone you have no list, and the SQUAD LIST setting takes it
- * off (user, 2026-12-12).
+ * off.
  *
  * FLAGS (docs/DESIGN_PHONE_WALKING.md, "Map overlays"):
  * - TX red: talking on a radio net; VOX magenta: talking in direct voice.
@@ -16,7 +16,7 @@
  * - + red: wounded; ·· : no RF link to him. Both are FUNC(overlayMemberFlags)'
  *   tests, which the walking map's member marks share (FUNC(overlayMarks)).
  * - ★: your buddy, the man you paired with by ACE interaction
- *   (tacbft_bft_fnc_buddyOf; user, 2026-11-05) - a star texture, not a glyph,
+ * (tacbft_bft_fnc_buddyOf) - a star texture, not a glyph,
  *   so it shows whatever the font carries.
  *
  * Arguments:

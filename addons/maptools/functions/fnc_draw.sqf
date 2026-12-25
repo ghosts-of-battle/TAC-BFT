@@ -117,7 +117,7 @@ if (GVAR(losFrom) isNotEqualTo []) then {
 
 // GRID: the ten digits at the cursor, and your own grid on the line under.
 if (_cursor isNotEqualTo [] && _tool isEqualTo TOOL_GRID) then {
-    // Larger than the other labels (user, 2026-12-22: "the read grid needs to be a larger font").
+    // Larger than the other labels.
     private _gridSize = _size * GRID_LABEL_K;
     [_map, _cursor, "  " + ([_cursor] call FUNC(gridText)), _accent, _gridSize] call FUNC(label);
     private _screen = _map ctrlMapWorldToScreen _cursor;

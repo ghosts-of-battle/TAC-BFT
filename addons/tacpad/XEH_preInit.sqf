@@ -199,7 +199,7 @@ GVAR(composePending) = [];
 // nothing happened was behind the screen it was about.
 GVAR(composeError) = "";
 
-// THE CARD'S VERDICT BEFORE SEND (user, 2026-11-02; FUNC(composeFire)): what
+// THE CARD'S VERDICT BEFORE SEND (FUNC(composeFire)): what
 // it was last asked for - address, card, values - the answer, [ok, line] or
 // [], and whether the poll that clears its footprint is armed.
 GVAR(composeFireKey) = [];
@@ -211,8 +211,8 @@ GVAR(composeFireArmed) = false;
 GVAR(composeMissing) = [];
 GVAR(tickPFH) = -1;
 
-// AFTER CONTACT, A SITREP (user, 2026-11-02: "after contact a sitrep should be
-// sent"). The sender's own TIC thread being watched for the contact ending, ""
+// AFTER CONTACT, A SITREP.
+// The sender's own TIC thread being watched for the contact ending, ""
 // for none; when the last sign of contact was; whether CONTACT OVER? has been
 // said for it; whether a quiet check is queued; the event handlers on his
 // group's units, [unit, type, id]; the index's thread ids already looked at
@@ -224,7 +224,7 @@ GVAR(contactPending) = false;
 GVAR(contactHandlers) = [];
 GVAR(contactSeen) = [];
 
-// QUICK ANSWERS ON THE WALKING VIEW (user, 2026-11-06): the questions waiting
+// QUICK ANSWERS ON THE WALKING VIEW: the questions waiting
 // for this player by thread id (or a local choice's key), the support
 // requests he is the crew for, the question on the keys now, its page, the
 // ADJUST distance pick [id, direction], and the last press [id, word, time].

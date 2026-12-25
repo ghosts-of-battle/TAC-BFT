@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Gives a man his skills for this mission (the SKILLS tab; user, 2026-12-22:
- * "a way in TAC BFT to give people skills for that mission"): ACE's medic
+ * Gives a man his skills for this mission (the SKILLS tab): ACE's medic
  * class, engineer level and EOD, and the game's Medic, Engineer, Explosive
  * Specialist and UAV Hacker traits. Run where the man is local. For the
  * player himself they are kept on this machine and given again to each new

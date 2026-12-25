@@ -49,7 +49,7 @@ if (isNull _root) exitWith {};
 private _template = [GVAR(composeTemplate)] call EFUNC(messaging,template);
 private _lines = _template getOrDefault ["lines", []];
 
-// THE AUTOFILLS FIRST (report-card review, user 2026-11-02, decision 5): the
+// THE AUTOFILLS FIRST (report-card review, decision 5): the
 // vehicle, its damage and fuel, the wind, the squad's ACE letters and the
 // thread's point - into the answers, before they are drawn. Places stay out of
 // it: no location here is the sender's own, only the thread's.
@@ -87,10 +87,7 @@ if (_lines isEqualTo []) exitWith {
 };
 
 private _scrollW = [[] call FUNC(scrollW), 0] select _list;
-// The form takes CARD_FORM_SHARE of the width, the preview the rest (user,
-// 2026-11-10: "make the template area just a bit wider - too much text in
-// that area is wrapping"; 2026-12-24: "the message preview window could be
-// made smaller ... that's why this text wrapping is happening").
+// The form takes CARD_FORM_SHARE of the width, the preview the rest.
 private _bothW = _bodyW - _scrollW - _pad * 2;
 private _colW = [_bothW * CARD_FORM_SHARE, _bothW] select _list;
 private _pvW = [_bothW - _colW, _bothW] select _list;
@@ -145,8 +142,7 @@ private _fnc_meta = {
     private _req = _field getOrDefault ["required", false];
     private _text = (["", "- "] select (_req && {_rest isNotEqualTo []})) + (_rest joinString " - ");
     // Roomier than measured: at the measured width REQ and AUTO still broke
-    // under themselves (user, 2026-12-24: "the text is all wrapping on the
-    // template, so you can't actually read it").
+    // under themselves.
     [
         [0, ([CARD_REQ_WORD, true] call FUNC(textWidth)) * CARD_META_SLACK] select _req,
         _text,
@@ -173,7 +169,7 @@ private _fnc_edit = {
     };
 
     // THE FIELD META (_fnc_meta), flush right inside the box, each word in a box
-    // measured for it (user, 2026-12-13: AUTO broke over two lines). The edit
+    // measured for it (AUTO broke over two lines). The edit
     // stops short of it, so the label cannot eat a click meant for the box; on
     // a textarea it sits in the first line's height rather than floating
     // mid-void. REQ alone is in the accent (accent-700 at this size, the full
@@ -334,7 +330,7 @@ private _fnc_markerDrop = {
                 if (_at isEqualTo []) exitWith {};
                 GVAR(composeValues) set [_k, _at];
                 // The marker's name goes with the grid into the message
-                // (user, 2026-11-05), under the field's key + the suffix.
+                // under the field's key + the suffix.
                 GVAR(composeValues) set [_k + MARKER_NAME_SUFFIX, _ctrl getVariable [QGVAR(markerName), ""]];
                 GVAR(composeGridText) set [_k, mapGridPosition _at];
             };
@@ -415,7 +411,7 @@ private _fnc_options = {
 private _stripH = [_body, _template, _bodyW - _scrollW] call FUNC(composeCardHead);
 
 // TEMPLATE ON THE LEFT, THE MESSAGE ON THE RIGHT - the split the design
-// draws and the user asked for three times. Every line stacks down the left
+// draws. Every line stacks down the left
 // column; the right column is the preview, drawn after the loop.
 private _colY = [_stripH, _stripH];
 private _half = count _lines;
@@ -445,16 +441,16 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
     // - in an ink border with the line title beside it. It replaces a bare
     // counter, and it is the field-key contract made visible: the key on the
     // box is the key the payload files under.
-    // A pad each side past the words (user, 2026-12-22: "Line 1" wrapped to
-    // "Line" inside its border - "make that identifier button a little wider").
+    // A pad each side past the words (Line 1 wrapped to Line inside its border -
+    // make that identifier button a little wider).
     private _keyW = (([_lineTitle, true] call FUNC(textWidth)) + 2 * _pad) min (_colW * 0.32);
     private _keyH = ([TEXT_LABEL] call FUNC(textH)) + _padY * 0.6;
     [_body, [_cx, _cy + (_rowH - _keyH) * 0.5, _keyW, _keyH], _ink, RULE_THICK] call FUNC(drawFrame);
     [_body, [_cx, _cy + (_rowH - _keyH) * 0.5, _keyW, _keyH], _lineTitle, _ink, CARD_TAG_SIZE, true, "center"] call FUNC(drawText);
     [_body, [_cx + _keyW + _pad, _cy, _colW - _keyW - _pad, _rowH], _lineLabel, _ink, TEXT_BODY, true, "left", true] call FUNC(drawText);
 
-    // A REQUIRED EXCLUSIVE TICK GROUP IS "TICK ONE" (user, 2026-11-02:
-    // EFUNC(messaging,validate) asks one tick of it, not each): one REQ - TICK
+    // A REQUIRED EXCLUSIVE TICK GROUP IS "TICK ONE" (EFUNC(messaging,validate)
+    // asks one tick of it, not each): one REQ - TICK
     // ONE for the line, on its head, and one accent frame round the group's
     // ticks while SEND found none ticked - never a mark on every tick.
     private _groupKeys = (_fields select {
@@ -506,8 +502,8 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
         if (_run isEqualTo []) exitWith {};
 
         private _n = count _run;
-        // AS MANY ACROSS AS FIT (user, 2026-12-13: "text not fitting in the
-        // box"): each needs its label, room for the answer and its tags. What
+        // AS MANY ACROSS AS FIT:
+        // each needs its label, room for the answer and its tags. What
         // does not fit beside the others goes on the next row.
         private _labels = _run apply {
             private _prefix = toUpper (_x getOrDefault ["prefix", ""]);
@@ -549,8 +545,8 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
                 if (_prefix isEqualTo "") then {
                     [_body, [_sx, _cy, _cellW - _pad, _capH], _x getOrDefault ["hint", ""], _mute, TEXT_LABEL, true] call FUNC(drawText);
                 } else {
-                    // SIZED TO THE WORD, not to a flat third of the cell (user,
-                    // 2026-09-03: PRIORITY wrapped onto a second line).
+                    // SIZED TO THE WORD, not to a flat third of the cell
+                    // (PRIORITY wrapped onto a second line).
                     _capW = _capAll;
                     [_body, [_sx, _cy + _capH, _capW, _btnH], toUpper _prefix, _ink, TEXT_LABEL, true] call FUNC(drawText);
                 };
@@ -570,9 +566,8 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
         private _choices = _field getOrDefault ["choices", []];
 
         // ------------------------------------------------- choice, at runtime --
-        // A CHOICE THE COMPOSER FILLS (choicesFrom, user 2026-11-02: "we have
-        // pre made crates so the requested items should be a drop down of
-        // them"): its picks asked of its source (FUNC(composeChoices)), drawn
+        // A CHOICE THE COMPOSER FILLS (choicesFrom: we have pre made crates so
+        // the requested items should be a drop down of them): its picks asked of its source (FUNC(composeChoices)), drawn
         // as a drop-down (FUNC(composeDrop)). No picks - no such asset, its
         // addon not loaded - and it is the typed box it was.
         private _picks = [];
@@ -838,7 +833,7 @@ if (_list) exitWith {
     _body ctrlCommit 0;
 };
 
-// THE SCROLL PUT BACK (user, 2026-11-05): the same card, the place it was at
+// THE SCROLL PUT BACK: the same card, the place it was at
 // before the redraw (FUNC(readerDraw)); a different card opens at the top. Set
 // now and once more next frame, when the group knows its content's height.
 GVAR(composeScroll) params [["_scrollCard", ""], ["_scrollThread", ""], ["_scrollAt", 0]];

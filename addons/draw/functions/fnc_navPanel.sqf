@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * NAV's pane (docs/new/PLAN_ATAK_STYLE.md step 8; user, 2026-12-13: "add ability
- * to shape the line and to add additional points"). ADD POINTS: each press on
+ * NAV's pane (docs/new/PLAN_ATAK_STYLE.md step 8). ADD POINTS: each press on
  * the map or a unit adds a point, until it is pressed again. While the pane is
  * up a point of the route can be dragged, and so can the line, which bends
  * there (FUNC(navDown)). Under it the route: each point with its leg's range

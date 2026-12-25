@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Whether the watch is paired: the player carries a phone, side device, RDC or
+ * Whether the watch is paired: the player carries a phone, side device or
  * Android (tacbft_bft_fnc_carriesDevice), or sits in a vehicle with its
  * mounted set. Unpaired, the Squad and Net screens leave the cycle
  * (docs/DESIGN_WATCH.md section 6).

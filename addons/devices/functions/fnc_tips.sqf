@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * THE POP-UP HINTS' WORDS (user, 2026-12-12), read once in preInit into
+ * THE POP-UP HINTS' WORDS, read once in preInit into
  * GVAR(tips). "map" is the tablet's map; a map tool and an app go by their own
  * id; "small:<page>" is a page of the phone and the side devices
  * (TIP_SMALL_PREFIX). Another addon may set one for its own app.

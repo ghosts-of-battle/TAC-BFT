@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The ACRE radios mounted in the racks the player's seat can reach, in use or
- * not (user, 2026-12-24: "I need to edit the racks that are in the vehicle").
+ * not.
  * ACRE lists a rack radio as the player's only once he uses it; a press on one
  * starts using it (FUNC(acreUseRack)).
  *

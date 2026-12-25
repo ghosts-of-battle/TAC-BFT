@@ -33,7 +33,7 @@
 #define PANE_GUN "GUN"
 #define PANE_TARGET "TARGET"
 
-// ARTY - the artillery team's calculator and tile (user, 2026-10-25). ACE's
+// ARTY - the artillery team's calculator and tile. ACE's
 // mil is 6400 to the circle (its DEGTOMILS); the standard atmosphere and air
 // friction are ACE's defaults (ace_artillerytables). A gun is the piece he is
 // in or the nearest within the player's gun range setting; a radar fix younger

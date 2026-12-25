@@ -24,7 +24,7 @@ PREP(sideFromText);
 PREP(alert);
 PREP(onAlert);
 PREP(bloodType);
-// The artillery teams of a side, off the ORBAT squad kind (user, 2026-10-25).
+// The artillery teams of a side, off the ORBAT squad kind.
 PREP(artyGroups);
 // The net row reads the suite voice, ACRE or TFAR (docs/PORT.md P6).
 PREP(netSystem);

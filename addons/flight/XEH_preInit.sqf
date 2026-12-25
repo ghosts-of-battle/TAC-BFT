@@ -21,7 +21,7 @@ GVAR(ticks) = 0;
 
 // SETTINGS > FLIGHT (tacbft_tacpad_apps_fnc_appSettings).
 // Not on the vehicle tablet in a ground vehicle or a boat: VEHICLE is its page
-// there (user, 2026-12-24: "In the vehicle tablet, not flight settings").
+// there.
 EGVAR(tacpad_apps,settingsSections) pushBack [SECTION_ID, "FLIGHT", {[] call FUNC(settingsRows)}, {}, {
     private _vehicle = missionNamespace getVariable [QEGVAR(devices,vehicle), objNull];
     (missionNamespace getVariable [QEGVAR(devices,device), ""]) isNotEqualTo "vehicle" || {isNull _vehicle} || {_vehicle isKindOf "Air"}

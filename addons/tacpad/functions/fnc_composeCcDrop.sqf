@@ -17,9 +17,8 @@
  * NEWEST IN THE GROUP IS TOPMOST, which is why the list is created here rather
  * than reserved at draw time: it has to cover the rows it drops over.
  *
- * THE SUPPORT ASSETS ARE ON IT, FIRST (user, 2026-11-01: "I saw no way to
- * message the support units; want to use an @[unit] to enable ai support
- * units"): every asset the TO picker's SUPPORT group lists, of every type,
+ * THE SUPPORT ASSETS ARE ON IT, FIRST:
+ * every asset the TO picker's SUPPORT group lists, of every type,
  * call sign then type, state and ETA (FUNC(composeToSupportLine)). Picking
  * one - or typing its call sign in full (FUNC(composeMentionTyped)) - is not a
  * CC: it addresses the asset and opens its card (FUNC(composeMention)).

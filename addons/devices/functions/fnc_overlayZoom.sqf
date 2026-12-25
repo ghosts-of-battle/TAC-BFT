@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * UP / DOWN on a walking-view device (user, 2026-12-20: "lets make the up and
- * down arros zoom in and zoom out, leave the left right as quick looks"): the
+ * UP / DOWN on a walking-view device: the
  * map zooms in / out by MF_ZOOM_K, as the tablet's does (FUNC(mfKey)). The zoom
  * is the player's Phone map zoom setting, so it stays as he left it; a page
  * shown gives way to the map first. A zoom the server or mission forces does

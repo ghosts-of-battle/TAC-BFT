@@ -1,11 +1,10 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * THE FIRST BOOT SETUP (user, 2026-12-12: "as part of the first boot the text
- * scroll, then a prompt to set the preset and a role question"): after the
+ * THE FIRST BOOT SETUP: after the
  * tablet's boot screen, until an answer is saved (PRESET_PROFILE), the role
  * (PRESET_ROLES) over the screen; the unit is the mission's setting
- * (tacbft_devices_unit; user, 2026-12-13). The answer sets the preset
+ * (tacbft_devices_unit). The answer sets the preset
  * (FUNC(setupPick), FUNC(presetApply)) and is never asked again; SETTINGS >
  * SETUP > RESET DEVICE asks again (FUNC(presetReset)).
  *

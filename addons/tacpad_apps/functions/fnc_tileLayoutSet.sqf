@@ -7,10 +7,9 @@
  *
  * Either steps the tile through AUTO > 1 > ... > the last slot > OFF > AUTO
  * (or back), or - from the SETTINGS > LIVE TILES dropdown - puts it straight
- * at a slot. There are as many slots as tiles (user, 2026-10-30: "increase the
- * slot count with every new app"; FUNC(tileChoices)). A position another tile
+ * at a slot. There are as many slots as tiles (FUNC(tileChoices)). A position another tile
  * already holds is handed over: that tile goes back to AUTO, so no two tiles
- * claim one position (user, 2026-10-24: "a drop down to set tile pos 1-10").
+ * claim one position.
  *
  * Arguments:
  * 0: Tile id <STRING>

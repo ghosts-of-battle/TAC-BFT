@@ -6,19 +6,12 @@ Blue Force Tracking. Every group that has its tracker on draws a marker on the
 map for everyone entitled to see it, updated on a server-time tick so two people
 looking at the same map see the same picture.
 
-Entitlement is a NETWORK, not a side. A group transmits on a list of codes and
-listens on another; a marker is drawn when one of the viewer's codes appears in
-the target's transmit list. A group nobody has configured transmits on its own
-side's name, so out of the box it behaves like a side tracker - and the moment a
-mission calls `tacbft_bft_fnc_networkAdd`, that group is off the side net and on
-whatever nets it was given. Faded markers are the other half of that contract:
-they mean you can see them and they cannot see you.
+A group shows to its own side. A logged-in admin sees every side.
 
-Position is deliberately not the truth. Tracking picks where the group is - the
-leader, or an average pulled towards the rest of the group - and trailing decides
-how far behind that the marker is allowed to lag, so a tracker reads like a radio
-report rather than a live feed. All of it is drawn locally off group variables:
-the update rate costs nothing on the network.
+The group mark is drawn late on purpose: it sits on the leader or in the middle of
+the men near him (`trackingMode`), and lags behind them (`trailingMode`). It is
+drawn on each machine from the group's variables, so it costs nothing on the
+network.
 
 **The tracker switch is a property of the group, not of the man**, and that is
 right — a group is what gets a marker — but it means the answer follows the group
@@ -31,24 +24,21 @@ mission init field, its leader through the map menu, an admin — keeps it.
 
 Group leaders own their own marker through ACE self interaction with the map
 open - name, icon, colour, tracker on or off. A logged-in admin sees every group
-regardless of nets, tracker state or side obfuscation, and drives the whole
+whatever its side or tracker state, and drives the whole
 system from chat with `#tacbft bft.*`; `#tacbft help` lists them.
-
-Not tacbft's design. This is **Jacco Douma's** BFT, ported over from Team
-Collaboration Aides - see Credits.
 
 ## Tracks
 
 Since TAC-BFT stage 3 (docs/DESIGN_BFT_FUNCTIONS.md, PORT.md P7) the map shows
 **one track per device carrier or crewed vehicle**, not one marker per group.
 The group marker is still there behind the `groupMarkers` setting (off by
-default). Who you may see is the same network rule as above (`canRead`).
+default). Who you may see is `canRead`: your side.
 
 - **Sampled, not live.** `trackTick` runs every second on each client. Your squad
   reports every `tickSquad` seconds (2), everyone else every `tickOther` (5).
   Tracks jump between reports. Nothing is sent: positions are on every client.
 - **Who reports.** A man on foot with a device - the phone, a side device, the
-  RDC or the Android (`carriesDevice`) - or any crewed vehicle. With `aiCarry`
+  the Android (`carriesDevice`) - or any crewed vehicle. With `aiCarry`
   on (default), AI soldiers count as carrying one. Your own squad stays one
   circle per man, mounted or not. A dead man keeps reporting while he holds a
   device (README D3).
@@ -82,8 +72,7 @@ default). Who you may see is the same network rule as above (`canRead`).
 
 DESIGN_BFT_UI.md sections 4, 5, 8, 11. The tablet is MAP FIRST, its one
 design (docs/new/PLAN_ATAK_STYLE.md); BFT ONLY, its break-through line and
-its settings were removed 2026-12-12 (user: "the old design is not part of the
-new design").
+its settings were removed 2026-12-12.
 
 - **Readout.** Over the foot of the tablet's map, always: own grid, altitude,
   heading and speed, then the grid under the cursor, its elevation, bearing
@@ -100,7 +89,7 @@ new design").
   `tacpad_apps` loading first.
 
 Not done: the phone and side devices have no tile or notification row to
-hide (user, 2026-10-21) and keep their status row. Nothing here has been run
+hide and keep their status row. Nothing here has been run
 in game.
 
 ## Layers and terrain
@@ -189,8 +178,8 @@ here has been run in game.
 
 ## Buddy
 
-A man picks his buddy by ACE interaction on a man of his own group (user,
-2026-11-05): **Buddy up** pairs them, **End buddy pair** on his buddy ends it.
+A man picks his buddy by ACE interaction on a man of his own group:
+**Buddy up** pairs them, **End buddy pair** on his buddy ends it.
 A pair is both ways and a man is in one pair at most - pairing with someone
 else lets the old buddy go (`buddySet`). It lasts while both are alive and in
 the same group (`buddyOf`, public). Your buddy gets a yellow star over the
@@ -203,13 +192,11 @@ not a font glyph.
 
 | Command | What it does |
 |---|---|
-| `#tacbft bft.list [group\|side\|all]` | Tracker state, icon, colour and nets of every matching group |
+| `#tacbft bft.list [group\|side\|all]` | Tracker state, icon and colour of every matching group |
 | `#tacbft bft.on <group>` / `bft.off <group>` | Force a group's tracker on or off |
 | `#tacbft bft.name <group> <new name>` | Rename a group |
 | `#tacbft bft.icon <group> <icon>` | Set its marker icon |
 | `#tacbft bft.color <group> <class>` | Set its marker colour, a `CfgMarkerColors` class |
-| `#tacbft bft.net add\|remove\|clear <group> [net]` | Nets the group transmits on |
-| `#tacbft bft.obs add\|remove\|clear <group> [net]` | Nets the group only listens to |
 | `#tacbft bft.view` | Toggle your own god view, to see what the players see |
 | `#tacbft bft.tracks` | Your track table: link state, live and stale counts, reported tracks |
 | `#tacbft bft.spot [hostile\|neutral\|unknown] [type]` | Report a track 200 m ahead of you |
@@ -226,38 +213,18 @@ Group variables, all public, all safe to set from an init field:
 - `tacbft_bft_visible` BOOL - tracker on
 - `tacbft_bft_type` STRING - `CfgMarkers` icon suffix, e.g. `"recon"`
 - `tacbft_bft_color` STRING - `CfgMarkerColors` class
-- `tacbft_bft_encryptCodes` ARRAY - nets it transmits on
-- `tacbft_bft_decryptCodes` ARRAY - nets it only listens to
 
-The TCA names (`BFT_groupMarker_visible`, `_type`, `_color`) are NOT read here -
-a mission written against TCA has to be renamed to these.
+## Leader's menu
+
+ACE self interaction with the map open, for a group's leader (`leaderMenu`,
+`leaderChoices`): name, icon, colour, tracker on or off. The pictures in
+`data/menu/` are drawn by `tools/gen_menu_icons.py`.
 
 ## Credits
 
-**Jacco Douma** wrote this. The original is the `TCA_bft` addon of
-[Team Collaboration Aides](https://github.com/Jaccodouma/TCA-A3) (TCA, by Jacco
-& Hightower) - the tracker loop, the weighted-average and trailing position
-model, the encrypt/decrypt network idea, the ACE map settings menu and every icon
-in [ui/icons/](ui/icons/) are all theirs, carried over as they were.
-
-TCA ships no licence file. It is here with attribution and nothing more: ask
-before redistributing it further.
-
-TAC-BFT's part is the port and the plumbing around it:
-
-- re-prefixed to `tacbft_bft` on tacbft's macros, settings categories and the
-  `initSettings.inc.sqf` layout
-- group variables renamed `BFT_groupMarker_*` -> `tacbft_bft_*`
-- `TCA_BFT_Interact_Icons` config class dropped; the icons are addressed
-  directly with `QPATHTOF`
-- the menu moved off the player object onto `CAManBase` with inheritance, so it
-  survives respawn and unit switching
-- markers named by index rather than by call sign - two groups can share a
-  `groupId`, and `createMarkerLocal` returns `""` on a name already taken
-- `mapSettings` was declared but never read upstream; it gates the menu here
-- the unreachable `projected` trailing mode dropped
-- the admin surface: god view, `#tacbft bft.*`, gated on `tacbft_common_isAdmin`
-- no EW: positions are where the men are (EW removed, user 2026-12-07)
+BFT began as a port of Jacco Douma's BFT in
+[TCA](https://github.com/Jaccodouma/TCA-A3). Its code and icons were replaced
+2026-12-25.
 
 <!-- generated below this line by tools/gen_addon_readmes.py - do not edit -->
 
@@ -271,17 +238,16 @@ TAC-BFT's part is the port and the plumbing around it:
 
 ## Ships
 
-87 functions.
+83 functions.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_bft_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_bft_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|
 | `on` | 1 Parts, Map and messages | on | Map tracks (BFT). Off: nothing on the map from BFT. Restart. |
 | `aiCarry` | 3 Map tracks, Who shows | on | AI soldiers show as if they carry a device. Crewed vehicles always show. |
-| `fuzzOtherSides` | 3 Map tracks, Who shows | on | Another side's groups show only as unknown, with their side's name and colour. |
 | `adminGodView` | 3 Map tracks, Who shows | on | An admin sees every group. Each admin can turn it off for himself with `#tacbft bft.view`. |
 | `memberMarkers` | 3 Map tracks, Who shows | Own squad | Which men get their own mark: none or own squad (2026-12-24: own group only). |
 | `nearbyRadius` | 3 Map tracks, Who shows | `2000` (250-10000) | Metres. The NEAR choice of HOW FAR on the tablet's SETTINGS > BFT. |
@@ -290,7 +256,7 @@ CBA settings, global: the server's value goes to every player. Addon Options (th
 | `markerShape` | 3 Map tracks, Group marks | By side | The group marks' shape: by side, BLUFOR, OPFOR or independent. Not by side changes enemy groups too. |
 | `trackingMode` | 3 Map tracks, Group marks | The middle of the men | Where a group's mark sits: on the leader, or the middle of its men. |
 | `mapSettings` | 3 Map tracks, Leader's menu | on | Group leaders change their own mark with ACE self interaction on the map. |
-| `nameOptions` | 3 Map tracks, Leader's menu | `Zulu,Lima,Uniform,Echo,Whiskey,Tango` | Names a leader can pick, a comma between. |
+| `nameOptions` | 3 Map tracks, Leader's menu | `Alpha,Bravo,Charlie,Delta,Echo,Foxtrot` | Names a leader can pick, a comma between. |
 | `preferredIcons` | 3 Map tracks, Leader's menu | `inf, motor_inf, mech_inf, air, armor, recon` | Icons shown first in the leader's menu. |
 | `iconsBlacklist` | 3 Map tracks, Leader's menu | `unknown, uav` | Icons a leader cannot pick. |
 | `preferredColors` | 3 Map tracks, Leader's menu | `ColorBLUFOR, ColorOPFOR, ColorIndependent, ColorCivilian, ColorUNKNOWN` | Marker colours shown first in the leader's menu. |
@@ -310,7 +276,7 @@ CBA settings, global: the server's value goes to every player. Addon Options (th
 
 ## Player settings
 
-The player's own CBA settings, in Addon Options, tab "TAC-BFT Player: Map BFT".
+The player's own CBA settings, in Addon Options, tab "TAC-BMS Player: Map BFT".
 
 | Setting | Type | Name |
 |---|---|---|
@@ -331,32 +297,90 @@ The player's own CBA settings, in Addon Options, tab "TAC-BFT Player: Map BFT".
 
 ## Functions
 
-<details><summary>26</summary>
+<details><summary>83</summary>
 
+- `tacbft_bft_fnc_act`
+- `tacbft_bft_fnc_addReportedTrack`
+- `tacbft_bft_fnc_ageText`
+- `tacbft_bft_fnc_assignTargetNumber`
 - `tacbft_bft_fnc_autoEnable`
 - `tacbft_bft_fnc_buddyAdd`
 - `tacbft_bft_fnc_buddyOf`
 - `tacbft_bft_fnc_buddySet`
+- `tacbft_bft_fnc_canRead`
+- `tacbft_bft_fnc_carriesDevice`
+- `tacbft_bft_fnc_clearTrack`
 - `tacbft_bft_fnc_describeGroup`
-- `tacbft_bft_fnc_draw`
+- `tacbft_bft_fnc_details`
+- `tacbft_bft_fnc_drawHeight`
+- `tacbft_bft_fnc_drawLabel`
+- `tacbft_bft_fnc_drawMemberKey`
 - `tacbft_bft_fnc_drawMembers`
+- `tacbft_bft_fnc_drawOverlays`
+- `tacbft_bft_fnc_drawPrepare`
+- `tacbft_bft_fnc_drawRunway`
+- `tacbft_bft_fnc_drawTracks`
+- `tacbft_bft_fnc_editTrack`
+- `tacbft_bft_fnc_filter`
 - `tacbft_bft_fnc_findGroups`
-- `tacbft_bft_fnc_getGroupMarkerShape`
-- `tacbft_bft_fnc_getGroupPosition`
-- `tacbft_bft_fnc_init`
+- `tacbft_bft_fnc_getCounts`
+- `tacbft_bft_fnc_getTracks`
+- `tacbft_bft_fnc_groupAffil`
+- `tacbft_bft_fnc_groupMarks`
+- `tacbft_bft_fnc_groupSpot`
+- `tacbft_bft_fnc_groupTick`
+- `tacbft_bft_fnc_hitTest`
 - `tacbft_bft_fnc_isAdmin`
-- `tacbft_bft_fnc_loop`
+- `tacbft_bft_fnc_layerGroups`
+- `tacbft_bft_fnc_layerShow`
+- `tacbft_bft_fnc_layersList`
+- `tacbft_bft_fnc_layersPanel`
+- `tacbft_bft_fnc_leaderChoices`
+- `tacbft_bft_fnc_leaderMenu`
+- `tacbft_bft_fnc_linkState`
+- `tacbft_bft_fnc_linkUpdate`
+- `tacbft_bft_fnc_mapClick`
+- `tacbft_bft_fnc_markerControl`
+- `tacbft_bft_fnc_markerLayer`
+- `tacbft_bft_fnc_measureType`
+- `tacbft_bft_fnc_measureTypes`
 - `tacbft_bft_fnc_memberNumber`
-- `tacbft_bft_fnc_networkAdd`
-- `tacbft_bft_fnc_networkAddObserver`
-- `tacbft_bft_fnc_networkClear`
-- `tacbft_bft_fnc_networkClearObserved`
-- `tacbft_bft_fnc_networkRemove`
-- `tacbft_bft_fnc_networkRemoveObserver`
-- `tacbft_bft_fnc_remove`
-- `tacbft_bft_fnc_settingsAdd`
-- `tacbft_bft_fnc_settingsColors`
-- `tacbft_bft_fnc_settingsIcons`
-- `tacbft_bft_fnc_settingsNames`
+- `tacbft_bft_fnc_memberTick`
+- `tacbft_bft_fnc_menuAct`
+- `tacbft_bft_fnc_menuActions`
+- `tacbft_bft_fnc_menuClose`
+- `tacbft_bft_fnc_menuOpen`
+- `tacbft_bft_fnc_openClass`
+- `tacbft_bft_fnc_placeName`
+- `tacbft_bft_fnc_radialItems`
+- `tacbft_bft_fnc_radialTarget`
+- `tacbft_bft_fnc_registerChannelLayer`
+- `tacbft_bft_fnc_registerLayer`
+- `tacbft_bft_fnc_runwayNumbers`
+- `tacbft_bft_fnc_scanAirfields`
+- `tacbft_bft_fnc_scanHelipads`
+- `tacbft_bft_fnc_scanTerrain`
+- `tacbft_bft_fnc_segmentDistance`
+- `tacbft_bft_fnc_segmentsCross`
+- `tacbft_bft_fnc_setFilter`
+- `tacbft_bft_fnc_setLayer`
+- `tacbft_bft_fnc_settingsRows`
+- `tacbft_bft_fnc_shapeContains`
+- `tacbft_bft_fnc_shapeCrossed`
+- `tacbft_bft_fnc_shapeDistance`
+- `tacbft_bft_fnc_shapeDraw`
+- `tacbft_bft_fnc_shapeGeometry`
+- `tacbft_bft_fnc_shapeOutline`
+- `tacbft_bft_fnc_squadAbbrev`
+- `tacbft_bft_fnc_squadShort`
+- `tacbft_bft_fnc_start`
+- `tacbft_bft_fnc_tile`
+- `tacbft_bft_fnc_trackById`
+- `tacbft_bft_fnc_trackIcon`
+- `tacbft_bft_fnc_trackState`
+- `tacbft_bft_fnc_trackTick`
+- `tacbft_bft_fnc_trackType`
+- `tacbft_bft_fnc_triangulate`
+- `tacbft_bft_fnc_viewClass`
 
 </details>

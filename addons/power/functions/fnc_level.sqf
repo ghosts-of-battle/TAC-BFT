@@ -27,8 +27,7 @@ params [["_class", "", [""]]];
 if (GVAR(batteryTime) <= 0 || {isNull player}) exitWith {LEVEL_NONE};
 
 if (_class isEqualTo "") exitWith {
-    // No screen counted up (an app over it; user, 2026-12-24: "Battery
-    // percentage also disappears when another app screens"): the carried ones.
+    // No screen counted up (an app over it): the carried ones.
     private _using = [] call FUNC(inUse);
     if (_using isEqualTo []) then {_using = ([] call FUNC(carried)) select {_x in GVAR(classes)}};
     if (_using isEqualTo []) exitWith {LEVEL_NONE};

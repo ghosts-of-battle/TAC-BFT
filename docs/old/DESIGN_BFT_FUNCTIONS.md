@@ -5,7 +5,7 @@ Data model, state machines, functions, events, settings, checks. Behaviour only,
 Notes to Code:
 
 - This repo is empty. Names below are proposals with a `tacbft_` prefix. Pick the final prefix and keep one scheme.
-- A working BFT already exists in `D:\Git\jmsb-custom-mod\addons` (`jmfsb_` prefix). Port what works. Do not write a second BFT from nothing.
+- A working BFT already exists in `jmsb-custom-mod\addons` (`jmfsb_` prefix). Port what works. Do not write a second BFT from nothing.
 - Hard dependencies: CBA and ACE (README, scope section). Everything else is optional. See section 11.
 
 ## 1. Pieces

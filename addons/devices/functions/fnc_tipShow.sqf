@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The tablet's pop-up hint (user, 2026-12-12: "hints that pop up on screen till
- * disabled"): a card at the bottom of the map, over the readout - in the middle, or on the
+ * The tablet's pop-up hint:
+ * a card at the bottom of the map, over the readout - in the middle, or on the
  * left with an app open beside it - that
  * says what just opened and what to press (GVAR(tips), tips.inc.sqf). Once for
  * each thing, one card at a time, the newest. GOT IT keeps that card closed for

@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * What every device's header bar says - the tablet's (FUNC(tabletBar)) and
- * the phone's and side devices' (FUNC(overlayDraw); user, 2026-10-21: "the
- * devices still need some kind of header bar with info"). One answer, so the
+ * the phone's and side devices' (FUNC(overlayDraw)). One answer, so the
  * bars cannot disagree:
  *
  *   clock     mission time (tacbft_tacpad_fnc_clock)
@@ -43,8 +42,7 @@ createHashMapFromArray [
     // Point Man's next waypoint while a route is walked, "" otherwise.
     ["nav", if (isNil QEFUNC(pointman,navText)) then {""} else {[] call OPTFUNC(pointman,navText)}],
     // The battery of the device in use (tacbft_power_fnc_level), "" with
-    // batteries off (user, 2026-10-30: "the battery % on the tablet ... needs
-    // to work"; 2026-12-24: the charging pack).
+    // batteries off (the charging pack).
     ["batt", if (isNil QEFUNC(power,level)) then {""} else {
         private _level = [] call OPTFUNC(power,level);
         if (_level < 0) then {""} else {format ["BATT %1%2", round (_level * PERCENT), "%"]}

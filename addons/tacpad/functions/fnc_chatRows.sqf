@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The channels of a list host's TAC//MSG (FUNC(readerChannels), FUNC(chatKey); user, 2026-12-24:
- * "If you don't have the channels, how can you change the channel? How can
- * you subscribe to channels?"), in the order it is drawn. The same nets and
+ * The channels of a list host's TAC//MSG (FUNC(readerChannels), FUNC(chatKey)), in the order it is drawn. The same nets and
  * order as the reader's rail (FUNC(readerRail)): what this man may see
  * (tacbft_messaging_fnc_railNets, and any B: box the index holds that he may
  * see), a sub-net under its parent ("FIRES.cas" under FIRES), a support

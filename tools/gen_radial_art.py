@@ -1,5 +1,4 @@
-"""Draws the radial menu's wheel (user, 2026-12-24: "get rid of that menu and
-replace it with a radial", the ATAK tap wheel): a dark ring round the press,
+"""Draws the radial menu's wheel: a dark ring round the press,
 thin light outer and inner lines, a thin divider between segments, and one
 white line icon a segment.
 

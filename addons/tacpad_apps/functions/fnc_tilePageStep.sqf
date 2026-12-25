@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * Turns the live tiles' page by a step - the device arrows' job on the
- * tablet (user, 2026-10-31: "the arrows on the tablet should move the live
- * tiles"; tacbft_devices_fnc_softKey). The band is drawn again next frame
+ * tablet (tacbft_devices_fnc_softKey). The band is drawn again next frame
  * into the body it last drew in, with the arguments it last had
  * (FUNC(panelTiles) keeps both). Answers false when there is nothing to
  * turn - no band drawn, or one page - so the caller can do its next thing;

@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The composer's verdict on a support card before SEND (user, 2026-11-02;
- * first for a call for fire to a battery: in range, danger close, time of
- * flight, CANTCO and why) and its footprint on the player's map - asked of
+ * The composer's verdict on a support card before SEND (first for a call for fire
+ * to a battery: in range, danger close, time of flight, CANTCO and why) and its footprint on the player's map - asked of
  * the support core (EFUNC(support,cardPreview)), which reads the card the
  * server's way and draws the footprint as local markers. The server still
  * decides when the card is filed.

@@ -24,14 +24,6 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(fuzzOtherSides), "CHECKBOX",
-    ["Other sides show as unknown", "Another side's groups show only as unknown, with their side's name and colour."],
-    [CAT_SRV_MAP, "Who shows"],
-    true,
-    true
-] call CBA_fnc_addSetting;
-
-[
     QGVAR(adminGodView), "CHECKBOX",
     ["Admins see every group", "An admin sees every group on the map. Each admin can turn it off for himself with #tacbft bft.view."],
     [CAT_SRV_MAP, "Who shows"],
@@ -101,7 +93,7 @@
     QGVAR(nameOptions), "EDITBOX",
     ["Names to pick", "Names a leader can pick for his group, a comma between."],
     [CAT_SRV_MAP, "Leader's menu"],
-    "Zulu,Lima,Uniform,Echo,Whiskey,Tango",
+    "Alpha,Bravo,Charlie,Delta,Echo,Foxtrot",
     true
 ] call CBA_fnc_addSetting;
 
@@ -252,20 +244,20 @@
 [
     QGVAR(hideOwnGroup),
     "CHECKBOX",
-    ["Hide own group marker", "Your own group's marker is not drawn on your map - it sits on top of you and hides the ground. Everyone else on the net still sees it, and your own men keep their member marks."],
+    ["Hide own group marker", "Your own group's marker is not drawn on your map - it sits on top of you and hides the ground. Everyone else on your side still sees it, and your own men keep their member marks."],
     [CAT_BFT, "Squad"],
     true,
     0
 ] call CBA_fnc_addSetting;
 
-// THE SQUAD'S LABELS (FUNC(drawMembers); user, 2026-12-20): each squad mate
+// THE SQUAD'S LABELS (FUNC(drawMembers)): each squad mate
 // is drawn as his label - his number and name, or his number only.
 [
     QGVAR(memberLabel),
     "LIST",
     ["Squad labels", "How each man of your squad is written on the map: his number and name, or his number only."],
     [CAT_BFT, "Squad"],
-    // Number only by default (user, 2026-12-24: names hidden, "really hard to see").
+    // Number only by default (names hidden, really hard to see).
     [MEMBER_LABEL_CHOICES, ["Number and name", "Number only"], 1],
     0
 ] call CBA_fnc_addSetting;
@@ -326,9 +318,7 @@
     0
 ] call CBA_fnc_addSetting;
 
-// The runways' box and numbers (user, 2026-12-24: "the runway color that's
-// better, purple ... Make sure there's a setting in there for players to
-// change that").
+// The runways' box and numbers.
 [
     QGVAR(colourRunway),
     "COLOR",

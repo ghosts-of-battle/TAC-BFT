@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * The AIRSPACE tile: CLEAR (inside none of the air controls drawn), or CONFLICT
- * and what with; NONE when no air control is drawn (user, 2026-12-24: "airspace
- * clear" made no sense with nothing drawn). None outside an aircraft.
+ * and what with; NONE when no air control is drawn (airspace clear made no sense
+ * with nothing drawn). None outside an aircraft.
  *
  * Arguments:
  * None

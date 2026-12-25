@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The walking view's quick-answer strip, as structured text (user, 2026-11-06:
- * "using 6-9 when the phone is open and not the tablet ... the choice should be
- * displayed on the phone till answered"). Over the map, above the call strip:
+ * The walking view's quick-answer strip, as structured text.
+ * Over the map, above the call strip.
  *
  *   RAVEN  READY TO LAND - CLEARED?                         1 OF 2
  *   SENT CLEARED TO LAND
@@ -46,8 +45,8 @@ if ((_view get "of") > 1) then {
 };
 
 private _sent = _view get "sent";
-// THE ANSWERS ARE BESIDE THEIR KEYS (owner, 2026-12-06, DESIGN_OS section 5:
-// "If Left is YES, the word YES is on the screen beside the Left key"): the
+// THE ANSWERS ARE BESIDE THEIR KEYS (DESIGN_OS section 5: If Left is YES, the
+// word YES is on the screen beside the Left key): the
 // key hints show them (FUNC(hintWords)); the strip keeps the question and,
 // after a press, what was sent.
 if (_sent isEqualTo "") exitWith {_first};

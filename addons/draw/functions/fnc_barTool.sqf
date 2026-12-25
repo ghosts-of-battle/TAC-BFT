@@ -5,9 +5,9 @@
  * press ends the running tool first; the running tool's own cell only ends
  * it. CENTRE centres the map on you, CLEAR clears the tools' drawings, GO TO
  * GRID moves the map to the grid in the box beside it. The map is the
- * tablet's, or on a list host (HOST_LIST: the ATAK, the BMS handheld's big
+ * tablet's, or on a list host (HOST_LIST: the ATAK, the NGBM handheld's big
  * screen) that host's - it looked only for the tablet's, so on the ATAK no
- * tool started (user, 2026-12-24: "Map tools, totally useless").
+ * tool started.
  *
  * Arguments:
  * 0: Tool id <STRING>

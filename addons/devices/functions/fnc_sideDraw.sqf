@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Draws one side panel's app page in layout A (owner, 2026-12-23: "the side
- * devices need a completely different layout for apps, you can not take the
- * phone layout and make it fit"; design board A, LIST). Top to bottom in the
+ * Draws one side panel's app page in layout A (design board A, LIST). Top to bottom in the
  * room between the status row and the radio chips:
  *
  *     header   the page's name in bold, its qualifier dim, its count at the
@@ -86,11 +84,8 @@ private _padX = _padY * pixelW / pixelH;
 private _lineH = _textH * TABLE_LINE_K;
 private _oneH = _lineH + 2 * _padY;
 private _twoH = 2 * _lineH + 2 * _padY;
-// A LABEL / VALUE PAIR IS ONE LINE, NEARLY NO AIR (user, 2026-12-24: "I want to
-// get a whole 9-line medevac request on one page").
-// The head, the pick in full and a section's name the same (user, 2026-12-24:
-// "The thread line, that could be a little bit narrower, and the space
-// between replies and newest").
+// A LABEL / VALUE PAIR IS ONE LINE, NEARLY NO AIR.
+// The head, the pick in full and a section's name the same.
 private _tightPadY = _padY * SIDE_PAIR_PAD_K;
 private _pairH = _lineH + 2 * _tightPadY;
 private _fnc_rowH = {
@@ -289,7 +284,7 @@ private _edgeH = SIDE_PICK_PX * pixelH;
             _out
         };
         case SIDE_ROW_PAIR: {
-            // The value's colour, and the label's (the word FUEL's, user 2026-12-24).
+            // The value's colour, and the label's (the word FUEL's).
             _row params ["", ["_label", "", [""]], ["_value", "", [""]], ["_colour", [], [[]]], ["_labelColour", [], [[]]]];
             if (_colour isEqualTo []) then {_colour = _ink};
             if (_labelColour isEqualTo []) then {_labelColour = _dim};

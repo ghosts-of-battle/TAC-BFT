@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The map zoom keybinds on two flight panels (BMS Flight Panels (Left) /
+ * The map zoom keybinds on two flight panels (NGBM Flight Panels (Left) /
  * (Right)): the map panel's map in / out, as its first two keys (Device up /
  * down) do (FUNC(sideKey)). Their own keybinds, no default (the walking view
  * takes no mouse).

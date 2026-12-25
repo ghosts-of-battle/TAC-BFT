@@ -3,7 +3,7 @@
  * Author: YonV
  * Sets the frequency of the channel a TFAR radio is on, from the radio board's
  * box (FUNC(act)), the way TFAR's own radio screens do it
- * (checked against TFAR's source, D:\Git\task-force-arma-3-radio,
+ * (checked against TFAR's source,
  * handhelds / backpacks fnc_onButtonClick_Enter):
  * - a comma reads as the decimal point
  * - short range 30-512 MHz, long range 30-87 MHz; outside that, a notice

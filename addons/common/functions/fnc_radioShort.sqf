@@ -1,9 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A radio's short name for its chip row (user, 2026-12-22: "where it says 152,
- * let's do something like PRC 152 ... so we know it's the radio", 6 characters;
- * before, 2026-12-20, the figures only): its class after the mod's prefix and
+ * A radio's short name for its chip row (where it says 152, let's do something
+ * like PRC 152 ... so we know it's the radio, 6 characters; before, 2026-12-20,
+ * the figures only): its class after the mod's prefix and
  * AN, at most RADIO_SHORT_MAX - TFAR_anprc152 PRC152, TFAR_rf7800str RF7800,
  * TFAR_rt1523g RT1523, ACRE_PRC117F PRC117, TFAR_fadak FADAK. TFAR's kinds stay
  * as they are.

@@ -16,7 +16,7 @@ under it, and it is usable from script on its own.
 
 ## Whose card is used
 
-The server's CBA setting `templateSet` ("Message cards", TAC-BFT Server: 4 Messages):
+The server's CBA setting `templateSet` ("Message templates", TAC-BMS Server: 4 Messages):
 
 | Value | Cards |
 |---|---|
@@ -54,7 +54,7 @@ does not read is one WARNING line in the RPT and is skipped. They do not
 change in game.
 
 Highest first: the PAC's, the mission's (cards.hpp), the built-in one
-(`fnc_rankTemplate`; user, 2026-12-12). Taking one away brings the next one
+(`fnc_rankTemplate`). Taking one away brings the next one
 back (`fnc_dropTemplate`). A card can be switched off (`hidden`); messages
 already sent on it still draw. The format, and what a PAC calls:
 `docs/new/MISSION_FILE.md`.
@@ -228,8 +228,7 @@ Admin chat commands, gated on the tacbft admin flag like the rest of `#tacbft`:
 the server but not in your index is a delivery problem, and one that appears in
 both but not on screen is the reader.
 
-**A send refused before it left** (user, 2026-11-02: "arty never replied";
-built, not seen in game). `submit` validates on the sender's machine first; a
+**A send refused before it left** (built, not seen in game). `submit` validates on the sender's machine first; a
 refusal there never reaches the server, so the server's RPT has nothing. Every
 local refusal - a required field empty, a number out of range, no addressee,
 messaging off - is now a `NOT SENT` popup upper right with the
@@ -251,7 +250,7 @@ admin by the server's records.
 | | |
 |---|---|
 | `#tacbft msg.inbound [text]` | HQ SIGNALS sends you a message — unread, with the alert |
-| `#tacbft msg.flash` | DOC RILEY files a FLASH CASEVAC on your grid — the accent row, the chip, the card and the alert all come off this one. It files the 6-LINE CASEVAC's keys (user, 2026-11-02: "the 6-line only") - the mod's built-in `casevac`, whatever the deck holds |
+| `#tacbft msg.flash` | DOC RILEY files a FLASH CASEVAC on your grid — the accent row, the chip, the card and the alert all come off this one. It files the 6-LINE CASEVAC's keys - the mod's built-in `casevac`, whatever the deck holds |
 | `#tacbft msg.reply <threadId> [text]` | ROTARY 1-1 answers a thread, so the spine and the unread count have something in them |
 | `#tacbft msg.clear` | empties the store and refreshes every index — start the run again |
 
@@ -311,9 +310,8 @@ Two things in that file are contracts, not presentation:
   group. The template names that field in its `routing` option rather than the
   code searching for it, so it can be moved.
 
-**The mod's own card always wins** (user, 2026-11-02: card changes reach the
-game with the mod - nobody runs a script against the database; built, not
-seen in game). Every card the mod defines is built in and is the one used.
+**The mod's own card always wins** (card changes reach the game with the mod -
+nobody runs a script against the database; built, not seen in game). Every card the mod defines is built in and is the one used.
 `registerBuiltins` `[cards, who]` registers them with the option
 `["builtin", true]` (the template carries `builtin`, BOOL): messaging's own
 in its preInit (`builtinCards` - the reports and the replies every thread
@@ -364,7 +362,7 @@ optional field was left empty loses the dangling ` - ` (`FUNC(subject)`).
 danger-close threshold, read as `_template get "dangerClose"` (D8, 2026-11-01:
 the built-in calls for fire carry 600, `tacbft_support_fnc_builtinFires`).
 
-**Two field options** (user, 2026-11-02; built, not seen in game), kept on
+**Two field options** (built, not seen in game), kept on
 every field `registerTemplate` builds:
 
 | Option | Default | Means |
@@ -447,12 +445,12 @@ compose and inbox UI is tacpad's TAC//MSG, and so are the autofills a field's
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_messaging_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_messaging_<name>`.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|
 | `on` | 1 Parts, Map and messages | on | Messages (TAC//MSG). Off: nobody can send a message. Read on each send. |
-| `templateSet` | 4 Messages, Messages | NATO | Message cards: NATO, Short or Mission's own ("Whose card is used" above). |
+| `templateSet` | 4 Messages, Messages | NATO | Message templates: NATO, Short or Mission's own ("Whose card is used" above). |
 | `namedBoxes` | 4 Messages, Messages | `C2, C2.reports, AIR, FIRES, FIRES.cas, FIRES.arty, FIRES.trans, MEDICAL, MEDICAL.mist, MEDICAL.medevac` | Nets, below. Restart (the server opens them at start). |
 | `commandGroup` | 4 Messages, Messages | empty | The group a report's ROUTING tick also goes to, by its name in the roster. Empty: no ROUTING tick. |
 | `idleClose` | 4 Messages, Messages | `60` (0-240) | Minutes with nothing new before a thread closes itself; its readers get a fresh index, so it reads CLOSED there too. 0: never. |
@@ -469,7 +467,7 @@ The player's own.
 
 | Setting | Type | Name | Tab |
 |---|---|---|---|
-| `tacbft_messaging_seedTest` | CHECKBOX | Seed test traffic | TAC-BFT Player: Tacpad & alerts > Messages |
+| `tacbft_messaging_seedTest` | CHECKBOX | Seed test traffic | TAC-BMS Player: Tacpad & alerts > Messages |
 
 ## Functions
 

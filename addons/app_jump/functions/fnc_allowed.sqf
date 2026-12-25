@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Whether a player may work the JUMP light (user, 2026-12-24: "all aircraft
- * crew and ... leaders. So squad leaders would have access to it"): in an
+ * Whether a player may work the JUMP light: in an
  * aircraft, in a crew seat, or the leader of his group in a passenger seat.
  * No roles: a leader is his group's leader. The app's MENU condition and the
  * server's check on a press (FUNC(srvLight)).

@@ -7,9 +7,8 @@
  * THE PRESSED BUTTON GOES WITH THE REDRAW. A menu tile closes the menu it is
  * on, a pick in a pane draws the pane again, and the button that had the
  * focus is deleted. The engine hands the focus to another control and draws
- * that one on top (the reader's blank pane, user 2026-12-13, tacbft_tacpad
- * fnc_readerGround): a pane's ground left with it covers the pane's rows -
- * "it just goes to a blank screen", "a gray screen" (user, 2026-12-24). Not
+ * that one on top (the reader's blank pane, tacbft_tacpad fnc_readerGround): a pane's ground left with it covers the pane's rows -
+ * "it just goes to a blank screen", "a gray screen". Not
  * checked in game which control the engine picks; this leaves it no choice.
  *
  * Arguments:

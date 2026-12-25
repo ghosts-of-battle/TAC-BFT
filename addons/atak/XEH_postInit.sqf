@@ -6,8 +6,7 @@ if (!hasInterface) exitWith {};
 // drawn (FUNC(walkTick)).
 [{[] call FUNC(walkTick)}, TICK, []] call CBA_fnc_addPerFrameHandler;
 
-// SWITCH DEVICE (user, 2026-12-24: "the option to bring up their ATAK device
-// or their battle management device"): a key - no default, bind your own -
+// SWITCH DEVICE: a key - no default, bind your own -
 // for a player carrying both.
 [
     TACBFT_CATEGORY,
@@ -18,12 +17,9 @@ if (!hasInterface) exitWith {};
     [0, [false, false, false]]
 ] call CBA_fnc_addKeybind;
 
-// No switch on ACE's self menu: OPEN ATAK and BMS TABLET are there (user,
-// 2026-12-24: "I have a battle management switch too, which doesn't do
-// anything").
+// No switch on ACE's self menu: OPEN ATAK and BMS TABLET are there.
 
-// OPEN ATAK (owner, 2026-12-24: "if a person has an ATAK, they still need the
-// option to have the large battle management tablet"): with a BMS tablet
+// OPEN ATAK: with a NGBM tablet
 // carried the tablet key opens the tablet, so the ATAK's full screen has its
 // own key - no default, bind your own - and an ACE self action.
 [
@@ -63,7 +59,7 @@ if (!isNil "ace_interact_menu_fnc_createAction") then {
     };
     // The MENU tile that opened it went with the menu, and a redraw takes the
     // pressed button with it: the focus to the app, not left where the engine
-    // put it (FUNC(focusIn); user, 2026-12-24: "it just goes to a blank screen").
+    // put it (FUNC(focusIn)).
     [_display, _group] call FUNC(focusIn);
 }] call CBA_fnc_addEventHandler;
 
@@ -78,8 +74,7 @@ if (!isNil "ace_interact_menu_fnc_createAction") then {
     if (_app isEqualTo APP_SETTINGS) then {missionNamespace setVariable [QEGVAR(tacpad_apps,settingsAlone), false]};
 }] call CBA_fnc_addEventHandler;
 
-// THE RADIAL'S DRAW ITEMS (user, 2026-12-24: "How can it be a control measure
-// if I have no tools to draw anything?"): ADD MEASURE HERE, CONTROL and EDIT
+// THE RADIAL'S DRAW ITEMS: ADD MEASURE HERE, CONTROL and EDIT
 // want the draw card (tacbft_draw_fnc_barOpenWith), DROP HERE the DROP MARK
 // pane on its point (tacbft_draw_fnc_radialItems) - on the full screen each
 // opens its pane, which the item then fills.

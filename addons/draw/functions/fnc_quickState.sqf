@@ -5,8 +5,7 @@
  * goes on - or sets one of them. The layer is the draw bar's own (its state's
  * "channel", FUNC(barState)): one layer for all a player puts on the map -
  * DRAW ON LAYER, DROP MARK, DROP HERE and the map's layer drop-down
- * (FUNC(layerDrop); user, 2026-12-24: "that drop down will be where you draw
- * this marker"); the profile keeps a copy for the next game. A channel the
+ * (FUNC(layerDrop)); the profile keeps a copy for the next game. A channel the
  * player may no longer place on gives way to the first he may.
  *
  * Arguments:

@@ -5,7 +5,7 @@
  * records only (review S1/S2, R2). Never a flag or list a client can write:
  * - the server's own machine (the host);
  * - logged in as the server's admin (#login);
- * - its player has a Zeus (user, 2026-12-20), not one the admin panel made;
+ * - its player has a Zeus, not one the admin panel made;
  * - its Steam id on the server's admin list, kept in localNamespace, which
  *   is not networked (FUNC(adminSource): the mod's list, TAC//PAC's admins,
  *   grants made in this mission);
@@ -39,7 +39,7 @@ if (_strict) exitWith {
     _uid isNotEqualTo "" && {(keys _sources) findIf {_x isNotEqualTo ADMIN_SOURCE_GRANTS && {_uid in (_sources get _x)}} >= 0}
 };
 if (localNamespace getVariable [QGVAR(everyoneAdmin), false]) exitWith {true};
-// ZEUS (user, 2026-12-20: "zeus always has access to admin"): the player that
+// ZEUS: the player that
 // machine owns has a Zeus assigned by the server. Not one the admin panel made
 // (its ZEUS button): that one came from being an admin and does not keep him one,
 // or a revoked TEMP ADMIN or a #logout would stay an admin through it.

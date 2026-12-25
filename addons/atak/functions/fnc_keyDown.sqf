@@ -11,7 +11,7 @@
  *                  draw box (DRAW, MARKS) its own Enter; never closes the screen
  *   TIC key        TROOPS IN CONTACT (tacbft_tacpad_apps_fnc_ticSend)
  *   device keys    the battle management system's F keys, the ATAK's answer
- *                  to each (FUNC(fkey); owner, 2026-12-24)
+ * to each (FUNC(fkey))
  *   select / mute  net 1-8, the player's own binds
  *   Open ATAK, tablet key   close the screen
  *

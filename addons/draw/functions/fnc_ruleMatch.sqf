@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * Whether a unit is on a layer by one of its rules (FUNC(channels)). TAC-BFT
- * has no roles (user, 2026-12-20: "there is no role set up in bft"), so a
+ * has no roles, so a
  * layer goes by squad and side only:
  *
  *     all            everyone on the side

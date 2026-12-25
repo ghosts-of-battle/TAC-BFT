@@ -15,8 +15,8 @@
  *     [ACTIVE] [KEY 1] [KEY 2] [KEY 3] [SPEAKER]
  *
  * With a radio plan or a PAC only an admin gets the frequency box
- * (EFUNC(common,canSetRadio); user, 2026-12-13). Every player saves and loads
- * his own setups (user, 2026-12-22).
+ * (EFUNC(common,canSetRadio)). Every player saves and loads
+ * his own setups.
  *
  * A line the radio cannot do is not drawn. Every press goes through
  * FUNC(radioPress). What the radios are comes from the voice mod's addon
@@ -111,9 +111,8 @@ if (_top isNotEqualTo []) then {
     _y = _y + _rowH + 2 * _padY;
 };
 
-// THE SETUP LIST (user, 2026-12-22: "the preset needs to be a drop down", "too
-// easy to screw up your radio" with a button each; "change it so a player can
-// make their own setups"): one drop-down holding the mission's DEFAULT and
+// THE SETUP LIST (the preset needs to be a drop down, too easy to screw up your
+// radio with a button each): one drop-down holding the mission's DEFAULT and
 // presaves (tac\bft\radio.hpp, EFUNC(common,radioPlan)), then the player's own
 // setups (FUNC(radioSetups), LAST among them). Picking one changes nothing;
 // LOAD puts it on his radios. DELETE for his own. Under it, a name and SAVE.
@@ -180,7 +179,7 @@ if (_radios isEqualTo []) then {
     [_body, _cells get "power", _radio get "power", _muted, TEXT_TITLE, false, "right"] call FUNC(drawText);
     _y = _y + _rowH;
 
-    // THE CHANNELS ACROSS THE TOP (user, 2026-12-22): a button each, the one he
+    // THE CHANNELS ACROSS THE TOP: a button each, the one he
     // is on lit, RADIO_CHANNELS_ROW a row. Where the voice mod's addon gives
     // them all (channelsOnly), they take the CHANNEL line's place.
     private _channels = _radio getOrDefault ["channels", []];

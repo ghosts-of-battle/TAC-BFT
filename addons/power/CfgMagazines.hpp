@@ -1,4 +1,4 @@
-// THE CHARGING PACK (user, 2026-12-24: "connect charging pack"). A magazine,
+// THE CHARGING PACK. A magazine,
 // so each pack carries its charges as its round count and the inventory shows
 // how many are left. Not loadable in any weapon. The picture is the devices'
 // BATT status icon until it has its own; on the ground it wears the default

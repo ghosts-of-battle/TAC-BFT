@@ -1,5 +1,7 @@
 [h1]TAC//NGBM - Next Generation Battle Manager[/h1]
 The base mod of the TAC//Next Gen Battle Suite.
+[b]This is a work in progress. Please give us your feedback.[/b]
+A cTab replacement. Not a cTab rewrite: a brand new mod, built from the ground up.
 [b]Battle management for Arma 3.[/b] A tablet, a handheld, two ATAK-style phones, flight panels and a screen in every vehicle. One live map for your whole side: friendly positions, marks, reports and radio nets.
 
 [h2]What you get[/h2]
@@ -14,8 +16,15 @@ The base mod of the TAC//Next Gen Battle Suite.
 [*][b]Admin panel[/b] - players, AI, medical, skills, Zeus and server tools for your admins.
 [/list]
 
+[h2]Extremely customizable[/h2]
+Set it up your way through a combination of mission config files and CBA settings.
+[list]
+[*][b]Mission config files[/b] - message templates, quick replies, radio setups, themes, and which vehicles and seats get a screen.
+[*][b]CBA settings[/b] - everything else, changed in game.
+[/list]
+
 [h2]Devices[/h2]
-BMS Tablet, BMS Handheld, ATAK S20 and S23 phones, BMS Flight Panels and a vehicle display. Same apps on every device. Every key can be rebound.
+NGBM Tablet, NGBM Handheld, ATAK S20 and S23 phones, NGBM Flight Panels and a vehicle display. Same apps on every device. Every key can be rebound.
 
 [h2]Needs[/h2]
 CBA_A3 and ACE3.
@@ -23,6 +32,6 @@ Works with, when loaded: TFAR or ACRE, KAT or ACM, Hatchet H-60, TAC-VOIP.
 
 [h2]Source[/h2]
 [url=https://github.com/ghosts-of-battle/TAC-BFT]github.com/ghosts-of-battle/TAC-BFT[/url]
-In testing. Bugs and ideas: open an issue on GitHub.
+Work in progress. Feedback, bugs and ideas: open an issue on GitHub.
 
 By Ghosts of Battle.

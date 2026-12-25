@@ -110,7 +110,7 @@ _tabs = _tabs apply {[_x # 0, format ["%1 %2", _x # 1, _x # 2]]};
 
 // ------------------------------------------------------------------- tabs ---
 private _tabH = _rowH * 1.4;
-// EACH TAB AS WIDE AS ITS WORD (user, 2026-12-13: "wraped text hidden"): four equal
+// EACH TAB AS WIDE AS ITS WORD: four equal
 // quarters cut UNREAD and left air beside ALL. The air is shared out evenly.
 private _fontH = [] call FUNC(fontH);
 private _wordsW = _tabs apply {(_x # 1) getTextWidth [FONT_LABEL_BOLD, _fontH]};

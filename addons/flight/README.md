@@ -15,7 +15,7 @@ What the four flight apps share (docs/new/DESIGN_FLIGHT_APPS.md). No screen of i
 
 ## Settings
 
-SETTINGS > FLIGHT, and Addon Options, TAC-BFT Player: Flight. On or off: the mission's setting below.
+SETTINGS > FLIGHT, and Addon Options, TAC-BMS Player: Flight. On or off: the mission's setting below.
 
 | Setting | Name |
 |---|---|
@@ -27,7 +27,7 @@ Not checked in game.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_flight_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_flight_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|

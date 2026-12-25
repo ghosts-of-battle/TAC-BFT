@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * THE ONE TEXT SIZE (user, 2026-12-13: "set one font size for the whole ui on
- * all devices"): the font height every word of the suite is set at - the tablet,
+ * THE ONE TEXT SIZE: the font height every word of the suite is set at - the tablet,
  * the phone, the side devices, the key labels - so they cannot drift apart. The
  * player's Text size (tacbft_tacpad_textScale) and UI size move all of it
  * together. A tablet drawn smaller than full size (tacbft_devices_tabletFill)

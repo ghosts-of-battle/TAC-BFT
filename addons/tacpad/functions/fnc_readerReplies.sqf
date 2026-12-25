@@ -53,8 +53,7 @@ private _freeId = "freetext";
 // filled lines as key/value rows (below); a template with nothing filled is
 // its own title.
 //
-// WHAT THE ASSET ASKS READS FIRST (docs/DESIGN_SUPPORT_MESSAGING.md 7, user
-// 2026-11-01): a `prompt` card is its question alone, at the title size on
+// WHAT THE ASSET ASKS READS FIRST (docs/DESIGN_SUPPORT_MESSAGING.md 7): a `prompt` card is its question alone, at the title size on
 // the accent - its answers are the quick-reply tiles under the thread
 // (FUNC(readerQuickTiles)), not a line of card ids here.
 private _askKey = ([QUICK_PROMPT, QUICK_PROMPT_TEXT] call EFUNC(messaging,fieldKeys)) param [0, ""];
@@ -78,8 +77,7 @@ private _replies = (_messages select [1, count _messages]) apply {
     if (trim _asked isNotEqualTo "") then {
         _out = [[toUpper (trim _asked), false, true]];
     };
-    // A FILED CARD IS ONE KEY/VALUE COLUMN (user, 2026-11-02: "the 2 column
-    // view in the message history is hard to read"), as the thread's own card
+    // A FILED CARD IS ONE KEY/VALUE COLUMN, as the thread's own card
     // is - FUNC(readerKv) - not its line headers over their answers. A typed
     // reply and the asset's question stay as they were.
     private _kv = [];
@@ -120,15 +118,15 @@ if (_first > 0) then {
 
     private _id = _msg getOrDefault ["templateId", ""];
     private _author = toUpper (_msg getOrDefault ["fromCallsign", "?"]);
-    // YOURS BY UID AND NAME (user, 2026-11-06 screenshot: every BOXCAR reply
-    // tagged YOU). A support asset's answers are filed under the issuer's uid
+    // YOURS BY UID AND NAME (2026-11-06 screenshot: every BOXCAR reply tagged
+    // YOU). A support asset's answers are filed under the issuer's uid
     // with the asset's call sign (tacbft_support_fnc_srvFileAs), so the uid
     // alone made the asset's words read as his.
     private _mine = (_msg getOrDefault ["fromUid", ""]) isEqualTo _myUid
         && {_author isEqualTo toUpper format ["%1 %2", groupId group player, name player]};
 
     // --- author, tag, time ---------------------------------------------------
-    // MEASURED, NOT GUESSED (user, 2026-11-06: "i can not read them"): the
+    // MEASURED, NOT GUESSED: the
     // name's width came from its letter count, so a long one ran under the
     // tag, and the tag's from a tracked glyph estimate that cut YOU to Y O.
     // Each is drawn, then sized to the width the engine gives its text.

@@ -16,13 +16,12 @@ class CfgPatches {
 
 #include "CfgEventHandlers.hpp"
 
-// THE ADMIN PANEL, for admins only (user, 2026-12-20:
-// "this need to be a new app only for admins").
+// THE ADMIN PANEL, for admins only.
 class CfgTacbftApps {
     class adminpanel {
         displayName = "ADMIN PANEL";
         // Not in MENU, MORE or on a key: the ADMIN button on the tablet's top bar
-        // opens it, for admins only (user, 2026-12-20).
+        // opens it, for admins only.
         menu = 0;
         key = 0;
         pane = "wide";

@@ -53,7 +53,7 @@ if (count _board isEqualTo 0) exitWith {
 
 private _columns = _board getOrDefault ["columns", []];
 private _rows = +(_board getOrDefault ["rows", []]);
-// THE VIEW (FUNC(viewNow), user 2026-12-24): squad, his own row only - "you
+// THE VIEW (FUNC(viewNow)): squad, his own row only - "you
 // don't see everyone else"; platoon, his platoon's squads when a platoon
 // source is loaded, else the whole side's board.
 private _mySquad = toUpper groupId group player;
@@ -190,9 +190,7 @@ for "_r" from 0 to (BOARD_ROWS - 1) do {
             case (_state in [STATUS_HOLDING, ""]): {_muted};
             default {_ink};
         };
-        // The name of what the squad tracks stays over its status (user,
-        // 2026-12-20: "the original control name still needs to be seen after
-        // a state is set").
+        // The name of what the squad tracks stays over its status.
         private _nameColour = [_colour, _ink] select (_state in [STATUS_HOLDING, ""]);
         [_body, [_cx, _ry, _colW - _ruleW, _rowH / 2], [_key] call FUNC(columnName), _nameColour, TEXT_LABEL, true, "center", false, "", true] call EFUNC(tacpad,drawText);
         [_body, [_cx, _ry + _rowH / 2, _colW - _ruleW, _rowH / 2], _text, _colour, TEXT_LABEL, false, "center", false, FONT_MONO, true] call EFUNC(tacpad,drawText);

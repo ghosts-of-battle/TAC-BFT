@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * TAC//C2's BOARD on a list host (HOST_LIST, the ATAK's pane; user,
- * 2026-12-24: "All apps on the ATAK need a redesign to fit on the ATAK"): the
+ * TAC//C2's BOARD on a list host (HOST_LIST, the ATAK's pane): the
  * board of FUNC(appBoard) as one column of full-width rows, the same data and
  * the same menus (FUNC(boardMenu), drawn as rows in the pane).
  *

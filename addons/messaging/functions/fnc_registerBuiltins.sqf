@@ -38,7 +38,7 @@ private _used = [];
 // Hoisted: a comma inside a macro argument reads as an argument separator.
 private _usedText = _used joinString ", ";
 if (_used isNotEqualTo []) then {
-    INFO_3("built-in cards (%1): %2 - %3",_source,count _used,_usedText);
+    INFO_3("built-in templates (%1): %2 - %3",_source,count _used,_usedText);
 };
 
 count _used

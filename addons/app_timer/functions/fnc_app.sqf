@@ -4,8 +4,7 @@
  * TIMER: the alarm roster the cTab device had, the ways to arm into it, and
  * the stopwatch under it - three sections, each under its heading.
  *
- * THE OLD TIMER, CLEANER (user, 2026-11-01: "the stop watch app is weird what
- * is this in and at stuff" - "old timer but better visual design"). The IN /
+ * THE OLD TIMER, CLEANER. The IN /
  * AT rework of DESIGN_TABLET_REVIEW 3.7 is reverted to the timer before it:
  * quick keys that arm that many minutes from now, a CUSTOM delay with its own
  * ARM, an ALARM AT time with its own ARM. What changed is the drawing: one
@@ -36,12 +35,11 @@
  * close they are: red inside thirty seconds, amber inside two minutes. All of
  * them: the frame grows by a row per alarm.
  *
- * THE ALARMS ARE THIS ADDON'S, AND THE PLAYER'S ALONE (user, 2026-12-07: "it
- * should be stand alone"; they were the hacking addon's server roster):
+ * THE ALARMS ARE THIS ADDON'S, AND THE PLAYER'S ALONE (they were the hacking
+ * addon's server roster):
  * FUNC(alarmAdd), FUNC(alarmDelete), FUNC(alarmRing), FUNC(alarmSilence).
  *
- * ON A LIST HOST (HOST_LIST, the ATAK's pane; user, 2026-12-24: "All apps on
- * the ATAK need a redesign to fit") the same three sections in one column of
+ * ON A LIST HOST (HOST_LIST, the ATAK's pane) the same three sections in one column of
  * full-width rows, the body scrolling: an alarm two lines with DEL at its
  * right, a label and its value one line, the keys TIMER_LIST_KEYS to a row.
  *
@@ -132,8 +130,8 @@ private _fnc_rule = {
     [_body, [_pad, _rowY + _air, _w - 2 * _pad, _ruleH], _ink] call EFUNC(tacpad,drawFill);
 };
 
-// A KEY. FILLED ARMS, OUTLINED ADJUSTS (user, 2026-11-01: it must be obvious
-// which press arms an alarm). Its number - seconds, minutes or an alarm's id -
+// A KEY. FILLED ARMS, OUTLINED ADJUSTS (it must be obvious which press arms an
+// alarm). Its number - seconds, minutes or an alarm's id -
 // rides on its hit (QGVAR(timerData)).
 private _fnc_key = {
     params ["_rect", "_label", "_arms", "_onPress", ["_data", 0]];

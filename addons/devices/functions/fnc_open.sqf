@@ -24,19 +24,15 @@
 
 params [["_device", "large", [""]], ["_vehicle", objNull, [objNull]]];
 
-// IN AN AIRCRAFT the large tablet stays your own BMS Tablet: the tablet key
+// IN AN AIRCRAFT the large tablet stays your own NGBM Tablet: the tablet key
 // gives the crew the aircraft's system first (FUNC(fullScreen)), ACE's AIRCRAFT
-// SYSTEM too, and ACE's BMS Tablet opens the one you carry (user, 2026-12-24:
-// "it wouldn't open my actual personal tablet, the battlefield management
-// tablet I have").
-// ON FOOT THE LARGE TABLET (user, 2026-12-22: "every time you open the tablet,
-// you get the large tablet frame"; carrying the RDC no longer changes it). A
-// player with the UAV trait gets the gripped large tablet (user, 2026-10-19).
-// The player's Tablet frame setting can force any (user, 2026-10-21: "a way
-// to toggle between the large and uav tablet").
+// SYSTEM too, and ACE's NGBM Tablet opens the one you carry.
+// ON FOOT THE LARGE TABLET. A
+// player with the UAV trait gets the gripped large tablet.
+// The player's Tablet frame setting can force any.
 if (_device isEqualTo LARGE_DEVICE) then {
     _device = switch (true) do {
-        case (GVAR(tabletFrame) in [LARGE_DEVICE, UAV_DEVICE, RDC_DEVICE]): {GVAR(tabletFrame)};
+        case (GVAR(tabletFrame) in [LARGE_DEVICE, UAV_DEVICE]): {GVAR(tabletFrame)};
         case ((call CBA_fnc_currentUnit) getUnitTrait UAV_TRAIT): {UAV_DEVICE};
         default {LARGE_DEVICE};
     };
@@ -69,7 +65,7 @@ if (_device isEqualTo VEHICLE_DEVICE) then {
 } else {
     _vehicle = objNull;
 };
-// A crew seat only, not a passenger's (FUNC(crewSeat); user, 2026-12-24).
+// A crew seat only, not a passenger's (FUNC(crewSeat)).
 if (_device isEqualTo VEHICLE_DEVICE && {isNull _vehicle || {objectParent (call CBA_fnc_currentUnit) isNotEqualTo _vehicle} || {!([] call FUNC(crewSeat))}}) exitWith {false};
 if (_device isEqualTo VEHICLE_DEVICE && {(VEHICLE_TABLET_EXCLUDED findIf {_vehicle isKindOf _x}) >= 0}) exitWith {false};
 // A FLAT TABLET does not open and says so (tacbft_power_fnc_flat). The

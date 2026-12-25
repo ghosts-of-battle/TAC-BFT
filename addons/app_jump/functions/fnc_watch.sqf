@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * The player's JUMP tick, every JUMP_TICK s: JUMP open is drawn again when
- * the aircraft's light changes. No JUMP? question (user, 2026-12-24: "it goes
- * away too quickly, so make it a jump app"): JUMP is an app on the keys.
+ * the aircraft's light changes. No JUMP? question: JUMP is an app on the keys.
  *
  * Arguments:
  * None

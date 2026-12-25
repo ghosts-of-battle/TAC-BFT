@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The ARTY calculator's firing solutions, one row per charge the gun carries
- * (user, 2026-10-25: "a good arty calculator that works with ACE built in").
+ *
  *
  * ACE'S OWN SOLVER: ace_artillerytables_fnc_calculateSolution - the one behind
  * ACE's range table and its air-friction model - so the answer is ACE's. The

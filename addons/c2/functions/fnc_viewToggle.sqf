@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Flips TAC//C2's view, PLATOON <> SQUAD (user, 2026-12-24: a key for the
- * squad leader to flip views). Does nothing while an addon forces a view
+ * Flips TAC//C2's view, PLATOON <> SQUAD (a key for the squad leader to flip
+ * views). Does nothing while an addon forces a view
  * (tacbft_c2_viewForced). Redraws C2 if it is the app on screen.
  *
  * Arguments:

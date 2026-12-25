@@ -3,8 +3,8 @@
  * Author: YonV
  * A measure's label: the type's short word and the name ("PL BLUE"), with the
  * altitude band when it has one ("ROZ HAWK 0-300"). A name that already says
- * the short word ("LZ EAGLE", "NOMA LZ7") is the label as it is (user,
- * 2026-12-13: "ccp ccp7 and lz lz7 seem redundant"). A plain drawing's label is
+ * the short word ("LZ EAGLE", "NOMA LZ7") is the label as it is.
+ * A plain drawing's label is
  * its own text.
  *
  * Arguments:

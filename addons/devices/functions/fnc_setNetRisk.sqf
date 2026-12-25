@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Sets how risky it is to transmit on a net (owner, 2026-12-24): the net and
+ * Sets how risky it is to transmit on a net: the net and
  * channel chips at the foot of the tablet and the walking devices show it as
  * a coloured bar - green the channel is clear and safe, yellow transmitting
  * is risky, red transmitting is dangerous. TAC-BFT has no electronic-warfare

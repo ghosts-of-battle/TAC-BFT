@@ -22,9 +22,8 @@ GVAR(settingsSection) = "setup";
 // Where the settings pane was scrolled to, kept across the rebuild a change
 // causes (FUNC(appSettings)).
 GVAR(settingsScroll) = 0;
-// One section alone, no rail: the ATAK's SETTINGS > COLOUR (tacbft_atak,
-// user 2026-12-24: "a color scheme set up in there, like there is on the
-// battle management system"). Kept across a setting's reopen; the ATAK clears it.
+// One section alone, no rail: the ATAK's SETTINGS > COLOUR (tacbft_atak: a color
+// scheme set up in there, like there is on the battle management system). Kept across a setting's reopen; the ATAK clears it.
 GVAR(settingsAlone) = false;
 
 // SECTIONS ANOTHER ADDON ADDS TO THE SETTINGS APP, in rail order after this

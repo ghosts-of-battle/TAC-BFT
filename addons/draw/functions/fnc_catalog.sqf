@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What the bar can place, read once, by what it is for (user, 2026-12-13):
+ * What the bar can place, read once, by what it is for.
  *
  * - the icon tabs (TABS_ICONS): unit types, whose class the side picked makes
  *   (FUNC(unitIcon)), and marker classes; a class our own addons define that is
@@ -73,8 +73,8 @@ private _tabs = TABS_ICONS apply {
             _entries pushBack ([_x, _lower in _ours] call _fnc_entry);
         };
     } forEach _list;
-    // An icon per arrow and task graphic, no words (user, 2026-12-05: "i only
-    // want to see icons not words"); the name is over the icons once picked.
+    // An icon per arrow and task graphic, no words;
+    // the name is over the icons once picked.
     if (_id isEqualTo TAB_ATTACK) then {
         {_entries pushBack [PICK_AXIS + (_x # 0), BAR_GRAPHIC_ICON("axis_" + (_x # 0)), "AXIS: " + (_x # 1), false]} forEach AXES;
     };

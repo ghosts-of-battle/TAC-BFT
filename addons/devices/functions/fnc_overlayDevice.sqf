@@ -13,7 +13,7 @@
  * None
  *
  * Return Value:
- * "phone", "rdc", PANEL_DEVICE, or "" <STRING>
+ * "phone", PANEL_DEVICE, or "" <STRING>
  *
  * Example:
  * private _device = [] call tacbft_devices_fnc_overlayDevice

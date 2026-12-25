@@ -20,15 +20,13 @@
  *     SQUARE,     CONTROL (the shape's own), COLOUR, FILL / STYLE: 0% 25% 50%
  *     CIRCLE      SOLID DASHED; CIRCLE adds its radius
  *     LAYER       over the colour: what layer it goes on (a channel, or MY MAP),
- *                 a drop-down with the LAYERS pane's names (FUNC(layerPick);
- *                 user, 2026-12-20: "needs to match layers"); one he may not
+ * a drop-down with the LAYERS pane's names (FUNC(layerPick)); one he may not
  *                 draw on or has off is dim
  *     then        NAME OR NUMBER, PLACE and CANCEL
  *
  * The map tools are their own pane (FUNC(toolsPanel)).
  *
- * ON A LIST HOST (HOST_LIST: the ATAK's pane, a handheld's enlarged view;
- * user, 2026-12-24: "the draw app should actually open the draw app") the card
+ * ON A LIST HOST (HOST_LIST: the ATAK's pane, a handheld's enlarged view) the card
  * is FUNC(barList)'s, every part of this one laid out for the 16:7 screen; it returns the whole
  * height it takes, for the host's scroll.
  *
@@ -58,16 +56,15 @@ _display setVariable [QGVAR(barUp), true];
 if (HOST_LIST) exitWith {_this call FUNC(barList)};
 private _state = [] call FUNC(barState);
 (([] call FUNC(catalog))) params ["_tabs", "_colours"];
-// THE SECOND PASS fits the card to the map's height (user, 2026-12-24: rows
-// "too narrow", "use the space" under UNDO / REDO; then "the icons are too
-// small to see, and it scrolls off the screen"). Room left: rows, labels and
+// THE SECOND PASS fits the card to the map's height (rows too narrow, use the
+// space under UNDO / REDO; then "the icons are too small to see, and it scrolls
+// off the screen"). Room left: rows, labels and
 // gaps taller by _stretch, the icon grid at the first pass's columns. Too
 // tall: _stretch under 1 takes the gaps and the shares down, never a row or
 // a label under its words, and the icons are fitted again.
 _fit params [["_stretch", 1, [0]], ["_fitCols", 0, [0]], ["_two", false, [false]]];
 private _firstPass = _stretch isEqualTo 1 && _fitCols isEqualTo 0;
-// TWO COLUMNS, MARKER only (user, 2026-12-24: "I want it to fit all on one
-// goddamn screen"; "don't make the icon smaller"): left the tabs and the
+// TWO COLUMNS, MARKER only (all on one screen, the icons no smaller): left the tabs and the
 // icons at their size, right the colours, the sizes, the text and the buttons.
 _two = _two && {(_state get "tool") isEqualTo TOOL_MARKER};
 private _colWidth = [_w, _w / 2] select _two;
@@ -98,8 +95,7 @@ private _span = _colW + _gx;
 private _gap = [_gx, _gy];
 // NEVER SHORTER THAN THEIR WORDS: on the vehicle and flight tablets' short
 // maps the shares of the height packed the rows under their text and the
-// labels onto their buttons (user, 2026-12-24: "The text is kind of squished
-// up. You need to stretch it out"); the card scrolls instead (FUNC(mfFlyout)).
+// labels onto their buttons; the card scrolls instead (FUNC(mfFlyout)).
 private _textLineH = [TEXT_LABEL] call EFUNC(tacpad,textH);
 private _labelH = [BAR_K_LABEL * _u, _textLineH * BAR_LABEL_MIN_K] call _fnc_h;
 private _rowH = [BAR_K_ROW * _u, _textLineH * BAR_ROW_MIN_K] call _fnc_h;
@@ -129,8 +125,7 @@ if (count _first >= 2) then {
 };
 private _y = _headerH + _section;
 
-// ---- LINE, SQUARE, CIRCLE, FREE, MARKER: no DRAW over them (user, 2026-12-24:
-// "don't need the word draw across the top ... kind of self-explanatory") ----
+// ---- LINE, SQUARE, CIRCLE, FREE, MARKER: no DRAW over them ----
 [_body, [_mx, _y, _span, _iconCellH], TOOLS_DRAW apply {[_x, (BAR_DRAW_ICONS) get _x, [], _x, _x]}, _tool, "tool", BAR_DRAW_COLS, true, _gap] call FUNC(barCells);
 _y = _y + _iconCellH + _section;
 
@@ -138,8 +133,7 @@ private _swatchH = BAR_K_SWATCH * _u * _stretch;
 private _sideH = [BAR_K_SIDE * _u, _textLineH * BAR_ROW_MIN_K] call _fnc_h;
 private _fieldH = [BAR_K_FIELD * _u, _textLineH * BAR_ROW_MIN_K] call _fnc_h;
 // No DRAW ON LAYER: it draws on the layer picked in the map's LAYER drop-down
-// (FUNC(layerDrop); user, 2026-12-24: "what you pick in that top corner
-// should be what you do").
+// (FUNC(layerDrop)).
 private _choices = [] call FUNC(layerChoices);
 // The layer he was on was turned off since.
 private _channelIds = (_choices select {_x # 3}) apply {_x # 0};
@@ -179,8 +173,7 @@ private _fnc_altitude = {
 // THE CONTROL (DESIGN_OS.md 7.2, O21-O23): a drop-down of the control types
 // the line or shape can carry (FUNC(controls)), its meaning the hover; an air
 // control adds its altitude band. A control makes the item a C2 measure
-// (FUNC(srvC2)). On MARKER too (user, 2026-12-24: "where is the choice to
-// make a control measure of the icon"): it shows the control the icon carries
+// (FUNC(srvC2)). On MARKER too: it shows the control the icon carries
 // by itself (tacbft_bft_fnc_markerControl) until another is picked; NONE
 // takes it off.
 private _fnc_control = {
@@ -315,7 +308,7 @@ if (_marker) then {
         _y = _y + _rows * _rowH + _section;
     };
 } else {
-    // ---- CONTROL, from the start (user, 2026-12-13) ----------------------------------
+    // ---- CONTROL, from the start ----------------------------------
     [] call _fnc_control;
     if (_state get "done") then {
         if (_tool isEqualTo TOOL_CIRCLE) then {
@@ -381,7 +374,7 @@ private _bw = _span / 2;
 } forEach [["PLACE", "place"], ["CANCEL", "cancel"]];
 _y = _y + _rowH + _gy;
 
-// ---- UNDO, REDO: a whole shape at a time (FUNC(undo); user, 2026-12-24) -------------------------
+// ---- UNDO, REDO: a whole shape at a time (FUNC(undo)) -------------------------
 {
     _x params ["_label", "_redo", "_done"];
     private _rect = [_mx + _forEachIndex * _bw, _y, _bw - _gx, _rowH];

@@ -35,9 +35,8 @@ switch (_field getOrDefault ["type", "text"]) do {
         private _on = if (_value isEqualType false) then {_value} else {
             _value isEqualType "" && {(toLower _value) in ["true", "yes", "x", "1"]}
         };
-        // Its words, not its letter (user, 2026-12-24, 9-line line 6: "a P
-        // ... Security pickup site. That needs to be a full word", "for all
-        // 4 options there"): a one-letter code reads as its hint; a word
+        // Its words, not its letter (9-line line 6: a P ... Security pickup site.
+        // That needs to be a full word, for all 4 options there): a one-letter code reads as its hint; a word
         // (GREEN, LAND, RTB) stays as it is.
         private _hint = trim (_field getOrDefault ["hint", ""]);
         private _code = count trim _prefix isEqualTo 1 && _hint != "";
@@ -51,7 +50,7 @@ switch (_field getOrDefault ["type", "text"]) do {
             if (_value isEqualType "") then {trim _value} else {""};
         };
         // Picked from a map marker: the marker's name beside the grid
-        // (user, 2026-11-05), from the sibling key.
+        // from the sibling key.
         private _marker = _values getOrDefault [_key + MARKER_NAME_SUFFIX, ""];
         if (_grid != "" && _marker isEqualType "" && _marker != "") then {
             _grid = format ["%1 (%2)", _grid, _marker];

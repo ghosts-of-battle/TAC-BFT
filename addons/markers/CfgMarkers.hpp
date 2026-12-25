@@ -274,8 +274,7 @@ class CfgMarkers {
         color[] = {1, 1, 1, 1};
     };
 
-    // The control points' own markers (user, 2026-12-13; tools/gen_point_marks.py
-    // draws them). CfgTacbftMeasures names the control each one carries.
+    // The control points' own markers (tools/gen_point_marks.py draws them). CfgTacbftMeasures names the control each one carries.
     #define POINT_MARK(ID,NAME) \
         class GVAR(ID) { \
             name = NAME; \

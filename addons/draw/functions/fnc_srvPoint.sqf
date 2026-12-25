@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * POINT HERE on the server (user, 2026-12-24: press on the map to show your
- * squad a short-lived pointer): the sender's squad - every man of his group -
+ * POINT HERE on the server (press on the map to show your squad a short-lived
+ * pointer): the sender's squad - every man of his group -
  * gets the pointer (FUNC(pointShow)). One every POINT_GAP_S a man; a press
  * sooner is dropped.
  *

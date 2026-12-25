@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * An item's choices beside its segment of the radial wheel (user, 2026-12-24:
- * "mousing over that button should open up into a couple of choices that are
- * relevant. Call for Fire, CAS, LZ"): a short list of names, one row a choice,
+ * An item's choices beside its segment of the radial wheel:
+ * a short list of names, one row a choice,
  * just outside the ring in the segment's direction and kept inside the map.
  * The mouse on a row lights it and names it in the tapped-point box; a press
  * on one closes the wheel and runs it with the wheel's context. A disabled

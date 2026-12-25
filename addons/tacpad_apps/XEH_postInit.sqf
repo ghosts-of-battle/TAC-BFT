@@ -9,7 +9,7 @@ if (!hasInterface) exitWith {};
 // Full-size apps a tile or a reader hand-off opens. Anything not registered is
 // a no-op rather than an error, so a tile for an app that does not exist yet
 // sits there inert instead of throwing.
-// No COMMS app: messaging is TAC//MSG, the reader (O19, owner 2026-12-06).
+// No COMMS app: messaging is TAC//MSG, the reader.
 // The other apps register themselves from their own addons (tacbft_app_squad,
 // _weather, _arty, _timer;
 // DESIGN_OS.md 7.4 step 11, O29), under this same gate.
@@ -56,9 +56,9 @@ addMissionEventHandler ["Map", {
     };
 }];
 
-// NO TAC//SUPPORT APP (user, 2026-11-01, docs/DESIGN_SUPPORT_MESSAGING.md
-// step 9: "no support interface. The support system stays. The JTAC requests
-// support by sending a message to the asset"). Support is called from TAC//MSG.
+// NO TAC//SUPPORT APP (docs/DESIGN_SUPPORT_MESSAGING.md step 9: no support
+// interface. The support system stays. The JTAC requests support by sending a
+// message to the asset). Support is called from TAC//MSG.
 //
 // THE DELIVERY RECEIPT from the support core stays: a provider's asset
 // consumed an order, or never did, and the notify rail says so. A local hook,
@@ -72,15 +72,15 @@ if (!isNil QEFUNC(support,onAck)) then {
 };
 
 ["settings", FUNC(appSettings)] call EFUNC(tacpad,registerApp);
-// LOG - the notices log as an app again (user, 2026-11-09: "add back in the
-// logs app"): the MENU row and the LOG tile open the reader's LOG view.
+// LOG - the notices log as an app again:
+// the MENU row and the LOG tile open the reader's LOG view.
 [LOG_APP, FUNC(appLog)] call EFUNC(tacpad,registerApp);
 // MAP FIRST: the picked notice ringed on the map (FUNC(appLogPane)).
 [LOG_APP, {
     if (GVAR(logPick) isEqualTo []) exitWith {[]};
     [["pick", GVAR(logPick) # 0, GVAR(logPick) # 1]]
 }] call EFUNC(tacpad,registerPaneLayer);
-// The tablet bar's MENU: every app and the settings (user, 2026-10-30).
+// The tablet bar's MENU: every app and the settings.
 [MENU_APP, FUNC(appMenu)] call EFUNC(tacpad,registerApp);
 
 // The radio state each client publishes (tacbft_app_voip_fnc_radioPublish),

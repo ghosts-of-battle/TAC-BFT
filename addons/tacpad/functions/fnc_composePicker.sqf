@@ -126,7 +126,7 @@ private _tileY = [_body, _tiles, _bodyW - _scrollW] call FUNC(composeTiles);
 
 private _tagH = ([CARD_TAG_SIZE] call FUNC(textH)) + _padY;
 
-// Under headings (user, 2026-12-13: "where are all the templates"), PICK_GROUPS'
+// Under headings, PICK_GROUPS'
 // order; what is in none of them comes last.
 private _grouped = [];
 private _left = +(_cards apply {_x # 0});

@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * READ GRID's second readout (user, 2026-12-24: lat-long or MGRS), from the
+ * READ GRID's second readout (lat-long or MGRS), from the
  * terrain's own geo point (CfgWorlds latitude and longitude; Arma stores the
  * latitude negated, north negative) taken as the map's south-west corner.
  *

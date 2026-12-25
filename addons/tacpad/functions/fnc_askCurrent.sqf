@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The one question the walking view's keys answer now (user, 2026-11-06): the
+ * The one question the walking view's keys answer now: the
  * first waiting one (FUNC(askList) - FLASH first, then the newest); with none
  * waiting, the newest support request this player is the crew for, whose
  * questions he may ask (ASK_CREW_QUESTIONS). A new question starts on its

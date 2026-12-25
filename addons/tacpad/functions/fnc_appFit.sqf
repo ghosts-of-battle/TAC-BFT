@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * Shrinks an app's pane to what is in it, so a short app covers no more of the
- * map than it needs (user, 2026-12-12). Called after the app has drawn. A pane
+ * map than it needs. Called after the app has drawn. A pane
  * already full stays as it is.
  *
  * Arguments:

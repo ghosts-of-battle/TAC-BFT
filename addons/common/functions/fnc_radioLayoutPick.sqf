@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The player applies a presave (or the default) on the RADIO app (user, 2026-12-20:
- * "the presaves they can apply in game via the tablet"). His radios are set from it at
+ * The player applies a presave (or the default) on the RADIO app.
+ * His radios are set from it at
  * the plan's next look (FUNC(radioPlanRun): the layout is part of its stamp). It
  * comes before the one the mission maker gave (FUNC(radioPresaveSet)).
  *

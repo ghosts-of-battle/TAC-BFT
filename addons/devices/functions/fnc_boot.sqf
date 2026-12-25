@@ -93,7 +93,7 @@ private _ctrls = [_ground, _logo, _text, _title, _starting, _barBack, _bar];
         {ctrlDelete _x} forEach _ctrls;
         // Booted: no modifier is taken as held from before. A Ctrl from the
         // opening (ACE's self menu) whose KeyUp was never seen showed the
-        // radio channels on F1-F5 until a key was touched (user, 2026-12-24);
+        // radio channels on F1-F5 until a key was touched;
         // a modifier really held comes back with its next key event.
         if (true in GVAR(modsHeld)) then {
             GVAR(modsHeld) = [false, false, false];

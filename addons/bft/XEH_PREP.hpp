@@ -1,33 +1,23 @@
-PREP(init);
+PREP(start);
 PREP(autoEnable);
-PREP(loop);
-PREP(draw);
+// The slow tick: group marks, and who the member marks are for
+PREP(groupTick);
+PREP(groupMarks);
+PREP(groupSpot);
+PREP(groupAffil);
+PREP(memberTick);
 PREP(drawMemberKey);
 PREP(drawMembers);
 PREP(drawHeight);
 PREP(drawLabel);
 PREP(memberNumber);
-// The buddy pair, picked by ACE interaction (user, 2026-11-05)
+// The buddy pair, picked by ACE interaction
 PREP(buddyAdd);
 PREP(buddySet);
 PREP(buddyOf);
-// The friendlies the picture tracks, for the danger-close check and Point Man
-PREP(remove);
-
-PREP(getGroupPosition);
-PREP(getGroupMarkerShape);
-
-PREP(settingsAdd);
-PREP(settingsIcons);
-PREP(settingsColors);
-PREP(settingsNames);
-
-PREP(networkAdd);
-PREP(networkRemove);
-PREP(networkClear);
-PREP(networkAddObserver);
-PREP(networkRemoveObserver);
-PREP(networkClearObserved);
+// The group leader's menu
+PREP(leaderMenu);
+PREP(leaderChoices);
 
 PREP(findGroups);
 PREP(describeGroup);

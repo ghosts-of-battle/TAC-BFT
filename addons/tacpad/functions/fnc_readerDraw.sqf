@@ -11,7 +11,7 @@
  * Laid out in fractions of the reader's own rectangle, which is a fraction of
  * the host - the vanilla map's safe zone in native mode, the device screen in
  * tablet mode - so the same layout serves both. A list host (HOST_LIST: the
- * ATAK phones, the BMS handheld's big screen) gets the same reader laid out for
+ * ATAK phones, the NGBM handheld's big screen) gets the same reader laid out for
  * its short, wide screen (FUNC(readerPhone)).
  *
  * Arguments:
@@ -35,9 +35,8 @@ if (isNull _shell) exitWith {};
 // THE CONTENT IS ITS OWN GROUP, thrown away whole and rebuilt - a group has an
 // idc and no opinion about creation order.
 private _old = _shell controlsGroupCtrl IDC_RD_CONTENT;
-// THE CARD'S SCROLL SURVIVES THE REBUILD (user, 2026-11-05: "in messaging it
-// likes to return to the top, a pain if you are filling in lines at the
-// bottom"): every tick, marker and drop-down redraws the whole screen, so the
+// THE CARD'S SCROLL SURVIVES THE REBUILD:
+// every tick, marker and drop-down redraws the whole screen, so the
 // card body's place is kept here, with the card it belongs to, and
 // FUNC(composeCard) puts it back.
 if (!isNull _old) then {
@@ -68,18 +67,18 @@ private _pad = PAD * HOST_W;
 private _padY = PAD * HOST_H;
 private _rowH = ROW_H * GVAR(textScale) * GVAR(uiScale) * HOST_H;
 
-// A LIST HOST (HOST_LIST: the ATAK phones, the BMS handheld's big screen) has
+// A LIST HOST (HOST_LIST: the ATAK phones, the NGBM handheld's big screen) has
 // its own layout for its short, wide screen: FUNC(readerPhone).
 if (HOST_LIST) exitWith {[_shell] call FUNC(readerPhone)};
 
 // MAP FIRST'S WIDE PANE (docs/new/PLAN_ATAK_STYLE.md step 13): a header band
 // with NEW over the list and the thread, and the nets column left of them, kept
-// open (user, 2026-12-20: "add the nets here"; it was a NET drop-down).
+// open (it was a NET drop-down).
 private _paneMode = (uiNamespace getVariable [QGVAR(paneHandler), {}]) isNotEqualTo {};
 private _headH = 0;
 if (_paneMode) then {
-    // The buttons' height, and the inset above and under them (user, 2026-12-13:
-    // "to narrow needs to be taller" - the inset was taken out of the button).
+    // The buttons' height, and the inset above and under them (the inset was
+    // taken out of the button).
     _headH = ([READER_BTN_SIZE] call FUNC(textH)) + (3 + 2 * READER_INSET) * _padY;
     private _head = _display ctrlCreate [QGVAR(panel), IDC_RD_PANE_HEAD, _shell];
     _head ctrlSetPosition [0, 0, _w, _headH];
@@ -103,7 +102,7 @@ private _root = _content;
 
 private _ruleW = RULE_THICK * pixelW;
 private _railW = [_w * READER_RAIL_W, _paneRailW] select _paneMode;
-// The list wider on the tablet (user, 2026-12-20: "make wider").
+// The list wider on the tablet.
 private _listW = _baseW * ([READER_LIST_W, READER_PANE_LIST_W] select _paneMode);
 private _lx = [_railW + _ruleW, 0] select (_railW isEqualTo 0);
 private _detailX = _lx + _listW + _ruleW;
@@ -126,7 +125,7 @@ if (_paneMode) then {
 };
 [_root, [_lx + _listW, 0, _ruleW, _h], _dim] call FUNC(drawFill);
 
-// CLOSE, top-right of the window, on every view (user, 2026-09-05), and the
+// CLOSE, top-right of the window, on every view, and the
 // FLASH banner back on top of the redraw. DRAWN LAST, AFTER THE VIEW - a label
 // drawn across a button AFTER the button is a hole in it (FUNC(drawHit)) - so
 // this is a block each branch below ends on.

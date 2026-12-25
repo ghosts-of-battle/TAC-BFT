@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * One map label of the BFT (user, 2026-12-24: "cleaner, crisper"): the one
+ * One map label of the BFT: the one
  * text size (tacbft_tacpad_fnc_fontH), one font, a thin dark outline, and a
  * faint dark strip behind it so it reads on any map - satellite, forest, or a
  * map mod's colours. Beside an icon it starts half the icon's width off the
@@ -33,8 +33,8 @@ params ["_map", "_pos", ["_text", "", [""]], "_colour", ["_align", "right", [""]
 
 if (_text isEqualTo "") exitWith {};
 
-// Never under LABEL_SIZE_MIN (user, 2026-12-24, the vehicle tablet: "the font
-// is so small I can't read it"): the shell's size shrinks with a tablet's fill.
+// Never under LABEL_SIZE_MIN (the vehicle tablet: the font is so small I can't
+// read it): the shell's size shrinks with a tablet's fill.
 private _size = if (isNil QEFUNC(tacpad,fontH)) then {LABEL_SIZE_ALONE} else {([] call EFUNC(tacpad,fontH)) max LABEL_SIZE_MIN};
 // The text's width, estimated from its letters: a condensed letter is about
 // LABEL_CHAR_K of the text height, turned from height units into width units.

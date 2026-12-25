@@ -3,9 +3,8 @@
  * Author: YonV
  * Draws a runway on a map control: a coloured box along the heading, lightly
  * filled so the map's own runway shows through, its number at each end (the
- * number you land on from that end), its text at the middle (user, 2026-12-24:
- * "we're just coloring it white ... put a colored box around that ... the
- * proper runway numbers on it"), and, given a touchdown point, the thin approach cone out from
+ * number you land on from that end), its text at the middle,
+ * and, given a touchdown point, the thin approach cone out from
  * it the way aircraft come in from (DESIGN_VIEWS.md section 6). The terrain's
  * runways (FUNC(drawTracks)) and hand-drawn landing strips (FUNC(shapeDraw))
  * both draw through here, so they look the same.

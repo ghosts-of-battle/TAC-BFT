@@ -52,7 +52,7 @@ params [
 
 if (isNull player) exitWith {[false, "no player"]};
 
-// NOT SENT IS SAID AND LOGGED (user, 2026-11-02: "arty never replied"). A send
+// NOT SENT IS SAID AND LOGGED. A send
 // refused here never reaches the server, so the server's RPT has nothing; the
 // composer said why on its status line alone. Every refusal below is a
 // NOT SENT popup upper right and one INFO line: the card and the reason.

@@ -40,8 +40,8 @@ private _colour = if (_triage in TRIAGE_LEVELS) then {TRIAGE_COLOURS # (_triage 
 private _word = STATE_WORDS select _state;
 if (_triage in TRIAGE_LEVELS) then {_word = format ["T%1%2 %3", _triage, ["?", ""] select _card, _word]};
 
-// the longest tourniquet, in minutes (design row_line_2). No MIST age (user,
-// 2026-11-08: "what is the word mist for"): the MIST STALE alert says it.
+// the longest tourniquet, in minutes (design row_line_2). No MIST age:
+// the MIST STALE alert says it.
 private _tqLong = 0;
 {
     private _on = if (_x isEqualType 0) then {_x > 0} else {false};

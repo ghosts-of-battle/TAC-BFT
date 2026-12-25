@@ -3,7 +3,7 @@
  * Author: YonV
  * Breaks a key label into lines that fit its cell: only between words, never in
  * one. The type gets smaller when the longest word is wider than the cell, or
- * when the lines stand taller than it (user, 2026-12-12: "words can wrap").
+ * when the lines stand taller than it.
  *
  * Arguments:
  * 0: The label <STRING>

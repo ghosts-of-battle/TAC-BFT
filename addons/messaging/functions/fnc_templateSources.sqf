@@ -3,8 +3,7 @@
  * Author: YonV
  * The sources whose card of an id counts now, lowest first. The mission's cards
  * (cards.hpp, FUNC(loadTemplates)) count only with the setting GVAR(templateSet)
- * on CUSTOM (user, 2026-12-12: "a setting in cba to switch between nato
- * standard, shorten, and custom").
+ * on CUSTOM.
  *
  * Arguments:
  * 0: Template id <STRING>

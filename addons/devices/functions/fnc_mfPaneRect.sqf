@@ -36,8 +36,6 @@ private _w = (switch (_kind) do {
 }) * _uw;
 private _top = _my + MF_GAP_U * _uh;
 private _bottom = _my + _mh - _cursorH - MF_GAP_U * _uh;
-// MSG TAKES THE WHOLE SCREEN, read or written (user, 2026-12-22: "it can go
-// all the way to the left window border"; 2026-12-24: "Messaging app needs to
-// take up the whole screen ... too squished up if it's not full screen").
+// MSG TAKES THE WHOLE SCREEN, read or written.
 if (_kind in [PANE_MSG, PANE_COMPOSE]) then {_w = _right - _mx - MF_GAP_U * _uw};
 [(_right - _w) max _mx, _top, _w min (_right - _mx), _bottom - _top]

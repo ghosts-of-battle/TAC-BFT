@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The custom-channel gauge every device shows (user, 2026-10-21: "add to all
- * devices a net use % of the 10 custom channels"): "CH 3/10 30%", from
+ * The custom-channel gauge every device shows: "CH 3/10 30%", from
  * tacbft_voice_fnc_channelUse. Game voice has ten custom channels in all -
  * C2, A2G, each live CALL and anything the mission made - so this is how close
  * the next call is to having none. "" with no game voice running here or

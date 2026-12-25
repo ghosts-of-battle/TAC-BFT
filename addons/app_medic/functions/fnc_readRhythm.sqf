@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * A man's cardiac rhythm, as an index into RHYTHMS, and where it was read.
- * The tablet is an EKG (user, 2026-10-22), so the rhythm is live on every man
+ * The tablet is an EKG, so the rhythm is live on every man
  * the system has set up.
  *
  * ACM: ACM_circulation_Cardiac_RhythmState, its own enum (RHYTHMS is ACM's

@@ -16,7 +16,7 @@ TAC//C2 becomes the leader's board for running the plan: who has reached which l
 
 What stays: the measure types already in the addon, the HUD drawing within 1 km, the no fire area check on fires and CAS, and leaders (`isLeader`) as the only editors.
 
-Read from `D:\Git\ghost\addons\c2`, `maptools`, `bft` and `tacpad_apps`, plus `DESIGN_VIEWS.md` and `DESIGN_AIR_DISPLAY.md` in this folder. Nothing was run in game.
+Read from `ghost\addons\c2`, `maptools`, `bft` and `tacpad_apps`, plus `DESIGN_VIEWS.md` and `DESIGN_AIR_DISPLAY.md` in this folder. Nothing was run in game.
 
 ## Status board
 
@@ -205,7 +205,7 @@ Both go through the messaging the suite already has. The board adds no second me
 
 ## Build notes for Code
 
-For the ghost repo (`D:\Git\ghost`) and TAC-BFT. Follow `AGENTS.md`: ACE coding guidelines, CBA macros, one function per file with the ACE header, `python tools/check_all.py` before every commit, `python tools/gen_docs.py` after changing an addon, every setting read somewhere. Function names below are proposals. Where this doc and the code disagree, ask.
+For the ghost repo (`ghost`) and TAC-BFT. Follow `AGENTS.md`: ACE coding guidelines, CBA macros, one function per file with the ACE header, `python tools/check_all.py` before every commit, `python tools/gen_docs.py` after changing an addon, every setting read somewhere. Function names below are proposals. Where this doc and the code disagree, ask.
 
 ### Where each part goes
 

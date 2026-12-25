@@ -7,8 +7,7 @@ Description:
     settings. Row 0 is always the one nearest the chosen corner; on a bottom
     corner the stack therefore grows upward.
 
-    ON THE CARRIED DEVICE (user, 2026-12-24: "put the notification system on
-    whatever device they have"). While the walking view of a phone or a side
+    ON THE CARRIED DEVICE. While the walking view of a phone or a side
     device is up, the stack stands inside that device's screen, from its top
     down, the screen's width less an inset; a row that would pass the
     screen's bottom is not given (FUNC(show) queues it). The devices addon
@@ -22,8 +21,7 @@ Description:
 Parameters:
     _row   : NUMBER - 0-based position in the stack.
     _lines : NUMBER - its height in font heights (default ROW_LINES); a card
-             is as tall as its text (FUNC(show); user, 2026-12-24: "the
-             message doesn't fit in the card. It cut the text off").
+             is as tall as its text (FUNC(show)).
     _above : ARRAY  - the rows above's heights in font heights (default: the
              stack's, GVAR(slots)).
 

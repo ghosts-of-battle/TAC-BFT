@@ -5,8 +5,7 @@
  * board shows them (tacbft_tacpad_fnc_radioBoard). With Task Force Radio
  * Standalone the board also gets its microphone and speaker mutes.
  *
- * Checked against the source of both builds (D:\Git\task-force-arma-3-radio,
- * D:\Git\task-force-radio-standalone). Channels are shown 1-based, TFAR's are
+ * Checked against the source of both builds. Channels are shown 1-based, TFAR's are
  * 0-based; its volume is 0 to VOLUME_STEPS; its ear is 0 both, 1 left, 2
  * right. The second channel is TFAR's additional channel, -1 for none; only
  * some short-range radios have one ("tf_additional_channel"). The mutes are
@@ -49,8 +48,7 @@ private _out = [];
             _second = [format [CHANNEL_FORMAT, _number + 1], SECOND_OFF] select (_number < 0);
         };
 
-        // A button per channel, its name from the player's radio layout (user,
-        // 2026-12-22: "put the channels across the top").
+        // A button per channel, its name from the player's radio layout.
         private _channels = [];
         for "_n" from 1 to ([SR_CHANNELS, LR_CHANNELS] select _lr) do {
             _channels pushBack [[_kind, _n] call FUNC(channelName), _n isEqualTo (_channel + 1), RADIO_ACT_CHANNEL, str _n];

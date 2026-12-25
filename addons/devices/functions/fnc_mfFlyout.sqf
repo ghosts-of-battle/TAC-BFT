@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Opens a tool's pane on the tablet's map, at its right edge, or closes it
- * with "". ONE WINDOW AT A TIME (user, 2026-12-13: "changing apps should close
- * the open apps"): opening one closes the open app and any other tool, and the closing tool's close code
+ * with "". ONE WINDOW AT A TIME:
+ * opening one closes the open app and any other tool, and the closing tool's close code
  * runs (DRAW's takes the draw bar down). The pane is as tall as what is in it.
  * Called again with the same id it redraws in place.
  *
@@ -42,9 +42,8 @@ private _rows = _display getVariable [QGVAR(rows), createHashMap];
 (_rows getOrDefault ["map", [0, 0, 0, 0]]) params ["_mx", "_my", "_mw", "_mh"];
 private _cursorH = (_rows getOrDefault ["cursor", [0, 0, 0, 0]]) # 3;
 
-// Every list scrolls when it is taller than the map, DRAW too (user,
-// 2026-12-24: its rows had been packed to the map's height until their words
-// overlapped).
+// Every list scrolls when it is taller than the map, DRAW too (its rows had been
+// packed to the map's height until their words overlapped).
 (GVAR(mfTools) getOrDefault [_id, ["", 0, {}, {}, MF_FLY_W_U]]) params ["", "", "", "_draw", ["_flyW", MF_FLY_W_U], "", ["_twoW", 0]];
 private _h = _mh - _cursorH - 2 * MF_GAP_U * _uh;
 private _y0 = _my + MF_GAP_U * _uh;
@@ -55,7 +54,7 @@ private _body = controlNull;
 private _fill = controlNull;
 private _used = 0;
 // Drawn at its width; taller than the map and the tool has a two-column
-// width (DRAW's MARKER; user, 2026-12-24: "fit all on one goddamn screen"),
+// width (DRAW's MARKER; all on one screen),
 // drawn again that wide, in two columns.
 {
     _x params ["_flyNow", "_two"];
@@ -90,9 +89,7 @@ if (_used < _h) then {
 [_body, [0, 0, _w, _used], ["ink"] call EFUNC(tacpad,theme), RULE_THIN] call EFUNC(tacpad,drawFrame);
 
 // AN X IN THE TOP RIGHT, on the pane's group so it stays put when the list
-// scrolls (user, 2026-12-24: "the layers needs ... a close button. A lot of
-// these windows, like contact, all of them like need a little X up in the
-// upper right hand corner to close").
+// scrolls.
 private _xH = MF_FLY_ROW_U * _uh;
 private _xW = _xH * pixelW / pixelH;
 private _close = [_w - _xW, 0, _xW, _xH];

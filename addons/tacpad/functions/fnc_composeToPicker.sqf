@@ -71,8 +71,7 @@ private _listW = _bodyW - _scrollW - _pad;
 
 private _targets = [] call FUNC(composeTargets);
 
-// THE SUPPORT ASSETS, IN THEIR OWN GROUP (user, 2026-11-01: "make the cas units
-// selectable as message receivers"; docs/DESIGN_SUPPORT_MESSAGING.md 6.1) -
+// THE SUPPORT ASSETS, IN THEIR OWN GROUP (docs/DESIGN_SUPPORT_MESSAGING.md 6.1) -
 // under the nets, squads and men, for a man the Support tasking tag lets task
 // them. A card that goes to support - `cas` - opens the picker on that group,
 // narrowed to its type, so it comes first. See FUNC(composeToSupport).

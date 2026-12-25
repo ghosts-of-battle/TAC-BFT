@@ -7,8 +7,8 @@
 
 #include "\z\tacbft\addons\main\script_macros.hpp"
 
-// THE DEVICES WITH A BATTERY (user, 2026-12-24): every item an addon lists in
-// its CfgPatches weapons[] - the devices' phone, side devices, RDC, flight
+// THE DEVICES WITH A BATTERY: every item an addon lists in
+// its CfgPatches weapons[] - the devices' phone, side devices, flight
 // items and tablet, and the ATAK phones and tablet when that addon is loaded.
 // Read from config at preInit (FUNC(classes)), so a new device item needs no
 // edit here.

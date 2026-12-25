@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * The device items with a battery, from config: every item in the devices'
- * CfgPatches weapons[] (phone, side devices, RDC, flight items, tablet), and
+ * CfgPatches weapons[] (phone, side devices, flight items, tablet), and
  * the ATAK addon's when it is loaded. Read, not typed, so a new device item
  * listed there gets a battery with no edit here.
  *

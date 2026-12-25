@@ -3,7 +3,7 @@
  * Author: YonV
  * Sets one radio from the player's radio layout (the mission's radio.hpp,
  * tacbft_common_fnc_radioPlanEntry): each channel's frequency. The channel it
- * is on stays the player's (user, 2026-12-20: "don't do that"); the rest stays
+ * is on stays the player's; the rest stays
  * as the radio has it.
  *
  * Arguments:

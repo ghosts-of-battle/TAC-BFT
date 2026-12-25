@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * Puts the player's nets on the eight net buttons - two pages of four,
- * page 1 the QUICK ACCESS page (user, 2026-11-07: "4 quick access and then 2
- * pages of 4 additional") - and says which page the rows show.
+ * page 1 the QUICK ACCESS page - and says which page the rows show.
  *
  * WHAT GOES WHERE. The player's choice is GVAR(netButtons) (set on the
  * tablet's RADIO app, NETS > BUTTONS; FUNC(netAssign)): a net id per button,

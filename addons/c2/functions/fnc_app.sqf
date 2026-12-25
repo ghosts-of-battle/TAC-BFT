@@ -45,7 +45,7 @@ if (_tab isNotEqualTo TAB_BOARD) then {
 };
 
 // The board's nine columns want the WIDE pane; the other tabs leave the map room
-// to draw on (user, 2026-12-13: "wraped text hidden").
+// to draw on.
 EGVAR(tacpad,paneKinds) set [APP_ID, [PANE_SIDE, PANE_WIDE] select (_tab isEqualTo TAB_BOARD)];
 // ON A LIST HOST (HOST_LIST, the ATAK): the body scrolls, the tabs' words are
 // short, the rows are the list's and the board is a list (FUNC(appBoardList)).
@@ -69,7 +69,7 @@ if (_list) then {
 [_body, [0, 0, _w, _rowH], _tabs, _tab, QGVAR(tab), APP_ID] call EFUNC(tacpad_apps,appPageTabs);
 private _area = [0, _rowH + _padY, _w, _h - _rowH - _padY];
 
-// THE VIEW (user, 2026-12-24: "platoon view, squad view"), under the tabs on
+// THE VIEW, under the tabs on
 // the board and the list; not while another addon forces one (FUNC(viewNow)).
 if (_tab in [TAB_BOARD, TAB_LIST] && {(missionNamespace getVariable [QGVAR(viewForced), ""]) isEqualTo ""}) then {
     private _view = [] call FUNC(viewNow);

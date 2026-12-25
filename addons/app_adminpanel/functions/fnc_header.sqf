@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The top bar (user, 2026-12-20: "the top bar form d with weather time ect
- * ect"): TAC//ADMIN, the server's FPS, AI and players, the mission's name,
+ * The top bar: TAC//ADMIN, the server's FPS, AI and players, the mission's name,
  * then the server's pages - TIME / WEATHER, MISSION, MESSAGES, SERVER - and
  * CLOSE. A page opens in the right pane; pressed again it closes.
  *

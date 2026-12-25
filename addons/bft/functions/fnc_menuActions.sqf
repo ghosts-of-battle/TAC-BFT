@@ -13,7 +13,7 @@
  *
  * Without messaging, MESSAGE, CALL FOR FIRE and CAS are left out; TUNE RADIO
  * only with the suite voice. CALL FOR FIRE and CAS are open to everyone:
- * TAC-BFT has no roles (user, 2026-12-20).
+ * TAC-BFT has no roles.
  *
  * Arguments:
  * 0: Hit [id, kind, object, pos] <ARRAY>

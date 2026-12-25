@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * A list panel (PANE_NARROW: MARKS, DRAW, LAYERS, CONTACTS) only as tall as
- * what is drawn in it (user, 2026-12-24, on the S20 screenshot: "way to wide
- * poor use of space"): the body cut to the height its rows took, the panel
+ * what is drawn in it (on the S20 screenshot: way to wide poor use of space): the body cut to the height its rows took, the panel
  * to its header and that body - the map shows under it. Taller than the pane,
  * it keeps the pane's height and scrolls. On a panel's portrait screen the
  * pane keeps its foot (FUNC(paneRect)).

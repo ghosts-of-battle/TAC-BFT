@@ -52,7 +52,7 @@ GVAR(boardSent) set [_sideText, +_pairs];
 private _var = format ["%1_%2", QGVAR(board), _sideText];
 // A copy: the columns and rows in it are the live board's own arrays, and on the
 // host a change to them would change what the app last drew as well, so it never
-// saw one (user, 2026-12-13: "this was slow to update").
+// saw one.
 missionNamespace setVariable [_var, +_pairs];
 publicVariable _var;
 true

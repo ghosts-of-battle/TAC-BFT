@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The right pane (user, 2026-12-20: "tabs on the right sorted by what your
- * doing"). With a top bar page open, that page and BACK. Otherwise the man you
+ * The right pane. With a top bar page open, that page and BACK. Otherwise the man you
  * picked, and his tabs: ACTIONS, FIND, MEDICAL, VEHICLE, then any a mod adds
  * (CFG_ADMIN_TABS; TAC//UNIT's QUALS).
  *

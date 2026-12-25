@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What one autofill source answers now (report-card review, user 2026-11-02,
- * decision 5). A field's autoFill names the source; one that takes an
+ * What one autofill source answers now (report-card review, decision 5). A field's autoFill names the source; one that takes an
  * argument names it after AUTO_SEP.
  *
  *   vehicle                       FUNC(autoVehicle)

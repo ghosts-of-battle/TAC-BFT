@@ -6,8 +6,7 @@
  * nobody placed in the default order given, a placed tile past the last AUTO
  * one follows them, and a tile switched off is not in it. One algorithm for
  * the band (FUNC(tileData)) and for SETTINGS > LIVE TILES, which shows what
- * is at each position (user, 2026-10-30: "auto is annoying, fill in what's
- * there now").
+ * is at each position.
  *
  * Arguments:
  * 0: Tile ids in the default order <ARRAY>

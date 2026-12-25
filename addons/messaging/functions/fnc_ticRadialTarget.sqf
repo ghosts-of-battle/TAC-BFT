@@ -3,9 +3,7 @@
  * Author: YonV
  * The radial menu's target provider for TROOPS IN CONTACT marks
  * (tacbft_tacpad_fnc_registerRadial): the TIC mark under the press
- * (FUNC(srvTic), FUNC(cltMarker)), so it can be deleted (user, 2026-12-24:
- * "I need a way to delete tick markers ... I can't seem to do anything with
- * them").
+ * (FUNC(srvTic), FUNC(cltMarker)), so it can be deleted.
  *
  * Arguments:
  * 0: The map <CONTROL>

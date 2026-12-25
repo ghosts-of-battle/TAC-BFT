@@ -4,9 +4,8 @@
  * The quick-reply tiles under an opened thread (FUNC(readerQuick)): which
  * replies, with what on each tile, and what a press does.
  *
- * WHAT THE ASSET ASKED, FIRST (docs/DESIGN_SUPPORT_MESSAGING.md 5.4 and 7,
- * user 2026-11-01: "per the doc i want to use the messaging system to call ai
- * support"). While the newest message on the thread is the asset's `prompt`
+ * WHAT THE ASSET ASKED, FIRST (docs/DESIGN_SUPPORT_MESSAGING.md 5.4 and 7: per
+ * the doc i want to use the messaging system to call ai support). While the newest message on the thread is the asset's `prompt`
  * card, its Answers - reply card ids, comma-separated - are the row: ADJUST?
  * offers ADD, DROP, LEFT, RIGHT, FFE and EOM. A prompt whose answers the
  * thread will take none of falls back to the rules below.
@@ -47,8 +46,7 @@
  * to. A question's answers may be answer-only cards (HOT, COLD, CORRECT ...):
  * they are offered here, and only here (FUNC(threadLegal) argument 2).
  *
- * SEND SITREP ON A TIC THREAD (user, 2026-11-02: "after contact a sitrep
- * should be sent"): first on the row, for the TIC's sender and his squad
+ * SEND SITREP ON A TIC THREAD: first on the row, for the TIC's sender and his squad
  * leader, while the thread is open and the deck has a SITREP card. It opens the
  * SITREP in the composer, in the thread (FUNC(sitrepAfterTic)). When the
  * sender's watch has found the contact over (FUNC(contactCheck)), the row's
@@ -206,14 +204,12 @@ if (_result isNotEqualTo []) exitWith {_result};
 
 // ---------------------------------------------- the support card's row ---
 // THE CARD'S OWN LIST FOR YOUR SIDE (CfgTacbftReplies.hpp, the mission's
-// tac\bft\replies.hpp over it; user, 2026-12-24: "for each template card ...
-// quick replies based on your role. Sender, receiver"). The sender's list is
+// tac\bft\replies.hpp over it). The sender's list is
 // followed by MY GRID and his own phrases ("the only quick response you gave
 // me for medevac was close"); the receiver's is all he gets ("Accept, en
 // route, on station").
-// THE SENDER'S LIST TO WHO SENT IT, NOT IN AN AIRCRAFT'S CREW (user,
-// 2026-12-24: "I'm the pilot. In the aircraft. The quick reply should reflect
-// what I'm doing"): aircrew get the receiver's list.
+// THE SENDER'S LIST TO WHO SENT IT, NOT IN AN AIRCRAFT'S CREW:
+// aircrew get the receiver's list.
 private _sender = _myUid isEqualTo _issuer && {([] call FUNC(radialSeat)) isNotEqualTo RADIAL_SEAT_AIR};
 ([_rootId, _sender] call FUNC(replyList)) params ["_listed", "_list"];
 
@@ -284,8 +280,7 @@ private _known = missionNamespace getVariable [QEGVAR(messaging,templateIds), []
     if (_free) then {_tiles pushBack [toUpper _entry, QUICK_PHRASE, "", []]};
 } forEach (GVAR(quickReplies) splitString ",");
 
-// MY GRID FIRST (user, 2026-12-24: "the first quick reply should be my
-// grid"): your grid as words, where the thread takes words.
+// MY GRID FIRST: your grid as words, where the thread takes words.
 if (_free && !_crewRow) then {_tiles = [[QUICK_GRID_WORD, QUICK_GRID, "", []]] + _tiles};
 
 private _cap = [READER_TILES - 1, _most] select _listed;

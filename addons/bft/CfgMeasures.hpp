@@ -502,6 +502,6 @@ class CfgTacbftMeasures {
         pointIcon = "";
     };
 
-    // The rest of the owner's control list (DESIGN_OS.md 7.2).
+    // The rest of the control list (DESIGN_OS.md 7.2).
     #include "CfgMeasuresControls.hpp"
 };

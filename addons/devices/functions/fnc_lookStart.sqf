@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * THE QUICK LOOK (user, 2026-12-13: "the arros keys to be quick look to apps the
- * players defins in settings hold key to see release to go back to bft"): while
+ * THE QUICK LOOK: while
  * LEFT or RIGHT is held, the walking device shows the page of the app the
  * player set for it (SETTINGS > KEYS); FUNC(lookEnd) on the release goes back to
  * the map. UP / DOWN zoom (FUNC(overlayZoom)).

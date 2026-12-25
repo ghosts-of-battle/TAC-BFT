@@ -10,10 +10,10 @@
  * every label is the one size on a faint strip (FUNC(drawLabel)). Runs on
  * the map control's Draw event every frame - the map, the tablet and the
  * phone all hang it - off the member list and voice table
- * FUNC(draw) rebuilds on its own tick; this file decides nothing about WHO,
+ * FUNC(memberTick) rebuilds on its own tick; this file decides nothing about WHO,
  * only how they look.
  *
- * NO SECOND ICON (user, 2026-12-20): the number used to be a circle of its
+ * NO SECOND ICON: the number used to be a circle of its
  * own beside the name; now the number is the start of the label.
  *
  * THE WALKING VIEW'S MARKS (docs/DESIGN_PHONE_WALKING.md, "Map") are drawn
@@ -21,7 +21,7 @@
  * map screen and the tablet draw as they always did:
  * - tacbft_bft_selfLarge <BOOL>: your own icon larger, a plain disc with the
  *   dark arrow of your facing. It is still the one icon of this draw - never
- *   a second one over it (user, 2026-10-22).
+ * a second one over it.
  * - tacbft_bft_memberMarks <HASHMAP>: hashValue of a man -> [wounded, no
  *   link]. Wounded: a red + off his label's lower right. No link: his label
  *   greyed. The table is the asker's
@@ -47,11 +47,11 @@ params [["_map", controlNull, [controlNull]]];
 if (!GVAR(on) || GVAR(memberMarkers) isEqualTo 0) exitWith {};
 private _members = GVAR(memberUnits);
 if (isNil "_members") exitWith {};
-// A MAP THE ENGINE DRAWS NO "YOU" ON (the tablet's, user 2026-11-05: "i
-// should see myself and my team"): FUNC(draw) leaves you out where the engine
+// A MAP THE ENGINE DRAWS NO "YOU" ON (the tablet's: i should see myself and my
+// team): FUNC(memberTick) leaves you out where the engine
 // already shows you, so a map flagged drawSelf puts you back.
 if (_map getVariable [QGVAR(drawSelf), false] && {alive ACE_player} && {!(ACE_player in _members)}) then {
-    _members = +_members; // a copy: the shared list stays as FUNC(draw) left it
+    _members = +_members; // a copy: the shared list stays as FUNC(memberTick) left it
     _members pushBack ACE_player;
 };
 if (_members isEqualTo []) exitWith {};
@@ -75,8 +75,7 @@ private _squadShow = (missionNamespace getVariable [QGVAR(drawShow), createHashM
 // The walking view's marks, when this map control asks for them (header).
 private _selfLarge = _map getVariable [QGVAR(selfLarge), false];
 private _marks = _map getVariable [QGVAR(memberMarks), createHashMap];
-// NO ROLL-UP (user, 2026-12-24: "I do not need a group marker on top of my
-// own squad ... I need individual squad markers"): every man his own mark at
+// NO ROLL-UP: every man his own mark at
 // every zoom.
 // THE NUMBER KEY's lines (FUNC(drawMemberKey)), while the map shows numbers
 // without names, on every map.
@@ -91,8 +90,7 @@ private _mpp = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapSc
     if (isNull _x || {!alive _x}) then {continue};
 
     private _self = _x isEqualTo ACE_player;
-    // NONE OF YOUR OWN IN A VEHICLE (user, 2026-12-24: "I don't need a personal
-    // marker when I'm in an aircraft or vehicle"): the vehicle's mark is you.
+    // NONE OF YOUR OWN IN A VEHICLE: the vehicle's mark is you.
     if (_self && {!isNull objectParent _x}) then {continue};
     if (!_self && _noFriendly) then {continue};
     if (!_self && {_squadShow in [SHOW_NO, SHOW_ROLLED]}) then {continue};
@@ -114,8 +112,7 @@ private _mpp = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapSc
         if (_state isEqualTo STATE_DROPPED) then {continue};
         _stale = _state isEqualTo STATE_STALE;
         _gpsOk = _rec select TRACK_GPS;
-        // LIVE, HE IS WHERE HE IS (user, 2026-12-24: "The numbers that are on
-        // the squad members are not real time"): every frame while his link
+        // LIVE, HE IS WHERE HE IS: every frame while his link
         // is live and he has GPS; stale or no GPS, where he last reported.
         if (_stale || !_gpsOk) then {
             _pos = _rec select TRACK_POS;
@@ -132,20 +129,17 @@ private _mpp = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapSc
     private _alpha = ([1, MEMBER_DOWN_ALPHA] select (lifeState _x isEqualTo "INCAPACITATED")) * ([1, _fade] select _stale);
     _fill = (_fill select [0, 3]) + [_alpha];
 
-    // THE KEY HAS HIM ZOOMED OUT TOO (user, 2026-12-24: "as
-    // I zoom out, they just disappear"; the walking views open zoomed out).
+    // THE KEY HAS HIM ZOOMED OUT TOO (the walking views open zoomed out).
     if (_keyed && !_self) then {_keyLines pushBack [[_x] call FUNC(memberNumber), name _x, _fill]};
 
     // 1. the voice ring - green on a radio net, pale green in direct voice
-    // (user, 2026-12-24: red is only for bad)
+    // (red is only for bad)
     private _talking = (_voice getOrDefault [hashValue _x, [objNull, VOICE_NONE]]) select 1;
     if (GVAR(memberVoiceRings) && _talking > VOICE_NONE) then {
         _map drawIcon [MEMBER_RING, [RING_DIRECT, RING_RADIO] select (_talking isEqualTo VOICE_RADIO), _pos, _msize, _msize, 0, "", 0];
     };
 
-    // THE LABEL IS THE MARK (user, 2026-12-20: "can we not add the extra icon,
-    // and make the number part of the name, then add an option for name and
-    // number or just number"): his member number, then his name unless the
+    // THE LABEL IS THE MARK: his member number, then his name unless the
     // player picked NUMBER ONLY (tacbft_bft_memberLabel), in his team colour,
     // outlined, centred where he is. Names off leave the number.
     private _number = str ([_x] call FUNC(memberNumber));
@@ -155,24 +149,19 @@ private _mpp = (_map ctrlMapScreenToWorld [0.5, 0.5]) distance2D (_map ctrlMapSc
     private _textColour = [_fill, [MEMBER_NOLINK_RGBA select 0, MEMBER_NOLINK_RGBA select 1, MEMBER_NOLINK_RGBA select 2, _alpha]] select _noLink;
 
     if (_self) then {
-        // YOU keep your circle - the one icon that is yours (user,
-        // 2026-10-22) - with a soft cone where you face, as a phone map shows
-        // it (user, 2026-12-24), and your label beside it.
+        // YOU keep your circle - the one icon that is yours
+        // - with a soft cone where you face, as a phone map shows
+        // it, and your label beside it.
         {
             _x params ["_reach", "_alphaK"];
             private _len = SELF_CONE_PX * _reach * _mpp;
             private _cone = (_fill select [0, 3]) + [SELF_CONE_ALPHA * _alphaK * _alpha];
             _map drawTriangle [[_pos, _pos getPos [_len, _dir - SELF_CONE_HALF], _pos getPos [_len, _dir + SELF_CONE_HALF]], _cone, LABEL_FILL];
         } forEach [[1, 1], [SELF_CONE_INNER, 1]];
-        // No dot of your own over you, white or black (user, 2026-12-24: "I
-        // do not need a dot to tell me where I am on the map because I have
-        // rings around me"): the cone and your label are you.
+        // No dot of your own over you, white or black: the cone and your label are you.
         [_map, _pos, _label, _fill, "left", _msize, false] call FUNC(drawLabel);
     } else {
-        // The number alone, no dark box (user, 2026-12-24: "just the numbers
-        // on the player will work"), BESIDE his icon, not over it (user,
-        // 2026-12-24: "they just need to be next to the player icon, not on
-        // top of it").
+        // The number alone, no dark box, BESIDE his icon, not over it.
         [_map, _pos, _label, _textColour, "right", _msize, false] call FUNC(drawLabel);
     };
 

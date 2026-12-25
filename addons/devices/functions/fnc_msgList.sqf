@@ -68,8 +68,7 @@ private _detailRows = [];
 private _cached = (missionNamespace getVariable [QEGVAR(messaging,cache), createHashMap]) getOrDefault [_row getOrDefault ["threadId", ""], []];
 private _newest = (_cached param [1, []]) param [count (_cached param [1, []]) - 1, createHashMap];
 if (count _newest > 0 && {!isNil QEFUNC(messaging,render)}) then {
-    // No NEWEST heading (user, 2026-12-24: "I'm not sure if you need the word
-    // newest"): the lines follow the pick at once.
+    // No NEWEST heading: the lines follow the pick at once.
     {
         // "LINE - info" (DESIGN_OS.md 9a): the line's name, then what it says.
         private _at = _x find SIDE_SEP;

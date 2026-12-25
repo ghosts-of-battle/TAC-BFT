@@ -1,4 +1,4 @@
-// TAC-BFT radio set-up (class CfgTacbftRadio). Channels only: a name and a
+// TAC-BMS radio set-up (class CfgTacbftRadio). Channels only: a name and a
 // number each, a comma between. The number is the frequency in MHz; on the
 // ACRE PRC-343 it is the channel. Empty "": nothing on that radio. Only the
 // loaded radio mod's lines are read.

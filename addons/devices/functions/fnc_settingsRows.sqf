@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * The rows of the tablet's SETTINGS > SETUP, KEYS, MARKS, RADIO and
- * PHONE pages (user, 2026-12-13: "this needs a big overhaul ... more
- * intuitive"): short names, and one device at a time where a page is per
+ * PHONE pages: short names, and one device at a time where a page is per
  * device. Registered with tacbft_tacpad_apps' settings app in XEH_preInit and
  * drawn by it (tacbft_tacpad_apps_fnc_appSettings), so the ranges, the key
  * lists and the button list stay this addon's.
@@ -13,8 +12,7 @@
  * persists as Addon Options keeps it; a setting the server or mission forces
  * is drawn read-only (tacbft_tacpad_apps_fnc_settingLocked). The walking view's
  * shown state is the player's profile, not a CBA setting. The layers are the
- * LAYERS app's (tacbft_bft_fnc_layersPanel), not a page here (user, 2026-12-24:
- * "I prefer just keep the layer app and I don't need layer settings").
+ * LAYERS app's (tacbft_bft_fnc_layersPanel), not a page here.
  *
  * Arguments:
  * 0: Page - "setup", "keys", "vehicle", "marks" or "phone" <STRING>
@@ -109,7 +107,7 @@ private _fnc_bound = {
     _words joinString "+"
 };
 
-// SETUP (user, 2026-12-12): the role, a pick that sets the preset again with the
+// SETUP: the role, a pick that sets the preset again with the
 // mission's unit (FUNC(presetApply)); the hint cards; RESET DEVICE asks the
 // first boot setup again (FUNC(presetReset)).
 if (_section isEqualTo "setup") exitWith {
@@ -126,9 +124,9 @@ if (_section isEqualTo "setup") exitWith {
     ]
 };
 
-// MARKS (user, 2026-12-13): what DROP MARK's eight buttons drop (tacbft_draw_mark1
+// MARKS: what DROP MARK's eight buttons drop (tacbft_draw_mark1
 // to tacbft_draw_mark8), and the nav line's two colours.
-// VEHICLE (user, 2026-12-24): the vehicle's fuel limits, as FLIGHT has the
+// VEHICLE: the vehicle's fuel limits, as FLIGHT has the
 // aircraft's.
 if (_section isEqualTo "vehicle") exitWith {
     [["FUEL LOW AT", QGVAR(vehicleFuelLow)], ["FUEL CRITICAL AT", QGVAR(vehicleFuelCritical)]] apply {

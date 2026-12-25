@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Whether the ATAK is the device up (user, 2026-12-24: "Players should have the
- * option to bring up their ATAK device or their battle management device"):
+ * Whether the ATAK is the device up:
  * tablet display mode, an ATAK carried, not in an aircraft's crew (the battle
  * management flying view runs there, carried or not), and either no battle
  * management device carried or the ATAK picked (FUNC(switch)).

@@ -1,15 +1,13 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Where a pane goes on the ATAK's full screen (the owner's mock-up,
- * 2026-12-24): one pane at a time over the right of the opening, PANE_K of
+ * Where a pane goes on the ATAK's full screen: one pane at a time over the right of the opening, PANE_K of
  * its width, from under the app icons to the bottom, clear of the phones'
  * round corners. Every kind lands there - this addon's panels (FUNC(panel))
  * and the mod's apps, which the tacpad shell places through its paneHandler
  * (tacbft_tacpad_fnc_appPaneRect). On a panel's portrait screen the pane is
  * the opening's whole width, its lower PANE_PORTRAIT_K, under the map.
- * The ATAK's list panels (PANE_NARROW: MARKS, DRAW, LAYERS, CONTACTS; user,
- * 2026-12-24: "that's way too wide") are narrow: PANE_NARROW text heights each.
+ * The ATAK's list panels (PANE_NARROW: MARKS, DRAW, LAYERS, CONTACTS) are narrow: PANE_NARROW text heights each.
  * TAC//MSG (PANE_MSG, PANE_COMPOSE) is wide: from right of the left buttons
  * to the right corner, its three columns side by side
  * (tacbft_tacpad_fnc_readerPhone).

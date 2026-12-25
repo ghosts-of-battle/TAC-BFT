@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * One compact row of a list host's pane (HOST_LIST: the ATAK; user,
- * 2026-12-24: "It is not space conscious ... It's just not usable"): a phone
+ * One compact row of a list host's pane (HOST_LIST: the ATAK): a phone
  * list's row - an icon at the left, its word beside it, a short word and a
  * tick box at the right, a thin rule under it. The picked row has a bar of
  * the accent down its left edge and its word in bold. Not live: dim, and a

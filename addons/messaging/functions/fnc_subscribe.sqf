@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Subscribes this player to a named net, or takes him off it (user,
- * 2026-12-24: "I need people to subscribe to channels ... a checkbox field next
- * to each channel"). Everyone still sees every net and its unread count; a
+ * Subscribes this player to a named net, or takes him off it.
+ * Everyone still sees every net and its unread count; a
  * subscriber is also one of its members (FUNC(srvMembers)), so a new message
  * reaches him whole and notifies him (FUNC(cltReceive), FUNC(netLevel)).
  *

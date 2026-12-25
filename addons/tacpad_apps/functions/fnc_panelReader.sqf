@@ -91,7 +91,7 @@ if (GVAR(readerThread) != "") exitWith {
             if (_x != "") then {
                 [_body, _row, _x, "", [], false] call FUNC(row);
                 // AIR BETWEEN THE LINES. A report read as one dense slab was
-                // "hard to read" (user, 2026-09-05); a third of a row between
+                // "hard to read"; a third of a row between
                 // lines keeps the sections apart without doubling the height.
                 _row = _row + 1.35;
             };
@@ -122,7 +122,7 @@ private _index = EGVAR(messaging,index);
 // mission showed one tab called ALL and the strip looked broken - and a player
 // could not select the net they were about to send on.
 //
-// THIS MAN'S NETS (user, 2026-09-03) - the MSG nets (the mission's setting
+// THIS MAN'S NETS - the MSG nets (the mission's setting
 // namedBoxes), plus his own squad, not every squad in the task force.
 // See EFUNC(messaging,railNets).
 private _nets = +([player] call EFUNC(messaging,railNets));
@@ -259,8 +259,8 @@ private _newCount = ["ALL"] call _netCount;
 // filled - wrapping to a second row when the rail is too narrow for one. It
 // was a dropdown; a row of chips says where the traffic is without a press.
 //
-// NAMES, SO NEVER TRACKED (user, 2026-11-01: the rail was "kind of squished",
-// its chips reading "A L L" and "G H O S T 1"). Each chip is as wide as its
+// NAMES, SO NEVER TRACKED (the rail was kind of squished, its chips reading A L L
+// and G H O S T 1). Each chip is as wide as its
 // untracked word, at the body size the KV lists use (R1), as tall as that
 // line plus a pad, with a pad of air round every chip and under the strip.
 private _chipText = KV_TEXT;
@@ -280,8 +280,7 @@ private _chipStep = _tabH + _padY;
     if (_asset isNotEqualTo "") then {_lab = _asset};
     private _c = [_net] call _netCount;
     private _label = toUpper (format ["%1%2", _lab, ["", format [" %1", _c]] select (_c > 0)]);
-    // WIDER (user, 2026-12-03: "what does this say make it wider" - a short
-    // net name, C2, wrapped to two lines in its chip). The measured width plus
+    // WIDER (a short net name, C2, wrapped to two lines in its chip). The measured width plus
     // air, and never narrower than READER_CHIP_MIN tab heights.
     private _cw = (([_label, _chipText, false] call EFUNC(tacpad,chipWidth)) + 2 * _pad) max (_tabH * READER_CHIP_MIN * pixelW / pixelH);
     if (_chipX + _cw > _w - _pad * 2 && _chipX > _pad * 2) then {
@@ -308,7 +307,7 @@ _row = _top / _rowH;
 private _rows = _index select {
     if (_active == "ALL") then {
         // ALL is the feed of what you have NOT muted - subscriptions are the
-        // way a man hides the nets he does not need, the user's rule. The
+        // way a man hides the nets he does not need. The
         // muted net's own tab still shows everything, and a followed thread
         // still breaks through here.
         ([_x get "boxId", _x getOrDefault ["threadId", ""]] call EFUNC(messaging,netLevel)) isEqualTo 0
@@ -344,7 +343,7 @@ private _flash = 0;
     if ((_x get "priority") == "high" && {!((_x get "status") in ["CLOSED", "ABORTED"])}) then {_flash = _flash + 1};
 } forEach _rows;
 
-// THE FULL READER'S EMPTY STATE (user, 2026-11-01): "No traffic on <net>", in
+// THE FULL READER'S EMPTY STATE: "No traffic on <net>", in
 // the dim tone at the body size, under the strip - not a row reading NO
 // TRAFFIC over a tall empty pane. The net is named as its chip names it.
 if (_rows isEqualTo []) then {
@@ -354,8 +353,7 @@ if (_rows isEqualTo []) then {
     _row = _row + 1;
 } else {
     {
-        // A PRESS OPENS THE FULL TAC//MSG ON THAT THREAD (user, 2026-12-03:
-        // "when clicked on should open in the full messaging app"), the way
+        // A PRESS OPENS THE FULL TAC//MSG ON THAT THREAD, the way
         // the FLASH banner's OPEN does (tacpad fnc_readerFlash).
         _row = _row + ([_body, _row, _x, {
             params ["_ctrl"];
@@ -376,7 +374,7 @@ if (_rows isEqualTo []) then {
 };
 
 // ------------------------------------------------------------- the feet -----
-// TAC//MSG (was OPEN FULL; user, 2026-12-03: "needs better name") is the accent action, NEW is the outlined one - the design gives
+// TAC//MSG (was OPEN FULL) is the accent action, NEW is the outlined one - the design gives
 // exactly one loud button per screen. The tally sits opposite them, which is
 // where the design puts the thing you read rather than press.
 //

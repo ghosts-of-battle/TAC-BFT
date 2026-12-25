@@ -25,7 +25,7 @@
  * to know which key they are setting. ctrlText on a hit area is always "", and
  * an empty read here means "the player cleared it", so this walked the card
  * deleting the answer behind every button on it. Three symptoms, one cause
- * (user, 2026-09-03):
+ *
  *
  *   - setting CASEVAC line 4 cleared line 5, and setting 5 cleared 4
  *   - SEND cleared the location and then refused the report for not having one

@@ -99,7 +99,7 @@ section actually in it.
 ## TAC//MSG inside the tablet
 
 In tablet mode, with a device open, TAC//MSG never opens a window over it
-(user, 2026-10-20: "tac//msg needs to be inside the tablet"). `openReader`
+. `openReader`
 creates the reader's root on the device dialog in the tablet's map area and
 adopts it as the tablet's open app (`appHost`, id `reader`): the panels hide
 under it, the device bar, notification line, tiles and net row stay round it,
@@ -118,8 +118,7 @@ the open app that way (TAC//PAC does). Every way an app stops being open -
 `appClose`, another app replacing it, the host going - raises
 `tacbft_tacpad_appClosed` with its id.
 
-**A filed card reads in one column** (user, 2026-11-02: "the 2 column view in
-the message history is hard to read"; built, not seen in game). The thread's
+**A filed card reads in one column** (built, not seen in game). The thread's
 card (`readerCard`) and every card filed as a reply on the spine
 (`readerReplies`) are one key/value row per filled line (`readerKvRows`,
 `readerKv`): the label in the muted ink, in a column as wide as the longest
@@ -137,15 +136,15 @@ view is a list of rows and is not changed.
 
 ## Composing
 
-**On the tablet the contacts are under the traffic** (user, 2026-12-13):
+**On the tablet the contacts are under the traffic**
 `readerRoster` draws ON NET, every player by squad, in the lower part of the
 traffic column (`READER_LIST_SHARE`); it scrolls. Press a man, or MSG on a squad,
 to write. The nets have their own column left of the traffic, over the map, kept
-open (`PANE_MSG`; user, 2026-12-20: "add the nets here" - it was a NET drop-down),
+open (`PANE_MSG`; it was a NET drop-down),
 and the traffic column is `READER_PANE_LIST_W` of the pane. In the dialog ON NET is
 the rail's foot, as it was. The window's ground is made again on every redraw (`readerGround`).
 
-**Reach bars** (user, 2026-12-24): with ACRE or TFAR, every other man on ON NET
+**Reach bars** with ACRE or TFAR, every other man on ON NET
 has his reach by radio left of his role - three bars rising left to right
 (`reachBars`). The bars he is reached with are in the ink, the rest dim; all
 three red when he is out of reach; all dim while it is not known yet. The voice
@@ -178,8 +177,7 @@ The harvest is the load-bearing piece. The pane is thrown away and rebuilt on
 every press, so without it, ticking a box halfway down a 9-line wiped the eight
 lines above it — which the old compose form did on every single press.
 
-**Support assets are addressees** (user, 2026-11-01: "make the cas units
-selectable as message receivers"; `docs/DESIGN_SUPPORT_MESSAGING.md` 6.1). The
+**Support assets are addressees** (`docs/DESIGN_SUPPORT_MESSAGING.md` 6.1). The
 TO picker (CHANGE) has a SUPPORT group under the nets, squads and men, for a
 man the Support tasking tag lets task support (`tacbft_support_fnc_canTask`,
 asked once per opening). One row per asset his side has, of every type since
@@ -192,8 +190,7 @@ where his GPS says he is, none when unknown. Pressing a row addresses
 README, "Threads"). With a support card in (`cas`, `callforfire`, `hlz`, ...),
 the group comes first, narrowed to that card's types.
 
-**@ mentions a support asset** (user, 2026-11-01: "I saw no way to message
-the support units; want to use an @[unit] to enable ai support units"). The
+**@ mentions a support asset**  The
 CC line's @ list offers the same assets as the SUPPORT group, every type,
 first, before the nets, squads and men - call sign, then `TYPE - state -
 ETA`. Picking one, or typing its call sign in full (`@HOG,` - or `@HOG` when
@@ -202,15 +199,13 @@ name stays a CC):
 
 1. takes it off the CC line and puts its box on the TO line beside what is
    there - the TO line reads its call sign;
-2. opens the card for its type (user: "need to have the proper template also
-   for the type of unit"): CAS `cas`, artillery / cruise / loitering
+2. opens the card for its type: CAS `cas`, artillery / cruise / loitering
    `callforfire`, transport `hlz`, logistics `resupply`, QRF `qrf`. A
    fixed-wing CAS aircraft the AI flies opens `onstation` until its row reads
    ON STATION (support README, row field 9); a helicopter, a drone and a
    player-flown aircraft open `cas`. A card the deck does not carry: the card
    being written stays and the line beside SEND says `THE DECK HAS NO QRF
-   CARD - CARD KEPT`. **A card the asset takes stays** (user, 2026-11-02: "on
-   station is not a fire mission its just an order to get in the air"): a
+   CARD - CARD KEPT`. **A card the asset takes stays**  a
    REQUEST ON STATION being written is not swapped for the drone's `cas`
    card on @HAWK (support README, row field 10); nor a CFF POLAR or SHIFT for
    a battery's CFF GRID, nor an EXTRACTION for a transport's LIFT REQUEST
@@ -247,8 +242,7 @@ Wherever the reader shows a box - the TO line (`netLabel`), the rail, a
 thread's header, the FLASH banner, the list's filter - an asset's box reads
 as its call sign (`tacbft_support_fnc_boxName`). Built, not seen in game.
 
-**A support card's verdict before SEND** (user, 2026-11-02; built, not seen in
-game). While a card is written to an asset's box, the line beside SEND reads
+**A support card's verdict before SEND** (built, not seen in game). While a card is written to an asset's box, the line beside SEND reads
 what the asset would answer - first for a call for fire to a battery: `IN
 RANGE 8.4 KM (MIN 2 KM, MAX 24 KM) - TOF 32 S`, or `CANTCO - <why>` in the
 accent - and its footprint is drawn on the player's map (support_fires README,
@@ -259,8 +253,8 @@ value changed; a keystroke rewrites the line in place (`retext`). A link
 state, an @ note or a refused SEND still outranks it. `composeFireTick`, every
 1 s while a footprint stands, takes it off the map once the composer is gone.
 
-**Player crews are in the SUPPORT group too** (decision D8, user 2026-11-01;
-built, not seen in game). A man of your side in a crew seat of a gun or an
+**Player crews are in the SUPPORT group too** (decision D8; built, not seen in
+game). A man of your side in a crew seat of a gun or an
 aircraft is listed after the assets, in the picker and on the @ list, under
 the type his vehicle is (ARTY, TRANS, CAS - support README, "Assets as
 mailboxes"): his name, then `CAS - PLAYER - AH-64D APACHE` - no state or ETA,
@@ -268,9 +262,9 @@ nobody but him answers. Pressing or picking him addresses his own player box
 (`P:<uid>`) and opens his type's card; no AI acts on that thread. Typing his
 name in full after @ stays a CC to the man, as any name on both lists does.
 
-**Quick replies under a support thread** (`docs/DESIGN_SUPPORT_MESSAGING.md`
-6.2 and 7, user 2026-11-01: "per the doc i want to use the messaging system
-to call ai support"; built, not seen in game). The tiles are
+**Quick replies under a support thread** (`docs/DESIGN_SUPPORT_MESSAGING.md` 6.2
+and 7: per the doc i want to use the messaging system to call ai support; built,
+not seen in game). The tiles are
 `readerQuickTiles`, in this order:
 
 1. **What the asset just asked.** While the newest message on the thread is
@@ -347,7 +341,7 @@ to you, or once you open it.
 **A refusal is drawn beside SEND**, not only sent to the notification stack. The
 stack is an `RscTitles` layer and this screen is a dialog, so a dialog is always
 in front of it: the one message telling you why nothing happened was behind the
-screen it was about. Since 2026-11-02 (user: "arty never replied") it reads
+screen it was about. Since 2026-11-02 it reads
 `NOT SENT - <REASON>` there, and messaging's `submit` also says `NOT SENT` upper
 right and writes the card and the reason to the RPT - the server never sees a
 send refused here.
@@ -381,25 +375,22 @@ marker's **name** from it. A call sign and a time still prefill: neither is a
 place, both are facts the game already knows about the sender, and both sit in a
 box that can be typed over.
 
-**A grid only a map marker answers** (`markerOnly`, user 2026-11-02: "REQUEST ON
-STATION should require a map marker"; built, not seen in game). The field has
+**A grid only a map marker answers** (`markerOnly`: REQUEST ON STATION should
+require a map marker; built, not seen in game). The field has
 the MARKER cell alone - no CUR LOC - and reads MARKER in its meta. Picking a
 marker stores its position; typing over it is text, and messaging's `validate`
 refuses text or nothing with `PICK A MAP MARKER FOR THE AREA` (the line's
 label). SEND frames the field in the accent while it holds typing. REQUEST ON
 STATION's AREA is the one such field in the deck.
 
-**A grid picked from the marker list keeps the marker's name** (user,
-2026-11-05: "if a marker was used keep the name of the marker in the message
-along with the grid"). The position stays the field's value; the name goes
+**A grid picked from the marker list keeps the marker's name**  The position stays the field's value; the name goes
 into the payload beside it as `<field key>#marker` (`MARKER_NAME_SUFFIX`,
 `composeSend`), and the message text, the subject, the reader's rows and a
 card forwarded to a net print `041117 (LZ RAVEN)`. CUR LOC or typing over the
 grid drops the name (`composeHarvest`).
 
-**A choice filled at runtime** (`choicesFrom`, user 2026-11-02: "we have pre
-made crates so the requested items should be a drop down of them"; built, not
-seen in game). A choice whose deck entry names a source (`CHOICE_SOURCES`:
+**A choice filled at runtime** (`choicesFrom`: we have pre made crates so the
+requested items should be a drop down of them; built, not seen in game). A choice whose deck entry names a source (`CHOICE_SOURCES`:
 `logiCatalog` - `tacbft_support_logistics_fnc_catalogNames`) is asked for its
 picks on every draw (`composeChoices`) with the TO line's addressees: RESUPPLY's
 items list the pre-made crates of the logistics asset on TO, or of every
@@ -416,8 +407,7 @@ any name passes the engine, and the server matches it to the catalog as before.
 group's ticks get one accent frame (`composeSend` lists the group once, by its
 first tick's key) until one is ticked. No tick carries a mark of its own.
 
-**The autofills** (report-card review, user 2026-11-02, decision 5; built, not
-seen in game). A field's `autoFill` names a source, and `composeAutoFill` fills
+**The autofills** (report-card review, decision 5; built, not seen in game). A field's `autoFill` names a source, and `composeAutoFill` fills
 it before every draw of the card - so a field follows its source as it
 changes. Each source is a small client function:
 
@@ -431,8 +421,7 @@ changes. Each source is a small client function:
 | `threadAnchor` | BDA TARGET filed in a thread: the thread's own point, off this machine's index. SEND SITREP takes the TIC's grid from the same function. SALUTE was kept as it was - no autofill | `autoAnchor` |
 
 The CAS 9-line's `elevation`, `bearing` and `distance` sources (`autoElevation`,
-`autoLeg`) went with the card (user, 2026-11-02: "CAS REQUEST and CAS 9-line do
-not need both").
+`autoLeg`) went with the card.
 
 **The player's answer stands.** A field still holding what it was last given
 follows its source; one he typed over, ticked or picked otherwise is his. A
@@ -450,8 +439,7 @@ the review, and the old "no fields" rule dropped them. A report that can also
 be filed as a reply (SITREP) is not a tap. MIST is a root card only - its own
 thread.
 
-**After contact, a SITREP** (user, 2026-11-02: "after contact a sitrep
-should be sent"; built, not seen in game). An open TIC thread - its root card
+**After contact, a SITREP** (built, not seen in game). An open TIC thread - its root card
 carries the `broadcast` flag `tic` - has **SEND SITREP** first on its quick
 row, for the TIC's sender and his squad leader (`readerQuickTiles`). One press
 (`sitrepAfterTic`) opens the deck's SITREP in the composer, filed into the TIC
@@ -618,7 +606,7 @@ it, and every `PREP` in it would then look for its functions in this folder.
 
 `askTraffic` reads each arriving message for a `prompt` card with answers, and
 for what settles it: an answer in the thread, a newer question, or the thread
-over (user, 2026-11-06). The walking view puts the first waiting question on
+over. The walking view puts the first waiting question on
 numpad 6-9 (`askView`, `askKey`), FLASH first, then the newest. The answers
 work as the quick tiles do. A line to fill opens the composer, and ADJUST
 opens the distance pick. A player crew a support card was addressed to gets
@@ -626,7 +614,7 @@ that type's questions to ask instead (`ASK_CREW_QUESTIONS`). `askChoice`
 (Public) puts a local choice on the same keys. The ECOTI building mark uses
 it for its colour.
 
-ALL IN? (user, 2026-12-24) is a crew's question to every passenger aboard, in
+ALL IN? is a crew's question to every passenger aboard, in
 any vehicle with more than `ALL_IN_SEATS_OVER` (3) passenger seats - cargo and
 fire-from seats, never the crew's (`allInSeats`). The crew asks it from the
 radial menu (`allInRadial`), or with ALL IN? from a support request's crew
@@ -648,7 +636,7 @@ while "dial" is registered, and rings through it.
 
 ## The radial wheel
 
-The ATAK tap wheel (user, 2026-12-24). A map opts in with `radialAttach`: the
+The ATAK tap wheel. A map opts in with `radialAttach`: the
 MAP FIRST tablet and the ATAK device do. A left press held `RADIAL_HOLD_S`
 without moving opens `radialOpen` on that point.
 

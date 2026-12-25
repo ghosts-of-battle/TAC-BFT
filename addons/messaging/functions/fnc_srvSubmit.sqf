@@ -82,9 +82,8 @@ if (!isPlayer _unit || {!alive _unit}) exitWith {};
 if (_nonce == "" || {_nonce in GVAR(nonces)}) exitWith {};
 GVAR(nonces) set [_nonce, CBA_missionTime];
 
-// FILED UNDER ANOTHER CALL SIGN, FROM ANOTHER MAN (user, 2026-12-24: "I need
-// a script to send test messages that are not from me, so I can reply to them
-// appropriately"): the msg.* tests' sender is not the player, so he answers
+// FILED UNDER ANOTHER CALL SIGN, FROM ANOTHER MAN:
+// the msg.* tests' sender is not the player, so he answers
 // them as the receiver (tacbft_tacpad_fnc_readerQuickTiles).
 private _uid = [getPlayerUID _unit, format [TEST_SENDER_UID, _asCallsign]] select (_asCallsign isNotEqualTo "");
 
@@ -227,7 +226,7 @@ if ((_template get "broadcast") == "tic") then {
     [_unit, _thread, _payload] call FUNC(srvTic);
 };
 
-// THE FILED HOOKS (FUNC(onFiled), user 2026-11-01) - the support core answers
+// THE FILED HOOKS (FUNC(onFiled)) - the support core answers
 // a thread filed to an asset's box from one of these. Last, after the message
 // is stored, boxed and pushed, and each in the next frame on its own: a hook
 // that errors cannot take the filing with it, and it runs outside this

@@ -157,8 +157,7 @@
 #define TAB_DRAW            "draw"
 #define TAB_LIST            "list"
 #define APP_TABS            [[TAB_BOARD, "BOARD"], [TAB_DRAW, "MAP AND DRAW"], [TAB_LIST, "LIST"]]
-// ON A LIST HOST (HOST_LIST, the ATAK's pane; user, 2026-12-24: "All apps on
-// the ATAK need a redesign to fit"): the tabs' short words, the board as a
+// ON A LIST HOST (HOST_LIST, the ATAK's pane): the tabs' short words, the board as a
 // list (FUNC(appBoardList)), the menus as full-width rows (FUNC(boardMenu)),
 // the draw tab's tool keys this many to a row.
 #define APP_TABS_LIST       [[TAB_BOARD, "BOARD"], [TAB_DRAW, "DRAW"], [TAB_LIST, "LIST"]]
@@ -186,7 +185,7 @@
 // The DELETE key's width on a list row, a share of the row.
 #define LIST_DELETE_K       0.3
 
-// The C2 filters (DESIGN_OS.md O45), in the owner's order, and the default;
+// The C2 filters (DESIGN_OS.md O45), in order, and the default;
 // the player's pick is kept in the profile (FUNC(filterMatch)).
 #define FILTER_PLATOON      "ground_platoon"
 #define FILTER_SQUAD        "ground_squad"
@@ -244,7 +243,7 @@
 #define MENU_SQUAD          "squad"
 #define MENU_ORDER          "order"
 #define MENU_TRACK          "track"
-// A squad's own pick for a column (FUNC(srvBoardTrack); user, 2026-12-20).
+// A squad's own pick for a column (FUNC(srvBoardTrack)).
 #define WORD_OWN_MARKER     "OWN MARKER"
 #define WORD_OWN_TITLE      "%1 - OWN FOR %2"
 #define WORD_SAME_AS_COLUMN "SAME AS THE COLUMN"
@@ -274,9 +273,7 @@
 #define ACE_UNCONSCIOUS     "ACE_isUnconscious"
 #define LIFE_DOWN           "INCAPACITATED"
 
-// THE VIEW (user, 2026-12-24: "in the C2 app, I want a view selector ...
-// platoon view, squad view"; "in squad view, you only see your squad. You don't
-// see everyone else"). Kept in the profile; another addon may force one
+// THE VIEW. Kept in the profile; another addon may force one
 // (GVAR(viewForced), the ATAK: squad only). Platoon needs a platoon source
 // (tacbft_players_fnc_platoonOf); without one it is the whole side's board.
 #define VIEW_PLATOON "platoon"

@@ -4,8 +4,7 @@
 // PRESET_UNITS. Read when a player's set-up is applied at start
 // (FUNC(presetUnit)), so a change waits for a restart.
 private _unitIds = PRESET_UNITS apply {_x # 0};
-// THE DIARY (FUNC(diary); user, 2026-12-24: "add a CBA setting to enable
-// disabled diary entry"): the TAC-BMS how-to and settings pages in the map
+// THE DIARY (FUNC(diary)): the TAC-BMS how-to and settings pages in the map
 // screen's diary.
 [
     QGVAR(diary), "CHECKBOX",
@@ -35,8 +34,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
 // - the device body touching the top and bottom of a 16:9 monitor. Smaller
 // leaves the world visible round it, for anyone who reads it as a window.
 // THE APP KEYS: what each device's F keys open is the player's to say, here or on
-// the tablet (SETTINGS > KEYS), a set per kind of device (user, 2026-12-12: "a
-// place to configure the fkeys in the tablet and side and phone devices"): the
+// the tablet (SETTINGS > KEYS), a set per kind of device: the
 // tablets' F1-F8, an app or a map tool each, the phone's F1-F4 and the side
 // devices' F1-F4. The choices are FUNC(appKeyChoices)'s, so the tablet's settings
 // page offers the same list.
@@ -44,7 +42,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
 // One declaration each rather than a loop: the plumbing check reads QGVAR(name)
 // off this file to prove every setting has a reader, and a name built with
 // format is invisible to it.
-#define TABLET_KEY_HELP "What this key opens on the tablets: an app or a map tool. Again closes it. The key is the one of that number on the frame; the UAV tablet and the RDC print F1-F4 only, 5-8 are pressed on their labels."
+#define TABLET_KEY_HELP "What this key opens on the tablets: an app or a map tool. Again closes it. The key is the one of that number on the frame; the UAV tablet prints F1-F4 only, 5-8 are pressed on their labels."
 #define LOOK_KEY_HELP "The app this arrow shows on the device while you hold it; let go and the map is back. Up and Down zoom the map."
 #define SMALL_KEY_HELP "Which app's page this key shows. Again shows the map."
 
@@ -95,12 +93,9 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     QGVAR(sideF2), "LIST",
     ["Flight panel key 2 opens", SMALL_KEY_HELP],
     [CAT_KEYS, "Flight panel keys"],
-    // FLYING NEEDS MESSAGES, NOT THE SQUAD OR THE RADIO PAGE (user, 2026-12-24,
-    // two flight panels: "Tell me where my squad is. I don't need that. The
-    // radio ... I don't need that"; "Next one should be like flight status
-    // info"): key 2 FLIGHT. Key 3 RADIO, 4 JUMP (user, 2026-12-24: "F1 should
-    // be messages, F2 should be the vehicle status, F3 radio, there's nothing
-    // on F4 yet").
+    // FLYING NEEDS MESSAGES, NOT THE SQUAD OR THE RADIO PAGE (two flight panels:
+    // Tell me where my squad is. I don't need that. The radio ... I don't need
+    // that): key 2 FLIGHT. Key 3 RADIO, 4 JUMP.
     [_keyIds, _keyNames, (_keyIds find (SIDE_KEY_DEFAULTS # 1)) max 0],
     false
 ] call CBA_fnc_addSetting;
@@ -121,9 +116,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// THE MAP PANEL'S LAST TWO KEYS on two flight panels (user, 2026-12-24: "F7
-// customizable but default height layer on, F8 extra app to be customized";
-// FUNC(sideKey)): a map layer turned on / off (MAP_KEY_LAYERS), and an app
+// THE MAP PANEL'S LAST TWO KEYS on two flight panels (FUNC(sideKey)): a map layer turned on / off (MAP_KEY_LAYERS), and an app
 // shown on the panel with the F keys. Its first two zoom the map.
 [
     QGVAR(mapKey3), "LIST",
@@ -141,9 +134,8 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// THE QUICK LOOKS (user, 2026-12-13: "the arros keys to be quick look to apps the
-// players defins in settings hold key to see release to go back to bft"): the app
-// LEFT and RIGHT show while held; UP / DOWN zoom the map (user, 2026-12-20).
+// THE QUICK LOOKS: the app
+// LEFT and RIGHT show while held; UP / DOWN zoom the map.
 ([false, true] call FUNC(appKeyChoices)) params ["_lookIds", "_lookNames"];
 
 [
@@ -256,8 +248,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     {[true] call FUNC(tabletReopen)}
 ] call CBA_fnc_addSetting;
 
-// The phone's and the side devices' (user, 2026-12-13: "make sure there is a
-// setting to turn them off"): off.
+// The phone's and the side devices': off.
 [
     QGVAR(hintsSmall), "CHECKBOX",
     ["Phone and flight panel key labels", "Shows what each key of the phone and the flight panels does beside it, over their map. Off: nothing over the map, not a question's answers, not your channels."],
@@ -266,8 +257,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// THE LABEL STYLE (user, 2026-12-24: "words, words and icon, icon. With icon
-// being the default"; FUNC(hintDraw)).
+// THE LABEL STYLE (FUNC(hintDraw)).
 [
     QGVAR(keyLabels), "LIST",
     ["Key label style", "How a key label shows what the key does: words, words and an icon, or an icon. An answer, a net or an app with no icon is always words."],
@@ -276,8 +266,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// THE POP-UP HINTS (user, 2026-12-12: "hints that pop up on screen till
-// disabled"; FUNC(tipShow), FUNC(tipSmall)).
+// THE POP-UP HINTS (FUNC(tipShow), FUNC(tipSmall)).
 [
     QGVAR(tipsOn), "CHECKBOX",
     ["Pop-up hints", "Shows a card the first time you open the map, a map tool, an app or a page of the phone: what it is and which keys do what. GOT IT closes a card for good. SETTINGS > SETUP on the tablet shows them all again."],
@@ -291,7 +280,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     QGVAR(squadList), "CHECKBOX",
     ["Squad list", "Shows your squad's other men in a list over the map of the phone and side devices: number, name, talking, wounded, no link."],
     [CAT_LOOK, "Screen"],
-    // Off by default (user, 2026-12-24: the names are "really hard to see").
+    // Off by default (the names are really hard to see).
     false,
     false
 ] call CBA_fnc_addSetting;
@@ -310,10 +299,8 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
 // the screen the player chose and can be as tall as they like it. Read by
 // FUNC(overlayLayout) on every placement, so a change lands on the next tick.
 // THE PHONE'S SIZE. A fifth of the screen was the spec's number and read as a
-// postage stamp on a 1440p monitor (user screenshot, 2026-10-19: "make the
-// phone a bit wider, do not stretch") - so it is a slider, default three
-// tenths less 15 % (PHONE_FILL_DEFAULT; user, 2026-10-31: "make the phone
-// 15% smaller"), and the frame keeps its aspect whatever the number. A
+// postage stamp on a 1440p monitor - so it is a slider, default three
+// tenths less 15 % (PHONE_FILL_DEFAULT), and the frame keeps its aspect whatever the number. A
 // profile that set its own size keeps it.
 [
     QGVAR(phoneFill), "SLIDER",
@@ -344,9 +331,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// THE SQUAD NAMES on the handhelds' walking view (FUNC(overlayPlace); user,
-// 2026-12-24: "is there a setting to make that bigger or smaller? ... Add a
-// setting to change it"; "make them 25% bigger"): a share of the size they
+// THE SQUAD NAMES on the handhelds' walking view (FUNC(overlayPlace)): a share of the size they
 // first had, half the view's text.
 [
     QGVAR(squadNamesSize), "SLIDER",
@@ -356,8 +341,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// THE FLIGHT PANELS' SIZE. Default 0.44, up from the first 0.35 (user,
-// 2026-10-21: "the side devices default needs to be 20% larger").
+// THE FLIGHT PANELS' SIZE. Default 0.44, up from the first 0.35.
 [
     QGVAR(sideFill), "SLIDER",
     ["Flight panel size", "How tall a flight panel is, as a fraction of the screen's height."],
@@ -372,7 +356,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
 // (FUNC(overlayKeysEdge)).
 [
     QGVAR(sideEdge), "LIST",
-    ["Flight panel edge", "Which lower corner of the screen the BMS Flight Panel sits in. BMS Flight Panels (Left) and (Right) take both corners."],
+    ["Flight panel edge", "Which lower corner of the screen the NGBM Flight Panel sits in. NGBM Flight Panels (Left) and (Right) take both corners."],
     [CAT_LOOK, "Size and place"],
     [EDGES, EDGE_NAMES, EDGE_INDEX_SIDE],
     false
@@ -389,11 +373,10 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// THE PLAYER'S OWN ORDERS (user, 2026-12-13: "needs to be player defined"; "define
-// the order of all apps, also include a none"). FUNC(appOrder) reads both.
+// THE PLAYER'S OWN ORDERS. FUNC(appOrder) reads both.
 [
     QGVAR(cycleOrder), "EDITBOX",
-    ["Two flight panels: Shift + F3 / F4 apps", "On BMS Flight Panels (Left) or (Right), the apps Shift + F3 / F4 step through on the panel with the F keys, in order, comma separated app ids (SETTINGS > KEYS sets them one by one). Empty: every app."],
+    ["Two flight panels: Shift + F3 / F4 apps", "On NGBM Flight Panels (Left) or (Right), the apps Shift + F3 / F4 step through on the panel with the F keys, in order, comma separated app ids (SETTINGS > KEYS sets them one by one). Empty: every app."],
     [CAT_KEYS, "Two flight panels"],
     "",
     false
@@ -411,7 +394,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
 // Changed with the tablet open, it reopens in the new frame (FUNC(tabletReframe)).
 [
     QGVAR(tabletFrame), "LIST",
-    ["Tablet frame", "Which frame the tablet wears on foot: Auto (the UAV tablet with grips for the UAV skill, the large tablet otherwise), or always the large, the UAV tablet or the RDC. In an aircraft it is always the flight tablet. The large and UAV screens are the same size; the RDC's is 16:9."],
+    ["Tablet frame", "Which frame the tablet wears on foot: Auto (the UAV tablet with grips for the UAV skill, the large tablet otherwise), or always the large or the UAV tablet. In an aircraft it is always the flight tablet. The large and UAV screens are the same size."],
     [CAT_LOOK, "Look"],
     [TABLET_FRAME_IDS, TABLET_FRAME_NAMES, 0],
     false,
@@ -438,8 +421,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
 ] call CBA_fnc_addSetting;
 
 // THE GRID READOUT on the phone and side devices (FUNC(overlayGrid)): an 8 or
-// 10 figure grid, the player's own choice (user, 2026-10-21: "8 or 10 player
-// choice") - 8 by default.
+// 10 figure grid, the player's own choice - 8 by default.
 [
     QGVAR(gridDigits), "LIST",
     ["Device grid digits", "How many figures the GPS grid on the phone, side devices and tablet bar shows: 8 (10 m square, the default) or 10 (1 m)."],
@@ -448,8 +430,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
     false
 ] call CBA_fnc_addSetting;
 
-// PICTURES (user, 2026-12-24: "I would like pictures to be able to save to
-// disk"): the player's own choice, on by default (FUNC(picture)).
+// PICTURES: the player's own choice, on by default (FUNC(picture)).
 [
     QGVAR(savePictures), "CHECKBOX",
     ["Save pictures", "Take Picture saves what you see to your disk, with a phone or ATAK carried. Off: the key does nothing."],
@@ -459,8 +440,7 @@ private _unitIds = PRESET_UNITS apply {_x # 0};
 ] call CBA_fnc_addSetting;
 
 // THE VEHICLE'S FUEL LIMITS (SETTINGS > VEHICLE, on the vehicle tablet in a
-// ground vehicle or a boat; user, 2026-12-24: "I should have a vehicle
-// settings ... not flight settings"): where VEHICLE STATUS and its tile turn
+// ground vehicle or a boat): where VEHICLE STATUS and its tile turn
 // the fuel amber, then red.
 [
     QGVAR(vehicleFuelLow), "SLIDER",

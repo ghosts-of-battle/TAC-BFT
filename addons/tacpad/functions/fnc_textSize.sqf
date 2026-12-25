@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The size a type role is drawn at, against FUNC(fontH): always 1 (user,
- * 2026-12-13: "set one font size for the whole ui on all devices"). A title or
+ * The size a type role is drawn at, against FUNC(fontH): always 1. A title or
  * a value stands out by its bold cut and its place, not by its size.
  * FUNC(drawText), FUNC(retext) and FUNC(textH) all ask here, so a cell sized
  * for its text cannot disagree with the text drawn in it.

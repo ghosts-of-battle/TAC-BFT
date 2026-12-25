@@ -139,8 +139,7 @@ if (!isNil QEFUNC(messaging,onReceive)) then {
     // map or the device (handoff 1a; FUNC(readerFlash) decides where). Only
     // traffic that arrived for this player, never his own copy, and only
     // FLASH: a callout by name already escalates the notification, and a
-    // banner per callout would be the double notification the user asked to
-    // be rid of.
+    // banner per callout would be a double notification.
     [{
         params [["_message", createHashMap, [createHashMap]], ["_entry", createHashMap, [createHashMap]], ["_elsewhere", false, [false]]];
         if (!GVAR(enabled) || _elsewhere) exitWith {};
@@ -149,8 +148,8 @@ if (!isNil QEFUNC(messaging,onReceive)) then {
         [[_entry, _message]] call FUNC(readerFlash);
     }] call EFUNC(messaging,onReceive);
 
-    // AFTER CONTACT, A SITREP (user, 2026-11-02: "after contact a sitrep should
-    // be sent"). His own TIC coming back filed starts the watch for the contact
+    // AFTER CONTACT, A SITREP.
+    // His own TIC coming back filed starts the watch for the contact
     // ending; his SITREP, the thread closing or a new TIC from his group move
     // it on - off the traffic that arrives and the quiet index updates, never
     // a poll (FUNC(contactTraffic)).
@@ -160,7 +159,7 @@ if (!isNil QEFUNC(messaging,onReceive)) then {
     }] call EFUNC(messaging,onReceive);
     [QEGVAR(messaging,indexRefreshed), {[] call FUNC(contactTraffic)}] call CBA_fnc_addEventHandler;
 
-    // QUICK ANSWERS ON THE WALKING VIEW (user, 2026-11-06): what an asset asks
+    // QUICK ANSWERS ON THE WALKING VIEW: what an asset asks
     // him, what settles it, and the requests he is the crew for
     // (FUNC(askTraffic)). A quiet index update can close a thread he only
     // reads (an observer's): the list is pruned on the next draw

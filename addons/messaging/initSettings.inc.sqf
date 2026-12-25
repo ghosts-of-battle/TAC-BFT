@@ -17,7 +17,7 @@
 
 [
     QGVAR(templateSet), "LIST",
-    ["Message cards", "Which cards the MSG app uses: NATO standard, their short form, or the mission's own cards (its tac\bft\cards.hpp) over the built-in ones."],
+    ["Message templates", "Which templates the MSG app uses: NATO standard, their short form, or the mission's own (its tac\bft\cards.hpp) over the built-in ones."],
     [CAT_SRV_MSG, "Messages"],
     [[TEMPLATE_SET_NATO, TEMPLATE_SET_SHORT, TEMPLATE_SET_CUSTOM], ["NATO", "Short", "Mission's own"], 0],
     true

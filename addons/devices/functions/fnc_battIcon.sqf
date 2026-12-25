@@ -3,8 +3,7 @@
  * Author: YonV
  * The battery picture for a charge level: full, three quarters, half, a
  * quarter or empty, the nearest at or under the level, so the icon matches
- * the percentage beside it (user, 2026-12-24: "the icon's showing it's half
- * full, but the percentage says 99%"). Used by the walking view's BATT cell,
+ * the percentage beside it. Used by the walking view's BATT cell,
  * the ATAK and the battle management handheld's full screen.
  *
  * Arguments:

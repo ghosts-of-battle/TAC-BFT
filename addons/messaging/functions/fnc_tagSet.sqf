@@ -3,8 +3,8 @@
  * Author: YonV
  * The tag chips worth offering one man, in the order they are drawn.
  *
- * THE ROW WAS THE WHOLE ROSTER (user, 2026-09-03: "you cleaned up the nets but
- * not the tags"). Every declared squad, plus four jobs, sharing one line of the
+ * THE ROW WAS THE WHOLE ROSTER.
+ * Every declared squad, plus four jobs, sharing one line of the
  * compose pane - nineteen chips about a finger wide, none of them readable, and
  * most of them naming elements the man sending has no business waking.
  *
@@ -19,7 +19,7 @@
  *                     and they cross every element by design: a man calling
  *                     for a medic does not know whose medic. LEADERS is every
  *                     group leader plus the command group. TAC-BFT has no
- *                     roles (user, 2026-12-20), so PILOTS and JFO, which only
+ * roles, so PILOTS and JFO, which only
  *                     a role could answer, are gone
  *
  * THE CHIPS ARE NOT THE RULE. The box above the row still takes anything a tag

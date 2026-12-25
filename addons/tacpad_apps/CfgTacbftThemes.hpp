@@ -1,7 +1,6 @@
-// THE MISSION'S TWO THEMES (user, 2026-12-20: "limit it to two themes"):
+// THE MISSION'S TWO THEMES:
 // SETTINGS > THEME's THIS MISSION'S cards (FUNC(missionSchemes)). Data, so a
-// config file and not CBA (user, 2026-12-24: "the config file should be for
-// ... larger items"; docs/new/SETTINGS_CONFIG.md).
+// config file and not CBA (docs/new/SETTINGS_CONFIG.md).
 //
 // The mod's two are below. A mission sets its own in a class of the same name
 // in description.ext (its tac\bft\themes.hpp): a theme class it gives takes

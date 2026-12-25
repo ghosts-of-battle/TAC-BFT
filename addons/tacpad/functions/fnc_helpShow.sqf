@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Shows one line of help text by the mouse (user, 2026-12-24: "if you mouse
- * over a button for 2 seconds, I want it to pop up helper text"). One help
+ * Shows one line of help text by the mouse. One help
  * line per display, reused; FUNC(helpHide) takes it down.
  *
  * Arguments:
@@ -31,8 +30,7 @@ private _lineH = [TEXT_BODY] call FUNC(textH);
 private _fontH = _lineH / TEXT_LEADING;
 private _padX = HELP_PAD_PX * pixelW;
 // AS WIDE AS ITS WORDS, the engine's extra width and the control's margins in
-// (user, 2026-12-24: "there's some wrap text, so I don't know what it's
-// saying" - measured bare, the last word wrapped out of its one-line box).
+// (measured bare, the last word wrapped out of its one-line box).
 // Wider than HELP_MAX_W of the screen, it wraps, and the box is as many lines
 // high as it takes.
 private _need = (_text getTextWidth [FONT_LABEL, _fontH]) * TEXT_WIDTH_SLACK / TEXT_FIT_SPARE + TEXT_SIDES + 2 * _padX;

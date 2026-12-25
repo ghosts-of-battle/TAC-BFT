@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * Whether a man carries a device that reports his position: the phone, a side
- * device, the RDC or the Android, in a slot or in a pocket
+ * device or the Android, in a slot or in a pocket
  * (docs/DESIGN_BFT_FUNCTIONS.md section 3). An AI soldier counts as carrying
  * one while the aiCarry setting is on.
  *

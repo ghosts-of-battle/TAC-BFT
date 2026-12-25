@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * After a change sent from the board: draws it again the moment the server's new
- * board is here (user, 2026-12-13: "this was slow to update made me think my entry
- * did nto take"). The app's own refresh waits for the pointer to leave the window,
+ * board is here. The app's own refresh waits for the pointer to leave the window,
  * which it has not when a button in it was just pressed. Watched for BOARD_WAIT
  * seconds; a menu or an override opened since is left alone.
  *

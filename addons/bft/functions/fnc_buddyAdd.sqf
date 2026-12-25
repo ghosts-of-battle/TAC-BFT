@@ -1,10 +1,10 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The buddy pick (user, 2026-11-05: "buddy is picked with ace interact"):
+ * The buddy pick:
  * ACE interaction on a man of your own group - BUDDY UP pairs you
  * (FUNC(buddySet)), END BUDDY PAIR on your buddy ends it. Added to CAManBase
- * with inheritance, as FUNC(settingsAdd), so it survives respawn and unit
+ * with inheritance, as FUNC(leaderMenu), so it survives respawn and unit
  * switching. The star then marks him in the devices' squad list and beside
  * his icon on every map (FUNC(drawMembers)).
  *

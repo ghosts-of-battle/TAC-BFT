@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The left pane (user, 2026-12-20: "on the left all player menu, with tabs
- * for vechicles ect"): everything you can pick, on tabs - PLAYERS, VEHICLES,
+ * The left pane: everything you can pick, on tabs - PLAYERS, VEHICLES,
  * AI, MARKERS - with a filter over the list and the count under it. The map
  * shows what the open tab lists.
  *

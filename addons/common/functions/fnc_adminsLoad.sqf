@@ -2,8 +2,7 @@
 /*
  * Author: YonV
  * Server, once the CBA settings are in: the admins from the setting Admins
- * (QGVAR(admins)), Steam ids with a comma or a space between (user, 2026-12-13:
- * "admin access needs to be set in cba with steam id's").
+ * (QGVAR(admins)), Steam ids with a comma or a space between.
  *
  * Read once: a setting is a public variable, which a client could write, so a
  * later change counts from the next mission start.

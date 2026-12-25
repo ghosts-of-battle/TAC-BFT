@@ -66,8 +66,8 @@ private _out = _format;
     private _token = format ["{%1}", _x];
     if (_token in _out) then {
         private _text = [_values getOrDefault [_x, ""]] call _fnc_text;
-        // A grid picked from a map marker carries the marker's name (user,
-        // 2026-11-05): "RESUPPLY 041117 (LZ RAVEN) - SLING".
+        // A grid picked from a map marker carries the marker's name:
+        // "RESUPPLY 041117 (LZ RAVEN) - SLING".
         private _marker = _values getOrDefault [_x + MARKER_NAME_SUFFIX, ""];
         if (_text != "" && _marker isEqualType "" && _marker != "") then {_text = format ["%1 (%2)", _text, _marker]};
         _out = [_out, _token, _text] call CBA_fnc_replace;

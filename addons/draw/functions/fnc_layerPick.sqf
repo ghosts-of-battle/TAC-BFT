@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The layer drop-down of DRAW ON LAYER and DROP MARK (user, 2026-12-20: "needs
- * to match the map layers drop down"): the layer picked, its note and an arrow;
+ * The layer drop-down of DRAW ON LAYER and DROP MARK:
+ * the layer picked, its note and an arrow;
  * pressed, the list opens under it with every layer of FUNC(layerChoices).
  * One not usable is dim and does nothing. A pick closes the list.
  *

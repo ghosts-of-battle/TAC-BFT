@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What the walking view's quick-answer strip shows (user, 2026-11-06): who
+ * What the walking view's quick-answer strip shows: who
  * asks and what, the page of answers on the device keys F1-F4 (numpad 6-9),
  * which page of how many, and which question of how many waiting. Read every
  * draw; the devices format it with the keys as the player has them bound.

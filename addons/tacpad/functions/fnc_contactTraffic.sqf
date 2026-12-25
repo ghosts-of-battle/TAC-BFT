@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What traffic says about the contact after a TIC (user, 2026-11-02: "after
- * contact a sitrep should be sent"). Run by messaging's onReceive hook with
+ * What traffic says about the contact after a TIC.
+ * Run by messaging's onReceive hook with
  * the message that arrived, and on its quiet `indexRefreshed` event with
  * none - registered in XEH_postInit; nothing here polls.
  *

@@ -4,8 +4,7 @@
  * The artillery teams of a side: the groups with a player in them whose ORBAT
  * squad kind - the map icon set on the squad's row in the ORBAT, carried on
  * the group as tacbft_bft_type (tacbft_groups_fnc_groupKind) - is an artillery
- * kind, "art" or "mortar" (user, 2026-10-25: "need a way in the orbat to set
- * the arty team"). Read by the counter-battery radar's messages and the ARTY
+ * kind, "art" or "mortar". Read by the counter-battery radar's messages and the ARTY
  * tile.
  *
  * Arguments:

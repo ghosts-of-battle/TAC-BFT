@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Exports every map marker, TAC-BFT's marks with the game's own (user,
- * 2026-12-24: "a way to export all markers", to both): COPY puts them on the
+ * Exports every map marker, TAC-BFT's marks with the game's own (a way to export
+ * all markers, to both): COPY puts them on the
  * clipboard as createMarker lines, to paste into another mission or a debug
  * console; SAVE keeps them in the admin's profile, one set per map; LOAD puts
  * that set back, leaving a marker whose name is already on the map alone.

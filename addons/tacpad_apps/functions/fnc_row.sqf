@@ -73,8 +73,8 @@ if (_swatch isNotEqualTo []) then {
 private _text = _display ctrlCreate [QEGVAR(tacpad,cell), -1, _body];
 private _textX = _pad + _swatchW + ([0, _pad] select (_swatch isNotEqualTo []));
 
-// A VALUE COLUMN (user, 2026-10-30, of the WEATHER rows: "move this data to
-// the left, hard to read across screen like this"). With a column set, the
+// A VALUE COLUMN (of the WEATHER rows: move this data to the left, hard to read
+// across screen like this). With a column set, the
 // label stops a pad short of it and the value is left-aligned from it in a
 // control of its own - structured text has no tab stop, so one control
 // cannot hold a label at the left and a value at a fixed x. Without one the
@@ -85,7 +85,7 @@ private _labelW = [_w - _textX - _pad, (_valueX - _textX - _pad) max 0] select _
 _text ctrlSetPosition [_textX, _y, _labelW, _rowH];
 
 private _fontH = [] call EFUNC(tacpad,fontH);
-// NOTHING WRAPS UNDER THE ROW (user, 2026-12-13: "wraped text hidden"): the words
+// NOTHING WRAPS UNDER THE ROW: the words
 // are set smaller when they do not fit the room they have.
 private _fnc_fit = {
     params ["_words", "_room"];

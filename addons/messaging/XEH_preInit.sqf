@@ -37,7 +37,7 @@ GVAR(ticSides) = createHashMap;
 // message, which then does not pop up (FUNC(cltReceive)).
 GVAR(elsewhere) = {false};
 
-// Notification prefs. The subscribed nets (FUNC(subscribe), user 2026-12-24)
+// Notification prefs. The subscribed nets (FUNC(subscribe))
 // come back from the player's profile; per-thread follows are session things
 // because thread ids are. See FUNC(netLevel) for how the two compose. The
 // server keeps every player's subscriptions by Steam ID (FUNC(srvSubs)).
@@ -58,7 +58,7 @@ GVAR(templateOrder) = [];
 GVAR(templateRanks) = createHashMap;
 GVAR(templatesOver) = [];
 
-// THE CARDS THE MOD CARRIES (user, 2026-11-02): the reports and the replies
+// THE CARDS THE MOD CARRIES: the reports and the replies
 // every thread takes, the lowest of the three sources: a mission's or the
 // PAC's card of the same id stands over it (FUNC(rankTemplate)). The ids retired from
 // the deck, which pac templatesApply skips. Here, in preInit, so every machine
@@ -67,8 +67,7 @@ GVAR(templatesOver) = [];
 GVAR(retiredCards) = CARDS_RETIRED;
 [[] call FUNC(builtinCards), QUOTE(COMPONENT)] call FUNC(registerBuiltins);
 
-// THE MISSION'S CARDS, its tac\bft\cards.hpp (user, 2026-12-20: "ok lets move
-// back to having config files"). The mission file is the same on every
+// THE MISSION'S CARDS, its tac\bft\cards.hpp. The mission file is the same on every
 // machine, so they are read here, on every machine (FUNC(loadTemplates)).
 call FUNC(loadTemplates);
 

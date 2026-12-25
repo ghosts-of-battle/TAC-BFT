@@ -103,8 +103,7 @@ private _onNet = !_asset && (_addressed findIf {(_x select [0, 2]) isEqualTo "P:
 // ---------------------------------------------------------------- header ---
 private _y = [_padY * 2, LIST_GAP_Y] select _list;
 
-// CLOSE's own box, one slot to its left (user, 2026-12-22: "both the cancel
-// and the close button the same size ... and aligned"): the corner is CLOSE,
+// CLOSE's own box, one slot to its left: the corner is CLOSE,
 // drawn by FUNC(readerDraw)'s _fnc_finish for every view - its size, top, frame
 // and text are the ones here.
 private _cancelW = _dw * READER_HEAD_BTN_W;
@@ -243,7 +242,7 @@ if (!_reply) then {
     _cc ctrlSetTextColor _ink;
     _cc ctrlSetFontHeight _fontH;
     _cc ctrlSetText GVAR(composeCc);
-    _cc ctrlSetTooltip "Type @ for a list of support assets, nets, squads and players. Everybody named here is addressed on the thread as well - separate them with commas. A support asset goes on the TO line and opens its request card.";
+    _cc ctrlSetTooltip "Type @ for a list of support assets, nets, squads and players. Everybody named here is addressed on the thread as well - separate them with commas. A support asset goes on the TO line and opens its request template.";
     _cc setVariable [QGVAR(ccField), true];
 
     // Where the completions drop, in this group's own coordinates, and how tall
@@ -301,8 +300,8 @@ _y = _y + _btnH + _gapY;
 // PRE-BUILT, pressed on and off - the design's tags are a set you pick from,
 // not a spelling test.
 //
-// IT WAS EVERY SQUAD IN THE TASK FORCE (user, 2026-09-03: "you cleaned up the
-// nets but not the tags"), which is fifteen chips plus four jobs sharing one
+// IT WAS EVERY SQUAD IN THE TASK FORCE,
+// which is fifteen chips plus four jobs sharing one
 // row - each about a finger wide and none of them readable. It is his own
 // squad, the platoons whose net he is on, and the jobs now:
 // EFUNC(messaging,tagSet).
@@ -401,7 +400,7 @@ if (_templateId isEqualTo "") then {
         [_root, [_dx + _dw * 0.5, _y, _dw * 0.5 - _pad, _btnH], "PLAIN MESSAGE", _mute, TEXT_BODY, true, "right", true] call FUNC(drawText);
     };
 
-    // MY GRID (user, 2026-12-24: "a button to add my grid"): your grid at the
+    // MY GRID: your grid at the
     // end of what is typed (FUNC(myGrid)).
     private _gridX = _dx + _pad * 2 + _actW;
     private _gridW = [_dw * 0.16, _halfW] select _list;
@@ -588,7 +587,7 @@ if (GVAR(composeError) isNotEqualTo "") then {
 };
 private _alert = GVAR(composeError) isNotEqualTo "" || GVAR(composeNote) isNotEqualTo "";
 
-// A SUPPORT CARD'S VERDICT (user, 2026-11-02; FUNC(composeFire)) where nothing
+// A SUPPORT CARD'S VERDICT (FUNC(composeFire)) where nothing
 // above stands: a call for fire to a battery reads in range or CANTCO, danger
 // close, the time of flight - in the accent when the battery would refuse it.
 // Asked on every draw, so the footprint on the map follows the card; a

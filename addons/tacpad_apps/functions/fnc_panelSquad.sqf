@@ -60,8 +60,7 @@ private _iconW = _iconH * pixelW / pixelH;
 // scrolls, and the buttons stay where the player last saw them.
 private _bodyH = (ctrlPosition _body) # 3;
 private _legendH = _iconH + _rowH * 0.7;
-// THE RAIL'S TYPE IS TWO PIXELS UP on the rest of the apps' (user,
-// 2026-10-22: "increase the fonts in the squad screen ... 2px larger"): the
+// THE RAIL'S TYPE IS TWO PIXELS UP on the rest of the apps': the
 // rows, the legend and REFRESH, and the health figure by the same two.
 private _rowText = TEXT_BODY;
 private _smallText = TEXT_LABEL;

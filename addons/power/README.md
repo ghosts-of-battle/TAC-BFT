@@ -2,14 +2,13 @@
 
 `tacbft_power`
 
-Device batteries and the charging pack (user, 2026-12-24: devices run down and
-are charged from a "connect charging pack" the player carries; "add a CBA
-setting to increase or decrease the battery time on devices. Or charge time").
+Device batteries and the charging pack (devices run down and are charged from a
+connect charging pack the player carries).
 
 ## The battery
 
 **One battery per device item, on the player.** Each device item he carries -
-phone, side devices, RDC, flight items, tablet, and the ATAK phones and tablet
+phone, side devices, flight items, tablet, and the ATAK phones and tablet
 when that addon is loaded - has its own level, 0 to 1, kept on the unit as
 `tacbft_power_level_<class>` (full when unset). It is set on his machine every
 tick and sent to everyone only when the whole percent changes.
@@ -49,7 +48,7 @@ takes one charge. A pack at 0 charges is gone. Stopping early uses none.
 - **With ACE:** ACE self-interaction > Connect charging pack (top level, shown
   only when it can charge), with ACE's progress bar for Charge time.
 - **Without ACE, or as well:** the key **Connect charging pack** in Configure
-  Addons > TAC-BFT, no default. With ACE it runs the same progress bar.
+  Addons > TAC-BMS, no default. With ACE it runs the same progress bar.
   Without ACE it runs a timer: a notice when it starts, and it stops on the
   key again, on death, with no pack left, or on a move of more than 3 m.
 
@@ -58,9 +57,9 @@ full, no pack, already charging.
 
 ## Settings
 
-Single values are CBA settings, the server's included (user, 2026-12-24); the
+Single values are CBA settings, the server's included; the
 `tac\` config files are for larger data like MSG cards. Both are global: the
-server or the mission sets them for everyone. Tab: TAC-BFT Server: 6 Batteries.
+server or the mission sets them for everyone. Tab: TAC-BMS Server: 6 Batteries.
 
 | Setting | Name | Default | Range |
 |---|---|---|---|

@@ -14,8 +14,7 @@
  * A line with no title falls back to its position, so CALL FOR FIRE's unnamed
  * lines get L9.A, L10.A and so on rather than colliding on "".
  *
- * WHOSE CARD IT IS (user, 2026-12-12: "if there is a pac the pac over writes the
- * message templates"; CARD_SOURCES, lowest first): the mod's own (builtin), the
+ * WHOSE CARD IT IS (CARD_SOURCES, lowest first): the mod's own (builtin), the
  * mission's (cards.hpp, FUNC(loadTemplates)), the PAC's (pac). The option
  * ["source", "..."] says which, none is the mission's. The highest one there is
  * the card in use, whatever order they came in (FUNC(rankTemplate)), and taking
@@ -76,8 +75,7 @@ if (_source in CARDS_ONCE && {_held isNotEqualTo createHashMap} && {!(_held getO
     ""
 };
 
-// DANGER CLOSE IS PER CARD (user, 2026-11-01, D8: "a per-card option on
-// callforfire in TAC-BFT.templates, 600 m to start"). Metres; the support board
+// DANGER CLOSE IS PER CARD. Metres; the support board
 // offers its DC tick inside it. The deck is data from a database or a website,
 // so anything but a positive number reads as none rather than as a broken card.
 private _dangerClose = _opt getOrDefault ["dangerClose", DANGER_CLOSE_NONE];
@@ -162,13 +160,11 @@ private _order = [];
             // egress is never where the sender is standing, and one press on
             // the wrong cell would say it was.
             ["noCur", _fo getOrDefault ["noCur", false]],
-            // A GRID FIELD ONLY A MAP MARKER ANSWERS (user, 2026-11-02:
-            // "REQUEST ON STATION should require a map marker"): the composer
+            // A GRID FIELD ONLY A MAP MARKER ANSWERS: the composer
             // offers the marker list alone, and FUNC(validate) refuses a typed
             // grid - a marker's pick is a position, typing is text.
             ["markerOnly", _fo getOrDefault ["markerOnly", false]],
-            // A CHOICE FILLED AT RUNTIME (user, 2026-11-02: "we have pre made
-            // crates so the requested items should be a drop down of them"):
+            // A CHOICE FILLED AT RUNTIME:
             // the composer asks the named source for the picks (tacpad
             // CHOICE_SOURCES); the card's own choices stay empty, so any
             // answer passes here and the reader matches it.

@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The mission maker's line (user, 2026-12-20: "an init line a mission maker can
- * use to set the saved preset"): the presave (the mission's tac\bft\radio.hpp,
+ * The mission maker's line: the presave (the mission's tac\bft\radio.hpp,
  * class Presaves, by its name) a unit's or a group's radios get in place of
  * the default. Put in the player's init field in the editor (kept through a
  * respawn, common XEH_postInit), a group's init, or initPlayerLocal.sqf

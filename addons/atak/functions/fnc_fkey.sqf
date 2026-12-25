@@ -1,12 +1,10 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The battle management system's device keys on the ATAK (owner, 2026-12-24:
- * "I wanted the F keys, same F keys, to be available in the ATAK"), each the
+ * The battle management system's device keys on the ATAK, each the
  * ATAK's own answer:
  *
- *     F1 / F2         the first radio's channel back / on (FUNC(radioStep);
- *                     user, 2026-12-24); F3 / F4 the second radio's - TFAR or
+ * F1 / F2         the first radio's channel back / on (FUNC(radioStep)); F3 / F4 the second radio's - TFAR or
  *                     ACRE only, nothing without them
  *     app key 5-8     (Shift + F1-F4) what the player set for that key
  *                     (tacbft_devices_fnc_keyPage, the BMS's own order): MSG is
@@ -43,8 +41,7 @@ params [["_key", -1, [0, ""]], ["_display", displayNull, [displayNull]]];
 // THE BMS HANDHELD'S FULL SCREEN (FUNC(bmsOpen)): its keys are its own, not the ATAK's.
 if (GVAR(bms) && {!isNull _display}) exitWith {[_key, _display] call FUNC(bmsKey)};
 
-// A TWO-ANSWER QUESTION UP takes F7 / F8 as yes / no (user, 2026-12-24: "they
-// only yes or no when a yes or no question pops up"), as on the BMS devices
+// A TWO-ANSWER QUESTION UP takes F7 / F8 as yes / no, as on the BMS devices
 // (tacbft_tacpad_fnc_askKey); with none they are left / right.
 if (_key in ["left", "right"] && {!isNil QEFUNC(tacpad,askKey)} && {[[FKEY_ASK_YES, FKEY_ASK_NO] select (_key isEqualTo "right")] call EFUNC(tacpad,askKey)}) exitWith {true};
 

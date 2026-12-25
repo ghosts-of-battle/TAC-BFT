@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The picks of a choice the composer fills at runtime (user, 2026-11-02: "we
- * have pre made crates so the requested items should be a drop down of
- * them"). A field's choicesFrom names a source (CHOICE_SOURCES); the source is
+ * The picks of a choice the composer fills at runtime.
+ * A field's choicesFrom names a source (CHOICE_SOURCES); the source is
  * asked with the TO line's addressees, so RESUPPLY's items are the catalog of
  * the logistics asset on TO - or of every logistics asset of the side when
  * none is there (tacbft_support_logistics_fnc_catalogNames).

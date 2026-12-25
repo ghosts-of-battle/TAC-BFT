@@ -56,7 +56,7 @@ private _fnc_tight = {toUpper ((_this splitString " ") joinString "")};
 
 // THE JOB TAGS the composer's chips lean on. A tag has to reach every man
 // doing the job wherever he stands - a CASEVAC calling MEDICS does not know
-// whose medic. TAC-BFT has no roles (user, 2026-12-20), so each job reads
+// whose medic. TAC-BFT has no roles, so each job reads
 // only what the game, ACE or the admin panel puts on the man:
 //
 //   LEADERS  a group's leader (the game), and the command group's men

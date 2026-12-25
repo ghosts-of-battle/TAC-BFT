@@ -7,7 +7,7 @@
  * 7.4 step 11): the same id, words and states.
  *
  * Only on an artillery team - a squad whose ORBAT kind is art or mortar
- * (tacbft_common_fnc_artyGroups; user, 2026-10-25). The counter-battery
+ * (tacbft_common_fnc_artyGroups). The counter-battery
  * radar's last fix, hot for ARTY_FIX_HOT seconds; the gun he is at. Pressing
  * it opens the calculator.
  *
@@ -28,7 +28,7 @@ if (isNil QEFUNC(common,artyGroups) || {!((group player) in ([side group player]
 private _gun = [] call FUNC(gun);
 private _gunWord = ["NO GUN", "GUN UP"] select (!isNull _gun);
 if (GVAR(artyFix) isEqualTo []) exitWith {
-    // A gun to fire is "ok" - the green outline (user, 2026-10-30, the mockup).
+    // A gun to fire is "ok" - the green outline (the mockup).
     [[APP_ID, "ARTY", _gunWord, "--", "NO RADAR FIX", ["rest", "ok"] select (!isNull _gun)]]
 };
 

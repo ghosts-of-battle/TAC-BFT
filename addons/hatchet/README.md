@@ -13,7 +13,7 @@ TAC//MSG and the BFT in the cockpit of Hatchet's H-60 (docs/new/DESIGN_HATCHET_B
 
 ## Settings
 
-The server's: CBA settings, below. The player's: Addon Options, TAC-BFT Player: Flight, Hatchet H-60.
+The server's: CBA settings, below. The player's: Addon Options, TAC-BMS Player: Flight, Hatchet H-60.
 
 | Setting | Name |
 |---|---|
@@ -28,7 +28,7 @@ Not checked in game.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_hatchet_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_hatchet_<name>`. Marked "restart": read once at start, so a change waits for the next mission.
 
 | Name | Tab, heading | Default | What |
 |---|---|---|---|

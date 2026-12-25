@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The TO picker's SUPPORT group (user, 2026-11-01: "make the cas units
- * selectable as message receivers"; docs/DESIGN_SUPPORT_MESSAGING.md 6.1):
+ * The TO picker's SUPPORT group (docs/DESIGN_SUPPORT_MESSAGING.md 6.1):
  * a heading, then one row per asset - call sign, then type, state and ETA
  * (FUNC(composeToSupportLine)). Pressing a row addresses the message to the
  * asset's own mailbox, "B:SUPPORT:<assetId>" - the box the server answers as

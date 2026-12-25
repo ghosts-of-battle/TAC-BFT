@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The question an @ mention asks before it drops typed text (user,
- * 2026-11-01): the asset wants another card, and fields already filled have
+ * The question an @ mention asks before it drops typed text:
+ * the asset wants another card, and fields already filled have
  * no line on it.
  *
  *   HOG TAKES THE ON STATION CARD - 2 TYPED FIELDS ARE NOT ON IT  [SWITCH] [KEEP]
@@ -51,7 +51,7 @@ private _short = toUpper (([_card] call EFUNC(messaging,template)) getOrDefault 
 // A call sign is a name: untracked (tablet review 2026-11-01, 2.3).
 [
     _root, [_dx + _pad, _top, _switchX - _dx - 2 * _pad, _btnH],
-    format ["%1 TAKES THE %2 CARD - %3 TYPED %4 NOT ON IT", _callsign, _short, _lost, ["FIELDS ARE", "FIELD IS"] select (_lost isEqualTo 1)],
+    format ["%1 TAKES THE %2 TEMPLATE - %3 TYPED %4 NOT ON IT", _callsign, _short, _lost, ["FIELDS ARE", "FIELD IS"] select (_lost isEqualTo 1)],
     _accent, TEXT_LABEL, false, "left", false
 ] call FUNC(drawText);
 

@@ -15,12 +15,11 @@
     [CAT_PAD, "Panels and tiles"],
     true,
     false,
-    // The tablet gives the map the room back, or takes it (user, 2026-12-24).
+    // The tablet gives the map the room back, or takes it.
     {if (!isNil QEFUNC(devices,tabletReopen)) then {[true] call EFUNC(devices,tabletReopen)}}
 ] call CBA_fnc_addSetting;
 
-// TOP OR SIDE (user, 2026-12-24: "I like the top and the side, so let's add a
-// setting for them to be top or side"): the tablet's tiles in the row across the
+// TOP OR SIDE: the tablet's tiles in the row across the
 // top, or in a column down the map's left edge (devices fnc_tabletRows).
 [
     QGVAR(tilePlace), "LIST",
@@ -83,9 +82,8 @@
     false
 ] call CBA_fnc_addSetting;
 
-// WHICH TILES, IN WHICH SLOTS - the player's own (user, 2026-10-24: "players
-// need to be able to turn on and off live tiles in settings and assign a
-// slot"). Edited from SETTINGS > LIVE TILES - a dropdown of tiles per position,
+// WHICH TILES, IN WHICH SLOTS - the player's own.
+// Edited from SETTINGS > LIVE TILES - a dropdown of tiles per position,
 // an ON / OFF row per tile; the text form is only how it is kept:
 // "medic:1,arty:off,bft:2". A tile not named fills the positions nobody placed,
 // in the default order (FUNC(tileData)).

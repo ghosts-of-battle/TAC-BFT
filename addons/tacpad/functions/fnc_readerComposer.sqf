@@ -4,8 +4,8 @@
  * The composer under a NET conversation: the quick phrases that answer the
  * newest thread on it.
  *
- * A QUICK REPLY ANSWERS WHAT IS ON THE SCREEN (user, 2026-09-03: "quick replies
- * start new messages"). A net view is a conversation - the whole net in the
+ * A QUICK REPLY ANSWERS WHAT IS ON THE SCREEN.
+ * A net view is a conversation - the whole net in the
  * order it was said - so pressing ROGER under it means ROGER TO THAT, the way it
  * means it on a radio. It opened a new thread instead, which put a bare "ROGER"
  * on the net attached to nothing and left the message it was answering

@@ -5,7 +5,7 @@
  * tacbft_common_fnc_radioPlanEntry, by the radio's base class or its short
  * name). The PRC-148, PRC-152 and PRC-117F take each channel's name (on the
  * radio's own screen), transmit and receive frequency and power; every radio
- * keeps the channel it is on (user, 2026-12-20: "don't do that"). What the layout
+ * keeps the channel it is on. What the layout
  * leaves out stays as the radio has it.
  *
  * Arguments:

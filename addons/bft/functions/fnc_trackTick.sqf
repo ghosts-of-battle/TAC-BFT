@@ -45,8 +45,6 @@ if (_link isEqualTo LINK_RED) then {
     private _playerGroup = group ACE_player;
     private _playerSide = side _playerGroup;
     private _godView = GVAR(adminGodView) && GVAR(adminView) && {[ACE_player] call FUNC(isAdmin)};
-    private _myCodes = (_playerGroup getVariable [QGVAR(decryptCodes), []]) +
-        (_playerGroup getVariable [QGVAR(encryptCodes), [str _playerSide]]);
     private _ownVehicle = vehicle ACE_player;
 
     // [object, kind, callsign, type] for everything that may report this tick
@@ -55,17 +53,14 @@ if (_link isEqualTo LINK_RED) then {
     {
         private _group = _x;
         if (units _group isEqualTo []) then {continue};
-        if !([_group, _myCodes, _godView] call FUNC(canRead)) then {continue};
+        if !([_group, _godView] call FUNC(canRead)) then {continue};
 
         private _squad = _group isEqualTo _playerGroup;
         private _side = side _group;
         private _kindMan = KIND_FRIENDLY;
         private _callsign = groupId _group;
-        private _fuzz = false;
         if (_side isNotEqualTo _playerSide) then {
             _kindMan = [KIND_NEUTRAL, KIND_HOSTILE] select ([_side, _playerSide] call BIS_fnc_sideIsEnemy);
-            _fuzz = !_godView && GVAR(fuzzOtherSides);
-            if (_fuzz) then {_callsign = str _side};
         };
         private _leader = leader _group;
 
@@ -81,7 +76,7 @@ if (_link isEqualTo LINK_RED) then {
                     _taken set [_vid, true];
                     private _kindVeh = _kindMan;
                     if (_kindMan isEqualTo KIND_FRIENDLY && {_veh isKindOf "Air"}) then {_kindVeh = KIND_FRIENDLY_AIR};
-                    _candidates pushBack [_veh, _kindVeh, _callsign, [[_veh] call FUNC(trackType), TYPE_FALLBACK] select _fuzz];
+                    _candidates pushBack [_veh, _kindVeh, _callsign, [_veh] call FUNC(trackType)];
                 };
             };
             // A man on foot is his own track when he carries a device. Mounted,
@@ -92,7 +87,7 @@ if (_link isEqualTo LINK_RED) then {
             _taken set [hashValue _unit, true];
             // One label per group, on its leader. Your squad goes by name.
             private _label = [["", _callsign] select (_unit isEqualTo _leader), name _unit] select _squad;
-            _candidates pushBack [_unit, [_kindMan, KIND_SQUAD] select _squad, _label, [[_unit] call FUNC(trackType), TYPE_FALLBACK] select _fuzz];
+            _candidates pushBack [_unit, [_kindMan, KIND_SQUAD] select _squad, _label, [_unit] call FUNC(trackType)];
         } forEach units _group;
     } forEach allGroups;
 
@@ -123,9 +118,7 @@ if (_link isEqualTo LINK_RED) then {
 };
 
 // Dropped: no report for dropAfter minutes (0 keeps them for ever), and at
-// once a sampled one whose man or vehicle is gone from the game (user,
-// 2026-12-24: "These people are no longer in game. Why are there markers for
-// them?").
+// once a sampled one whose man or vehicle is gone from the game.
 private _dropAt = [-1, _now - GVAR(dropAfter) * SECONDS_PER_MINUTE] select (GVAR(dropAfter) > 0);
 private _gone = [];
 {

@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * THE KEYS ON TWO FLIGHT PANELS (user, 2026-12-24; FUNC(overlayPair)) - the
+ * THE KEYS ON TWO FLIGHT PANELS (FUNC(overlayPair)) - the
  * panel with the F keys shows the apps, the other one the map:
  *
  *     F1-F4             the F-key panel: the apps set for the flight panels'

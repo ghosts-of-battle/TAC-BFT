@@ -112,8 +112,7 @@ def batt(p):
 
 def batt_level(share):
     """A battery filled to share (0..1) of its inside: the icon matches the
-    percentage beside it (user, 2026-12-24: "one for 100%, one for 75, 50,
-    25. And zero-ish")."""
+    percentage beside it."""
     def draw(p):
         p.frame(0.04, 0.26, 0.84, 0.74, 0.06)
         p.block(0.88, 0.4, 0.96, 0.6)

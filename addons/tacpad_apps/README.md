@@ -33,8 +33,8 @@ not a rounded minute, numbered and named by whoever set them, red inside thirty
 seconds and amber inside two — with a `DEL #N` per row whose number is the
 number on the roster. It says RINGING while one is.
 
-**Arming** (user, 2026-11-01: the IN / AT rework of
-docs/DESIGN_TABLET_REVIEW.md 3.7 is reverted to the old timer, drawn cleaner).
+**Arming** (the IN / AT rework of docs/DESIGN_TABLET_REVIEW.md 3.7 is reverted to
+the old timer, drawn cleaner).
 Three sections under headings: ARMED ALARMS, SET AN ALARM, STOPWATCH.
 
 - `ARM IN 1 / 2 / 3 / 5 / 10 MIN` arm on the press.
@@ -46,8 +46,7 @@ Three sections under headings: ARMED ALARMS, SET AN ALARM, STOPWATCH.
 One label column and one control column down the page; values at the tile
 detail size or larger, never letter-tracked.
 
-**The alarms are TIMER's own, per player** (`tacbft_app_timer`; user,
-2026-12-07: "it should be stand alone"). They were the hacking addon's roster.
+**The alarms are TIMER's own, per player** (`tacbft_app_timer`). They were the hacking addon's roster.
 
 The stopwatch beneath is this addon's own and is a different tool — an alarm is a
 mark you set for later, a stopwatch is a thing you time. It is three numbers in
@@ -100,8 +99,8 @@ section's line are `SETTINGS_SECTIONS`; the frame is laid out with
 `tacbft_tacpad_fnc_grid` and the rows scroll (Up / Down).
 
 The scheme section's **THIS MISSION'S** row is the mission's, not the mod's:
-two themes in its `tac\bft\themes.hpp`, class `CfgTacbftThemes` (user,
-2026-12-20: "limit it to two themes"). Each is a name (empty: no such theme)
+two themes in its `tac\bft\themes.hpp`, class `CfgTacbftThemes`.
+Each is a name (empty: no such theme)
 and five colours: ground, ink, accent, button, button text. They ship as EMBER
 and COAST. Everyone in that mission gets the same cards, drawn exactly like the
 shipped six (`tacbft_tacpad_apps_fnc_missionSchemes`). TAC//PAC's schemes, then
@@ -187,8 +186,8 @@ short marks until a tool was opened; the user saw it and reversed it
 (2026-11-01: "like the old buttons better"). The GO TO GRID box is outlined
 like its neighbours and reads GRID REF until something is typed.
 
-**The squad rail on the tablet** is at least a full squad tall (8 rows, legend
-and REFRESH; user, 2026-11-01) and grows a row per man, never past its fixed
+**The squad rail on the tablet** is at least a full squad tall (8 rows, legend and
+REFRESH) and grows a row per man, never past its fixed
 place; nothing is drawn past its foot, so it never scrolls. On the vanilla map
 it keeps its placed height.
 
@@ -206,7 +205,7 @@ green ok keep their fixed swatches. A tile's kicker keeps room for six glyphs
 (WEATHER whole); a qualifier badge squeezed by it sets its word smaller rather
 than wrapping.
 
-**No SUPPORT tile, and no PAC tile on the tablet** (user, 2026-11-01).
+**No SUPPORT tile, and no PAC tile on the tablet**
 Support is called from TAC//MSG, by a message to the asset; there is no
 support app (see "TAC//SUPPORT — REMOVED" below). On the tablet PAC is a
 button on the device bar between MENU and ESC CLOSES (tacbft_devices); the
@@ -221,8 +220,8 @@ MEDEVAC grid means nothing without the map under it — so the thread and the ma
 sit side by side and `< BACK TO LIST` returns.
 
 The rail's net chips are names, so never letter-tracked: each is as wide as its
-word, at the body size, with a pad of air round it (user, 2026-11-01: "kind of
-squished"). Traffic entries (`fnc_readerRow`) keep the panel's row rhythm
+word, at the body size, with a pad of air round it.
+Traffic entries (`fnc_readerRow`) keep the panel's row rhythm
 (`ROW_H_SCREEN`) with a pad above and below; times and reply counts are values,
 untracked, at the body size. A quiet net reads "No traffic on <net>" as the
 full reader does.
@@ -293,9 +292,9 @@ carry. The letters are the report.
 
 ## TAC//SUPPORT — REMOVED
 
-The TAC//SUPPORT app is gone (user, 2026-11-01, docs/DESIGN_SUPPORT_MESSAGING.md
-step 9: "no support interface. The support system stays. The JTAC requests
-support by sending a message to the asset"). CAS, artillery, transport,
+The TAC//SUPPORT app is gone (docs/DESIGN_SUPPORT_MESSAGING.md step 9: no support
+interface. The support system stays. The JTAC requests support by sending a
+message to the asset). CAS, artillery, transport,
 CASEVAC, airdrop, logistics and QRF are all called by a message to the
 asset's box in TAC//MSG (`B:SUPPORT:<assetId>`, the TO picker's SUPPORT
 group); the asset answers in the thread. See the support README, "Threads",
@@ -375,7 +374,7 @@ DESIGN_OS.md 7.4 step 11 (O29). Same app ids, same tiles, same keys.
 - `shared.inc.hpp`: the defines this addon shares with the app addons (tile colours, the key/value list, the board numbers). They include it.
 - The ARTY settings keep their names (`tacbft_tacpad_apps_artyMrsi`, `_artyMrsiGap`, `_artyGunRange`) and are defined in `tacbft_app_arty`.
 - The prose above still describes those apps; their code is in their addons.
-- DRONES, JAM, HACK, SCANNER and INTEL were removed (user, 2026-12-07: "remove jamming and hacking, and anthing ew", "remove also drones"). Apps from other mods: `docs/new/APPS_FROM_OTHER_MODS.md`.
+- DRONES, JAM, HACK, SCANNER and INTEL were removed. Apps from other mods: `docs/new/APPS_FROM_OTHER_MODS.md`.
 
 ## Requires
 

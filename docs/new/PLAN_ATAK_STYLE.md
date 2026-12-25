@@ -2,7 +2,7 @@
 
 Status: approved 2026-12-12 (owner: "yes start building", A1-A8 as proposed). Build log at the end.
 
-Mock-ups (13 boards, 2026-12-08; owner: "i really really like that"): https://claude.ai/artifact/2MtRHosuhDWqYfUdtxLxut
+Mock-ups (13 boards, 2026-12-08).
 
 ## What we take from ATAK
 

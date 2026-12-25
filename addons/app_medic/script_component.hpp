@@ -43,8 +43,7 @@
 #define MAP_ANIM_TIME 0.3
 
 // ---------------------------------------------------------------------------
-// THE MEDICAL SYSTEM - ONE OF THREE (user, 2026-12-08: "need the medic app for
-// ace, kat, and acm. it will only be one of the 3"). KAT and ACM both run on
+// THE MEDICAL SYSTEM - ONE OF THREE. KAT and ACM both run on
 // top of ACE medical, so ACE is the floor and the other two add to it. Read
 // once in XEH_preInit (FUNC(system)).
 // ---------------------------------------------------------------------------

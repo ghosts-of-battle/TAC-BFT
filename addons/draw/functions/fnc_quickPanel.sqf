@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * DROP MARK's pane (docs/new/PLAN_ATAK_STYLE.md step 6; user, 2026-12-13): the
+ * DROP MARK's pane (docs/new/PLAN_ATAK_STYLE.md step 6): the
  * player's eight marks (the settings mark1 to mark8), two across; the layer it
  * goes on (FUNC(layerPick)); a direction in degrees and a distance from you,
  * each typed in its field or one of QUICK_DIRECTIONS and QUICK_DISTANCES; the
@@ -81,23 +81,19 @@ for "_i" from 1 to QUICK_MARKS do {
 _rowY = _rowY + ceil (QUICK_MARKS / _cols) * (_markH + _gapY);
 [QUICK_SET, _dim] call _fnc_label;
 
-// The layer it goes on: the LAYERS pane's names in a drop-down (FUNC(layerPick);
-// user, 2026-12-20: "needs to match the map layers drop down").
+// The layer it goes on: the LAYERS pane's names in a drop-down (FUNC(layerPick)).
 [QUICK_ON_LAYER, _dim] call _fnc_label;
 _rowY = _rowY + ([_body, [_gapX, _rowY, _w - 2 * _gapX, _rowH], _channel, {
     ["channel", _this # 0] call FUNC(quickState);
 }, QGVAR(quickLayerOpen)] call FUNC(layerPick)) + 2 * _gapY;
 
 // From you: the direction and the distance, each a field to type in over its
-// buttons (user, 2026-12-13: "add a direction like with a degree field and a
-// distance"; 2026-12-20: "still needs fields to enter the direction and
-// distance").
+// buttons.
 [QUICK_FROM_ME, _dim] call _fnc_label;
 [QUICK_LABEL_DIR, _dim] call _fnc_label;
 [_body, [_gapX, _rowY, _w - 2 * _gapX, _rowH], QUICK_KEY_DIR, QUICK_HINT_DIR, QUICK_DIR_DIGITS] call FUNC(barEdit);
 _rowY = _rowY + _rowH + _gapY;
-// A row of compass points into the direction field (user, 2026-12-20: "we also
-// need a row for direction"); pressed again, it is cleared.
+// A row of compass points into the direction field; pressed again, it is cleared.
 private _typedDir = trim (([] call FUNC(barState)) getOrDefault [QUICK_KEY_DIR, ""]);
 private _dirCols = count QUICK_DIRECTIONS;
 {
@@ -113,8 +109,7 @@ _rowY = _rowY + ceil (count QUICK_DIRECTIONS / _dirCols) * (_rowH + _gapY) + _ga
 [QUICK_LABEL_DISTANCE, _dim] call _fnc_label;
 [_body, [_gapX, _rowY, _w - 2 * _gapX, _rowH], QUICK_KEY_DISTANCE, QUICK_HINT_DISTANCE, QUICK_DISTANCE_DIGITS] call FUNC(barEdit);
 _rowY = _rowY + _rowH + _gapY;
-// The distances say they are metres (user, 2026-12-20: "put m's after the
-// numbers").
+// The distances say they are metres.
 private _distance = round parseNumber (([] call FUNC(barState)) getOrDefault [QUICK_KEY_DISTANCE, ""]);
 private _distCols = count QUICK_DISTANCES;
 {

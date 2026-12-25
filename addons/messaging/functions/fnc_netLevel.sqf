@@ -36,5 +36,5 @@ if (_override >= 0) exitWith {_override};
 
 if ((_boxId select [0, 2]) != "B:") exitWith {0};
 
-// A named net rings only its subscribers (FUNC(subscribe), user 2026-12-24).
+// A named net rings only its subscribers (FUNC(subscribe)).
 parseNumber !((toUpper (_boxId select [2])) in GVAR(netSubs))

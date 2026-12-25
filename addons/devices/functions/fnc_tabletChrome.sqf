@@ -70,8 +70,7 @@ private _fills = [];
     ["hints", "bar", false]
 ];
 
-// THE RECESS round the screen: dark bands, no light rim (user, 2026-10-21:
-// "there is a light line around the screen that needs to go away").
+// THE RECESS round the screen: dark bands, no light rim.
 {
     _x params ["_row", "_colour"];
     (_rows get _row) params ["_rx", "_ry", "_rw", "_rh"];
@@ -85,7 +84,7 @@ private _fills = [];
     ["recessL", COLOUR_RECESS],
     ["recessR", COLOUR_RECESS]
 ];
-// ...and its corners, slightly round (user, 2026-10-23): a quarter-round
+// ...and its corners, slightly round: a quarter-round
 // piece each, dark inside the arc and clear outside it, where the frame's own
 // fillet shows (tools/gen_devices.py, SCREEN_CORNER_R and the corner textures).
 {

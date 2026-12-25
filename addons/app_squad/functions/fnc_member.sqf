@@ -64,8 +64,7 @@ private _btnH = ([TEXT_TITLE] call EFUNC(tacpad,textH)) + 2 * _padY;
 private _self = _unit isEqualTo player;
 
 // ------------------------------------------------------------- the head ----
-// A pad down from the pane's top edge, which clipped BACK's frame (user,
-// 2026-12-22: "the back button is cut off a little bit").
+// A pad down from the pane's top edge, which clipped BACK's frame.
 private _y = _top + _padY;
 [_parent, [_left, _y, _w * 0.6, _rowH], "MEMBER", _muted, TEXT_BODY, true, "left", true] call EFUNC(tacpad,drawText);
 private _backW = _w * 0.36;

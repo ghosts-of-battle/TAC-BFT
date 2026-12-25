@@ -56,8 +56,7 @@ if (_up isEqualTo _flying) then {
     if (_up) then {
         _status = STATUS_ROUTE;
         [QGVAR(home), _pos] call _fnc_keep;
-        // NO WHEELS UP MESSAGE (user, 2026-12-24: "I don't want any automatic
-        // flight messages saying wheels up"): the air board's line only.
+        // NO WHEELS UP MESSAGE: the air board's line only.
         _vehicle setVariable [QGVAR(last), [WORD_WHEELS_UP, dayTime], true];
     } else {
         _status = STATUS_GROUND;

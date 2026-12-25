@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The walking devices' RADIO page (FUNC(overlayPage); user, 2026-12-20: "you
- * can do better too simple"): a table (FUNC(overlayTable)) of every net you
+ * The walking devices' RADIO page (FUNC(overlayPage)): a table (FUNC(overlayTable)) of every net you
  * have, as tacbft_common_fnc_netState reports them from TFAR, ACRE or the
  * suite's voice:
  *

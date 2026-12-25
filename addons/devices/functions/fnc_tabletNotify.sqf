@@ -5,7 +5,7 @@
  * the log was last opened, the newest one, and its time. Clicking it opens the
  * reader's LOG view (FUNC(tabletLog)).
  *
- * A MIRROR, NOT A ROUTE (user, 2026-10-18). The popups pop up on the carried
+ * A MIRROR, NOT A ROUTE. The popups pop up on the carried
  * device's screen while its walking view is up (2026-12-24), else in their
  * corner, and in their corner while the tablet is open; this line shows the newest entry of the notify addon's
  * own history - the same thing that just popped up - and nothing else.
@@ -14,7 +14,7 @@
  * count is a solid accent cell with the number in it, nothing while there is
  * nothing new; the newest entry's title in the accent, its text in ink.
  *
- * THE WEATHER stands at its right (user, 2026-12-12): the WEATHER tile's own
+ * THE WEATHER stands at its right: the WEATHER tile's own
  * words - cloud, wind, visibility - and the temperature. A press opens WEATHER.
  *
  * Redrawn only when the history, the unseen count or the weather has changed, so the

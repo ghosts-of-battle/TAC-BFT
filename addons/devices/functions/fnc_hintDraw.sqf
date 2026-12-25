@@ -6,20 +6,19 @@
  * words change.
  *
  * On the tablet's strip: centred by its key, wrapped between words only
- * (FUNC(hintFit)), not bold (user, 2026-12-13); LEFT / RIGHT have the app's name
+ * (FUNC(hintFit)), not bold; LEFT / RIGHT have the app's name
  * under their words in the light cut. The open app or tool is filled in; one with an alert is
  * filled in the accent. On the small devices one line beside the key: an answer
  * the screen offers is bold, the rest dim.
  *
  * UNDER EVERY ARROW, ON THE FRAME, THE KEY THAT PRESSES IT (FUNC(hintPlace)'s
  * legends), as the player has it bound, the whole of it on one line, never
- * wrapped (user, 2026-12-24): the modifiers shortened to C / A / an up arrow
+ * wrapped: the modifiers shortened to C / A / an up arrow
  * for Shift when it is wider than its room, smaller only when even that is.
  * Not in the screen ("I did not want hints"). Lit green on a night frame, as
  * the keys' own legends (tools/gen_devices.py KEY_GLOW).
  *
- * ICON, WORDS AND ICON or WORDS (tacbft_devices_keyLabels, user 2026-12-24,
- * default ICON): the icon a label carries (FUNC(keyIcon)) stands for its words,
+ * ICON, WORDS AND ICON or WORDS (tacbft_devices_keyLabels, default ICON): the icon a label carries (FUNC(keyIcon)) stands for its words,
  * goes over them on the strip and before them on a small device; a label with
  * no icon stays words.
  *
@@ -50,8 +49,7 @@ private _style = GVAR(keyLabels);
 private _binds = createHashMap;
 private _legends = _display getVariable [QGVAR(keyLegends), []];
 // The map panel of two flight panels: its own keys, Alt + F1-F4 by default
-// (KEY_PANEL_ARROWS; user, 2026-12-24: "You have them listed both as ... F5,
-// F6, F7").
+// (KEY_PANEL_ARROWS).
 private _panel = (_display getVariable [QGVAR(role), ""]) isEqualTo PAIR_ROLE_EXT;
 {
     private _name = _x select 0;
@@ -123,8 +121,7 @@ private _fnc_pick = {
         private _iconW = [0, _textH / pixelH * pixelW * (1 + KEY_ICON_GAP_K)] select (_image isNotEqualTo "");
         private _wide = _iconW + ([0, _text getTextWidth [_face, _textH]] select (_text isNotEqualTo ""));
         _ctrl ctrlSetFontHeight (_textH * ((_pos # 2 * HINT_FIT_K / (_wide max pixelW)) min 1));
-        // THE BAR IS AS WIDE AS ITS WORDS (user, 2026-12-24: "a huge bar ...
-        // not usable"), kept to the key's side of its box.
+        // THE BAR IS AS WIDE AS ITS WORDS, kept to the key's side of its box.
         private _fitW = (_wide / HINT_FIT_K) min (_pos # 2);
         _pos = +_pos;
         _pos set [0, switch (_align) do {
@@ -145,8 +142,7 @@ private _fnc_pick = {
     _back ctrlShow (_on && _state isNotEqualTo HINT_PLAIN);
     _button ctrlShow _on;
     _pic ctrlShow false;
-    // What the key does, after a rest of the mouse on it (user, 2026-12-24:
-    // "same with the icons").
+    // What the key does, after a rest of the mouse on it.
     if (_on) then {[_button, format [HINT_HELP_FORMAT, _x, toUpper _word]] call EFUNC(tacpad,hoverHelp)};
     if (!_on) then {continue};
     private _fill = +([_bar, _ink, _accent] select _state);
@@ -160,8 +156,7 @@ private _fnc_pick = {
     private _high = 0;
     private _fnc_img = {
         params ["_path", "_h"];
-        // NO WIDER THAN THE CELL (user, 2026-12-24: "Icons are cut up. They're
-        // not full icons"): a square icon as tall as the cell allowed ran past a
+        // NO WIDER THAN THE CELL: a square icon as tall as the cell allowed ran past a
         // narrow strip's sides.
         _h = _h min (_cw * HINT_FIT_K * pixelH / pixelW);
         _parts pushBack format ["<t align='center'><img image='%1' color='%2' size='%3'/></t>", _path, _colour, _h / _textH];
@@ -180,8 +175,7 @@ private _fnc_pick = {
     private _size = _textH;
     // THE KEY'S ICON IS A PICTURE, centred on the key, not an image in a line
     // of text: text sets an image on its line's foot, so it sat under the key's
-    // middle on every tablet (user, 2026-12-24: "the icons are not centered on
-    // the F keys. They need to be centered").
+    // middle on every tablet.
     private _iconH = 0;
     if (_image isNotEqualTo "") then {
         _iconH = ((_mainH * ([KEY_ICON_ALONE_K, KEY_ICON_WITH_K] select (_text isNotEqualTo ""))) min _iconMax) min (_cw * HINT_FIT_K * pixelH / pixelW);
@@ -210,8 +204,7 @@ private _fnc_pick = {
         _ctrl ctrlSetStructuredText _structured;
         _wordsH = ctrlTextHeight _ctrl;
     };
-    // TALLER THAN THE CELL, ALL OF IT SHRUNK TO FIT (user, 2026-12-24: "F8
-    // should be MORE. The number is being cut off"): the words' sizes are
+    // TALLER THAN THE CELL, ALL OF IT SHRUNK TO FIT: the words' sizes are
     // shares of the control's font height, so one smaller font height shrinks
     // them together, and the icon by the same share.
     private _room = _ch * HINT_FIT_K;

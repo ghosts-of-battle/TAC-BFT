@@ -4,7 +4,7 @@
  * Each channel is a layer of the BFT (DESIGN_BFT_UI.md section 14): at start,
  * and again when a TAC-Web set-up brings its own channels
  * (tacbft_db_fnc_webApply). Registering one twice changes nothing. MY MAP is
- * one too (ME, user, 2026-12-20), and each is named by FUNC(channelName) when
+ * one too (ME), and each is named by FUNC(channelName) when
  * the pane is drawn.
  *
  * Arguments:

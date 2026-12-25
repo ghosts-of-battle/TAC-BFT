@@ -42,7 +42,7 @@ private _board = [_side] call FUNC(srvBoard);
 private _columns = _board get "columns";
 private _tracks = _board get "tracks";
 // A column that moves or changes takes the squads' own picks in it along: the
-// moved one's go with it, a changed one's go (user, 2026-12-20).
+// moved one's go with it, a changed one's go.
 private _fnc_tracksOf = {
     params ["_at"];
     private _suffix = format [CELL_KEY, "", _at];

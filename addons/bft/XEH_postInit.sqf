@@ -12,12 +12,11 @@ if (!isNil QEGVAR(tacpad_apps,settingsSections)) then {
 };
 
 // The tracker starts once settings are in, when BFT is on (the server's
-// CBA setting tacbft_bft_on). Both paths into FUNC(init) are guarded, so it cannot
-// double-start.
+// CBA setting tacbft_bft_on).
 if (hasInterface) then {
     ["CBA_settingsInitialized", {
         if (GVAR(on)) then {
-            [] call FUNC(init);
+            [] call FUNC(start);
         };
         // Runways and helipads: once, then dynamic airports on a slow timer.
         [] call FUNC(scanTerrain);
@@ -33,8 +32,7 @@ if (hasInterface) then {
         if (isNull _map || {_map getVariable [QGVAR(memberDraw), false]}) exitWith {};
         _map setVariable [QGVAR(memberDraw), true];
         _map ctrlAddEventHandler ["Draw", {_this call FUNC(drawMembers)}];
-        // NO TAP WHEEL ON THE GAME'S OWN MAP (user, 2026-12-24: "why am I
-        // getting a radial menu on the regular map too?"): only the devices'
+        // NO TAP WHEEL ON THE GAME'S OWN MAP: only the devices'
         // maps open it.
     }];
 
@@ -152,80 +150,6 @@ if (isServer) then {
         _x setVariable [QGVAR(color), _color, true];
     } forEach _groups;
     format ["colour '%1' set on %2 group(s)", _color, count _groups]
-}] call EFUNC(common,addDebugCommand);
-
-["bft.net", "transmit nets: bft.net add|remove|clear <group> [net]", {
-    params ["_args"];
-    private _verb = toLower (_args param [0, ""]);
-    private _token = _args param [1, ""];
-    private _net = _args param [2, ""];
-
-    private _groups = [_token] call FUNC(findGroups);
-    if (_groups isEqualTo []) exitWith {format ["no group matching '%1'", _token]};
-
-    private _reply = "usage: bft.net add|remove|clear <group> [net]";
-
-    switch (_verb) do {
-        case "add": {
-            if (_net isEqualTo "") then {
-                _reply = "usage: bft.net add <group> <net>";
-            } else {
-                {[_x, _net] call FUNC(networkAdd)} forEach _groups;
-                _reply = format ["%1 group(s) now transmit on '%2'", count _groups, _net];
-            };
-        };
-        case "remove": {
-            if (_net isEqualTo "") then {
-                _reply = "usage: bft.net remove <group> <net>";
-            } else {
-                {[_x, _net] call FUNC(networkRemove)} forEach _groups;
-                _reply = format ["%1 group(s) off '%2'", count _groups, _net];
-            };
-        };
-        case "clear": {
-            {[_x] call FUNC(networkClear)} forEach _groups;
-            _reply = format ["%1 group(s) transmit on nothing - they are invisible until given a net", count _groups];
-        };
-    };
-
-    _reply
-}] call EFUNC(common,addDebugCommand);
-
-["bft.obs", "listen-only nets: bft.obs add|remove|clear <group> [net]", {
-    params ["_args"];
-    private _verb = toLower (_args param [0, ""]);
-    private _token = _args param [1, ""];
-    private _net = _args param [2, ""];
-
-    private _groups = [_token] call FUNC(findGroups);
-    if (_groups isEqualTo []) exitWith {format ["no group matching '%1'", _token]};
-
-    private _reply = "usage: bft.obs add|remove|clear <group> [net]";
-
-    switch (_verb) do {
-        case "add": {
-            if (_net isEqualTo "") then {
-                _reply = "usage: bft.obs add <group> <net>";
-            } else {
-                {[_x, _net] call FUNC(networkAddObserver)} forEach _groups;
-                _reply = format ["%1 group(s) now listen to '%2'", count _groups, _net];
-            };
-        };
-        case "remove": {
-            if (_net isEqualTo "") then {
-                _reply = "usage: bft.obs remove <group> <net>";
-            } else {
-                {[_x, _net] call FUNC(networkRemoveObserver)} forEach _groups;
-                _reply = format ["%1 group(s) no longer listen to '%2'", count _groups, _net];
-            };
-        };
-        case "clear": {
-            {[_x] call FUNC(networkClearObserved)} forEach _groups;
-            _reply = format ["%1 group(s) listen to nothing but their own nets", count _groups];
-        };
-    };
-
-    _reply
 }] call EFUNC(common,addDebugCommand);
 
 // Local, because it is this admin's own eyes: the god view is the only way to

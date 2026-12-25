@@ -7,7 +7,7 @@
 // LINE, areas on SQUARE / CIRCLE. Air controls (the 2525C Aviation group) sit
 // on the airspace layer with an optional altitude band (alt 1).
 //
-// Colours and layers are Claude's pick (2026-12-06): ground blue, fires
+// Colours and layers are the mod's own (2026-12-06): ground blue, fires
 // purple, sustainment and obstacles green, no-fire red (red only for no-fire,
 // no-fly and the threat), air cyan, air defence magenta. No trigger, not
 // reportable, not a board column.

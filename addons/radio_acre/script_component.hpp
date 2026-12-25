@@ -17,7 +17,7 @@
 #include "\z\tacbft\addons\tacpad\shared.inc.hpp"
 
 // The app's id - the RADIO app's, as one voice mod is ever loaded - its title,
-// the radio kinds and which base classes are short range (Claude's pick: ACRE
+// the radio kinds and which base classes are short range (the mod's own: ACRE
 // gives no range), the channel field the frequency is read from (ACRE2 source:
 // every radio sets frequencyTX), how each radio's frequency is set
 // (FUNC(setFrequency), from ACRE2's source), and the words.

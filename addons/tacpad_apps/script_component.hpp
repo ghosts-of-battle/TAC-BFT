@@ -28,7 +28,7 @@
 #define TILE_W 0.082
 #define TILE_H 0.078
 #define TILE_GAP 0.005
-// The tablet's side column (Live tiles at = Side, user 2026-12-24): a tile
+// The tablet's side column (Live tiles at = Side): a tile
 // is this much of the column's width tall: as tall as before the column was
 // made narrower (0.34 of 300 design units, now of 200).
 #define TILE_COL_RATIO 0.51
@@ -77,12 +77,12 @@
 // and the word a row the server or mission forces carries instead of controls.
 #define SETTINGS_STEP_VALUE_W 0.3
 #define SETTINGS_LOCKED "LOCKED"
-// The settings rows read larger than the rest of the suite (user, 2026-10-24:
-// "in settings larger fonts"): text and row height both scaled.
+// The settings rows read larger than the rest of the suite:
+// text and row height both scaled.
 #define SETTINGS_ROW_K 1.25
 #define SETTINGS_TEXT TEXT_BODY
 // THE SETTINGS WORKSPACE (docs/new/DESIGN_OS.md section 8, build step 5; O13,
-// O44: a setting was hard to find, a value hard to change, the screen ugly or
+// O44: a setting was hard to find, a value hard to change, the screen
 // crowded). Laid out with the grid helper (tacbft_tacpad_fnc_grid), in design
 // units of a 1600-wide body: the section rail, a 2-unit rule, the section's
 // head (its name and what it holds) and the rows, which scroll (Up / Down).
@@ -94,9 +94,9 @@
 // SETTINGS_DIVIDER is a heading over the pages after it. A section shows
 // when this addon draws it or another addon registered it
 // (GVAR(settingsSections): SETUP to PHONE come from tacbft_devices). One short
-// line each (user, 2026-12-13: no walls of text).
+// line each (no walls of text).
 #define SETTINGS_SECTIONS [ \
-    ["setup", "SETUP", "PICK A UNIT AND ROLE: KEYS AND LAYERS ARE SET FOR YOU"], \
+    ["setup", "SETUP", "PICK YOUR ROLE: KEYS AND LAYERS ARE SET FOR YOU"], \
     ["keys", "KEYS", "WHAT EACH KEY OPENS"], \
     ["bft", "BFT", "WHO THE MAP SHOWS, AND HOW"], \
     ["marks", "MARKS", "YOUR 8 DROP MARK BUTTONS, AND THE NAV LINE'S COLOURS"], \
@@ -111,8 +111,7 @@
     [SETTINGS_DIVIDER, "ADMIN", ""], \
     ["admins", "ADMINS", "WHO IS AN ADMIN"] \
 ]
-// A heading in the rail, not a page (user, 2026-12-20: "add a divider called
-// admin"): drawn only when a page under it is listed.
+// A heading in the rail, not a page: drawn only when a page under it is listed.
 #define SETTINGS_DIVIDER "-"
 // The pages this addon draws, and those only for the panels on the game's own
 // map (Display mode Native): not listed on the tablet, where they do nothing.
@@ -124,10 +123,9 @@
 // the classes read, in order.
 #define CFG_TACBFT_THEMES "CfgTacbftThemes"
 #define THEME_CLASSES ["Theme1", "Theme2"]
-// The sections that open in the widest pane (user, 2026-12-13: "wider").
+// The sections that open in the widest pane.
 #define SETTINGS_STRETCHED ["admins"]
-// LIVE TILES shows on the tablet too, which has the tiles now (user, 2026-12-24:
-// "there's nothing here to set up the smart tiles").
+// LIVE TILES shows on the tablet too, which has the tiles now.
 #define SETTINGS_NATIVE ["map"]
 // The steppers' ranges and steps (the CBA sliders' own ranges).
 #define UI_SCALE_MIN 0.5
@@ -149,26 +147,23 @@
 #define DISPLAY_MODE_NAMES ["GAME MAP", "TABLET"]
 #define NOTIFY_CORNER_IDS [0, 1, 2, 3]
 #define NOTIFY_CORNER_NAMES ["TOP LEFT", "TOP RIGHT", "BOTTOM LEFT", "BOTTOM RIGHT"]
-// LIVE TILES, per player (user, 2026-10-24: "turn on and off live tiles in
-// settings and assign a slot"): every tile the band can carry, in its default
+// LIVE TILES, per player: every tile the band can carry, in its default
 // order, and the setting that holds "id:slot" / "id:off" pairs. A tile with no
 // entry is AUTO - shown, in default order after the placed ones.
-// No SUPPORT tile (user, 2026-11-01: "thought we were removing this").
+// No SUPPORT tile.
 #define TILE_CHOICES [["vehicle", "VEHICLE"], ["weather", "WEATHER"], ["timer", "TIMER"], ["radio", "RADIO"], ["msg", "MSG"], ["arty", "ARTY"], ["medic", "MEDIC"], ["pac", "PAC"], [LOG_APP, "LOG"]]
-// THE TILES THE TABLET DOES NOT CARRY (user, 2026-11-01): PAC is a button on
+// THE TILES THE TABLET DOES NOT CARRY: PAC is a button on
 // the device bar between MENU and ESC CLOSES (tacbft_devices_fnc_tabletBar).
 // The map's band (Display mode Native) keeps the tile - it has no bar.
 #define TILES_NATIVE_ONLY ["pac"]
 
-// TILES PER PAGE OF THE BAND (user, 2026-10-24: "tile pos 1-10"; 2026-10-30:
-// "add a 11th through 16th slot that you get to using the left right arrows
-// ... increase the slot count with every new app"): every tile has a slot,
+// TILES PER PAGE OF THE BAND: every tile has a slot,
 // the band shows this many a row, and arrows at its ends turn the page.
 #define TILE_SLOTS 10
-// The tablet's row (one row filling the device's body): eight to a page (user,
-// 2026-12-24), the arrows turn to the rest.
+// The tablet's row (one row filling the device's body): eight to a page,
+// the arrows turn to the rest.
 #define TILE_SLOTS_DEVICE 8
-// The tablet's side column: six to a page at most (user, 2026-12-24).
+// The tablet's side column: six to a page at most.
 #define TILE_SLOTS_SIDE 6
 // A tile's lines: kicker, value, detail.
 #define TILE_LINES 3
@@ -176,7 +171,7 @@
 #define TILE_ARROW_PX 14
 #define TILE_ARROW_LEFT "<"
 #define TILE_ARROW_RIGHT ">"
-// The qualifier's badge (user, 2026-10-30: "scrunched up text"): its word is
+// The qualifier's badge: its word is
 // the tile's text, sized at the monospace's own advance
 // (wider than the chips' tracked estimate, so it never wraps), and never more
 // than this share of the tile - the kicker takes what is left.
@@ -191,15 +186,14 @@
 // glyph and the space after it are about this much of the font height.
 #define TILE_KICKER_MIN_GLYPHS 6
 #define TILE_KICKER_GLYPH 0.8
-// THE MENU APP (user, 2026-10-30: "add a menu icon to get to each app and
-// settings"; the tablet bar's MENU): every app the tiles know and SETTINGS,
+// THE MENU APP (the tablet bar's MENU): every app the tiles know and SETTINGS,
 // one row each. Its frame, in safe-zone fractions.
-// The app with no tile on the tablet (user, 2026-11-01) keeps its MENU row:
+// The app with no tile on the tablet keeps its MENU row:
 // TAC//PAC, which the bar's PAC button also opens. TAC//SUPPORT is gone
 // (2026-11-01: support is called by message, DESIGN_SUPPORT_MESSAGING).
 #define MENU_APPS_NO_TILE [["pac", "PAC"]]
-// Not in a device's MENU: the tablet bar's own buttons (user, 2026-12-22: SQUAD
-// "needs to be a button up top and not an app").
+// Not in a device's MENU: the tablet bar's own buttons (SQUAD needs to be a
+// button up top and not an app).
 #define MENU_DEVICE_SKIP ["squad"]
 #define MENU_APP "menu"
 #define MENU_APP_W 0.3
@@ -226,7 +220,7 @@
 #define FIPR_PRIORITY 2
 #define FIPR_ROUTINE 3
 #define FIPR_SEPARATOR "·"
-// THE LOG APP (user, 2026-11-09: "add back in the logs app"): its id, and the
+// THE LOG APP: its id, and the
 // LOG tile - the notices kept (tacbft_notify's history), the newest one's
 // title and text on the detail line, the qualifier the count of the last
 // LOG_RECENT_S seconds.

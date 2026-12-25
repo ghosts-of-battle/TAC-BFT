@@ -2,8 +2,8 @@
 /*
  * Author: YonV
  * Whether the player carries one TAC-BFT device item anywhere: the GPS slot,
- * the uniform, the vest or the backpack (user, 2026-12-24: devices "in the
- * regular inventory" as well as the GPS slot).
+ * the uniform, the vest or the backpack (devices in the regular inventory as well
+ * as the GPS slot).
  *
  * Arguments:
  * 0: Item id, the class name without the addon prefix, e.g. "tablet" <STRING>

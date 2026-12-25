@@ -2,12 +2,12 @@
 /*
  * Author: YonV
  * MY STATUS: your own ACE report - ammunition, casualties, equipment - three rows
- * of buttons (user, 2026-12-13: "add a button for personal status and remove it
- * from this screen", of SQUAD).
+ * of buttons (add a button for personal status and remove it from this screen, of
+ * SQUAD).
  *
  * A press is published on the player at once. SQUAD, the squad rail and the ACE
  * card read it from there, so there is nothing to send. Under the rows NOTES
- * (user, 2026-12-13: "ad a notes fireld"), sent with its button and read on the
+ * sent with its button and read on the
  * man's page in SQUAD (FUNC(member)). The pane is as tall as this (PANE_SMALL).
  *
  * Arguments (app handler):

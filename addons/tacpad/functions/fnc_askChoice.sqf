@@ -4,8 +4,7 @@
  * Puts a choice of this machine's own on the walking view's quick-answer
  * strip - numpad 6-9 pick, 0 / . page - beside the support questions
  * (FUNC(askView), FUNC(askKey)). For a question that is not a message: the
- * ECOTI building mark's colour (user, 2026-11-06: "the color when the keybind
- * is pressed need a 6-9 question on color"). A pick calls the code with
+ * ECOTI building mark's colour. A pick calls the code with
  * [index picked, its word, args] and takes the choice down; the choice also
  * goes after its timeout, or when the same id is asked again or dropped.
  *

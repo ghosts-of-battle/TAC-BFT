@@ -26,7 +26,7 @@ PREP(tileOpen);
 // ...and a tile's live words and colours, written in place on refresh (R8)
 PREP(tileLive);
 PREP(tileOrder);
-// ...and the device arrows' page turn (user, 2026-10-31)
+// ...and the device arrows' page turn
 PREP(tilePageStep);
 
 // Full-size apps. The other apps are their own addons (tacbft_app_*,

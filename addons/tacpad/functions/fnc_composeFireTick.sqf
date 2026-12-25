@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The composer's footprint, polled (user, 2026-11-02; FUNC(composeFire)):
+ * The composer's footprint, polled (FUNC(composeFire)):
  * every COMPOSE_FIRE_POLL seconds while a card's preview stands, on either
  * host, it checks that the composer is still writing that root card; once it
  * is gone - sent, cancelled, a reply, the reader shut - the footprint is taken

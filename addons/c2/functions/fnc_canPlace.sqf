@@ -6,7 +6,7 @@
  *
  *   a plain drawing (type "")  anyone
  *   a typed measure            the leaders (FUNC(canEdit)), air types too
- *                              (TAC-BFT has no roles, user 2026-12-20)
+ * (TAC-BFT has no roles)
  *   on a phone or side device  only a point or a label, whatever the type
  *
  * The server asks it with no device - it cannot know which device a request

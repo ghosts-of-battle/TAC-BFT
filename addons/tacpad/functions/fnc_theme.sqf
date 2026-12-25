@@ -208,8 +208,8 @@ switch (_token) do {
     case "swatchYellow": {SWATCH_YELLOW};
     // A BAND ACROSS A SCREEN (a device's top bar, its net row, the map's
     // border) and what stands on it. By day it is the ink with the ground on
-    // it. On a night scheme that was a near-white band (user, 2026-12-04:
-    // "the night has white in it"): there it is the ground raised a step, with
+    // it. On a night scheme that was a near-white band:
+    // there it is the ground raised a step, with
     // the ink on it, and the cell that stands out raised a step more.
     case "bar": {[_ink, [_solidGround, _ink, MIX_BAR_NIGHT] call _mix] select _night};
     case "barText": {[_solidGround, _ink] select _night};

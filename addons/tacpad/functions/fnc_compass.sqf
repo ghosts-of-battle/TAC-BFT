@@ -1,10 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The compass on the device maps (user, 2026-12-24: "just a simple arrow, no
- * big box"; "The arrow is supposed to be a compass that always points north
- * depending on where I turn"; "put the degrees on the top menu bar of all
- * devices"): one needle, no box, no letters, no degrees. FUNC(compassTick)
+ * The compass on the device maps:
+ * one needle, no box, no letters, no degrees. FUNC(compassTick)
  * turns it to north from where you face and colours it for day or night,
  * every frame until the needle is gone - one loop per needle, on every host.
  *

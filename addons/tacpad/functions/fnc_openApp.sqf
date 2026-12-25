@@ -103,7 +103,7 @@ try {
     (_x param [0, controlNull]) ctrlShow false;
 } forEach values (missionNamespace getVariable [QGVAR(open), createHashMap]);
 
-// TWO WAYS OUT, HUNG ON THE DISPLAY ITSELF - the user's call: no panic
+// TWO WAYS OUT, HUNG ON THE DISPLAY ITSELF: no panic
 // button, a page closes the way every other window in the game closes. ESC
 // and a press on the map, once per display - see FUNC(appExits), which a
 // self-drawn screen adopted with FUNC(appHost) shares.

@@ -9,49 +9,21 @@ PREP_RECOMPILE_END;
 
 #include "initSettings.inc.sqf"
 
-// The icon set a group leader can pick from. These are the CfgMarkers suffixes -
-// the side letter in front of them comes from FUNC(getGroupMarkerShape), so one
-// list serves all three sides.
+// The vanilla marker types a group's mark can have (CfgMarkers b_, o_ and n_).
 GVAR(availableMarkerIcons) = [
-    "inf",
-    "motor_inf",
-    "mech_inf",
-    "air",
-    "armor",
-    "recon",
-    "antiair",
-    "art",
-    "hq",
-    "installation",
-    "maint",
-    "med",
-    "mortar",
-    "naval",
-    "ordnance",
-    "plane",
-    "service",
-    "support",
-    "uav",
-    "unknown"
+    "air", "antiair", "armor", "art", "hq", "inf", "installation", "maint", "mech_inf", "med",
+    "mortar", "motor_inf", "naval", "ordnance", "plane", "recon", "service", "support", "uav", "unknown"
 ];
+// Every marker colour in the game, in capitals as the settings are read.
+GVAR(availableMarkerColors) = ("true" configClasses (configFile >> "CfgMarkerColors")) apply {toUpper configName _x};
 
-// Every marker colour the game knows, upper-cased once here so the preferred and
-// blacklist settings can be compared against it without case games at runtime.
-GVAR(availableMarkerColors) = [
-    "true" configClasses (configFile >> "CfgMarkerColors"),
-    {toUpper configName _x}
-] call CBA_fnc_filter;
-
-// Markers this machine drew last pass. Local, always - the whole system is one
-// local draw off shared group variables, so nothing is ever broadcast.
-GVAR(markers) = [];
-
-GVAR(settingsAdded) = false;
+// FUNC(start) has run. The group marks up, [group, marker] each, the number the
+// next one is named by, and the slot of mission time drawn last (FUNC(groupTick)).
+GVAR(started) = false;
+GVAR(groupMarks) = [];
+GVAR(markSerial) = 0;
+GVAR(groupSlot) = -1;
 GVAR(buddyAdded) = false;
-
-// Whether the group-change watcher is up. One per client - see FUNC(init).
-GVAR(groupWatch) = false;
-GVAR(loopRunning) = false;
 
 // An admin's own switch for the god view. On by default so a logged-in admin
 // gets the full picture without asking; #tacbft bft.view drops them back to what
@@ -64,7 +36,6 @@ GVAR(adminView) = true;
 GVAR(tracks) = createHashMap;
 GVAR(drawList) = [];
 GVAR(iconCache) = createHashMap;
-GVAR(trackPfh) = -1;
 // The link: its state, when a working link went red (-1: no note), when a
 // device was last equipped (-1: none).
 GVAR(link) = LINK_RED;

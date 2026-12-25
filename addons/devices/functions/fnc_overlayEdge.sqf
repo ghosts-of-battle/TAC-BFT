@@ -3,7 +3,7 @@
  * Author: YonV
  * Which edge of the screen a walking-view device sits against. The one BMS
  * Flight Panel has its edge setting, tacbft_devices_sideEdge, left by
- * default. The handhelds and the RDC sit along the bottom and have none; two
+ * default. The handhelds sit along the bottom and have none; two
  * flight panels take both corners (FUNC(overlayDevices)).
  *
  * Arguments:

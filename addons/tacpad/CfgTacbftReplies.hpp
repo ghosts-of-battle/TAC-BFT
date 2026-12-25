@@ -1,6 +1,5 @@
-// The quick replies under a thread, per card and per side (user, 2026-12-24:
-// "for each template card, there should be a list of quick replies based on
-// your role. Sender, receiver"): sender[] for who sent the card (on a support
+// The quick replies under a thread, per card and per side:
+// sender[] for who sent the card (on a support
 // request, the people on the ground), receiver[] for the rest (the crew). A
 // mission's tac\bft\replies.hpp class of the same name wins, list by list.
 // An entry is a card id (that card), {"WORD", "cardid"} (that card under its
@@ -41,7 +40,7 @@ class CfgTacbftReplies {
     };
     class casevac {
         sender[] = {"execute", "goaround", "escort", "move", "status", "hold", "abort", "frago", "rtb", "close"};
-        // Situational awareness only (user, 2026-12-24): ACCEPT takes the
+        // Situational awareness only: ACCEPT takes the
         // request (ON TASK).
         receiver[] = {{"ACCEPT", "inprogress"}, "EN ROUTE", "ON STATION"};
     };

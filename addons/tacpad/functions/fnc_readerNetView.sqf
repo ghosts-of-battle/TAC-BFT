@@ -73,7 +73,7 @@ if (_stream isEqualTo []) exitWith {
 
 private _y = _padY;
 // The title stops short of the CLOSE button FUNC(readerDraw) puts in the
-// pane's top-right corner (user, 2026-09-05).
+// pane's top-right corner.
 [_root, [_dx + _pad, _y, _dw - _dw * 0.15 - 3 * _pad, _rowH * 1.2], toUpper _title, _ink, TEXT_TITLE, true] call FUNC(drawText);
 _y = _y + _rowH * 1.3;
 
@@ -202,7 +202,6 @@ private _myUid = getPlayerUID player;
         ([_mute, _accent] select _urgent), TEXT_LABEL, true, _align
     ] call FUNC(drawText);
     // THE SENDER'S LINE IS A BUTTON: press it to write to that player alone
-    // (user, 2026-10-24: "click on a player to send them a message").
     private _fromUid = _msg getOrDefault ["fromUid", ""];
     if (!_mine && _fromUid isEqualType "" && _fromUid isNotEqualTo "") then {
         private _fromHit = [_root, [_tx, _y, _tw, _rowH * 0.8], {
@@ -222,7 +221,7 @@ private _myUid = getPlayerUID player;
 
     // --- the subject, not the words ---------------------------------------
     // The whole report flattened into one line was a preview nobody could
-    // read (user, 2026-09-05: "again remove this preview"). Under the tags
+    // read. Under the tags
     // goes the thread's subject; the words are one click away in the thread.
     private _subject = _thread getOrDefault ["subject", ""];
     if !(_subject isEqualType "" && _subject isNotEqualTo "") then {

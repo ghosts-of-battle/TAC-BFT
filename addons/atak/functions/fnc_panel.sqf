@@ -36,7 +36,7 @@ if (!_slide && _id isEqualTo _was && _id isNotEqualTo "") exitWith {
     _body ctrlCommit 0;
     [_display, _id, [_display, _id, _body] call FUNC(panelDraw)] call FUNC(panelFit);
     // The pressed row went with the redraw: the focus to the rows, not the
-    // pane's ground (FUNC(focusIn); MARKS, user 2026-12-24: "a gray screen").
+    // pane's ground (FUNC(focusIn); MARKS: a gray screen).
     [_display, _body] call FUNC(focusIn);
 };
 

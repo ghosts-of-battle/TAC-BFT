@@ -1,9 +1,5 @@
 #include "script_component.hpp"
 
-// Blue Force Tracking, by Jacco Douma. Ported from the TCA_bft addon of Team
-// Collaboration Aides (https://github.com/Jaccodouma/TCA-A3) with attribution -
-// see README.md for what tacbft changed and what came over untouched.
-
 class CfgPatches {
     class ADDON {
         name = COMPONENT_NAME;
@@ -21,7 +17,6 @@ class CfgPatches {
             "cba_xeh"
         };
         author = QAUTHOR;
-        authors[] = {"Jacco Douma", "TAC-BMS"};
         VERSION_CONFIG;
     };
 };

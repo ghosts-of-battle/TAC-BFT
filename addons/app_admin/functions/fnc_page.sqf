@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * SETTINGS > ADMIN > ADMINS (user, 2026-12-20: the message card editor is gone,
- * the ADMINS page stays). Listed for admins only.
+ * SETTINGS > ADMIN > ADMINS (the message card editor is gone, the ADMINS page
+ * stays). Listed for admins only.
  *
  * Arguments:
  * 0: Settings body <CONTROL>

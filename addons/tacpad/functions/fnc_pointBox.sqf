@@ -3,8 +3,7 @@
  * Author: YonV
  * The box of what the mouse is on, while it moves over the map: the radial's
  * tapped-point box without the ring - what is there, its grid, height MSL,
- * range and bearing from me, and the provider's lines (user, 2026-12-24:
- * "whenever I move my mouse around, that window should be there"). On the
+ * range and bearing from me, and the provider's lines. On the
  * left, above the squad's names (FUNC(pointBoxAt)). Not while the radial is
  * open, which has its own; gone when the mouse leaves the map.
  *

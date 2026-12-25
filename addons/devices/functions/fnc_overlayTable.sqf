@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * A walking device's app page laid out as a table (user, 2026-12-20, on the
- * SQUAD and RADIO pages: "UGLY you can do so much better", "you can do better
- * too simple"): a head line - the page's name on the left in bold, what it is
+ * A walking device's app page laid out as a table (for the SQUAD and RADIO pages): a head line - the page's name on the left in bold, what it is
  * showing on the right, dim - over a rule; the rows in columns that line up;
  * a foot line, dim. Each column is its own structured text control the height
  * of the body, so every column's lines fall on the same rows.

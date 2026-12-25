@@ -32,8 +32,7 @@ private _grid = mapGridPosition player;
 
 // The CASEVAC is the FLASH one: its template carries priority "high", which is
 // what puts the accent wash and the 4px border on its row. It is the 6-line
-// (user, 2026-11-02: "the 6-line only" - the mod's built-in card,
-// FUNC(builtinCards)), so these are its keys.
+// (the mod's built-in card, FUNC(builtinCards)), so these are its keys.
 // Line 4 is an exclusive set of ticks, so YELLOW is Line4.B being TRUE - not
 // the word "YELLOW" in Line4.A, which is the GREEN tick and would have filed a
 // secure LZ. Line 5 is a marking METHOD off a fixed set, with the colour and
@@ -66,7 +65,7 @@ private _grid = mapGridPosition player;
 
 // The CONTACTREP's line titles are the SALUTE letters themselves, so its field
 // keys are S.A, A.A and so on - line titles are keys. The card stays the
-// original full SALUTE (user, 2026-11-02).
+// original full SALUTE.
 ["contactrep", [
     ["S.A", "Four dismounts"],
     ["A.A", "Digging in on the treeline"],

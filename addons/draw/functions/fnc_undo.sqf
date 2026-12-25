@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * UNDO or REDO this player's last drawing change, a whole shape at a time
- * (user, 2026-12-24): a mark or drawing placed, changed or deleted. Pressed on
+ * a mark or drawing placed, changed or deleted. Pressed on
  * the draw bar, or Ctrl+Z / Ctrl+Y over it (FUNC(keyDown)).
  *
  * A shared one is the server's to do (FUNC(srvUndo)); the press waits for its

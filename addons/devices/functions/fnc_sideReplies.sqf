@@ -2,10 +2,7 @@
 /*
  * Author: YonV
  * Two flight panels: a message read in full puts its thread's quick replies
- * on F1-F4, BACK gives the keys back to the apps (user, 2026-12-24: "when
- * I'm in a message, at the bottom of the message, I want some quick replies
- * that use the F1, F2, F3, F4"; "when I go back out to the message menu ...
- * F1, F2, F3 needs to go back to being apps"). The keys are
+ * on F1-F4, BACK gives the keys back to the apps. The keys are
  * tacbft_tacpad_fnc_askThread's; FUNC(sidePage) lists them under the message.
  *
  * Arguments:

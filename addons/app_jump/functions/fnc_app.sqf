@@ -1,9 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * JUMP: the aircraft's light and the three presses that move it (user,
- * 2026-12-24: "a red light, green light app"; "a 30-second warning or
- * 60-second warning, whatever they decide. And green is to go").
+ * JUMP: the aircraft's light and the three presses that move it.
  *
  *   LIGHT   RED
  *   [ RED 60 ] [ RED 30 ]

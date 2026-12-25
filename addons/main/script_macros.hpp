@@ -35,11 +35,9 @@
 // The mod's name in Addon Options and keybinds.
 #define TACBFT_CATEGORY              "TAC-BMS"
 
-// THE CBA TABS (user, 2026-12-20: "not one 40 page long tab"; 2026-12-24:
-// "break up CBA into logical pages and tabs", "think usability"). One tab a
+// THE CBA TABS. One tab a
 // subject, about fifteen settings, never past thirty. Every single mission or
-// server value is a CBA setting (user, 2026-12-24: "all single mission values
-// need to go to CBA"); the mission's tac\bft\ files keep only the big data:
+// server value is a CBA setting; the mission's tac\bft\ files keep only the big data:
 // radio, cards, themes (docs/new/SETTINGS_CONFIG.md).
 //
 // The server's tabs are numbered in the order an admin sets a server up:
@@ -49,7 +47,7 @@
 #define CAT_SRV_MAP                  "TAC-BMS Server: 3 Map tracks"
 #define CAT_SRV_MSG                  "TAC-BMS Server: 4 Messages"
 #define CAT_SRV_TOOLS                "TAC-BMS Server: 5 Layers & tools"
-// Single server values are CBA settings too (user, 2026-12-24): battery and charge time.
+// Single server values are CBA settings too: battery and charge time.
 #define CAT_POWER                    "TAC-BMS Server: 6 Batteries"
 #define CAT_SRV_TUNE                 "TAC-BMS Server: 7 Tuning"
 #define CAT_SERVER                   "TAC-BMS Server: Admins"

@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Whether this player may set a radio's frequency (user, 2026-12-13: "only
- * admins should be able to set rto's when we have paclk or roles set up"). With
+ * Whether this player may set a radio's frequency. With
  * a radio plan (FUNC(radioPlan)) or a PAC in the mission the frequencies are the
  * unit's, and only an admin changes them; with neither, everyone sets their own.
  * For TAC-BFT's screens: the voice mod's own radio screen is not touched.

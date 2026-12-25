@@ -38,7 +38,7 @@ if (_frame isEqualTo diag_frameNo && {_for isEqualTo player}) exitWith {+_memo};
 
 private _targets = [];
 
-// THE SAME NETS THE RAIL DRAWS, and for the same reason (user, 2026-09-03):
+// THE SAME NETS THE RAIL DRAWS, and for the same reason:
 // a man should not be offered a net he cannot read. This listed every named
 // box in the addon setting and then every squad in the task force; it asks
 // EFUNC(messaging,railNets) now, which is the MSG nets (the CBA setting

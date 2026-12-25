@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Whether a measure passes a C2 filter (docs/new/DESIGN_OS.md O45, owner
- * 2026-12-06: ground platoon, ground squad, all ground, air, everyone). Set
+ * Whether a measure passes a C2 filter (docs/new/DESIGN_OS.md O45: ground
+ * platoon, ground squad, all ground, air, everyone). Set
  * on the LIST tab and carried to the small devices' C2 view (FUNC(pageView)).
  *
  *     ground platoon  a ground measure of the player's platoon, or of a squad

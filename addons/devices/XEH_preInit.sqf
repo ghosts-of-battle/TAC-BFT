@@ -8,8 +8,7 @@ PREP_RECOMPILE_END;
 
 #include "initSettings.inc.sqf"
 
-// THE F ROW, THE ONLY LAYOUT (KEY_LAYOUT_TABLE; the numpad layout dropped,
-// user 2026-12-24): each device key's default (FUNC(keyDefault)); the numpad
+// THE F ROW, THE ONLY LAYOUT (KEY_LAYOUT_TABLE; the numpad layout dropped): each device key's default (FUNC(keyDefault)); the numpad
 // and the earlier standards' defaults, which a stored bind may still hold,
 // move to it.
 private _layout = 0;
@@ -157,7 +156,7 @@ GVAR(pageKeys) = createHashMap;
 GVAR(pageArrows) = createHashMapFromArray [[NAV_PAGE, {_this call FUNC(navPageArrow)}]];
 GVAR(pageProviders) set [NAV_PAGE, {_this call FUNC(navPageEntry)}];
 GVAR(pageViews) set [NAV_PAGE, {_this call FUNC(navPageView)}];
-// The RADIO page: every net in a table (user, 2026-12-20).
+// The RADIO page: every net in a table.
 GVAR(pageViews) set [RADIO_PANE_APP, {_this call FUNC(radioPageView)}];
 GVAR(navSelected) = [];
 // Each slot's picked thread on the walking MSG page (FUNC(overlayMsg)).
@@ -192,7 +191,7 @@ GVAR(bootUntil) = 0;
 GVAR(pageTiles) = [];
 GVAR(pageTilesNext) = 0;
 
-// THE NET BUTTONS (user, 2026-11-07): which net sits on each of the eight
+// THE NET BUTTONS: which net sits on each of the eight
 // (QUICK 1-4, page 2, page 3), the player's, kept in his profile and set on
 // the tablet's RADIO app (FUNC(netAssign)); NET_BUTTON_AUTO for AUTO. A
 // stored value of the wrong shape starts over all AUTO. The page the net rows
@@ -230,18 +229,17 @@ GVAR(keysPage) = KEYS_PAGE_TABLET;
 // Built here so another addon can add or replace one in its own postInit; the
 // order is the row's, left to right.
 GVAR(overlayProviders) = [] call FUNC(overlayProviders);
-// BATT last (user, 2026-10-30: the battery % on the phone).
-// NO NET CELL (user, 2026-10-31: "do we need net% any more" - no: it gauged
-// the game VON's ten custom channels, and the voice server has no such
-// count). The provider stays for a VON-fallback mission to add back.
-// NO GPS CELL (user, 2026-11-01: "Drop GPS, space the rest"). The provider
+// BATT last (the battery % on the phone).
+// NO NET CELL (no: it gauged the game VON's ten custom channels, and the voice
+// server has no such count). The provider stays for a VON-fallback mission to add back.
+// NO GPS CELL. The provider
 // stays, like NET's, for a mission or addon to put back in the order.
-// THE DESIGN'S SIX, THEN BATT (user, 2026-12-04: docs/DESIGN_PHONE_WALKING.md
-// "is the design, just add new features"): NET, MESH, GPS grid, MSG, and the
-// battery after them. JAM and DRONES went with EW (user, 2026-12-07).
-// HDG after the grid (user, 2026-12-24: what you face, in the top bar).
+// THE DESIGN'S SIX, THEN BATT (docs/DESIGN_PHONE_WALKING.md is the design, just
+// add new features): NET, MESH, GPS grid, MSG, and the
+// battery after them. JAM and DRONES went with EW.
+// HDG after the grid (what you face, in the top bar).
 GVAR(overlayOrder) = ["NET", "MESH", "GPS", "SPD", "HDG", "MSG", "BATT"];
-// THE CELLS' ICONS (user, 2026-12-04; docs/DESIGN_PHONE_WALKING.md): provider
+// THE CELLS' ICONS (docs/DESIGN_PHONE_WALKING.md): provider
 // key -> a white-on-clear texture, drawn in the cell's text colour in place
 // of its word (STATUS_ICONS; FUNC(overlayStatus), FUNC(overlayDraw)). A key
 // with none keeps its word; another addon can `set` its own beside its

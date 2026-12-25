@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * THE MENU (user, 2026-10-30: "add a menu icon to get to each app and
- * settings"; the tablet bar's MENU word opens it): every app the tiles know,
+ * THE MENU (the tablet bar's MENU word opens it): every app the tiles know,
  * in the band's order, then the apps of the tiles switched off, then the
  * apps that have no tile (TAC//PAC, and every app a mod declares in
  * CfgTacbftApps with menu = 1, when loaded), then SETTINGS - one row
@@ -25,7 +24,7 @@
 params [["_display", displayNull, [displayNull]]];
 
 private _choices = [] call FUNC(tileChoices);
-// The apps with no tile any more come after the tiles' (user, 2026-11-01),
+// The apps with no tile any more come after the tiles',
 // then the apps any mod declares with menu = 1 in CfgTacbftApps.
 private _noTile = MENU_APPS_NO_TILE + ((([] call EFUNC(tacpad,appConfig)) select {_x # 2}) apply {[_x # 0, toUpper (_x # 1)]});
 private _names = createHashMapFromArray (_choices + _noTile);
@@ -43,8 +42,8 @@ private _rowH = ROW_H_SCREEN;
 private _padY = PAD * HOST_H;
 private _chrome = HEADER_H * EGVAR(tacpad,textScale) * EGVAR(tacpad,uiScale) * HOST_H + (RULE_THICK * pixelH) * 3;
 private _needed = ((count _rows) * _rowH + 2 * _padY + _chrome) / HOST_H;
-// On a device: a drop-down under the bar's MENU word, not a full page (user,
-// 2026-12-03). On the vanilla map: centred, as before.
+// On a device: a drop-down under the bar's MENU word, not a full page.
+// On the vanilla map: centred, as before.
 private _width = [MENU_APP_W, MENU_DROP_W] select HOST_DEVICE;
 ([_display, "MENU", _width, _needed min MENU_APP_H_MAX, _needed > MENU_APP_H_MAX, APP_DOCK_MENU] call EFUNC(tacpad,appFrame)) params ["", "_body"];
 if (isNull _body) exitWith {};

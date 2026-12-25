@@ -16,7 +16,7 @@
  * The owner follows the channel: SQUAD the squad, PLATOON the platoon, the
  * rest shared. The name is the item's text - a name or a number, typed over the
  * one given - else the squad in four letters, the control's short and the id
- * ("NOMA LZ7"; user, 2026-12-13).
+ * ("NOMA LZ7").
  * (The item keeps the control under its old key, "tag", so saved missions load.)
  *
  * Arguments:

@@ -4,8 +4,7 @@
  * ROAD ROUTE: a press adds a point. From the second point on, the leg from
  * the point before is asked of the game's own path finder (calculatePath, a
  * car on the roads); the answer comes a few frames later and the leg's
- * straight line becomes the road (user, 2026-12-24: routes that follow
- * roads).
+ * straight line becomes the road (routes that follow roads).
  *
  * A leg is [state, path, metres]:
  *   ROAD_WAIT  asked, no answer yet - drawn straight

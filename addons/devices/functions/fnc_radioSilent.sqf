@@ -4,7 +4,7 @@
  * Whether the voice mod has the player on radio silence
  * (tacbft_voice_blocked): his radio nets are closed, so every radio net reads
  * RECEIVE ONLY (FUNC(netEntries), FUNC(overlayRf)). False without voice.
- * TAC-BFT does not set it itself (no EW, user 2026-12-07); whatever mod puts
+ * TAC-BFT does not set it itself (no EW); whatever mod puts
  * the player on silence does.
  *
  * Arguments:

@@ -26,7 +26,7 @@ if (isNull GVAR(cam)) then {
     GVAR(cam) camSetFov CAM_FOV;
 };
 // Every draw makes a new picture, so the camera is pointed at it again each
-// time, as cTab does (user, 2026-12-20: "the video view did not work on find").
+// time, as cTab does.
 GVAR(cam) cameraEffect ["INTERNAL", "BACK", CAM_NAME];
 GVAR(camOf) = _target;
 CAM_NAME setPiPEffect [[0, 1] select GVAR(camNvg)];

@@ -21,8 +21,7 @@
  *   (tacbft_voice_fnc_blockLevel). A radio net is one an RF net carries
  *   (tacbft_voice_fnc_rfNet): not VEH, not DIRECT.
  * - TRANSMITTING is the player himself among the net's talkers - the voice
- *   API lists him there while he talks (user, 2026-10-21: "need feedback
- *   that you're talking on a net").
+ * API lists him there while he talks.
  *
  * NEVER A FREQUENCY. A net is a name.
  *

@@ -2,12 +2,9 @@
 /*
  * Author: YonV
  * The phone's and the side devices' net band with TFAR or ACRE: one row per
- * radio carried (user, 2026-12-20: "a second chip row if there is a second
- * radio, 3rd if 3 radios ... need to say what the radio is in a short form";
- * FUNC(netChannels)). The row starts with the radio's short name, then
- * RADIO_OVERLAY_CHIPS chips of the page shown, by name. NO PAGE MARKER (user,
- * 2026-12-24: "There is no sense putting anything on here that's not usable or
- * readable" - no key turns the pages): the chips take the room. The band is a
+ * radio carried (FUNC(netChannels)). The row starts with the radio's short name, then
+ * RADIO_OVERLAY_CHIPS chips of the page shown, by name. NO PAGE MARKER (no key
+ * turns the pages): the chips take the room. The band is a
  * row high per radio (FUNC(overlayRows)).
  *
  * Uses net cells 0-8 (OVERLAY_RADIO_CELLS) and the radio name controls; with no
@@ -65,7 +62,7 @@ private _edgeH = NET_EDGE_PX * pixelH;
 (_rows get "nets") params ["_nx", "_ny", "_nw", "_nh"];
 private _count = count _radioRows;
 private _cellH = (_rows get "netCellH") min ((_nh - (_count + 1) * _gapY) / _count);
-// The name cell takes the widest name shown (PRC152, user 2026-12-22), never
+// The name cell takes the widest name shown (PRC152), never
 // less than RADIO_LABEL_K; the gaps stay as they are.
 private _labelW = RADIO_LABEL_K * _textW;
 {
@@ -76,8 +73,7 @@ private _labelW = RADIO_LABEL_K * _textW;
     _labelW = _labelW max (ctrlTextWidth _nameCtrl + 2 * NET_LABEL_GAP_K * _textW);
 } forEach _radioRows;
 // TWO FLIGHT PANELS (FUNC(pairRadioRows)): each row's chips split, THE FIRST
-// HALF ON THE LEFT PANEL, the rest on the right (user, 2026-12-24: "the left
-// side device should always be channel 1, channel 2, right side device 3, 4").
+// HALF ON THE LEFT PANEL, the rest on the right.
 private _role = _rows getOrDefault ["role", ""];
 private _shown = [RADIO_OVERLAY_CHIPS, RADIO_OVERLAY_CHIPS / OVERLAY_SLOTS] select (_role isNotEqualTo "");
 private _skip = [0, _shown] select (_role isNotEqualTo "" && {!GVAR(overlayLeft)});
@@ -130,9 +126,7 @@ for "_r" from 0 to RADIO_OVERLAY_ROWS - 1 do {
         _cell ctrlSetPosition [_bx, _by, _bw, _bh];
         _cell ctrlSetBackgroundColor _fill;
 
-        // ONE TEXT SIZE ON EVERY CHIP (user, 2026-12-24: "Channel 1, channel
-        // 2. There are different fonts"): the ear's letter (L, R, B; user,
-        // 2026-12-24: "just put an icon there that is just the letter") in its
+        // ONE TEXT SIZE ON EVERY CHIP: the ear's letter (L, R, B) in its
         // square at the chip's end at the same size, and a name wider than its
         // room is cut short, never shrunk.
         private _tagW = [0, _bh * pixelW / pixelH] select (_ear isNotEqualTo "");

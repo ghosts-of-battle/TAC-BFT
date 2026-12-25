@@ -1,10 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * An order of apps on the tablet (user, 2026-12-13: "players need to define the
- * order of all apps, also include a none"): what the F keys open on the pages MORE
- * turns to, or what Shift + F3 / F4 step through on two flight panels (user, 2026-12-24;
- * FUNC(sideKey)). The player's own when he has set one (SETTINGS > KEYS,
+ * An order of apps on the tablet: what the F keys open on the pages MORE
+ * turns to, or what Shift + F3 / F4 step through on two flight panels
+ * (FUNC(sideKey)). The player's own when he has set one (SETTINGS > KEYS,
  * FUNC(orderPick)), else the usual one: for MORE the map tools, then the apps,
  * whatever is on no key; for Shift + F3 / F4 every app with a walking page.
  *
@@ -29,8 +28,7 @@ if (_saved isNotEqualTo "") exitWith {
 };
 
 // Two flight panels' Shift + F3 / F4 (FUNC(sideKey)): TAC//MSG only by default
-// (user, 2026-12-24: "I need a map on one side and the ability to read
-// messages on the other"); the player adds apps in SETTINGS > KEYS.
+// the player adds apps in SETTINGS > KEYS.
 if (_which isEqualTo ORDER_CYCLE) exitWith {PAGE_LIST select {_x in PAIR_CYCLE_DEFAULT}};
 
 if (_tiles isEqualTo []) then {_tiles = [] call FUNC(mfTiles)};

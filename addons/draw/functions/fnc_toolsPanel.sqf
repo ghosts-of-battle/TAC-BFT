@@ -1,14 +1,14 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The MAP TOOLS pane (user, 2026-12-13: "move tools to its own app"):
+ * The MAP TOOLS pane:
  * tacbft_maptools' tools, two across, the running one filled; what to press on
  * the map; GO TO GRID's box; CLEAR, which takes the tools' drawings off. A
  * press on the running tool stops it (FUNC(barTool)).
  *
- * On a list host (HOST_LIST: the ATAK phones, the BMS handheld's big screen)
- * the same, laid out for the 16:7 screen in two columns (user, 2026-12-24:
- * "Map tools, totally useless"): left the tools, a row each with its icon,
+ * On a list host (HOST_LIST: the ATAK phones, the NGBM handheld's big screen)
+ * the same, laid out for the 16:7 screen in two columns:
+ * left the tools, a row each with its icon,
  * the running one outlined thick; right what to press now, GO TO GRID's box
  * and its button, CLEAR TOOL DRAWINGS. With less room they stand one under
  * the other.

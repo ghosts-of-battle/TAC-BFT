@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The admin panel (user, 2026-12-20: layout E with D's top bar). Over the live
+ * The admin panel (layout E with D's top bar). Over the live
  * BFT map: the top bar across, the list of everything you can pick on the
  * left, what you do to the man you picked on the right, and the code box at
  * the foot of the map between them. The map in the middle stays live: a press

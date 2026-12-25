@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The radio rows with TFAR or ACRE (user, 2026-12-20: "a second chip row if
- * there is a second radio, 3rd if 3 radios ... need to say what the radio is in
- * a short form"): a row per radio carried (tacbft_common_fnc_netRadios), its
+ * The radio rows with TFAR or ACRE:
+ * a row per radio carried (tacbft_common_fnc_netRadios), its
  * short name, and a chip per channel the player's radio layout gives that kind
  * of radio, by its name (tacbft_common_fnc_radioPlanEntry). A radio the layout
  * leaves out shows its first RADIO_FALLBACK_CHANNELS. A channel with no name is
@@ -23,10 +22,8 @@
  * Public: No
  */
 
-// A CHANNEL THE MISSION'S RADIO CARD DOES NOT NAME (user, 2026-12-24: "those
-// channels are their frequency until a name is assigned ... Acre does have
-// names, so that field can go into chips. But if it's a 343, it should just be
-// bank ... and then the channel"): the PRC-343 its bank and channel; another
+// A CHANNEL THE MISSION'S RADIO CARD DOES NOT NAME:
+// the PRC-343 its bank and channel; another
 // ACRE radio the name its preset gives the channel, else its frequency; TFAR
 // the channel's frequency.
 private _fnc_unnamed = {

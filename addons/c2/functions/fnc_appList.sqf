@@ -31,7 +31,7 @@ private _padY = PAD * HOST_H;
 private _lead = [player] call FUNC(canEdit);
 
 private _side = side group player;
-// SQUAD VIEW (FUNC(viewNow), user 2026-12-24: "you only see your squad"): the
+// SQUAD VIEW (FUNC(viewNow): you only see your squad): the
 // measures his squad owns, and no filter row to see past it.
 private _squadView = ([] call FUNC(viewNow)) isEqualTo VIEW_SQUAD;
 private _filter = [FILTER_NOW, FILTER_SQUAD] select _squadView;

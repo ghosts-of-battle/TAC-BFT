@@ -151,15 +151,13 @@ private _rows = [];
         [_root, [0, _ny, _railW, _netH], _accent] call FUNC(drawFill);
     };
 
-    // THE SUBSCRIBE BOX (user, 2026-12-24: "a checkbox field next to each
-    // channel where a player can come in and check what they receive messages
-    // from"): on a named net only; ticked, a new message there notifies him
+    // THE SUBSCRIBE BOX: on a named net only; ticked, a new message there notifies him
     // (EFUNC(messaging,subscribe)). Your squad and messages to you always do.
     private _named = (toUpper _net) in _namedNets;
     private _boxH = _netH * READER_SUB_BOX_K;
     private _boxW = _boxH / pixelH * pixelW;
     // The boxes in one column at the left, not indented with the sub-nets
-    // (user, 2026-12-24: "don't indent the checkbox"); the names keep theirs.
+    // the names keep theirs.
     private _nameX = _side + ([0, _boxW + _pad * 2] select _named) + ([0, READER_SUBNET_INDENT * _pad] select _sub);
     [_root, [_nameX, _ny, _railW * 0.78 - _nameX, _netH], _label, [_ink, _ground] select _on, READER_NET_SIZE, _on] call FUNC(drawText);
 
@@ -199,8 +197,7 @@ private _rows = [];
         if (_ticked) then {
             [_root, [_boxX + _boxW * READER_SUB_TICK_K, _boxY + _boxH * READER_SUB_TICK_K, _boxW * (1 - 2 * READER_SUB_TICK_K), _boxH * (1 - 2 * READER_SUB_TICK_K)], _boxInk] call FUNC(drawFill);
         };
-        // A parent's tick takes its sub-nets with it (user, 2026-12-24: "If I
-        // click medic, I should get MIST and MEDEVAC").
+        // A parent's tick takes its sub-nets with it.
         private _head = _net + READER_SUBNET_SEP;
         private _children = (_rows apply {_x # 0}) select {(_x find _head) isEqualTo 0 && {(toUpper _x) in _namedNets}};
         private _tick = [_root, [_boxX - _pad, _ny, _boxW + _pad * 2, _netH], {

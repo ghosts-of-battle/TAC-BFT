@@ -74,7 +74,7 @@
 #define TARGET_ALL 0
 
 // A template's dangerClose option (metres) when the card sets none: no
-// per-card threshold (user, 2026-11-01, D8 - callforfire carries 600 in the deck).
+// per-card threshold (D8 - callforfire carries 600 in the deck).
 #define DANGER_CLOSE_NONE 0
 
 // A typed grid (FUNC(fieldPos), report-card review 2026-11-02): this many
@@ -84,8 +84,8 @@
 #define CHAR_NINE 57
 #define CHAR_SPACE 32
 
-// A grid field only a map marker answers (FUNC(validate), user 2026-11-02:
-// "REQUEST ON STATION should require a map marker"): what an empty or typed one
+// A grid field only a map marker answers (FUNC(validate): REQUEST ON STATION
+// should require a map marker): what an empty or typed one
 // is refused with, the line's label in it - PICK A MAP MARKER FOR THE AREA.
 #define MARKER_ONLY_WHY "PICK A MAP MARKER FOR THE %1"
 #define MARKER_POS_MIN 2
@@ -100,14 +100,14 @@
 #define COLOUR_NORMAL [0.871, 0.361, 0.188, 1]
 #define COLOUR_HIGH [1, 0.30, 0.30, 1]
 
-// --- Whose card it is (user, 2026-12-12) --------------------------------------
+// --- Whose card it is --------------------------------------
 // Lowest first; the highest there is, is the one in use (FUNC(rankTemplate)):
 // the mod's own, the mission's cards.hpp, the PAC's.
 #define CARD_BUILTIN "builtin"
 #define CARD_MISSION "mission"
 #define CARD_PAC "pac"
 #define CARD_SOURCES [CARD_BUILTIN, CARD_MISSION, CARD_PAC]
-// The setting GVAR(templateSet) (user, 2026-12-12): the built-in cards, the same
+// The setting GVAR(templateSet): the built-in cards, the same
 // in their short form, or the mission's cards over the built-in ones.
 #define TEMPLATE_SET_NATO "nato"
 #define TEMPLATE_SET_SHORT "short"
@@ -192,20 +192,19 @@
 // `confirm` (into EXECUTE).
 #define CARDS_RETIRED ["accepted", "ontask", "nineline", "destination", "confirm"]
 
-// A send this machine refused before it left (FUNC(submit); user, 2026-11-02:
-// "arty never replied" - the refusal was on the composer's status line only):
+// A send this machine refused before it left (FUNC(submit); the refusal was on
+// the composer's status line only):
 // said upper right under this title, and logged.
 #define NOT_SENT_TITLE "NOT SENT"
 
-// A GRID PICKED FROM A MAP MARKER keeps the marker's name (user, 2026-11-05: "if
-// a marker was used keep the name of the marker in the message along with the
-// grid"): the position stays the field's value - every reader of a position
+// A GRID PICKED FROM A MAP MARKER keeps the marker's name:
+// the position stays the field's value - every reader of a position
 // is untouched - and the name rides beside it under the field's key + this
 // suffix. Written by tacpad's composer, read by messaging's render / subject /
 // srvForward and tacpad's readerKvRows. The same word in both addons.
 #define MARKER_NAME_SUFFIX "#marker"
 
-// WHO SEES WHICH NET (FUNC(netSeen); user, 2026-12-24): MEDICAL and MIST for
+// WHO SEES WHICH NET (FUNC(netSeen)): MEDICAL and MIST for
 // medics only, C2 and its sub-nets for group leaders only, the rest for all.
 #define NET_MEDIC_ONLY ["MEDICAL", "MEDICAL.MIST"]
 #define NET_LEADERS_ONLY ["C2"]

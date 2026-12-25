@@ -4,8 +4,8 @@
  * Whether a man sits in a seat that opens his vehicle's system (the vehicle
  * tablet): one of the seat words CfgTacbftVehicles gives his vehicle's class
  * (FUNC(vehicleSystemSeats); the mod's list is cTab's, a mission adds its own in
- * tac\bft\vehicles.hpp - user, 2026-12-24: "add a section to config files so
- * people can say what seats a vehicle class gets"). The words:
+ * tac\bft\vehicles.hpp -: add a section to config files so people can say what
+ * seats a vehicle class gets). The words.
  *
  *   driver     the driver or pilot
  *   gunner     the main gunner
@@ -15,10 +15,8 @@
  *   front      the front passenger seat: a passenger or firing-from-vehicle
  *              seat in the driver's row, by where the man sits against the
  *              driver (or, with none, the driver's get-in point), whatever
- *              the vehicle files the seat as (user, 2026-12-24: "You want the
- *              person in the front passenger seat to have access"; the
- *              COS_M1301 filed it so the middle seat had it and the front
- *              right did not). Without a driver's row to measure: as the
+ * the vehicle files the seat as (the COS_M1301 filed it so the
+ * middle seat had it and the front right did not). Without a driver's row to measure: as the
  *              vehicle files it - a firing-from-vehicle seat whose turret is
  *              the commander's, observer's or co-pilot's
  *              (CREW_FRONT_SEAT_FLAGS); a passenger seat marked a co-driver's

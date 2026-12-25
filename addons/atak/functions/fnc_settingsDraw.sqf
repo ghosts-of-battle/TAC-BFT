@@ -1,8 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The ATAK's SETTINGS (user, 2026-12-24: "All ATAK settings should be in an
- * ATAK screen"; the mock-up's GENERAL and COLOUR tabs). GENERAL is drawn here,
+ * The ATAK's SETTINGS (the mock-up's GENERAL and COLOUR tabs). GENERAL is drawn here,
  * in layout A, LIST: a setting is its name on one line and its choices
  * across the pane on the next, the one it holds filled, a rule under them:
  *
@@ -15,8 +14,7 @@
  *
  * COLOUR is the battle management system's own colour page (tacbft_tacpad_apps
  * SETTINGS, section "colour", opened alone in the ATAK's pane): one scheme for
- * both devices (user, 2026-12-24: "the same colors set up ... like there is on
- * the battle management system").
+ * both devices.
  *
  * Arguments:
  * 0: The panel's body <CONTROL>

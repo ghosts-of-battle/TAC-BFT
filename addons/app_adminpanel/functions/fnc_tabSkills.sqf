@@ -1,9 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The SKILLS tab: the man's skills for this mission (user, 2026-12-22: "mission
- * skills, the admin tablet should be able to assign. So make me a medic for
- * this mission"). Each button is lit while he has it; a press gives it or
+ * The SKILLS tab: the man's skills for this mission.
+ * Each button is lit while he has it; a press gives it or
  * takes it (MEDIC and DOCTOR are one ACE medic level, ENGINEER and ADV ENG one
  * engineer level). Not kept past the mission: lasting skills by Steam ID and
  * by slot are TAC//UNIT's.

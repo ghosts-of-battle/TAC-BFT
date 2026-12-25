@@ -7,7 +7,7 @@
  * objective, the rally - and typing a grid off the map by hand is where a digit
  * gets dropped. This is the list behind the MARKER button.
  *
- * ONLY PLAYER-PLACED MARKERS are offered - the user's rule for every marker
+ * ONLY PLAYER-PLACED MARKERS are offered, as in every marker
  * list in the suite. Editor zones, TAOR areas, module art and the suite's
  * own tacbft_* overlays are all out wholesale by the same test.
  *
@@ -33,7 +33,7 @@ private _found = [];
 
     // ONLY MARKERS A PLAYER PLACED - the engine names every one of them
     // "_USER_DEFINED #...". Editor zones, module art and the suite's own
-    // overlays are out wholesale (the user's rule), and other sides' pen
+    // overlays are out wholesale and other sides' pen
     // work never reaches this client's marker list to begin with. No
     // colour filtering: a mate marking a contact in red is exactly the
     // marker a report wants.

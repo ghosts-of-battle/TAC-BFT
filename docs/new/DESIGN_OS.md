@@ -37,7 +37,7 @@ Name: TAC-BFT. "ghostOS" is only a simple boot-up logo (owner, 2026-12-06).
 | O27 | The base BFT has no calling: no CALL, no answer / hang up, no decline. TAC-VOIP depends on TAC-BFT and adds calling when it is loaded. The game's VON is never used |
 | O28 | RADIO becomes three apps: a TFAR app, an ACRE app and a TAC//VOIP app. Each one is there only when its voice mod is loaded (section 7.0b) |
 
-Answers from the open questions page (https://claude.ai/artifact/1EbTrod8Cxk2hCQ9CFYrt4), 2026-12-06:
+Answers from the open questions page, 2026-12-06:
 
 | # | Decision |
 |---|---|
@@ -113,14 +113,14 @@ QUICK LOOKS (owner, 2026-12-13), phone and side devices: Left and Right each sho
 
 A third layout, TFAR-like, puts the nets on numpad 1-8. ../old/README.md is older than this code and does not match it.
 
-### 3.3 Modifier keys (picked by Claude 2026-12-06 at the owner's request: "use your best judgment, be consistent, keep it simple")
+### 3.3 Modifier keys (2026-12-06, at the owner's request: "use your best judgment, be consistent, keep it simple")
 
 One meaning per modifier:
 
 | Modifier | Means | Keys |
 |---|---|---|
 | none | The device | F1-F4 apps, F5 / F6 up / down, F7 / F8 left / right, F9 / F10 watch, F11 TIC |
-| Shift | The second job of the same key | Shift + F1-F4: device F5-F8 (large devices; their F5-F8 keybinds are the arrows). Shift + F5 / F6: page the quick replies up / down. Shift + F9 / F10: watch buttons 3 and 4. Shift + F8 / F7: on the MSG page, the picked thread's quick replies on the keys / down again (Claude's pick 2026-12-06, step 13) |
+| Shift | The second job of the same key | Shift + F1-F4: device F5-F8 (large devices; their F5-F8 keybinds are the arrows). Shift + F5 / F6: page the quick replies up / down. Shift + F9 / F10: watch buttons 3 and 4. Shift + F8 / F7: on the MSG page, the picked thread's quick replies on the keys / down again (2026-12-06, step 13) |
 | Ctrl | Radio | Ctrl + F1-F8: select net 1-8. Ctrl + Shift + F1-F8: mute net 1-8. Ctrl + F9 / F10: not used by TAC-BFT (no calling); left free for TAC-VOIP's call keys |
 | Alt | Arrows another way | Alt + mouse wheel: scroll the workspace up / down (as F5 / F6). Alt + F5-F8 removed 2026-12-24 |
 
@@ -182,7 +182,7 @@ A dynamic choice (yes / no) takes Left / Right while it is shown (section 3.3).
 
 ## 5a. Screen space (decided 2026-12-06)
 
-Mock-up with sliders: https://claude.ai/artifact/BhSS1vKiS1s2zNd25enC5N (values saved in its db, doc `layout/ratios`).
+Set with a slider mock-up.
 
 Every ratio, top to bottom: status bar, notification bar, main area, VON chips at the bottom.
 
@@ -318,7 +318,7 @@ The TAC//VOIP app lives in TAC-VOIP, a separate mod that depends on TAC-BFT. TAC
 
 ### 7.1 Owner's notes per app (2026-12-06)
 
-From the app notes page (https://claude.ai/artifact/PRPp8ifLEgSZKf3UhSG2oy). Wording kept close to the owner's.
+From the app notes page. Wording kept close to the owner's.
 
 | App | 16:10 | 16:7 | 3:5 | Overall |
 |---|---|---|---|---|
@@ -442,7 +442,7 @@ Checked against MIL-STD-2525C (17 Nov 2008, Appendix B tactical graphics; https:
 | Ground / air split | Tactical graphics groups: Command and Control and General Maneuver (with a General and an Aviation part), Mobility / Survivability, Fire Support, Combat Service Support, Other. Aviation holds ACP, CCP, pull-up point, downed aircrew pickup point, air corridor, MRR, SAAFR, UA route, LLTR, ROZ, SHORADEZ, HIDACZ, MEZ, WFZ | Use these groups in the drop-down |
 | PUP | 2525C: PULL-UP POINT (PUP). The owner's list has Pop-Up Point (PUP) and Pull-Up Point (no short name) | Open: which one is PUP |
 
-Proposed (Claude, not decided): the drop-down offers only the group that matches what was drawn (a point gets Points, a line gets Lines, an area gets Areas).
+Proposed, not decided: the drop-down offers only the group that matches what was drawn (a point gets Points, a line gets Lines, an area gets Areas).
 
 ### 7.3 Read-only views on 16:7 and 3:5 (owner, 2026-12-06: "use current as reference")
 
@@ -472,7 +472,7 @@ So the reference read-only view is the app's live tile drawn large. Per app, aga
 
 Not checked: which apps the phone and side devices can open today beyond these pages.
 
-### 7.4 Build order (proposed by Claude, approved by the owner 2026-12-06)
+### 7.4 Build order (approved 2026-12-06)
 
 Rules it follows: rewrite in place, one addon at a time, every app its own addon (O29); nothing blocks player-built workspaces (O26); each step leaves a working mod.
 
@@ -614,7 +614,7 @@ Not checked in game: the hover help shows the key's app as it was when the scree
 | Test 2026-12-24 (new build): ATAK phones - the map fills the case's opening (`hole[]`), not the larger screen, so the case is not drawn over; walking size 20% up (0.305 of the screen's height) | `atak` `fnc_onLoad`, `fnc_walkTick`, `script_component.hpp` |
 | Test 2026-12-24 (new build), tablet: BMS Tablet arsenal picture landscape (`data/tablet_icon_ca.paa`, the tablet frame with a lit screen); the battery first in the tablet bar's right-hand facts so it is never squeezed out | `devices` `CfgWeapons.hpp`, `fnc_tabletBar` |
 | Test 2026-12-24 (new build), ATAK + BMS handheld big screen ("The chat app now is only the channels ... The messaging app should have chat channels, a message preview and a message column like it does on every device"; "a messaging app that can't send a message"): CHAT is TAC//MSG, the tablet's reader, laid out for the 16:7 screen. Cause of "only channels": CHAT was an ATAK panel drawing its own channel list (`tacpad` `fnc_chatDraw`), not the reader; a thread's BACK and a reader with no thread sent the player back to that list (`listBack`). Now CHAT (tool row, MENU, the MSG app key, LEFT / RIGHT on the handheld) opens the reader as an app, pressed again it closes; its pane is the opening's width right of the left buttons (`PANE_MSG`, `PANE_COMPOSE`). One header line: NEW, CANCEL while writing or BACK in a picker, the channel or the card, X. Three columns, each scrolling and keeping its place: CHANNELS as wide as its longest name (subscribe box, name, unread; ALL NETS last; while writing a press is the addressee), MESSAGES as wide as its tabs and at least 16 text heights (tabs ALL / OPEN / MINE / UNREAD with counts, the filter box, threads newest first in two lines: precedence word and subject, then who opened it once fetched, report type, unread, time), and the rest: the channel's conversation (count, messages two lines each newest at the foot, a press on another man's line writes to him, REPLY ON with up to 5 quick replies into the newest thread, a message line and SEND for a new message on the channel; ALL NETS says to pick a channel), the picked thread (precedence and subject, THREAD / NET / OPENED / replies / state, NOTIFY / PIN TO MAP / ACK, the report card, the messages, the tablet's quick-reply tiles, + TEMPLATE / + GRID / + MARKER / CALL, a message line and SEND into the thread), or the composer. Short traffic sits at the foot; a thread opens at its foot. New traffic does not redraw the reader while its message line or filter box has the focus; the typed words are kept across redraws. Enter in the line sends. Under 30 text heights left for the third column (a panel stood up) one view at a time with BACK. Keys: up / down the thread before / after, left / right the channel. After SEND on a list host the reader stays open (it closed to the map before). Removed: `tacpad` `fnc_chatDraw`, `fnc_chatSend`, `chatNet`, `chatPick`, `chatBack`, the `listBack` event and its ATAK handler, the reader's list-host one-view header and its close-on-no-thread, `atak` `BMS_TITLES`, the CHAT panel case and redraw handlers. Shared with the tablet without changing it: `fnc_readerThreadRows` (the list's rows), `fnc_readerTilePress` (a tile's press), `fnc_readerThreadAct` (NOTIFY, PIN, ACK, + TEMPLATE, + GRID, + MARKER). Not on the phone: the rail's brand block and self block, the ON NET roster (the ATAK has CONTACTS), the disabled VOICE MSG tile; NAV TO and a thread's own action button are in the plan but in no reader, tablet included. Not checked in game: all of it | `tacpad` `fnc_readerPhone`, `fnc_readerChannels`, `fnc_readerThreads`, `fnc_readerThreadRows`, `fnc_readerNetList`, `fnc_readerThreadList`, `fnc_readerPick`, `fnc_readerLineSend`, `fnc_readerTilePress`, `fnc_readerThreadAct`, `fnc_phoneButton`, `fnc_phoneLine` (new), `fnc_readerDraw`, `fnc_readerList`, `fnc_readerQuick`, `fnc_readerThreadView`, `fnc_chatKey`, `fnc_chatRows`, `fnc_composeSend`, `fnc_openReader`, `XEH_postInit`, `XEH_preInit`, `XEH_PREP`, `script_component.hpp` (`PHONE_*`), `shared.inc.hpp` (`IDC_RD_COLUMNS`); `atak` `APPS`, `fnc_appRun`, `fnc_paneRect`, `fnc_panel`, `fnc_panelDraw`, `fnc_fkey`, `fnc_bmsKey`, `fnc_keyDown`, `XEH_postInit`, README |
-| Test 2026-12-24 (new build), ATAK + BMS handheld big screen, DRAW / MARKS / MAP TOOLS ("half-assed that doesn't work", "it needs to be similar to the drop marker app", "Map tools, totally useless ... grey a box out", "redesign the window to fit ... what you've been doing is just taking shit away"). Causes: MAP TOOLS started nothing - `fnc_barTool` looked only for the tablet's map, null on the ATAK; on the ATAK map (which has BFT's tap, not the tablet's `mfTap`) the tap wheel opened on a DRAW MARKER press, on RANGE LINE and NAV points and on map-tool presses (only `barBusy` was checked, which leaves MARKER out); Enter is taken by the ATAK screen's key handler, so a box's Enter may never have reached it (not checked which runs first). Fixed: `fnc_barTool` takes the list host's map; `bft` `fnc_mapClick` leaves those presses to the tools as `mfTap` does (tablet unchanged: its map exits on tapDetails); a draw box keeps its Enter on itself (`onEnter`) and the ATAK's Enter runs it, once a frame. Layouts for the 16:7 screen, two columns, every part of the tablet's pane, same state and code: DRAW (`fnc_barList`) top row tools + name, MARK/EDIT + grid; MARKER: tabs one a row beside the picked name, altitude band, the tab's icons 7 across; under them DRAW ON LAYER, NAME OR NUMBER (Enter places), PLACE CANCEL UNDO REDO; right SIDE AND COLOUR, ICON SIZE + DESTROYED (WIDTH on task tabs), UNIT SIZE, DIRECTION 3 x 3 - nothing folded (MORE gone); shapes: CONTROL, altitude, how-to (tablet's words, wrapped) or radius, WIDTH / STYLE or FILL / STYLE, layer, text, actions; right SIDE AND COLOUR. DROP MARK (`fnc_quickList`) next-step line; left the eight marks a row each, icon + side over name, then CHANGE THESE IN SETTINGS > MARKS; right LABEL box, ON LAYER, FROM ME - DIRECTION and DISTANCE boxes, compass points, 50-250 M, DROP <SIDE> <MARK>, DROP HERE with the radial's point (tiles and the FROM ME fold gone). MAP TOOLS (`fnc_toolsPanel`) left the nine tools with icons; right what to press, GO TO GRID box + button, CLEAR TOOL DRAWINGS; RANGE LINE under it with all three steps and what it shows (were cut to one step). Panes 30 / 42 / 30 text heights wide (MARKS, DRAW, MAP TOOLS), as tall as their rows; with less room the columns stack and scroll. Tablet DRAW, DROP MARK, MAP TOOLS, RANGE LINE unchanged. Not checked in game: all of it; the grey MARKS pane after a pick has no cause found by reading beyond the focus fix (`fnc_focusIn`, two rows down) | `draw` `fnc_barList`, `fnc_quickList`, `fnc_toolsPanel`, `fnc_rbPanel`, `fnc_barTool`, `fnc_barEdit`, `fnc_bar`, `fnc_quickPanel`, `script_component.hpp` (`LIST_COLUMN_*`, `LIST_EM`, `BAR_LIST_ICON_COLS`, `TOOLS_LIST_*`, `QUICK_HEAD_TEXT`; tile/fold defines removed); `bft` `fnc_mapClick`; `atak` `fnc_keyDown`, `PANE_NARROW` |
+| Test 2026-12-24 (new build), ATAK + BMS handheld big screen, DRAW / MARKS / MAP TOOLS ("half-assed that doesn't work", "it needs to be similar to the drop marker app", "Map tools, totally useless ... grey a box out", "redesign the window to fit ... what you've been doing is just taking [things] away"). Causes: MAP TOOLS started nothing - `fnc_barTool` looked only for the tablet's map, null on the ATAK; on the ATAK map (which has BFT's tap, not the tablet's `mfTap`) the tap wheel opened on a DRAW MARKER press, on RANGE LINE and NAV points and on map-tool presses (only `barBusy` was checked, which leaves MARKER out); Enter is taken by the ATAK screen's key handler, so a box's Enter may never have reached it (not checked which runs first). Fixed: `fnc_barTool` takes the list host's map; `bft` `fnc_mapClick` leaves those presses to the tools as `mfTap` does (tablet unchanged: its map exits on tapDetails); a draw box keeps its Enter on itself (`onEnter`) and the ATAK's Enter runs it, once a frame. Layouts for the 16:7 screen, two columns, every part of the tablet's pane, same state and code: DRAW (`fnc_barList`) top row tools + name, MARK/EDIT + grid; MARKER: tabs one a row beside the picked name, altitude band, the tab's icons 7 across; under them DRAW ON LAYER, NAME OR NUMBER (Enter places), PLACE CANCEL UNDO REDO; right SIDE AND COLOUR, ICON SIZE + DESTROYED (WIDTH on task tabs), UNIT SIZE, DIRECTION 3 x 3 - nothing folded (MORE gone); shapes: CONTROL, altitude, how-to (tablet's words, wrapped) or radius, WIDTH / STYLE or FILL / STYLE, layer, text, actions; right SIDE AND COLOUR. DROP MARK (`fnc_quickList`) next-step line; left the eight marks a row each, icon + side over name, then CHANGE THESE IN SETTINGS > MARKS; right LABEL box, ON LAYER, FROM ME - DIRECTION and DISTANCE boxes, compass points, 50-250 M, DROP <SIDE> <MARK>, DROP HERE with the radial's point (tiles and the FROM ME fold gone). MAP TOOLS (`fnc_toolsPanel`) left the nine tools with icons; right what to press, GO TO GRID box + button, CLEAR TOOL DRAWINGS; RANGE LINE under it with all three steps and what it shows (were cut to one step). Panes 30 / 42 / 30 text heights wide (MARKS, DRAW, MAP TOOLS), as tall as their rows; with less room the columns stack and scroll. Tablet DRAW, DROP MARK, MAP TOOLS, RANGE LINE unchanged. Not checked in game: all of it; the grey MARKS pane after a pick has no cause found by reading beyond the focus fix (`fnc_focusIn`, two rows down) | `draw` `fnc_barList`, `fnc_quickList`, `fnc_toolsPanel`, `fnc_rbPanel`, `fnc_barTool`, `fnc_barEdit`, `fnc_bar`, `fnc_quickPanel`, `script_component.hpp` (`LIST_COLUMN_*`, `LIST_EM`, `BAR_LIST_ICON_COLS`, `TOOLS_LIST_*`, `QUICK_HEAD_TEXT`; tile/fold defines removed); `bft` `fnc_mapClick`; `atak` `fnc_keyDown`, `PANE_NARROW` |
 | Test 2026-12-24 (new build), ATAK + BMS handheld big screen ("The Medevac does absolutely nothing"): CALL FOR FIRE, MEDEVAC, REPORTS (and CONTACTS > MSG, the radial's MSG ABOUT, the FLASH banner's OPEN) open the composer in the pane. Cause: the reader was drawn as it opened, before the card was set; with no thread and no card a list host's reader closes itself and goes to CHAT, so the card had no reader to go into. The reader now opens undrawn for a caller that sets what it shows (`openReader` argument 0), and the composer draws it at once when it opened it. Tablet unchanged (the composer is drawn the same frame instead of after a frame of the net view) | `tacpad` `fnc_openReader`, `fnc_composeOpen`, `fnc_readerFlash`; `app_task` `fnc_openThread`; `tacpad_apps` `fnc_panelReader` |
 | Test 2026-12-24 (new build), ATAK + BMS handheld big screen ("You click on the tiles and it just goes to a blank screen"; MARKS: picking a mark "just goes to a gray screen"): after a pane or an app is drawn, the screen's focus goes into it (new `fnc_focusIn`), unless a text box in it has it. A MENU tile goes with the menu and a pick goes with the pane's redraw, and the engine gives the focus to another control and draws that on top - a pane's ground over its rows, as the MSG pane on the tablet did on 2026-12-13. Which control the engine picks is not checked in game. C2 and TIMER: their draw on the ATAK was read end to end and draws (tabs and list; the timer's sections); no other cause found | `atak` `fnc_focusIn` (new), `fnc_panel`, `XEH_postInit` (appOpened) |
 | Test 2026-12-24 (new build), ATAK + BMS handheld big screen ("Drop here ... way too freaking big", "way to wide poor use of space", "The Layers app has not been redesigned", "the draw is way too wide", "The contact app is not scaled right", "a drop down on screen to pick your layer ... only the layers you have selected in the filters"): MARKS, DRAW, LAYERS, CONTACTS get a narrow pane sized to their rows in text heights (14 / 15 / 15 / 16; it was 60% of the screen for all) and only as tall as what they hold. New phone layouts on list hosts, the tablet's unchanged: MARKS = what-next line, the eight marks as 2-3 tiles across (icon over short name), FROM ME folded, a label box, layer drop-down + DROP HERE in one foot row; from DROP HERE a pick picks, DROP HERE or Enter puts it on the radial's point with the label and closes MARKS; from the MARKS app a pick arms, the next map press drops it with the label (the tap wheel no longer opens on that press). DRAW = tools as icon squares, tabs as words, icons as squares, colours as small swatches, size/style one row, MORE folds unit size + direction, PLACE CANCEL UNDO REDO one row. LAYERS = folding headers with n/m on, tick rows. A layer drop-down on the map (MAP FIRST tablets right of the crosshair; ATAK/handheld right of the top button): the layers ticked on only, falls back to the first ticked; one layer for DRAW, MARKS, DROP HERE and ADD MEASURE (the bar's channel; DROP MARK's own profile channel is now its saved copy) | `atak` `fnc_paneRect`, `fnc_panel`, `fnc_panelFit` (new), `fnc_panelDraw`, `fnc_contactsDraw`, `fnc_chrome`, `XEH_postInit`; `tacpad` `fnc_listRow`, `fnc_listHead` (new), `shared.inc.hpp`; `draw` `fnc_quickList`, `fnc_quickHere`, `fnc_barList`, `fnc_layerDrop` (new), `fnc_quickPanel`, `fnc_quickDrop`, `fnc_quickClick`, `fnc_quickState`, `fnc_barReset`, `fnc_bar`, `fnc_layerPick`, `XEH_postInit`; `bft` `fnc_layersList` (new), `fnc_layersPanel`, `fnc_mapClick`; `devices` `fnc_mfLayer` (new), `fnc_mfBuild` |
@@ -743,6 +743,8 @@ Not checked in game: the hover help shows the key's app as it was when the scree
 | Test 2026-12-24: ACE button (your own ACE report, MY STATUS) between the compass and CENTRE ON ME on the tablet map and the BMS handheld, right of CENTRE ON ME on the ATAK phones; ATAK bar, readout and squad list text follow Text size | `devices` `fnc_mfTop`; `atak` `fnc_chrome`, `fnc_press`, `fnc_onLoad`, `fnc_walkTick` |
 | Test 2026-12-24: DRAW MARKER card fits the map: taller than the map, the tablet's flyout is drawn again twice as wide - left the tabs and the icons at their size, right the colours, sizes, text and buttons; RANGE CARD / ATRAGMX: no zero (0 m) takes ZERO_FALLBACK 100 m, a NaN zero angle gives no card instead of ACE errors | `draw` `fnc_bar`; `devices` `fnc_mfFlyout`, `fnc_mfRegisterTool`, `XEH_postInit`; `app_rangecard` `fnc_gunData` |
 | Test 2026-12-24: ATAK walking view: radio chips as tall as their own text, at the screen's bottom; notification cards as tall as their wrapped text; a man or vehicle gone from the game drops its track at once; no tap wheel on the game's own map; DELETE on a TIC mark in the radial takes it off the side's maps | `atak` `fnc_chrome`; `notify` `fnc_layout`, `fnc_place`, `fnc_show`, `fnc_tick`; `bft` `fnc_trackTick`, `XEH_postInit`; `messaging` `fnc_ticRadialTarget`, `fnc_ticRadialItems`, `fnc_srvTicClear` |
+| Test 2026-12-25: device names BMS to NGBM (user: "rename devices", mod now TAC//NGBM): NGBM Tablet, NGBM Handheld, NGBM Flight Handheld, NGBM Flight Panel, NGBM Flight Panels (Left) / (Right), NGBM Watch; ATAK S20 / S23 unchanged. Billboards naming them redrawn. CBA tabs and mod name still TAC-BMS | `devices`, `wrist` `CfgWeapons.hpp`, `ACTION_TABLET` / `ACTION_HANDHELD`, diary; comments and READMEs; `tools/gen_signs.py`, `signs` data; `docs/SETTINGS.md` |
+| Test 2026-12-25: the RDC removed (user: "get rid of the RDC"): the item, its frame (`rdc`), art and icon, the Tablet frame choice (now Auto, Large, UAV), and its place in the device lists (`DEVICE_ITEMS`, `DEVICE_ITEM_BASE`, `TABLET_DEVICES`, `WALK_BOTTOM_DEVICES`, `BOOT_SECONDS`, bft `DEVICE_ITEMS`). Handheld, flight items and ATAK untouched | `devices` `CfgWeapons.hpp`, `config.cpp`, `frames.hpp`, `script_component.hpp`, `initSettings.inc.sqf`, `fnc_open`, `fnc_tabletReframe`, `data/rdc*.paa` (deleted); `bft` `script_component.hpp`; `tools/gen_devices.py`; `art/devices/rdc.png` (deleted); comments in `power`, `wrist`, `atak` |
 | Finish 2026-12-24: (taken back, see above) the ATAK radial left out RANGE CARD, CAMERA HERE, TEMPLATE, TARGET NUMBER, LOCK, SET WAYPOINT, SET PATH, TUNE RADIO, SEND AS LZ, CAS, SQUAD; a list host's reader with no thread and no card goes to CHAT on that net (no tablet net view in the pane) | `atak` `RADIAL_HIDE`; `tacpad` `fnc_readerDraw` |
 | Test screenshots 2026-12-24: the MSG list's priority chip (ROUTINE) at least its word's height, the row grown to match; the radial's info box starts under a pane host's top row (the ATAK's icons and MENU) | `tacpad` `fnc_readerRow`, `fnc_readerList`, `fnc_readerThreadView`, `fnc_radialOpen` (`READER_CHIP_K`, `READER_ENTRY_K`, `RADIAL_BOX_PANE`) |
 | Test notes 2026-12-24, vehicles: VEHICLE SYSTEM / AIRCRAFT SYSTEM on the man's own ACE self menu, crew seats only (driver, pilot, gunner, commander; `fnc_crewSeat`), no item needed; the vehicle tablet opens from no passenger seat; ACE TABLET in a vehicle only with a BMS Tablet carried. In a crew seat with no tablet carried, the tablet key and ACE TABLET open the vehicle's system (tan frame) instead of enlarging the handheld; ESC puts an enlarged walking device back | `devices` `fnc_fullScreen`, `XEH_postInit` (`DEVICE_KEY_ESC`) |
@@ -1064,7 +1066,7 @@ O4's "in Mongo when one is attached" for workspaces is still to come: workspaces
 | Walking devices have no cursor: their hints show as before | |
 | Not checked: in game; whether MouseEnter / MouseExit fire on the see-through key buttons | |
 
-**2026-12-06, TFAR calls fixed against TFAR's source (D:\Git\task-force-arma-3-radio) in TAC-BFT.** `hemtt check` clean, no hints (801 SQF); `hemtt build` done, 26 PBOs. Not run in game. Not synced.
+**2026-12-06, TFAR calls fixed against TFAR's source in TAC-BFT.** `hemtt check` clean, no hints (801 SQF); `hemtt build` done, 26 PBOs. Not run in game. Not synced.
 
 | What | Where |
 |---|---|
@@ -1074,7 +1076,7 @@ O4's "in Mongo when one is attached" for workspaces is still to come: workspaces
 | Checked, no change: activeSwRadio, activeLrRadio, getSw/LrChannel (0-based), getSw/LrFrequency, getSw/LrStereo (0 both, 1 left, 2 right), setSwChannel, setSwFrequency, the OnTangent event ([unit, radio, 0 SW / 1 LR, additional, down]; objNull = every unit) | `common` `fnc_netState`, `XEH_postInit`, `radio_tfar` `fnc_app` |
 | Not checked: in game | |
 
-**2026-12-06, ACRE app fixed against ACRE2's source (D:\Git\acre2) in TAC-BFT.** `hemtt check` clean, no hints (801 SQF); `hemtt build` done, 26 PBOs. Not run in game. Not synced.
+**2026-12-06, ACRE app fixed against ACRE2's source in TAC-BFT.** `hemtt check` clean, no hints (801 SQF); `hemtt build` done, 26 PBOs. Not run in game. Not synced.
 
 | What | Where |
 |---|---|
@@ -1110,7 +1112,7 @@ O4's "in Mongo when one is attached" for workspaces is still to come: workspaces
 | Walking MSG page: the pick's newest message in that form, at most 4 lines, once its thread is fetched. The page never fetches on its own (a fetch marks the thread read) | `devices` `fnc_overlayMsg`, MSG_PAGE_BODY_LINES |
 | Quick replies on the walking devices: Shift + F8 on the MSG page puts the picked thread's replies on F1-F4, Shift + F7 takes them down. The strip reads REPLY and the subject; Shift + F5 / F6 page; two replies go on Left / Right like any yes / no; one press sends, then the strip comes down. The foot of the page says SHIFT + RIGHT: REPLY | `devices` `fnc_msgReply`, `fnc_msgThreads`, keybinds `replyOpen` / `replyClose`, settings row |
 | Which replies (open in 9a): the same tiles the tablet shows under that thread (`readerQuickTiles`: the asset's question, the support row, the card's replyableWith, only what the server would take), the ones a key can do (file, compose, task). So the two never differ, and nothing new was chosen | `tacpad` `fnc_askThread`, `fnc_askItems`, `fnc_askKey`, ASK_MODE_THREAD |
-| Claude's pick: Shift + F8 / F7 (were unused, 3.3) for reply on / off; F1-F4 are the replies while the strip is up, as for an asset's question | |
+| Shift + F8 / F7 (were unused, 3.3) for reply on / off; F1-F4 are the replies while the strip is up, as for an asset's question | |
 | A thread an asset's question already holds keeps that question and its answers: no second strip. A FLASH question on another thread still comes first | `fnc_askThread`, `fnc_askList` |
 | Not checked: a thread fetched from the walking page also marks it read (`messaging` `fnc_cltThread`); `readerQuickTiles` with a thread the tablet never opened | |
 
@@ -1159,7 +1161,7 @@ O4's "in Mongo when one is attached" for workspaces is still to come: workspaces
 | Small-device C2 page (7.3): C2 and the filter, the measures that pass nearest first with distance and bearing, the count. Carried filter from 16:10 | `c2` `fnc_pageView` |
 | Walking pages take an app's own small view where it registers one (app id -> lines); MSG's thread list moved onto it. Step 11 uses the same hook | `devices` GVAR(pageViews), `fnc_overlayPage` |
 | MAP AND DRAW: the control is picked from a drop-down (was a grid of chips that the 70 types would overflow); the hover is its meaning. Map, BFT lines and markers reach C2 through controls (step 7) | `c2` `fnc_appDraw` |
-| The board is not filtered: it is the plan's columns. Claude's reading of "keep as is" | |
+| The board is not filtered: it is the plan's columns. Reading of "keep as is" | |
 
 **2026-12-06, step 8 (MSG, COMMS merged in) built in TAC-BFT.** `hemtt check` clean, no hints; `hemtt build` done. Not run in game. Not synced.
 
@@ -1181,7 +1183,7 @@ O4's "in Mongo when one is attached" for workspaces is still to come: workspaces
 | Points go on a marker (O21); lines on LINE / FREE; air corridors and direction / axis of advance on LINE; areas on SQUARE / CIRCLE. Air controls (2525C Aviation) are on the airspace layer with an optional altitude band | CfgMeasures draw[] / shapes[] |
 | A marker with a control is a C2 point measure. C2 draws it with the marker's own icon, in the control's colour. A marker without one is not in C2. Its INFO modifiers are not drawn while C2 draws it | `draw` `fnc_srvC2`, `c2` `fnc_measureCheck`, `fnc_layerRows`, `bft` `fnc_drawPrepare`, `fnc_shapeDraw` (SROW_ICON) |
 | Records keep the control under the key `tag`, so saved missions load | |
-| Claude's pick: new types' colours (ground blue, fires purple, sustainment and obstacles green, no-fire red, air cyan, air defence magenta), views, point icons. No trigger, not reportable, not a board column | `CfgMeasuresControls.hpp` |
+| New types' colours (ground blue, fires purple, sustainment and obstacles green, no-fire red, air cyan, air defence magenta), views, point icons. No trigger, not reportable, not a board column | `CfgMeasuresControls.hpp` |
 | Not checked: whether a combo row's hover (lbSetTooltip) shows in the open drop-down | |
 | The C2 app's own drawing list now offers the new types too. Its filters are step 10 | `c2` `fnc_appDraw` |
 
@@ -1191,7 +1193,7 @@ O4's "in Mongo when one is attached" for workspaces is still to come: workspaces
 |---|---|
 | Over the device's screen: ghostOS with the ghost logo (`devices/data/ghost_logo.paa`, the ghost mod's 1024 logo) and Linux-like boot lines, then TAC//BFT, STARTING and a filling bar, then gone. Decoration only (O14, O42) | `devices` `fnc_boot`, BOOT_* |
 | Once per life per device: the tablet's frame when it opens, each walking device when it first shows; again after a respawn (CBA `unit` player event; not checked in game) | `fnc_boot`, `fnc_onLoad`, `fnc_overlayPlace`, `XEH_postInit`, GVAR(booted) (O43) |
-| Fixed length per device, same text everywhere. Claude's pick: tablet, UAV, RDC, vehicle and flight frames 6 s; phone and flight phone 3 s; side and flight panels 4 s. Boot OS 65 %, starting screen 35 % | BOOT_SECONDS, BOOT_OS_SHARE |
+| Fixed length per device, same text everywhere: tablet, UAV, RDC, vehicle and flight frames 6 s; phone and flight phone 3 s; side and flight panels 4 s. Boot OS 65 %, starting screen 35 % | BOOT_SECONDS, BOOT_OS_SHARE |
 | No key skips it: device keys and frame buttons do nothing until it ends | `fnc_softKey`, `fnc_overlayButton`, GVAR(bootUntil) |
 | Not checked: whether a mouse click on the tablet's panels passes through the boot cover during the boot | |
 
@@ -1238,7 +1240,7 @@ O4's "in Mongo when one is attached" for workspaces is still to come: workspaces
 | Vehicle tablet in an aircraft wears the flight frame | `fnc_frameClass`, `fnc_onLoad` |
 | Flying view: the flight phone bottom centre (O34); with the dual setting two panels, frames by edge and Device keys on | `fnc_overlayDevices`, FLIGHT_PHONE_FRAME, FLY_FRAMES_* |
 | Keys read by name with their edge (for the hint strips, step 3). Tablet frames: all 12 keys clickable | `fnc_keyButtons`, KEY_NAME_INDEX |
-| Device F5-F8 (large devices): app keys 5-8, Shift + F1-F4 (numpad layout Shift + num 1-4); settings Device key 5-8 opens. Default apps (Claude's pick): Weather, Timer, Drones, Intel | `XEH_postInit`, `initSettings`, `fnc_softKey`, `fnc_keyDown`, `fnc_settingsRows` |
+| Device F5-F8 (large devices): app keys 5-8, Shift + F1-F4 (numpad layout Shift + num 1-4); settings Device key 5-8 opens. Default apps: Weather, Timer, Drones, Intel | `XEH_postInit`, `initSettings`, `fnc_softKey`, `fnc_keyDown`, `fnc_settingsRows` |
 
 **2026-12-06, step 2 (keys) built in TAC-BFT.** `hemtt check` clean, no hints; `hemtt build` done (`.hemttout/build`). Not run in game. Not synced to jmsb, ghost or DIVINER.
 
@@ -1260,6 +1262,21 @@ Open from this step:
 - The tablet frame's printed LEFT / RIGHT, clicked, now change the workspace (same as the keys).
 - Calling code moved to TAC-VOIP (O27, step 9 "calling moved").
 - Not checked: Alt + wheel against the action menu; Alt held as free look.
+
+**2026-12-25, comment clean-up (user: "make sure there's nothing stupid in the middle of the code").** Comments and READMEs only, 22 files; no code changed. Source only, not built.
+
+- Taken out: swearing and "ugly" in quoted chat, notes on who picked what, the mock-up's web link, local folder paths.
+- Kept: every credit and every note of where code or art came from.
+
+**2026-12-25, TCA code and icons replaced.** `hemtt check` clean, no hints (1280 SQF). Not built, not run in game.
+
+- Group marks written new: `start`, `groupTick`, `groupMarks`, `groupSpot`, `groupAffil`, `memberTick` in place of `init`, `loop`, `draw`, `remove`, `getGroupPosition`, `getGroupMarkerShape`. A mark now moves; it is no longer deleted and made again each pass.
+- Leader's menu written new: `leaderMenu`, `leaderChoices`. One tracker entry that says what a press does.
+- Tracking nets removed (`network...` functions, `bft.net`, `bft.obs`, `encryptCodes`, `decryptCodes`): a group shows to its own side. Other sides show as unknown (`fuzzOtherSides`) removed with them, nothing used it. The other group variables and settings keep their names.
+- The middle of the men is now a plain average of the men within 500 m of the leader. The names to pick default to Alpha to Foxtrot.
+- 32 icons drawn new by `tools/gen_menu_icons.py`; `addons/bft/ui` is gone.
+- Comments that quoted or cited chat: taken out of the addons and tools; the reasons stay.
+- The mod is TAC-BMS in the README, the mission template and the settings tab names.
 
 ## 8. Settings
 

@@ -2,11 +2,11 @@
 
 `tacbft_app_adminpanel`
 
-ADMIN PANEL: the old mods' admin console, written new for the BFT (user, 2026-12-20). The old console is GPL-3; this addon copies none of it and is APL-SA like the rest of TAC-BFT. Layout E with D's top bar (canvas boards AdminPanelE / E2).
+ADMIN PANEL: the old mods' admin console, written new for the BFT. The old console is GPL-3; this addon copies none of it. Layout E with D's top bar (canvas boards AdminPanelE / E2).
 
 Admins only: the app's `condition` is `fnc_allowed`, the server's own admin flag, and the mission's switch (`tacbft_app_adminpanel_on`, Mission settings below). Every action is checked again on the server (`tacbft_common_fnc_senderIsAdmin`).
 
-How to open it (user, 2026-12-20: "a button on the top bar and not an app"): the ADMIN button on the tablet's top bar, beside MY STATUS, drawn only for admins (`tacbft_devices_fnc_tabletBar`). It is not in MENU, MORE, the Left / Right order or a key list. Also: the Pause key, and the ADMIN strip on the vanilla map.
+How to open it: the ADMIN button on the tablet's top bar, beside MY STATUS, drawn only for admins (`tacbft_devices_fnc_tabletBar`). It is not in MENU, MORE, the Left / Right order or a key list. Also: the Pause key, and the ADMIN strip on the vanilla map.
 
 ## Layout
 
@@ -19,7 +19,7 @@ Over the live BFT map (`fnc_app`, `fnc_area`):
   - FIND (`fnc_tabFind`, `fnc_camera`): the camera at 16:9 in pixels (the render target is 16:9 and the picture's height comes from its width in pixels), 1ST / 3RD PERSON, NVG; grid, height, heading, side, FPS; SHOW ON MAP, GO TO, BRING; MARK HIM 1 M SOUTH: SMOKE (7 colours), HAND FLARE (ACE's, else the 40 mm flare), IR STROBE, then POP.
   - MEDICAL (`fnc_tabMedical`): state; with ACE heart rate, blood pressure, blood, SpO2, pain; STABILIZE (ACE: bandages until the bleeding stops), WAKE UP, HEAL FULL.
   - VEHICLE (`fnc_tabVehicle`): what he is in, damage, fuel; REPAIR, REFUEL, REARM, UNSTUCK, DISMOUNT.
-  - SKILLS (`fnc_tabSkills`, `fnc_skillsOf`, `fnc_skillsSet`): his skills for this mission (user, 2026-12-22: "a way in TAC BFT to give people skills for that mission"). MEDIC / DOCTOR (ACE medic class 1 / 2, game Medic trait), ENGINEER / ADV ENG (ACE engineer 1 / 2, game Engineer trait), EOD (ACE EOD, Explosive Specialist), UAV (UAV Hacker). A press gives it or takes it; lit while he has it. Kept on his machine and given again after a respawn; gone with the mission.
+  - SKILLS (`fnc_tabSkills`, `fnc_skillsOf`, `fnc_skillsSet`): his skills for this mission. MEDIC / DOCTOR (ACE medic class 1 / 2, game Medic trait), ENGINEER / ADV ENG (ACE engineer 1 / 2, game Engineer trait), EOD (ACE EOD, Explosive Specialist), UAV (UAV Hacker). A press gives it or takes it; lit while he has it. Kept on his machine and given again after a respawn; gone with the mission.
   - Tabs from other mods (`CfgTacbftAdminTabs`), three tabs a row. TAC//UNIT adds QUALS: lasting skills by Steam ID and by slot are TAC//UNIT's.
 - Top bar pages: TIME / WEATHER (`fnc_pageWorld`), MISSION (`fnc_pageMission`: endings, END MISSION on two presses, shot log), MESSAGES (`fnc_messages`), SERVER (`fnc_pageServer`: ZEUS, SPECTATOR, HEAL ALL, LOCK, readings, admins).
 - Code box under the map (`fnc_code`, `fnc_codeRun`): SERVER / LOCAL / REMOTE, RUN, PREV / NEXT, COPY, CLEAR, the last answers.
@@ -50,7 +50,7 @@ App id `adminpanel`. Not checked in game.
 
 ## Server settings
 
-CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_adminpanel_<name>`.
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BMS Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). The variable is `tacbft_app_adminpanel_<name>`.
 
 | Name | Type | Default | What |
 |---|---|---|---|

@@ -75,8 +75,8 @@ private _lineH = [_size] call FUNC(textH);
 // half it had been dropped. A label not WHOLLY inside a hit is a label
 // FUNC(drawHit) will not claim, and an unclaimed label eats every press that
 // lands on it: the only clickable part of the cell was the sliver above the
-// label. "The clickable area seems confined, it is hard to find" (user,
-// 2026-09-05, of the PAC tab row) is exactly that sliver, and "nothing
+// label. "The clickable area seems confined, it is hard to find" (of the PAC tab
+// row) is exactly that sliver, and "nothing
 // happens" was the same sliver while the header hit still covered it.
 //
 // Taller-than-the-box lines are unchanged - the top is not dropped at all

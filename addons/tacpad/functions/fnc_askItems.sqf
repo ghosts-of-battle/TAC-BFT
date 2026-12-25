@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * What the keys do for one question on the walking view (user, 2026-11-06):
+ * What the keys do for one question on the walking view:
  * every choice it offers, in order, ASK_KEYS a page (FUNC(askView),
  * FUNC(askKey)).
  *

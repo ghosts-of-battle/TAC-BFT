@@ -24,3 +24,6 @@ extensions/*/target/
 
 # Scratch backups, never shipped.
 backups/
+
+# Python bytecode (holds local paths)
+__pycache__/

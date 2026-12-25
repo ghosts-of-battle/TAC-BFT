@@ -7,7 +7,7 @@ class CfgWeapons {
     class GVAR(watch): ItemWatch {
         ACE_hideItemType = "Watch";
         author = "YonV";
-        displayName = "BMS Watch";
+        displayName = "NGBM Watch";
         descriptionShort = "TAC//WRIST. A smart watch in the watch slot. The watch key raises it: time, squad, navigation, HALO, dive and net screens. With a phone, side device or tablet it shows your squad and nets.";
         picture = QPATHTOF(data\wrist_icon_ca.paa);
     };

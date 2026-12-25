@@ -3,8 +3,7 @@
 if (!hasInterface) exitWith {};
 
 // How to use the devices, in the map screen's diary, on every unit you are,
-// while the server's setting has it (tacbft_devices_diary; user, 2026-12-24:
-// "add a CBA setting to enable disabled diary entry").
+// while the server's setting has it (tacbft_devices_diary).
 [{
     if (!GVAR(diary)) exitWith {INFO("devices: no diary (setting tacbft_devices_diary)")};
     ["unit", {[_this # 0] call FUNC(diary)}, true] call CBA_fnc_addPlayerEventHandler;
@@ -16,7 +15,7 @@ if (!hasInterface) exitWith {};
 ["CBA_settingsInitialized", {
     [{[] call FUNC(presetUnit)}] call CBA_fnc_execNextFrame;
     // ONCE A PROFILE: the preset used to copy the phone's keys onto the flight
-    // panels' (SQUAD on F2; user, 2026-12-24: "It shows me my squad"); they get
+    // panels' (SQUAD on F2); they get
     // their own defaults back (SIDE_KEY_DEFAULTS).
     if (hasInterface && {!(profileNamespace getVariable [SIDE_KEYS_FIXED, false])} && {!isNil QEFUNC(tacpad_apps,setSetting)}) then {
         {
@@ -30,7 +29,7 @@ if (!hasInterface) exitWith {};
 // The profile's old defaults moved to today's in XEH_preInit (the key layout,
 // KEYBIND_MIGRATIONS), before any addon registered a keybind.
 
-// THE F-ROW LAYOUT'S BACKSTOP (user, 2026-11-08: no AI, all players): the
+// THE F-ROW LAYOUT'S BACKSTOP (no AI, all players): the
 // command bar hidden and the AI's radio sentences off - F1-F10 are the
 // device's, and the keybinds answer true so the engine never selects a man.
 if ([] call FUNC(keyOwned)) then {
@@ -60,7 +59,7 @@ if ([] call FUNC(keyOwned)) then {
         }, 2 * MF_WIDE_FLY_W_U] call FUNC(mfRegisterTool);
     };
 
-    // MAP TOOLS (user, 2026-12-13: "move tools to its own app"): tacbft_maptools'
+    // MAP TOOLS: tacbft_maptools'
     // tools; closing the pane stops the running one, its drawings stay.
     if (_toolsOn && {!isNil QEFUNC(draw,toolsPanel)} && {!isNil QEFUNC(maptools,start)}) then {
         ["tools", "MAP TOOLS", 55, {}, {
@@ -82,7 +81,7 @@ if ([] call FUNC(keyOwned)) then {
         }] call FUNC(mfRegisterTool);
     };
 
-    // RANGE LINE (step 7; it was R&B - user, 2026-12-13): the range and bearing lines' flyout; closing it disarms a
+    // RANGE LINE (step 7; it was R&B -): the range and bearing lines' flyout; closing it disarms a
     // line waiting for its ends.
     if (_drawOn && {!isNil QEFUNC(draw,rbPanel)}) then {
         ["rb", "RANGE LINE", 30, {}, {
@@ -143,10 +142,8 @@ if (!isNil QEFUNC(bft,layersPanel)) then {
     [_body, _w, _h] call FUNC(mfContacts)
 }, MF_FLY_W_U] call FUNC(mfRegisterTool);
 
-// THE KEY. No default (user, 2026-11-01: "numpad enter can not be a tablet
-// button or any button we use"; it was Numpad Enter from 2026-10-30, 8 from
-// the 2026-10-25 standard, 5 before that, and Ctrl+Home, cTab's chord, until
-// 2026-10-20). Each player binds his own; a stored Numpad Enter is cleared by
+// THE KEY. No default (it was Numpad Enter from 2026-10-30, 8 from the 2026-10-25
+// standard, 5 before that, and Ctrl+Home, cTab's chord, until 2026-10-20). Each player binds his own; a stored Numpad Enter is cleared by
 // the migration (KEYBIND_MIGRATIONS). Configure Addons > 1st Joint
 // Multi-Functional Strike Battalion. While the tablet is open the dialog has
 // the keyboard, so FUNC(keyDown) closes it on the same binding.
@@ -155,7 +152,7 @@ if (!isNil QEFUNC(bft,layersPanel)) then {
     QGVAR(tabletKey),
     ["Open Tablet", "Opens the tablet if you carry one, else makes your phone or side device big; again to close or shrink it. In an aircraft it opens the aircraft's vehicle tablet. Also at the top of the ACE self-interaction menu. No default key - bind your own."],
     {
-        // THE FOCUSED VIEW (user, 2026-12-06): in an aircraft's crew the
+        // THE FOCUSED VIEW: in an aircraft's crew the
         // key opens the aircraft's vehicle tablet; the flying view (the side
         // devices) comes back when it closes.
         // A tablet if carried, else the walking device enlarged (FUNC(fullScreen)).
@@ -166,16 +163,15 @@ if (!isNil QEFUNC(bft,layersPanel)) then {
     [KEY_TABLET, [false, false, false]]
 ] call CBA_fnc_addKeybind;
 
-// ACE self-interaction > Tablet, at the top level (user: "needs to be top layer"). On the class, not the player
+// ACE self-interaction > Tablet, at the top level. On the class, not the player
 // object, so it survives a respawn. Shown only in tablet mode: in native mode
 // the suite is on the map screen and there is no device to open.
 //
 // ACE is not required - the suite is assembled from whatever a mission has -
 // so this is guarded rather than assumed, and the key is the way in without it.
 if (!isNil "ace_interact_menu_fnc_createAction") then {
-    // YOUR OWN TABLET, in a vehicle or an aircraft too (user, 2026-12-24:
-    // "somebody in an aircraft or a vehicle can still open up their personal
-    // tablet"): the Open Tablet key gives an aircraft's crew its system first
+    // YOUR OWN TABLET, in a vehicle or an aircraft too:
+    // the Open Tablet key gives an aircraft's crew its system first
     // (FUNC(fullScreen)), so the action opens a tablet carried before that.
     private _action = [
         QGVAR(tablet), ACTION_TABLET, TABLET_ACTION_ICON,
@@ -183,8 +179,7 @@ if (!isNil "ace_interact_menu_fnc_createAction") then {
             if ([TABLET_ITEM] call FUNC(carries) && {!POWER_FLAT(TABLET_ITEM,true)}) exitWith {["large"] call FUNC(toggle)};
             [] call FUNC(fullScreen)
         },
-        // ONLY WITH YOUR OWN TABLET CARRIED, on foot too (user, 2026-12-24:
-        // "clean up the Ace menu ... choices that don't belong"): without one it
+        // ONLY WITH YOUR OWN TABLET CARRIED, on foot too: without one it
         // opened the ATAK or a handheld under the tablet's name, beside Open
         // ATAK. VEHICLE SYSTEM or AIRCRAFT SYSTEM is the vehicle's; a handheld
         // comes up big on the Open Tablet key.
@@ -195,24 +190,20 @@ if (!isNil "ace_interact_menu_fnc_createAction") then {
     ["CAManBase", 1, ["ACE_SelfActions"], _action, true] call ace_interact_menu_fnc_addActionToClass;
 
     // BMS HANDHELD: the carried handheld or panel up as its big screen, or back
-    // (user, 2026-12-24: "I do not have an Ace Interact to take the handheld
-    // device full screen"). Shown while one is carried (FUNC(handheldFull)).
+    // Shown while one is carried (FUNC(handheldFull)).
     private _handheld = [
         QGVAR(handheld), ACTION_HANDHELD, TABLET_ACTION_ICON,
         {[] call FUNC(handheldFull)},
-        {HOST_DEVICE && {([] call FUNC(overlayItem)) isNotEqualTo ""}}
+        {HOST_DEVICE && {([] call FUNC(overlayItem)) isNotEqualTo ""} && {(([] call FUNC(overlayDevices)) findIf {!((_x # 0) in FLY_PANEL_FRAMES)}) > -1 || {([] call FUNC(overlayDevices)) isEqualTo []}}}
     ] call ace_interact_menu_fnc_createAction;
     ["CAManBase", 1, ["ACE_SelfActions"], _handheld, true] call ace_interact_menu_fnc_addActionToClass;
 
     // VEHICLE TABLET, from the front section of a vehicle with a system -
-    // cTab's lists and seat rules (FUNC(crewSeat)), no item carried (user,
-    // 2026-12-24: "the flight screen and the vehicle device are for the vehicle.
-    // I don't have to carry an inventory item to get them"). On the MAN's self
+    // cTab's lists and seat rules (FUNC(crewSeat)), no item carried. On the MAN's self
     // menu, beside TABLET, so it shows whatever ACE does with a vehicle's own
-    // self actions (user, 2026-12-24: "I never got a choice for vehicle
-    // tablet"). A static weapon is a LandVehicle and a parachute an Air to the
+    // self actions. A static weapon is a LandVehicle and a parachute an Air to the
     // engine, and neither is a vehicle with a tablet in it.
-    // Named by what it is in (user, 2026-12-24): AIRCRAFT SYSTEM in an
+    // Named by what it is in: AIRCRAFT SYSTEM in an
     // aircraft, BOAT SYSTEM in a boat or a sub, VEHICLE SYSTEM on land. Which vehicles and seats:
     // CfgTacbftVehicles (FUNC(crewSeat)).
     {
@@ -265,7 +256,7 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
     }] call CBA_fnc_addEventHandler;
 } forEach [QEGVAR(tacpad_apps,toolsChanged), QEGVAR(draw,barChanged), QEGVAR(bft,layersChanged)];
 // An app opened on the tablet closes the open tool's pane - one window at a time
-// (user, 2026-12-13) - and an app opened for the first time has its hint
+// and an app opened for the first time has its hint
 // (FUNC(tipShow)).
 {
     [_x, {
@@ -291,8 +282,7 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
     };
 }] call CBA_fnc_addEventHandler;
 
-// YOUR OWN TRANSMISSION shows at once (user, 2026-10-21: "need feedback that
-// you're talking on a net"): the net chip you key goes red with TX
+// YOUR OWN TRANSMISSION shows at once: the net chip you key goes red with TX
 // (FUNC(overlayNets)), redrawn on the key, not on the next tick.
 [QEGVAR(voice,talk), {
     params [["_unit", objNull, [objNull]]];
@@ -300,7 +290,7 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
 }] call CBA_fnc_addEventHandler;
 
 // A QUESTION ARRIVING, ANSWERED OR PAGED redraws the quick-answer strip at
-// once (user, 2026-11-06), not on the next tick.
+// once, not on the next tick.
 [QEGVAR(tacpad,askChanged), {[] call FUNC(overlayTick)}] call CBA_fnc_addEventHandler;
 
 // RAISING A SIGHT takes the walking view down at once, not on the next tick
@@ -328,7 +318,7 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
     [DIK_END, [false, true, false]]
 ] call CBA_fnc_addKeybind;
 
-// PICTURES, saved to the player's disk (user, 2026-12-24). No default key.
+// PICTURES, saved to the player's disk. No default key.
 [
     TACBFT_CATEGORY,
     QGVAR(pictureKey),
@@ -340,8 +330,8 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
     {false}
 ] call CBA_fnc_addKeybind;
 
-// THE DEVICE KEYS (user, 2026-12-06; DESIGN_OS.md section 3; by state
-// 2026-12-24, FUNC(sideKey), FUNC(softKey)): F1-F4 the app keys, F5 / F6 up /
+// THE DEVICE KEYS (DESIGN_OS.md section 3; by state 2026-12-24, FUNC(sideKey),
+// FUNC(softKey)): F1-F4 the app keys, F5 / F6 up /
 // down, F7 / F8 left / right; the large devices' printed
 // F5-F8, app keys 5-8, on Shift + F1-F4. The walking view is a title
 // layer and takes no mouse, so each is a keybind (FUNC(overlayButton)); on the
@@ -375,14 +365,13 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
 // map (FUNC(mapPanelZoom)); with a large tablet open its map zooms as its UP /
 // DOWN keys do (FUNC(mfKey)), by the tablet's own key handler (FUNC(keyDown)):
 // CBA keys do not reach the mission display under a dialog. No default key. No
-// on-screen zoom (user, 2026-12-24: "It does not need an on-screen zoom. It
-// needs its zoom and zoom out buttons to actually work").
+// on-screen zoom.
 {
     _x params ["_action", "_index", "_title"];
     [
         TACBFT_CATEGORY,
         _action,
-        [_title, "Large tablets (BMS Tablet, vehicle and flight tablets): zooms the map. Two flight panels (BMS Flight Panels (Left) / (Right)): zooms the map panel's map; Shift + F1 / F2 zoom it too. No key by default."],
+        [_title, "Large tablets (NGBM Tablet, vehicle and flight tablets): zooms the map. Two flight panels (NGBM Flight Panels (Left) / (Right)): zooms the map panel's map; Shift + F1 / F2 zoom it too. No key by default."],
         compile format ["[%1] call %2; [] call %3", _index, QFUNC(mapPanelZoom), QFUNC(keyOwned)],
         {false},
         [_action] call FUNC(keyDefault)
@@ -394,7 +383,7 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
 
 // THE MAP PANEL'S KEYS ON TWO FLIGHT PANELS (FUNC(sideKey)): zoom out, zoom
 // in, the map layer set for it, the app set for it. The arrow keys are the
-// F-key panel's (user, 2026-12-24: "the message reader with the arrow keys").
+// F-key panel's.
 // Alt + F1-F4 by default. Only while two
 // flight panels are up.
 {
@@ -403,15 +392,14 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
     [
         TACBFT_CATEGORY,
         _action,
-        [_title, "Two flight panels (BMS Flight Panels (Left) / (Right)): the map panel's four keys - zoom out, zoom in, the map layer set for it (height shading by default), the app set for it. Alt + F1 / F2 / F3 / F4 by default."],
+        [_title, "Two flight panels (NGBM Flight Panels (Left) / (Right)): the map panel's four keys - zoom out, zoom in, the map layer set for it (height shading by default), the app set for it. Alt + F1 / F2 / F3 / F4 by default."],
         compile format ["[%1, true] call %2; [] call %3", _index, QFUNC(sideKey), QFUNC(keyOwned)],
         {false},
         [_action] call FUNC(keyDefault)
     ] call CBA_fnc_addKeybind;
 } forEach KEY_PANEL_ARROWS;
 
-// SHIFT + UP / DOWN page the quick replies (user, 2026-12-06: "key bind and up
-// down to page the quick replies"), when there are more than four.
+// SHIFT + UP / DOWN page the quick replies, when there are more than four.
 {
     _x params ["_action", "_step", "_title"];
     [
@@ -443,16 +431,14 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
     [QGVAR(replyClose), false, "Quick replies: take them down", "On the device's MSG page: takes the quick replies off the app keys. Shift + F7 by default."]
 ];
 
-// ALT + THE MOUSE WHEEL scrolls the open workspace (user, 2026-12-06: "key +
-// scroll wheel to move in the app up and down"; FUNC(wheelScroll)). Not run in
+// ALT + THE MOUSE WHEEL scrolls the open workspace (FUNC(wheelScroll)). Not run in
 // game: whether the wheel also steps the action menu meanwhile is not checked.
 [{!isNull findDisplay 46}, {
     private _display = findDisplay 46;
     _display displayAddEventHandler ["KeyDown", {[_this, true] call FUNC(altTrack); false}];
     _display displayAddEventHandler ["KeyUp", {[_this, false] call FUNC(altTrack); false}];
     _display displayAddEventHandler ["MouseZChanged", {_this call FUNC(wheelScroll)}];
-    // ESC PUTS AN ENLARGED WALKING DEVICE BACK (user, 2026-12-24: "a tablet that
-    // I cannot close or resize ... I now have to log out of the game"), before
+    // ESC PUTS AN ENLARGED WALKING DEVICE BACK, before
     // the pause menu.
     _display displayAddEventHandler ["KeyDown", {
         params ["", "_key"];
@@ -467,8 +453,8 @@ addMissionEventHandler ["Ended", {[] call FUNC(overlayClose)}];
 // off once every addon has registered (FUNC(keybindFree)).
 [FUNC(keybindFree), [], KEYBIND_FREE_DELAY] call CBA_fnc_waitAndExecute;
 
-// SELECT NET 1-8 (user, 2026-12-06: "ctrl and fk change to a radio net so nets
-// 1-8"): the number on a net chip is its key. Ctrl + Shift + the same key mutes
+// SELECT NET 1-8:
+// the number on a net chip is its key. Ctrl + Shift + the same key mutes
 // or unmutes that net (MUTE NET 1-8 below).
 for "_i" from 1 to NET_SELECT_KEYS do {
     [
@@ -490,7 +476,7 @@ for "_i" from 1 to NET_SELECT_KEYS do {
 };
 
 // THE RADIO APP on the carried phone or side device, and its tabs - no
-// default keys since the numpad standard (user, 2026-10-25). On the tablet
+// default keys since the numpad standard. On the tablet
 // FUNC(keyDown) answers the same bindings for the tablet's RADIO app.
 [
     TACBFT_CATEGORY,

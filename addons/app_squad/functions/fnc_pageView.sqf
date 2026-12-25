@@ -4,8 +4,7 @@
  * SQUAD's small-device view (DESIGN_OS.md 7.1 and 7.3: "a quick view-only
  * version", filters all / squad / platoon), on the walking devices' SQUAD
  * page (tacbft_devices_fnc_overlayPage, registered in XEH_postInit). A table
- * (tacbft_devices_fnc_overlayTable; user, 2026-12-20: "UGLY you can do so
- * much better"): the head says SQUAD and what it shows, a row of column
+ * (tacbft_devices_fnc_overlayTable): the head says SQUAD and what it shows, a row of column
  * names, then one line each, in columns that line up.
  *
  *     SQUAD       his own squad: #, NAME, STATE, RANGE, BRG - you first

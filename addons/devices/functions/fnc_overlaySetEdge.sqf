@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Sets which edge of the screen the one BMS Flight Panel sits against, its
+ * Sets which edge of the screen the one NGBM Flight Panel sits against, its
  * CBA setting tacbft_devices_sideEdge, written through CBA's setter so it
  * persists as Addon Options keeps it (tacbft_tacpad_apps_fnc_setSetting); one
  * the server or mission forces is left alone. It ticks at once, so a walking
@@ -27,7 +27,7 @@ if !(_edge in EDGES) exitWith {false};
 
 if (_device isEqualTo "") then {_device = [] call FUNC(overlayDevice)};
 
-// The handhelds and the RDC have no edge, and a forced setting is not the player's.
+// The handhelds have no edge, and a forced setting is not the player's.
 if (_device isNotEqualTo PANEL_DEVICE || {[QGVAR(sideEdge)] call EFUNC(tacpad_apps,settingLocked)}) exitWith {false};
 
 if (([_device] call FUNC(overlayEdge)) isNotEqualTo _edge) then {
