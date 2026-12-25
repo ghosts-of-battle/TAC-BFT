@@ -4,8 +4,7 @@ Prefix `tacalive_`. Own repo. Optional. Status: design. Written 2026-12-20.
 
 ```mermaid
 graph BT
-  BMS[TAC//BMS] --> ALIVE[TAC//ALIVE optional]
-  ALIVE -.-> PAC[TAC//PAC]
+  NGBM[TAC//NGBM] --> ALIVE[TAC//ALIVE optional]
 ```
 
 Arrow points to the mod that builds on it. Dashed = soft (used if loaded).
@@ -16,24 +15,23 @@ The bridge between the TAC mods and ALiVE. It loads only when ALiVE is loaded. I
 
 ## Depends on
 
-- Hard: TAC//BMS.
+- Hard: TAC//NGBM.
 - Needs ALiVE loaded to do anything.
-- Used by: TAC//PAC (soft).
 
 ## Parts
 
 ### Reports out
-- BMS message templates go into ALiVE C2ISTAR: SITREP, SPOTREP, PATROLREP.
+- NGBM message templates go into ALiVE C2ISTAR: SITREP, SPOTREP, PATROLREP.
 - Reports go in through ALiVE's own intake. TAC never runs ALiVE's systems.
 - Contacts become OPCOM objectives. Tight fixes can become air requests. SPOTREPs go to G2.
 
 ### Intel in
-- ALiVE intel and contacts show on the BMS map.
-- ALiVE activity goes to the BMS notifications.
+- ALiVE intel and contacts show on the NGBM map.
+- ALiVE activity goes to the NGBM notifications.
 
 ### Combat support
 - Integration with ALiVE combat support: CAS, artillery, transport.
-- Called through BMS messaging, the same way as a player asset. The asset answers in the thread (and asks for BDA).
+- Called through NGBM messaging, the same way as a player asset. The asset answers in the thread (and asks for BDA).
 
 ## Rules
 
@@ -44,5 +42,5 @@ The bridge between the TAC mods and ALiVE. It loads only when ALiVE is loaded. I
 ## Open
 
 1. Stock ALiVE, the ALiVE rewrite, or both.
-2. Whether ALiVE tasks link to BMS tasking.
-3. How it works with TAC//FIRES once FIRES is built.
+2. Whether ALiVE tasks link to NGBM tasking.
+3. How it works with TAC//NGFS once NGFS is built.

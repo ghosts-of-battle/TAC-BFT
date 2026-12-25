@@ -1,30 +1,30 @@
-# TAC//VOIP
+# TAC//NGTN
 
-Prefix `tacvoip_`. Own repo. Status: work in progress. Written 2026-12-20.
+Prefix `tacngtn_`. Own repo. Status: work in progress. Written 2026-12-20.
 
 ```mermaid
 graph BT
-  BMS[TAC//BMS] --> VOIP[TAC//VOIP]
-  VOIP --> SPECTRUM[TAC//SPECTRUM]
+  NGBM[TAC//NGBM] --> NGTN[TAC//NGTN]
+  NGTN --> NGEW[TAC//NGEW]
 ```
 
 Arrow points to the mod that builds on it.
 
 ## What it is
 
-A modern to futuristic mesh radio system. Its own voice nets. ACRE and TFAR support is in TAC//BMS, not here.
+A modern to futuristic mesh radio system. Its own voice nets. ACRE and TFAR support is in TAC//NGBM, not here.
 
 ## Depends on
 
-- Hard: TAC//BMS.
-- Built on by: TAC//SPECTRUM.
+- Hard: TAC//NGBM.
+- Built on by: TAC//NGEW.
 
 ## Parts (from earlier design work, to confirm for TAC)
 
 ### Nets
 - Nets, not frequencies. The player sees nets; the set handles the rest.
 - One team net per team, plus all-call nets C2 and A2G.
-- Shown on the BMS devices as voice chips (4 across, radio lock key set).
+- Shown on the NGBM devices as voice chips (4 across, radio lock key set).
 
 ### Mesh
 - Multi-hop relay between radios (MANET style).
@@ -44,6 +44,6 @@ A modern to futuristic mesh radio system. Its own voice nets. ACRE and TFAR supp
 ## Open
 
 1. Voice back end: confirm VON, or other.
-2. How jamming from TAC//SPECTRUM reaches voice and data (SPECTRUM builds on VOIP).
-3. Data over the mesh: which BMS data rides it (tracks, messages, health).
+2. How jamming from TAC//NGEW reaches voice and data (NGEW builds on NGTN).
+3. Data over the mesh: which NGBM data rides it (tracks, messages, health).
 4. Arma 4: wanted to carry over.

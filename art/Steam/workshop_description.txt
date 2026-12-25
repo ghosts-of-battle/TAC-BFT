@@ -1,0 +1,28 @@
+[h1]TAC//NGBM - Next Generation Battle Manager[/h1]
+The base mod of the TAC//Next Gen Battle Suite.
+[b]Battle management for Arma 3.[/b] A tablet, a handheld, two ATAK-style phones, flight panels and a screen in every vehicle. One live map for your whole side: friendly positions, marks, reports and radio nets.
+
+[h2]What you get[/h2]
+[list]
+[*][b]Blue Force Tracking[/b] - your squad and every friendly unit, live.
+[*][b]MSG[/b] - threaded messaging with message templates: 9-line CASEVAC, SALUTE, SITREP, TIC, CAS 9-line and more. Send by net. Mission makers add their own templates.
+[*][b]Drop Mark and Draw[/b] - military symbols, lines and areas on the layer you pick.
+[*][b]Map tools[/b] - range line, routes, range rings, line of sight, viewshed.
+[*][b]TIC[/b] - one key reports troops in contact to your side.
+[*][b]Squad status[/b] - send your ACE report in three presses. Leaders see the whole squad.
+[*][b]C2 board, weather, timer, radio[/b] - with ACRE and TFAR support.
+[*][b]Admin panel[/b] - players, AI, medical, skills, Zeus and server tools for your admins.
+[/list]
+
+[h2]Devices[/h2]
+BMS Tablet, BMS Handheld, ATAK S20 and S23 phones, BMS Flight Panels and a vehicle display. Same apps on every device. Every key can be rebound.
+
+[h2]Needs[/h2]
+CBA_A3 and ACE3.
+Works with, when loaded: TFAR or ACRE, KAT or ACM, Hatchet H-60, TAC-VOIP.
+
+[h2]Source[/h2]
+[url=https://github.com/ghosts-of-battle/TAC-BFT]github.com/ghosts-of-battle/TAC-BFT[/url]
+In testing. Bugs and ideas: open an issue on GitHub.
+
+By Ghosts of Battle.

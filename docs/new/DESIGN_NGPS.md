@@ -1,31 +1,31 @@
-# TAC//PAC
+# TAC//NGPS
 
-Prefix `tacpac_`. Own repo. Optional add-on. Status: design. Written 2026-12-20.
+Prefix `tacngps_`. Own repo. Optional add-on. Status: design. Written 2026-12-20.
 
 ```mermaid
 graph BT
-  BMS[TAC//BMS] --> PAC[TAC//PAC]
-  UNIT[TAC//UNIT] --> PAC
-  ALIVE[TAC//ALIVE] -.-> PAC
-  FIRES[TAC//FIRES planned] -.-> PAC
+  NGBM[TAC//NGBM] --> NGPS[TAC//NGPS]
+  NGFM[TAC//NGFM] --> NGPS
+  NGFS[TAC//NGFS planned] -.-> NGPS
 ```
 
 Arrow points to the mod that builds on it. Dashed = soft (used if loaded).
 
 ## What it is
 
-A free unit manager, like the ones units pay for. Every TAC mod runs without it. When loaded, its DB replaces the mission config files.
+A free unit manager, like the ones units pay for. NGPS is free, always; there will never be a charge for it. Every TAC mod runs without it. When loaded, its DB replaces the mission config files.
 
 ## Depends on
 
-- Hard: TAC//BMS, TAC//UNIT.
-- Soft: TAC//ALIVE, TAC//FIRES.
-- Not: TAC//SPECTRUM, TAC//VOIP.
+- Hard: TAC//NGBM, TAC//NGFM.
+- Soft: TAC//NGFS.
+- Not: TAC//ALIVE.
+- Not: TAC//NGEW, TAC//NGTN.
 
 ## Parts
 
 ### DB
-- MongoDB back end (free version available), or local.
+- MongoDB back end, or local.
 - Game talks to it through an extension (DLL / .so) and an HTTP API. The web side is a sync endpoint only.
 - Two data sets:
   1. Structure: rank table, quals and award catalogs, statuses, mission packages.
@@ -47,12 +47,12 @@ A free unit manager, like the ones units pay for. Every TAC mod runs without it.
 - Notes on a player. Kick, ban.
 
 ### Orders
-- OPORD: written in config files without PAC; PAC keeps the history.
+- OPORD: written in config files without NGPS; NGPS keeps the history.
 - OPORD layout: the DPSO warning order (Situation A-D, Mission, Admin/Logistics A-D, Command/Signal A-B, ROE). Marker names only, no in-game picker.
 - METT-TC: sent by the squad or team leader. METT-TC-a table (Mission, Enemy, Terrain and weather with OAKOC, Troops and support, Time, Civil with ASCOPE, Arma considerations). Map marker select on fields. Pre-fills from the OPORD.
 
 ### Comm plans
-- Work with TAC//VOIP, TFAR or ACRE.
+- Work with TAC//NGTN, TFAR or ACRE.
 
 ### Web manager
 - Web site (pac.jmsb.info): roster, players apply for roles.

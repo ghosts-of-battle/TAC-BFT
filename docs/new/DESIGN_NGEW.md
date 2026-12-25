@@ -1,11 +1,11 @@
-# TAC//SPECTRUM
+# TAC//NGEW
 
-Prefix `tacspectrum_`. Own repo. Status: design. Written 2026-12-20.
+Prefix `tacngew_`. Own repo. Status: design. Written 2026-12-20.
 
 ```mermaid
 graph BT
-  BMS[TAC//BMS] --> VOIP[TAC//VOIP]
-  VOIP --> SPECTRUM[TAC//SPECTRUM]
+  NGBM[TAC//NGBM] --> NGTN[TAC//NGTN]
+  NGTN --> NGEW[TAC//NGEW]
 ```
 
 Arrow points to the mod that builds on it.
@@ -16,13 +16,13 @@ EW for the TAC mods: jamming, drones, air defence and intel. "It's all data": yo
 
 ## Depends on
 
-- Hard: TAC//VOIP (and through it TAC//BMS).
-- PAC does not depend on it.
+- Hard: TAC//NGTN (and through it TAC//NGBM).
+- NGPS does not depend on it.
 
 ## Parts (from earlier EW, IADS and Ghost intel design, to confirm for TAC)
 
 ### One EW brain
-- When SPECTRUM is loaded it is the only EW logic. Other EW mods act as hardware feeding it; their own jamming and drone-kill logic stands down.
+- When NGEW is loaded it is the only EW logic. Other EW mods act as hardware feeding it; their own jamming and drone-kill logic stands down.
 - Compats for other EW / drone mods: EW Drone Jammer, Military Container Systems, others. Crows Electronic Warfare used as a reference.
 
 ### Jamming
@@ -35,7 +35,7 @@ EW for the TAC mods: jamming, drones, air defence and intel. "It's all data": yo
 - Direction finding: more stations and longer key-down give a smaller error.
 
 ### Drones
-- Friendly drones can add enemy units to the BMS map.
+- Friendly drones can add enemy units to the NGBM map.
 - Enemy drone patrol and attack.
 
 ### Air defence (IADS / EMCON)
@@ -50,11 +50,11 @@ EW for the TAC mods: jamming, drones, air defence and intel. "It's all data": yo
 - Results are map circles that shrink with each new hack, never exact.
 - Collected intel items (phones, radios) are dropped at an intel drop at base to count toward hints.
 
-### Screens on the BMS devices
+### Screens on the NGBM devices
 - Spectrum, jammer control, DF / emitter map, drone feed, EW status, nodes.
 
 ## Open
 
-1. Which Ghost intel and EW parts move into SPECTRUM, and when (nothing migrated yet; Ghost is the test bed).
-2. How jamming reaches TAC//VOIP and BMS data.
-3. IADS and drones as parts of SPECTRUM or later split out.
+1. Which Ghost intel and EW parts move into NGEW, and when (nothing migrated yet; Ghost is the test bed).
+2. How jamming reaches TAC//NGTN and NGBM data.
+3. IADS and drones as parts of NGEW or later split out.
