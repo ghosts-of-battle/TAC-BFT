@@ -74,14 +74,23 @@ class GVAR(body): RscControlsGroup {
 // box could never be typed into. It is ctrlCreate'd into the screen's
 // content group by FUNC(readerInput) now, last - the same home as the
 // compose pane's edits, which is what makes it clickable at all.
+// NO FRAME OF ITS OWN (user, 2026-12-13: "weird double box"): every field is boxed
+// by FUNC(drawFrame), so the engine's inner rectangle (ST_FRAME) is off.
 class GVAR(input): RscEdit {
     idc = -1;
+    style = EDIT_STYLE;
     colorBackground[] = {0, 0, 0, 0};
     sizeEx = "0.028 * safezoneH";
     x = 0;
     y = 0;
     w = 0;
     h = 0;
+};
+
+// The same box over more than one line.
+class GVAR(inputMulti): GVAR(input) {
+    style = EDIT_STYLE_MULTI;
+    lineSpacing = 1;
 };
 
 // THE SAME BODY WITHOUT THE BARS, for the chromeless strips. A one-cell
@@ -155,6 +164,12 @@ class GVAR(hit): RscButton {
     y = 0;
     w = 0;
     h = 0;
+};
+
+// The radial wheel's one press, laid over the whole map while it is up
+// (FUNC(radialOpen)): no hover wash, since it covers the map.
+class GVAR(radialHit): GVAR(hit) {
+    colorBackgroundActive[] = {0, 0, 0, 0};
 };
 
 // An image. Used for the one icon in the suite - the gear that opens settings.

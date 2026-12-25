@@ -61,15 +61,24 @@ private _pad = PAD * HOST_W;
 private _padY = PAD * HOST_H;
 private _rowH = ROW_H * GVAR(textScale) * GVAR(uiScale) * HOST_H;
 private _btnH = ([TEXT_BODY] call FUNC(textH)) + 2 * _padY;
-private _fontH = ([TEXT_TITLE] call FUNC(textH)) / 1.25;
+private _fontH = ([TEXT_TITLE] call FUNC(textH)) / TEXT_LEADING;
 private _mute = ["muted"] call FUNC(theme);
 private _dim = ["dim"] call FUNC(theme);
 private _accentText = ["accentText"] call FUNC(theme);
 private _surface = ["surface"] call FUNC(theme);
+// A LIST HOST (HOST_LIST, the ATAK's pane): the form the whole width, the
+// preview under it, the card as tall as its lines - the pane scrolls, not the
+// card (FUNC(readerDraw)); rows at least a list row; a choice's buttons at
+// most COMPOSE_LIST_PER_ROW to a row.
+private _list = HOST_LIST;
+if (_list) then {
+    _rowH = _rowH max LIST_ROW_ONE;
+    _btnH = _btnH max LIST_ROW_ONE;
+};
 
 private _bodyW = _dw - 2 * _pad;
 private _body = _display ctrlCreate [QGVAR(body), IDC_RD_CARD_BODY, _root];
-_body ctrlSetPosition [_dx + _pad, _top, _bodyW, _availH];
+_body ctrlSetPosition [_dx + _pad, _top, _bodyW, [_availH, _rowH] select _list];
 _body ctrlSetBackgroundColor [0, 0, 0, 0];
 _body ctrlCommit 0;
 
@@ -77,13 +86,14 @@ if (_lines isEqualTo []) exitWith {
     [_body, [0, 0, _bodyW, _rowH], "THIS REPORT HAS NOTHING TO FILL IN - PRESS SEND", _dim, TEXT_TITLE] call FUNC(drawText);
 };
 
-private _scrollW = 14 * pixelW;
+private _scrollW = [[] call FUNC(scrollW), 0] select _list;
 // The form takes CARD_FORM_SHARE of the width, the preview the rest (user,
 // 2026-11-10: "make the template area just a bit wider - too much text in
-// that area is wrapping").
+// that area is wrapping"; 2026-12-24: "the message preview window could be
+// made smaller ... that's why this text wrapping is happening").
 private _bothW = _bodyW - _scrollW - _pad * 2;
-private _colW = _bothW * CARD_FORM_SHARE;
-private _pvW = _bothW - _colW;
+private _colW = [_bothW * CARD_FORM_SHARE, _bothW] select _list;
+private _pvW = [_bothW - _colW, _bothW] select _list;
 
 // What a field currently reads as. A grid picked off the map is held as a real
 // position and shown as its grid; anything typed is held as it was typed; a
@@ -117,6 +127,33 @@ private _fnc_shown = {
     }
 };
 
+// THE FIELD META's words: REQ (never an asterisk), a number's range, AUTO on a
+// prefilled fact, MARKER on a field the marker list can answer - as [REQ's
+// width, the rest, its width].
+private _fnc_meta = {
+    params ["_field"];
+    private _rest = [];
+    private _min = _field getOrDefault ["min", -1e10];
+    private _max = _field getOrDefault ["max", 1e10];
+    if ((_field getOrDefault ["type", "text"]) isEqualTo "number" && {_min > -1e9} && _max < 1e9) then {
+        _rest pushBack format ["%1-%2", _min, _max];
+    };
+    if ((_field getOrDefault ["autoFill", "none"]) isNotEqualTo "none") then {_rest pushBack "AUTO"};
+    if ((_field getOrDefault ["markerOnly", false]) isEqualTo true || (_field getOrDefault ["source", "manual"]) isEqualTo "marker") then {
+        _rest pushBack CARD_META_MARKER;
+    };
+    private _req = _field getOrDefault ["required", false];
+    private _text = (["", "- "] select (_req && {_rest isNotEqualTo []})) + (_rest joinString " - ");
+    // Roomier than measured: at the measured width REQ and AUTO still broke
+    // under themselves (user, 2026-12-24: "the text is all wrapping on the
+    // template, so you can't actually read it").
+    [
+        [0, ([CARD_REQ_WORD, true] call FUNC(textWidth)) * CARD_META_SLACK] select _req,
+        _text,
+        [0, ([_text, true] call FUNC(textWidth)) * CARD_META_SLACK] select (_rest isNotEqualTo [])
+    ]
+};
+
 // One typed box.
 private _fnc_edit = {
     params ["_key", "_x", "_y", "_w", "_h", ["_field", createHashMap], ["_multi", false]];
@@ -135,42 +172,26 @@ private _fnc_edit = {
         [_body, [_x, _y, _w, _h], _line, RULE_THIN] call FUNC(drawFrame);
     };
 
-    // THE FIELD META, flush right inside the box, the design's full set: REQ
-    // (never an asterisk), a number's range, AUTO on a prefilled fact, MARKER
-    // on a field the marker list can answer. The edit stops short of it, so
-    // the label cannot eat a click meant for the box; on a textarea it sits in
-    // the first line's height rather than floating mid-void. REQ alone is in
-    // the accent (accent-700 at this size, the full accent while the field is
-    // holding up a send); the rest is muted.
-    private _tokens = [];
-    if (_field getOrDefault ["required", false]) then {_tokens pushBack "REQ"};
-    private _min = _field getOrDefault ["min", -1e10];
-    private _max = _field getOrDefault ["max", 1e10];
-    if ((_field getOrDefault ["type", "text"]) isEqualTo "number" && {_min > -1e9} && _max < 1e9) then {
-        _tokens pushBack format ["%1-%2", _min, _max];
-    };
-    if ((_field getOrDefault ["autoFill", "none"]) isNotEqualTo "none") then {_tokens pushBack "AUTO"};
-    if (_markerOnly || (_field getOrDefault ["source", "manual"]) isEqualTo "marker") then {_tokens pushBack CARD_META_MARKER};
-
-    private _req = "REQ" in _tokens;
-    private _rest = _tokens - ["REQ"];
-    private _glyph = ([CARD_META_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixelW / pixelH;
-    private _restText = (["", "- "] select (_req && {_rest isNotEqualTo []})) + (_rest joinString " - ");
-    private _restW = [0, (count _restText) * _glyph + _pad * 0.5] select (_rest isNotEqualTo []);
-    private _reqW = [0, (count "REQ ") * _glyph] select _req;
-    private _metaW = (_restW + _reqW) min (_w * CARD_META_MAX_W);
+    // THE FIELD META (_fnc_meta), flush right inside the box, each word in a box
+    // measured for it (user, 2026-12-13: AUTO broke over two lines). The edit
+    // stops short of it, so the label cannot eat a click meant for the box; on
+    // a textarea it sits in the first line's height rather than floating
+    // mid-void. REQ alone is in the accent (accent-700 at this size, the full
+    // accent while the field is holding up a send); the rest is muted.
+    ([_field] call _fnc_meta) params ["_reqW", "_restText", "_restW"];
+    private _metaW = _restW + _reqW;
     private _metaR = _x + _w - _pad * 0.5;
-    if (_rest isNotEqualTo []) then {
+    if (_restW > 0) then {
         [_body, [_metaR - _restW, _y, _restW, _h min _btnH], _restText, _mute, CARD_META_SIZE, true, "right"] call FUNC(drawText);
     };
-    if (_req) then {
+    if (_reqW > 0) then {
         [
             _body, [_metaR - _restW - _reqW, _y, _reqW, _h min _btnH],
-            "REQ", ([_accentText, _accent] select _missing), CARD_META_SIZE, true, "right"
+            CARD_REQ_WORD, ([_accentText, _accent] select _missing), CARD_META_SIZE, true, "right"
         ] call FUNC(drawText);
     };
 
-    private _class = ["RscEdit", "RscEditMulti"] select (_multi && {isClass (configFile >> "RscEditMulti")});
+    private _class = [QGVAR(input), QGVAR(inputMulti)] select _multi;
     private _edit = _display ctrlCreate [_class, -1, _body];
     _edit ctrlSetPosition [_x + _pad, _y + _padY * 0.4, _w - 2 * _pad - _metaW, _h - _padY * 0.8];
     _edit ctrlSetBackgroundColor [0, 0, 0, 0];
@@ -205,10 +226,12 @@ private _fnc_edit = {
         ([] call FUNC(theme)) params ["", "_ink"];
         private _pvText = [[] call FUNC(composePreviewText)] call FUNC(xmlSafe);
         _pv ctrlSetStructuredText parseText format [
-            "<t font='RobotoCondensed' size='0.7' color='%1'>%2</t>",
+            "<t font='RobotoCondensed' size='1' color='%1'>%2</t>",
             _ink call BIS_fnc_colorRGBAtoHTML,
             _pvText regexReplace ["\r\n", "<br/>"]
         ];
+        // A list host's preview grows with what is typed (FUNC(composePreviewFit)).
+        [_pv] call FUNC(composePreviewFit);
         false
     }];
 };
@@ -245,11 +268,8 @@ private _fnc_markerDrop = {
 
             private _k = _ctrl getVariable [QGVAR(fieldKey), ""];
 
-            // CUR LOC IS WHERE HIS GPS SAYS (tacbft_ew_fnc_gpsHere, when EW is
-            // loaded): the false position when spoofed, and nothing - with a
-            // word on the rail - when it is denied. Type the grid instead.
-            private _at = if (isNil QEFUNC(ew,gpsHere)) then {getPosATL player} else {[true] call EFUNC(ew,gpsHere)};
-            if (_at isEqualTo []) exitWith {};
+            // CUR LOC is where he stands.
+            private _at = getPosATL player;
 
             // The POSITION is what is stored - the thread anchors on it and PIN
             // TO MAP has something to pin. The grid is what is shown.
@@ -351,13 +371,14 @@ private _fnc_options = {
     params ["_key", "_options", "_selected", "_handler"];
 
     private _perRow = count _options;
+    if (_list) then {_perRow = _perRow min COMPOSE_LIST_PER_ROW};
     private _segW = _colW / _perRow;
 
     {
         _x params ["_value", "_label"];
         private _on = _selected isEqualTo _value;
         private _sx = _cx + (_forEachIndex % _perRow) * _segW;
-        private _sy = _cy;
+        private _sy = _cy + floor (_forEachIndex / _perRow) * (_btnH + _padY);
 
         if (_on) then {
             [_body, [_sx, _sy, _segW - _pad, _btnH], _ink] call FUNC(drawFill);
@@ -385,7 +406,7 @@ private _fnc_options = {
         _hit setVariable [QGVAR(exclusiveKeys), _options apply {_x # 0}];
     } forEach _options;
 
-    _cy = _cy + _btnH + _padY;
+    _cy = _cy + ceil ((count _options) / _perRow) * (_btnH + _padY);
 };
 
 // ------------------------------------------------- header and badge strip ---
@@ -424,7 +445,9 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
     // - in an ink border with the line title beside it. It replaces a bare
     // counter, and it is the field-key contract made visible: the key on the
     // box is the key the payload files under.
-    private _keyW = (_colW * (0.085 + 0.021 * count _lineTitle)) min (_colW * 0.32);
+    // A pad each side past the words (user, 2026-12-22: "Line 1" wrapped to
+    // "Line" inside its border - "make that identifier button a little wider").
+    private _keyW = (([_lineTitle, true] call FUNC(textWidth)) + 2 * _pad) min (_colW * 0.32);
     private _keyH = ([TEXT_LABEL] call FUNC(textH)) + _padY * 0.6;
     [_body, [_cx, _cy + (_rowH - _keyH) * 0.5, _keyW, _keyH], _ink, RULE_THICK] call FUNC(drawFrame);
     [_body, [_cx, _cy + (_rowH - _keyH) * 0.5, _keyW, _keyH], _lineTitle, _ink, CARD_TAG_SIZE, true, "center"] call FUNC(drawText);
@@ -464,8 +487,7 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
     if (!_shortOn && _shortKeys isNotEqualTo [] && {(_fields findIf {(_x getOrDefault ["key", ""]) in _shortKeys}) >= 0}) then {
         _marks pushBack SHORT_WORD;
     };
-    private _headGlyph = ([CARD_META_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixelW / pixelH;
-    private _reqW = [0, (count _reqText + 1) * _headGlyph] select (_reqText isNotEqualTo "");
+    private _reqW = [0, ([_reqText, true] call FUNC(textWidth)) + _pad] select (_reqText isNotEqualTo "");
     if (_reqText isNotEqualTo "") then {
         [_body, [_cx, _cy, _colW - _pad, _rowH], _reqText, [_accentText, _accent] select _reqMissing, CARD_META_SIZE, true, "right"] call FUNC(drawText);
     };
@@ -484,7 +506,25 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
         if (_run isEqualTo []) exitWith {};
 
         private _n = count _run;
-        private _cellW = _colW / _n;
+        // AS MANY ACROSS AS FIT (user, 2026-12-13: "text not fitting in the
+        // box"): each needs its label, room for the answer and its tags. What
+        // does not fit beside the others goes on the next row.
+        private _labels = _run apply {
+            private _prefix = toUpper (_x getOrDefault ["prefix", ""]);
+            [0, [_prefix, true] call FUNC(textWidth)] select (_n > 1 && _prefix isNotEqualTo "")
+        };
+        private _need = 0;
+        {
+            ([_x] call _fnc_meta) params ["_reqW", "", "_restW"];
+            private _answer = [[CARD_BOX_TEXT, CARD_BOX_NUMBER] select ((_x getOrDefault ["type", "text"]) isEqualTo "number")] call FUNC(textWidth);
+            _need = _need max ((_labels # _forEachIndex) + _answer + _reqW + _restW + 3 * _pad);
+        } forEach _run;
+        private _perRow = ((floor (_colW / _need)) max 1) min _n;
+        // Rows of one length: four in twos, not three and one.
+        _perRow = ceil (_n / ceil (_n / _perRow));
+        private _cellW = _colW / _perRow;
+        // The labels of one column line up.
+        private _capAll = (selectMax _labels) min (_cellW * CARD_LABEL_MAX_W);
 
         // A PREFIXED FIELD TAKES ITS LABEL BESIDE THE BOX, bold, the way the
         // design draws EKIA and ALT - a caption row over a third-of-a-column
@@ -500,8 +540,9 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
 
         {
             private _key = _x getOrDefault ["key", ""];
-            private _sx = _cx + _forEachIndex * _cellW;
+            private _sx = _cx + (_forEachIndex mod _perRow) * _cellW;
             private _prefix = _x getOrDefault ["prefix", ""];
+            if (_forEachIndex > 0 && {_forEachIndex mod _perRow isEqualTo 0}) then {_cy = _cy + _capH + _btnH + _padY};
 
             private _capW = 0;
             if (_n > 1) then {
@@ -509,19 +550,9 @@ private _fragoOn = GVAR(composeFrago) isNotEqualTo [];
                     [_body, [_sx, _cy, _cellW - _pad, _capH], _x getOrDefault ["hint", ""], _mute, TEXT_LABEL, true] call FUNC(drawText);
                 } else {
                     // SIZED TO THE WORD, not to a flat third of the cell (user,
-                    // 2026-09-03). URGENT / PRIORITY / ROUTINE over three cells
-                    // of a third-width column had 34% each, and PRIORITY wrapped
-                    // onto a second line - so the caption for a 0-99 box was
-                    // twice the height of the box beside it.
-                    //
-                    // A NUMBER BOX HOLDS TWO DIGITS. It does not need the two
-                    // thirds it was taking, so the label may have what it needs
-                    // and the box keeps the rest - never less than 30%, which is
-                    // still wider than "99" plus its range meta.
-                    private _fh = ([TEXT_LABEL] call FUNC(textH)) / 1.25;
-                    private _need = (count _prefix) * _fh * 0.55 * pixelW / pixelH + _pad;
-                    _capW = _need min ((_cellW - _pad) * 0.70);
-                    [_body, [_sx, _cy + _capH, _capW - _pad * 0.5, _btnH], toUpper _prefix, _ink, TEXT_LABEL, true] call FUNC(drawText);
+                    // 2026-09-03: PRIORITY wrapped onto a second line).
+                    _capW = _capAll;
+                    [_body, [_sx, _cy + _capH, _capW, _btnH], toUpper _prefix, _ink, TEXT_LABEL, true] call FUNC(drawText);
                 };
             };
 
@@ -742,25 +773,45 @@ if (_fragoOn) then {
 // through the same renderer every reader uses - so what the sender sees on
 // the right is literally what everyone else gets.
 private _px = _colW + _pad * 2;
+private _pvTop = _stripH;
 private _pvH = ((_colY # 0) max (_colY # 1)) - _stripH;
-[_body, [_px - _pad, _stripH, RULE_THICK * pixelW, _pvH max (_rowH * 4)], _ink] call FUNC(drawFill);
-[_body, [_px + _pad, _stripH, _pvW - _pad, _rowH], "MESSAGE PREVIEW", _mute, TEXT_BODY, true, "left", true] call FUNC(drawText);
+// A list host: under the form, the width of the card, a rule over it.
+if (_list) then {
+    _px = -_pad;
+    _pvTop = (_colY # 0) max (_colY # 1);
+    [_body, [0, _pvTop, _bothW, RULE_THICK * pixelH], _ink] call FUNC(drawFill);
+    _pvTop = _pvTop + _padY;
+} else {
+    [_body, [_px - _pad, _stripH, RULE_THICK * pixelW, _pvH max (_rowH * 4)], _ink] call FUNC(drawFill);
+};
+[_body, [_px + _pad, _pvTop, _pvW - _pad, _rowH], "MESSAGE PREVIEW", _mute, TEXT_BODY, true, "left", true] call FUNC(drawText);
 
 // ONE LIVE CONTROL, updated on every keystroke - "preview should preview the
 // message", in red. The edits' KeyUp harvests and rewrites this in place, so
 // the right column reads back what is being typed as it is typed.
 private _pv = _display ctrlCreate [QGVAR(cell), -1, _body];
-_pv ctrlSetPosition [_px + _pad, _stripH + _rowH, _pvW - 2 * _pad, ((_colY # 0) max (_rowH * 8)) - _stripH];
-_pv ctrlSetFontHeight (TEXT_BASE * pixelH * pixelGrid * HOST_K * GVAR(textScale) * GVAR(uiScale));
+_pv ctrlSetPosition [_px + _pad, _pvTop + _rowH, _pvW - 2 * _pad, [((_colY # 0) max (_rowH * 8)) - _stripH, COMPOSE_LIST_PREVIEW_LINES * ([TEXT_BODY] call FUNC(textH))] select _list];
+_pv ctrlSetFontHeight ([] call FUNC(fontH));
 _pv ctrlCommit 0;
 uiNamespace setVariable [QGVAR(previewCtrl), _pv];
 
 private _pvText = [[] call FUNC(composePreviewText)] call FUNC(xmlSafe);
 _pv ctrlSetStructuredText parseText format [
-    "<t font='RobotoCondensed' size='0.7' color='%1'>%2</t>",
+    "<t font='RobotoCondensed' size='1' color='%1'>%2</t>",
     _ink call BIS_fnc_colorRGBAtoHTML,
     _pvText regexReplace ["\r\n", "<br/>"]
 ];
+// A list host's preview as tall as its text, at least its lines; the card
+// carries on under it, and moves down as the text grows (FUNC(composePreviewFit)).
+private _cardEnd = (_colY # 0) max (_colY # 1);
+if (_list) then {
+    (ctrlPosition _pv) params ["", "_pvY", "", "_pvMinH"];
+    // Kept for FUNC(composePreviewFit), which sizes it again as it is typed.
+    _pv setVariable [QGVAR(previewMinH), _pvMinH];
+    _pv ctrlSetPositionH ((ctrlTextHeight _pv) max _pvMinH);
+    _pv ctrlCommit 0;
+    _cardEnd = _pvY + ((ctrlPosition _pv) # 3) + _padY;
+};
 
 // --------------------------------------------------------------- the foot ---
 // SUBJ, the design's footer: the thread-subject pattern verbatim, so the
@@ -768,7 +819,7 @@ _pv ctrlSetStructuredText parseText format [
 // SEND - which sits one rule down in the pane, where it always was.
 private _subject = _template getOrDefault ["subject", ""];
 if (_subject isNotEqualTo "") then {
-    private _fy = (_colY # 0) max (_colY # 1);
+    private _fy = _cardEnd;
     [_body, [0, _fy, _bodyW - _scrollW, _rowH * 0.8 + 2 * _padY], _surface] call FUNC(drawFill);
     [_body, [0, _fy, _bodyW - _scrollW, RULE_THICK * pixelH], _ink] call FUNC(drawFill);
     _fy = _fy + _padY;
@@ -777,6 +828,14 @@ if (_subject isNotEqualTo "") then {
         _body, [_pad + _bodyW * 0.1, _fy, _bodyW - _scrollW - _bodyW * 0.1 - 2 * _pad, _rowH * 0.8],
         _subject, _ink, TEXT_LABEL, true
     ] call FUNC(drawText);
+    _cardEnd = _fy + _rowH * 0.8 + _padY;
+};
+
+// A list host: the card is as tall as what is on it (FUNC(composePane) puts
+// SEND under it, and the pane scrolls).
+if (_list) exitWith {
+    _body ctrlSetPositionH (_cardEnd + _padY);
+    _body ctrlCommit 0;
 };
 
 // THE SCROLL PUT BACK (user, 2026-11-05): the same card, the place it was at

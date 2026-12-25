@@ -23,7 +23,7 @@
 if (isNil QEFUNC(rf,quality) || {isNull player}) exitWith {[]};
 
 if (isServer) exitWith {
-    ([player] call EFUNC(rf,nodesFor)) apply {
+    ([player] call OPTFUNC(rf,nodesFor)) apply {
         _x params ["_id", "", "", ["_fill", [], [[]]]];
         [_id, _fill apply {_x param [0, ""]}]
     }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<!-- Device frame art from a licensed 3D model (user, 2026-12-24): an orthographic
+     render of the model's screen side, the glass cut out, on a transparent ground.
+     The model stays where it was bought; nothing of it goes into the repo.
+
+     Run with headless Chrome, writing the PNG to art/devices/frames/:
+       chrome --headless=new --allow-file-access-from-files --use-angle=swiftshader
+         --enable-unsafe-swiftshader --default-background-color=00000000
+         --hide-scrollbars --window-size=W,H --screenshot=art/devices/frames/<name>.png
+         "file:///<repo>/tools/render_device_frame.html?<query>"
+     Add --dump-dom and mode=stats to list the glass levels instead.
+
+     Query:
+       dir      file:/// URL of the asset folder (holds Mesh/ and Textures/)
+       obj      the OBJ, relative to dir
+       tex      the texture folder, relative to dir
+       mats     material=prefix pairs: each OBJ material's <prefix>_BaseColor.png
+                and <prefix>_AO.png (AO optional), e.g. MI_A=Case_Jug,MI_B=Phone_S23
+       side     front (looking down +z, the default) or back
+       skip     object names to leave out, matched as substrings
+       glass    the object holding the glass, matched as a substring
+       hole     z0,z1: faces of the glass object facing the camera within that
+                depth become transparent
+       box      x0,y0,x1,y1: the model's area drawn, metres, as the camera sees it
+       w, h     canvas pixels
+       mode     draw (default) or stats
+
+     Made for: atak_s20.png (S20 KAGWERKS) and atak_jugg.png (Juggernaut S23);
+     their queries are in docs/new/DESIGN_OS.md 7.5 (2026-12-24). -->
+<body><canvas id="c"></canvas><pre id="out"></pre>
+<script>
+const q = new URLSearchParams(location.search);
+const DIR = q.get('dir');
+const MODE = q.get('mode') || 'draw';
+const W = +q.get('w') || 2560, H = +q.get('h') || 2048;
+const BOX = q.get('box').split(',').map(Number);
+const HOLE = q.get('hole') ? q.get('hole').split(',').map(Number) : null;
+const FRONT = (q.get('side') || 'front') === 'front';
+const SKIP = (q.get('skip') || '').split(',').filter(s => s);
+const GLASS = q.get('glass') || 'Phone';
+const MATS = Object.fromEntries((q.get('mats') || '').split(',').filter(s => s).map(p => p.split('=')));
+const FZ = FRONT ? -1 : 1;
+const out = document.getElementById('out');
+const txt = u => fetch(u).then(r => r.text());
+const img = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no('no image ' + u); i.src = u; });
+
+(async () => {
+  const src = await txt(DIR + '/' + q.get('obj'));
+  const V = [], T = [], N = [], tris = [];
+  let obj = '', mat = '';
+  for (const line of src.split('\n')) {
+    const p = line.trim().split(/\s+/);
+    if (p[0] === 'o') obj = p[1];
+    else if (p[0] === 'usemtl') mat = p[1];
+    else if (p[0] === 'v') V.push([+p[1], +p[2], +p[3]]);
+    else if (p[0] === 'vt') T.push([+p[1], +p[2]]);
+    else if (p[0] === 'vn') N.push([+p[1], +p[2], +p[3]]);
+    else if (p[0] === 'f') {
+      const c = p.slice(1).map(s => s.split('/').map(x => x ? (+x - 1) : -1));
+      for (let i = 1; i + 1 < c.length; i++) tris.push({obj, mat, c: [c[0], c[i], c[i + 1]]});
+    }
+  }
+  const keep = tris.filter(t => !SKIP.some(s => t.obj.includes(s)));
+  const face = t => {
+    const [a, b, c] = t.c.map(k => V[k[0]]);
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const l = Math.hypot(...n) || 1;
+    return {n: [n[0] / l, n[1] / l, n[2] / l], area: l / 2, z: (a[2] + b[2] + c[2]) / 3,
+            xs: [a[0], b[0], c[0]], ys: [a[1], b[1], c[1]]};
+  };
+  const facing = f => f.n[2] * FZ > 0.99;
+
+  if (MODE === 'stats') {
+    const lv = {};
+    for (const t of keep) {
+      if (!t.obj.includes(GLASS)) continue;
+      const f = face(t);
+      if (!facing(f)) continue;
+      const k = f.z.toFixed(4);
+      const e = lv[k] || (lv[k] = {a: 0, x0: 9, x1: -9, y0: 9, y1: -9});
+      e.a += f.area;
+      e.x0 = Math.min(e.x0, ...f.xs); e.x1 = Math.max(e.x1, ...f.xs);
+      e.y0 = Math.min(e.y0, ...f.ys); e.y1 = Math.max(e.y1, ...f.ys);
+    }
+    out.textContent = Object.entries(lv).sort((a, b) => b[1].a - a[1].a).slice(0, 10)
+      .map(([k, e]) => `${k} area ${(e.a * 1e4).toFixed(2)}cm2 x ${e.x0.toFixed(4)}..${e.x1.toFixed(4)} y ${e.y0.toFixed(4)}..${e.y1.toFixed(4)}`).join('\n');
+    document.title = 'done';
+    return;
+  }
+
+  const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+  const gl = cv.getContext('webgl', {premultipliedAlpha: false, alpha: true, antialias: true, preserveDrawingBuffer: true});
+  const vs = `attribute vec3 p;attribute vec2 t;attribute vec3 n;attribute float h;uniform vec4 box;uniform float fz;
+    varying vec2 vt;varying vec3 vn;varying float vh;
+    void main(){vt=t;vn=n;vh=h;vec2 s=(vec2(p.x*fz,p.y)-box.xy)/(box.zw-box.xy)*2.0-1.0;gl_Position=vec4(s,-(p.z*fz)/0.2,1.0);}`;
+  const fs = `precision highp float;varying vec2 vt;varying vec3 vn;varying float vh;uniform sampler2D col;uniform sampler2D ao;uniform float fz;
+    void main(){if(vh>0.5){gl_FragColor=vec4(0.0);return;}
+    vec2 u=vec2(vt.x,1.0-vt.y);vec3 c=texture2D(col,u).rgb;float o=texture2D(ao,u).r;
+    vec3 nn=normalize(vn);nn.xz*=fz;float d=max(dot(nn,normalize(vec3(-0.35,0.45,1.0))),0.0);
+    gl_FragColor=vec4(c*o*(0.45+0.65*d),1.0);}`;
+  const sh = (ty, s) => { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.uniform4fv(gl.getUniformLocation(pr, 'box'), BOX);
+  gl.uniform1f(gl.getUniformLocation(pr, 'fz'), FZ);
+  const tex = async (unit, file, optional) => {
+    // A pack with no AO map (the MPU5 has none) draws with a white one.
+    let i;
+    try { i = await img(DIR + '/' + q.get('tex') + '/' + file); }
+    catch (e) { if (!optional) throw e; i = document.createElement('canvas'); i.width = i.height = 1; const g = i.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1, 1); }
+    const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return tx;
+  };
+  const bufs = [];
+  const attr = (a, name, k) => { const b = gl.createBuffer(); bufs.push(b); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 0, 0); };
+  gl.uniform1i(gl.getUniformLocation(pr, 'col'), 0);
+  gl.uniform1i(gl.getUniformLocation(pr, 'ao'), 1);
+  gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS);
+  // One draw per material, each with its own base colour and AO.
+  for (const m of [...new Set(keep.map(t => t.mat))]) {
+    const prefix = MATS[m];
+    if (!prefix) throw 'no texture prefix for material ' + m;
+    const pos = [], uv = [], nor = [], cut = [];
+    for (const t of keep.filter(t => t.mat === m)) {
+      const f = face(t);
+      const hole = HOLE && t.obj.includes(GLASS) && facing(f) && f.z >= HOLE[0] && f.z <= HOLE[1];
+      for (const c of t.c) { pos.push(...V[c[0]]); uv.push(...(c[1] >= 0 ? T[c[1]] : [0, 0])); nor.push(...(c[2] >= 0 ? N[c[2]] : f.n)); cut.push(hole ? 1 : 0); }
+    }
+    await tex(0, prefix + '_BaseColor.png');
+    await tex(1, prefix + '_AO.png', true);
+    attr(pos, 'p', 3); attr(uv, 't', 2); attr(nor, 'n', 3); attr(cut, 'h', 1);
+    gl.drawArrays(gl.TRIANGLES, 0, pos.length / 3);
+  }
+  document.title = 'done';
+})().catch(e => { out.textContent = 'ERR ' + e; document.title = 'done'; });
+</script></body></html>

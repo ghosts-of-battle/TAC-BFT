@@ -1,0 +1,46 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 340' font-family='Segoe UI, Arial, sans-serif' font-size='11.5'>
+<rect width='760' height='340' fill='#ffffff'/>
+<defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#8a8880'/></marker><marker id='b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2a78d6'/></marker></defs>
+<text x='24' y='28' font-size='15' font-weight='600' fill='#1f1e1d' text-anchor='start'>Reports flow up by themselves; orders flow down from the board</text>
+<text x='24' y='60' font-size='11.5' font-weight='600' fill='#6b6a66' text-anchor='start'>REPORTS</text>
+<text x='24' y='216' font-size='11.5' font-weight='600' fill='#6b6a66' text-anchor='start'>ORDERS</text>
+<path d='M184 108H212' fill='none' stroke='#8a8880' stroke-width='1.25' marker-end='url(#a)'/>
+<path d='M372 108H400' fill='none' stroke='#8a8880' stroke-width='1.25' marker-end='url(#a)'/>
+<path d='M560 108H588' fill='none' stroke='#8a8880' stroke-width='1.25' marker-end='url(#a)'/>
+<path d='M668.0 144V228' fill='none' stroke='#8a8880' stroke-width='1.25' marker-end='url(#a)'/>
+<path d='M588 264H560' fill='none' stroke='#8a8880' stroke-width='1.25' marker-end='url(#a)'/>
+<path d='M400 264H372' fill='none' stroke='#8a8880' stroke-width='1.25' marker-end='url(#a)'/>
+<path d='M212 264H184' fill='none' stroke='#8a8880' stroke-width='1.25' marker-end='url(#a)'/>
+<rect x='24' y='72' width='160' height='72' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<text x='36' y='96' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>Squad leader</text>
+<text x='36' y='116' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>crosses PL BLUE</text>
+<text x='36' y='132' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>or enters OBJ RED</text>
+<rect x='212' y='72' width='160' height='72' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<text x='224' y='96' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>Server check</text>
+<text x='224' y='116' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>once per squad</text>
+<text x='224' y='132' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>owned measures only</text>
+<rect x='400' y='72' width='160' height='72' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<text x='412' y='96' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>C2.reports</text>
+<text x='412' y='116' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>one line, grid</text>
+<text x='412' y='132' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>and time</text>
+<rect x='588' y='72' width='160' height='72' rx='8' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='600' y='96' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>Board</text>
+<text x='600' y='116' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>cell goes green</text>
+<text x='600' y='132' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>tile shows it</text>
+<rect x='588' y='228' width='160' height='72' rx='8' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='600' y='252' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>Leader taps a cell</text>
+<text x='600' y='272' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>MOVE TO, HOLD AT</text>
+<text x='600' y='288' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>or FRAGO</text>
+<rect x='400' y='228' width='160' height='72' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<text x='412' y='252' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>Message</text>
+<text x='412' y='272' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>measure filled in</text>
+<text x='412' y='288' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>tagged to the squad</text>
+<rect x='212' y='228' width='160' height='72' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<text x='224' y='252' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>Squad's thread</text>
+<text x='224' y='272' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>existing TAC//MSG</text>
+<text x='224' y='288' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>notified by tag</text>
+<rect x='24' y='228' width='160' height='72' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<text x='36' y='252' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>Squad leader</text>
+<text x='36' y='272' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>WILCO or CANTCO</text>
+<text x='36' y='288' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>board shows it</text>
+</svg>

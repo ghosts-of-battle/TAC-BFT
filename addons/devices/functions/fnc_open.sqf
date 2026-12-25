@@ -9,7 +9,7 @@
  * reason; the key reaches here and is refused.
  *
  * Arguments:
- * 0: Device class in CfgJmfsbDevices <STRING> (optional, default "large")
+ * 0: Device class in CfgTacbftDevices <STRING> (optional, default "large")
  * 1: The vehicle, for the vehicle tablet - the one the player sits in when null <OBJECT> (optional, default objNull)
  *
  * Return Value:
@@ -24,24 +24,21 @@
 
 params [["_device", "large", [""]], ["_vehicle", objNull, [objNull]]];
 
-// THE UAV OPERATOR'S TABLET. A player with the UAV trait gets the gripped
-// large tablet instead of the plain one (user, 2026-10-19); everything inside
-// it is the same suite. A player carrying the RDC (user, 2026-10-30) opens
-// that - it is the one screen he wears. The player's Tablet frame setting
-// can force any (user, 2026-10-21: "a way to toggle between the large and uav
-// tablet").
+// IN AN AIRCRAFT the large tablet stays your own BMS Tablet: the tablet key
+// gives the crew the aircraft's system first (FUNC(fullScreen)), ACE's AIRCRAFT
+// SYSTEM too, and ACE's BMS Tablet opens the one you carry (user, 2026-12-24:
+// "it wouldn't open my actual personal tablet, the battlefield management
+// tablet I have").
+// ON FOOT THE LARGE TABLET (user, 2026-12-22: "every time you open the tablet,
+// you get the large tablet frame"; carrying the RDC no longer changes it). A
+// player with the UAV trait gets the gripped large tablet (user, 2026-10-19).
+// The player's Tablet frame setting can force any (user, 2026-10-21: "a way
+// to toggle between the large and uav tablet").
 if (_device isEqualTo LARGE_DEVICE) then {
-    _device = switch (GVAR(tabletFrame)) do {
-        case LARGE_DEVICE: {LARGE_DEVICE};
-        case UAV_DEVICE: {UAV_DEVICE};
-        case RDC_DEVICE: {RDC_DEVICE};
-        default {
-            switch (true) do {
-                case (([] call FUNC(overlayDevice)) isEqualTo RDC_DEVICE): {RDC_DEVICE};
-                case ((call CBA_fnc_currentUnit) getUnitTrait UAV_TRAIT): {UAV_DEVICE};
-                default {LARGE_DEVICE};
-            };
-        };
+    _device = switch (true) do {
+        case (GVAR(tabletFrame) in [LARGE_DEVICE, UAV_DEVICE, RDC_DEVICE]): {GVAR(tabletFrame)};
+        case ((call CBA_fnc_currentUnit) getUnitTrait UAV_TRAIT): {UAV_DEVICE};
+        default {LARGE_DEVICE};
     };
 };
 
@@ -51,12 +48,12 @@ if (!EGVAR(tacpad,enabled)) exitWith {false};
 if (!isNull (uiNamespace getVariable [QGVAR(display), displayNull])) exitWith {false};
 // THE TABLETS ONLY. The phone and the side devices are the walking view, a
 // title layer; they have no full-screen page (their settings are on the
-// tablet, SETTINGS > DEVICES), and FUNC(onLoad) builds the tablet screen.
+// tablet, SETTINGS > PHONE), and FUNC(onLoad) builds the tablet screen.
 if !(_device in TABLET_DEVICES) exitWith {
     WARNING_1("open: '%1' is not a tablet",_device);
     false
 };
-if (!isClass (configFile >> "CfgJmfsbDevices" >> _device)) exitWith {
+if (!isClass (configFile >> "CfgTacbftDevices" >> _device)) exitWith {
     WARNING_1("open: no device '%1'",_device);
     false
 };
@@ -72,8 +69,12 @@ if (_device isEqualTo VEHICLE_DEVICE) then {
 } else {
     _vehicle = objNull;
 };
-if (_device isEqualTo VEHICLE_DEVICE && {isNull _vehicle || {!((call CBA_fnc_currentUnit) in crew _vehicle)}}) exitWith {false};
+// A crew seat only, not a passenger's (FUNC(crewSeat); user, 2026-12-24).
+if (_device isEqualTo VEHICLE_DEVICE && {isNull _vehicle || {objectParent (call CBA_fnc_currentUnit) isNotEqualTo _vehicle} || {!([] call FUNC(crewSeat))}}) exitWith {false};
 if (_device isEqualTo VEHICLE_DEVICE && {(VEHICLE_TABLET_EXCLUDED findIf {_vehicle isKindOf _x}) >= 0}) exitWith {false};
+// A FLAT TABLET does not open and says so (tacbft_power_fnc_flat). The
+// vehicle tablet runs on the vehicle.
+if (_device isNotEqualTo VEHICLE_DEVICE && {POWER_FLAT(TABLET_ITEM,true)}) exitWith {false};
 
 // The dialog's onLoad reads these; it has no arguments of its own to be told
 // which frame to wear or which vehicle it is in.

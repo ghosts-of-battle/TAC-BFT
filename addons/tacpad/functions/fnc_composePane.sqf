@@ -42,11 +42,21 @@ if (!isNull _input) then {ctrlDelete _input};
 private _h = (ctrlPosition _root) # 3;
 private _pad = PAD * HOST_W;
 private _padY = PAD * HOST_H;
+private _gapY = _padY * COMPOSE_GAP_K;
 private _rowH = ROW_H * GVAR(textScale) * GVAR(uiScale) * HOST_H;
 private _btnH = ([TEXT_TITLE] call FUNC(textH)) + 2 * _padY;
-private _fontH = ([TEXT_TITLE] call FUNC(textH)) / 1.25;
+private _fontH = ([TEXT_TITLE] call FUNC(textH)) / TEXT_LEADING;
 private _mute = [_ink # 0, _ink # 1, _ink # 2, 0.62];
 private _dim = [_ink # 0, _ink # 1, _ink # 2, 0.42];
+// A LIST HOST (HOST_LIST, the ATAK's pane): one column down the whole pane,
+// which scrolls (FUNC(readerDraw)); its header - the name, BACK, X - is the
+// reader's, so none is drawn here. Rows are at least a list row, every row
+// full width; SEND is under the last line, not pinned to the foot.
+private _list = HOST_LIST;
+if (_list) then {
+    _rowH = _rowH max LIST_ROW_ONE;
+    _btnH = _btnH max LIST_ROW_ONE;
+};
 
 private _threadId = GVAR(composeThread);
 private _reply = _threadId isNotEqualTo "";
@@ -86,40 +96,47 @@ private _toLabel = [GVAR(composeTo)] call FUNC(netLabel);
 private _addressed = ((GVAR(composeTo) splitString ",") apply {trim _x}) select {_x isNotEqualTo ""};
 private _asset = false;
 if (!isNil QEFUNC(support,boxName)) then {
-    _asset = (_addressed findIf {([_x] call EFUNC(support,boxName)) isNotEqualTo ""}) >= 0;
+    _asset = (_addressed findIf {([_x] call OPTFUNC(support,boxName)) isNotEqualTo ""}) >= 0;
 };
 private _onNet = !_asset && (_addressed findIf {(_x select [0, 2]) isEqualTo "P:"}) < 0;
 
 // ---------------------------------------------------------------- header ---
-private _y = _padY * 2;
+private _y = [_padY * 2, LIST_GAP_Y] select _list;
 
-private _cancelW = _dw * 0.15;
-// One slot in from the pane's edge: the corner is CLOSE, drawn by
-// FUNC(readerDraw) for every view (user, 2026-09-05).
-private _cancelX = _dx + _dw - 2 * _cancelW - 2 * _pad;
+// CLOSE's own box, one slot to its left (user, 2026-12-22: "both the cancel
+// and the close button the same size ... and aligned"): the corner is CLOSE,
+// drawn by FUNC(readerDraw)'s _fnc_finish for every view - its size, top, frame
+// and text are the ones here.
+private _cancelW = _dw * READER_HEAD_BTN_W;
+private _cancelH = ([READER_BTN_SIZE] call FUNC(textH)) + 3 * _padY;
+private _cancelY = READER_INSET * _padY;
+private _cancelX = _dx + _dw - 2 * _cancelW - 2 * READER_INSET * _pad;
 
-[
-    _root, [_dx + _pad, _y, _dw - 2 * _cancelW - 4 * _pad, _rowH * 1.2],
-    ["NEW MESSAGE", "REPLY"] select _reply,
-    _ink, TEXT_TITLE, true
-] call FUNC(drawText);
+// A list host's header is the reader's (FUNC(readerDraw)): BACK, the name, X.
+if (!_list) then {
+    [
+        _root, [_dx + _pad, _y, _cancelX - _dx - 2 * _pad, _rowH * 1.2],
+        ["NEW MESSAGE", "REPLY"] select _reply,
+        _ink, TEXT_TITLE, true
+    ] call FUNC(drawText);
 
-[_root, [_cancelX, _y, _cancelW, _btnH], _ink, RULE_THICK] call FUNC(drawFrame);
-[_root, [_cancelX + _pad, _y, _cancelW - 2 * _pad, _btnH], "CANCEL", _ink, TEXT_BODY, true, "center"] call FUNC(drawText);
-[_root, [_cancelX, _y, _cancelW, _btnH], {
-    GVAR(composeOn) = false;
-    GVAR(composePick) = false;
-    GVAR(composeToPick) = false;
-    GVAR(composeMarker) = "";
+    [_root, [_cancelX, _cancelY, _cancelW, _cancelH], _ink, RULE_THIN] call FUNC(drawFrame);
+    [_root, [_cancelX, _cancelY, _cancelW, _cancelH], "CANCEL", _ink, READER_BTN_SIZE, true, "center"] call FUNC(drawText);
+    [_root, [_cancelX, _cancelY, _cancelW, _cancelH], {
+        GVAR(composeOn) = false;
+        GVAR(composePick) = false;
+        GVAR(composeToPick) = false;
+        GVAR(composeMarker) = "";
 
-    GVAR(composePin) = [];
-    GVAR(composePinPick) = false;
-    GVAR(composeValues) = createHashMap;
-    GVAR(composeGridText) = createHashMap;
-    {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
-}] call FUNC(drawHit);
+        GVAR(composePin) = [];
+        GVAR(composePinPick) = false;
+        GVAR(composeValues) = createHashMap;
+        GVAR(composeGridText) = createHashMap;
+        {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
+    }] call FUNC(drawHit);
 
-_y = _y + _rowH * 1.25;
+    _y = _y + _rowH * 1.25;
+};
 
 private _sendLine = if (_reply) then {
     [format ["IN THREAD %1", _threadId], format ["IN THREAD %1 - TO %2", _threadId, _toLabel]] select _hosted
@@ -127,14 +144,17 @@ private _sendLine = if (_reply) then {
     [format ["SEND TO %1", _toLabel], format ["SEND ON %1 NET", _toLabel]] select _onNet
 };
 
-[
-    _root, [_dx + _pad, _y, _dw - 2 * _pad, _rowH * 0.8],
-    _sendLine, _mute, TEXT_LABEL, true, "left", true
-] call FUNC(drawText);
+// On a list host the TO line says where it goes; a reply's line says it is a reply.
+if (!_list) then {
+    [
+        _root, [_dx + _pad, _y, _dw - 2 * _pad, _rowH * 0.8],
+        _sendLine, _mute, TEXT_LABEL, true, "left", true
+    ] call FUNC(drawText);
 
-_y = _y + _rowH;
-[_root, [_dx + _pad, _y, _dw - 2 * _pad, RULE_THICK * pixelH], _ink] call FUNC(drawFill);
-_y = _y + _padY * 2;
+    _y = _y + _rowH;
+    [_root, [_dx + _pad, _y, _dw - 2 * _pad, RULE_THICK * pixelH], _ink] call FUNC(drawFill);
+    _y = _y + _padY * 2;
+};
 
 // ---------------------------------------------------------------- picker ---
 if (GVAR(composePick)) exitWith {
@@ -154,6 +174,13 @@ if (GVAR(composeToPick)) exitWith {
 private _labW = _dw * 0.08;
 private _fieldX = _dx + _pad + _dw * 0.09;
 private _fieldW = _dw - _dw * 0.09 - _cancelW - 4 * _pad;
+// A list host: the label as wide as its widest word, the field to the edge (its
+// help is its tooltip, not a word beside it).
+if (_list) then {
+    _labW = selectMax (["TO", "CC", "TAG"] apply {[_x, true] call FUNC(textWidth)});
+    _fieldX = _dx + _pad + _labW + _pad;
+    _fieldW = _dx + _dw - _pad - _fieldX;
+};
 
 if (!_reply || _hosted) then {
     // ONE LINE, NOT A GRID OF CHIPS. Every net, every squad and every player on
@@ -165,7 +192,7 @@ if (!_reply || _hosted) then {
     // rail handler in FUNC(readerDraw) - and this line reads back what that press
     // did. CHANGE is for the addressees the rail cannot offer: a person, or a net
     // this player is not currently reading.
-    private _changeW = _dw * 0.15;
+    private _changeW = [_dw * 0.15, (["CHANGE", true] call FUNC(textWidth)) + 2 * _pad] select _list;
     private _changeX = _dx + _dw - _changeW - _pad;
 
     [_root, [_dx + _pad, _y, _labW, _btnH], "TO", _mute, TEXT_LABEL, true, "left", true] call FUNC(drawText);
@@ -195,7 +222,7 @@ if (!_reply || _hosted) then {
     ] call FUNC(drawText);
 };
 
-_y = _y + _btnH + _padY;
+_y = _y + _btnH + _gapY;
 
 // -------------------------------------------------------------------- cc ----
 // A CC ONLY EXISTS ON A ROOT. FUNC(composeSend) discards addressees outright on a
@@ -210,7 +237,7 @@ if (!_reply) then {
     [_root, [_dx + _pad, _y, _labW, _btnH], "CC", _mute, TEXT_LABEL, true, "left", true] call FUNC(drawText);
     [_root, [_fieldX, _y, _fieldW, _btnH], _line, RULE_THIN] call FUNC(drawFrame);
 
-    private _cc = _display ctrlCreate ["RscEdit", -1, _root];
+    private _cc = _display ctrlCreate [QGVAR(input), -1, _root];
     _cc ctrlSetPosition [_fieldX + _pad, _y + _padY * 0.5, _fieldW - 2 * _pad, _btnH - _padY];
     _cc ctrlSetBackgroundColor [0, 0, 0, 0];
     _cc ctrlSetTextColor _ink;
@@ -230,12 +257,14 @@ if (!_reply) then {
     }];
     _cc ctrlCommit 0;
 
-    [
-        _root, [_dx + _dw - _cancelW - _pad, _y, _cancelW, _btnH],
-        "@ TO ADD", _dim, TEXT_LABEL, true, "right", true
-    ] call FUNC(drawText);
+    if (!_list) then {
+        [
+            _root, [_dx + _dw - _cancelW - _pad, _y, _cancelW, _btnH],
+            "@ TO ADD", _dim, TEXT_LABEL, true, "right", true
+        ] call FUNC(drawText);
+    };
 
-    _y = _y + _btnH + _padY * 0.5;
+    _y = _y + _btnH + _gapY;
 
     // AN @ MENTION THAT WOULD DROP TYPED TEXT asks first (2026-11-01): the
     // asset's card has no line for what is filled - SWITCH or KEEP.
@@ -251,7 +280,7 @@ if (!_reply) then {
 [_root, [_dx + _pad, _y, _labW, _btnH], "TAG", _mute, TEXT_LABEL, true, "left", true] call FUNC(drawText);
 [_root, [_fieldX, _y, _fieldW, _btnH], _line, RULE_THIN] call FUNC(drawFrame);
 
-private _tags = _display ctrlCreate ["RscEdit", -1, _root];
+private _tags = _display ctrlCreate [QGVAR(input), -1, _root];
 _tags ctrlSetPosition [_fieldX + _pad, _y + _padY * 0.5, _fieldW - 2 * _pad, _btnH - _padY];
 _tags ctrlSetBackgroundColor [0, 0, 0, 0];
 _tags ctrlSetTextColor _accent;
@@ -261,21 +290,13 @@ _tags ctrlSetTooltip "Call signs, squads or jobs to alert, separated by commas -
 _tags setVariable [QGVAR(tagField), true];
 _tags ctrlCommit 0;
 
-[
-    _root, [_dx + _dw - _cancelW - _pad, _y, _cancelW, _btnH],
-    "ALERTS", _dim, TEXT_LABEL, true, "right", true
-] call FUNC(drawText);
-_y = _y + _btnH;
-
-// SAID ON THE PANE, NOT IN A TOOLTIP. What a tag IS lived in hover text, so
-// the row read as an unlabelled box nobody could name the purpose of - the
-// screenshot said exactly that, in yellow.
-[
-    _root, [_fieldX, _y, _fieldW, _btnH * 0.55],
-    "WAKES WHOEVER IT NAMES. TRAFFIC STAYS ON THIS NET. PRESS TO TAG:",
-    _dim, TEXT_LABEL, false
-] call FUNC(drawText);
-_y = _y + _btnH * 0.55;
+if (!_list) then {
+    [
+        _root, [_dx + _dw - _cancelW - _pad, _y, _cancelW, _btnH],
+        "ALERTS THEM", _dim, TEXT_LABEL, true, "right", true
+    ] call FUNC(drawText);
+};
+_y = _y + _btnH + _gapY;
 
 // PRE-BUILT, pressed on and off - the design's tags are a set you pick from,
 // not a spelling test.
@@ -292,12 +313,16 @@ private _tagSet = [];
 if (!isNil QEFUNC(messaging,tagSet)) then {_tagSet = [player] call EFUNC(messaging,tagSet)};
 if (_tagSet isNotEqualTo []) then {
     private _picked = ((GVAR(composeTags) splitString ",") apply {toUpper (trim _x)}) select {_x isNotEqualTo ""};
-    private _chipH = _btnH * CHIP_H_K;
-    private _chipW = (_dw - 2 * _pad) / ((count _tagSet) max 4) - _pad;
+    // Under the TAG box, in its column, as tall as any other button.
+    private _chipH = _btnH;
+    private _perRow = [(count _tagSet) max 4, COMPOSE_LIST_PER_ROW] select _list;
+    private _chipW = (_dx + _dw - _pad - _fieldX) / _perRow - _pad;
+    private _chipTop = _y;
 
     {
         private _on = _x in _picked;
-        private _sx = _dx + _pad + _forEachIndex * (_chipW + _pad);
+        private _sx = _fieldX + (_forEachIndex mod _perRow) * (_chipW + _pad);
+        _y = _chipTop + floor (_forEachIndex / _perRow) * (_chipH + _gapY);
 
         // The one chip primitive (notes, 2026-10-30): picked is the accent filled.
         // A tag is a call sign or a job - a name, untracked (tablet review
@@ -320,15 +345,19 @@ if (_tagSet isNotEqualTo []) then {
         _hit setVariable [QGVAR(tagChip), _x];
     } forEach _tagSet;
 
-    _y = _y + _chipH + _padY * 0.5;
+    _y = _y + _chipH + _gapY;
 };
 
-_y = _y + _padY;
+[_root, [_dx + _pad, _y, _dw - 2 * _pad, RULE_THIN * pixelH], _line] call FUNC(drawFill);
+_y = _y + _gapY;
 
 // ------------------------------------------------------------- the insert ---
 // One button, and what it did last. A template is something added to a message,
 // so it can be taken off again without losing what was typed around it.
 private _actW = _dw * 0.24;
+// On a list host the insert takes half the row, REMOVE or MY GRID the rest.
+private _halfW = (_dw - 3 * _pad) / 2;
+if (_list) then {_actW = _halfW};
 
 [_root, [_dx + _pad, _y, _actW, _btnH], _ink, RULE_THICK] call FUNC(drawFrame);
 [
@@ -348,7 +377,7 @@ private _actW = _dw * 0.24;
 
 if (_templateId isNotEqualTo "") then {
     private _dropX = _dx + _pad * 2 + _actW;
-    private _dropW = _dw * 0.16;
+    private _dropW = [_dw * 0.16, _halfW] select _list;
 
     [_root, [_dropX, _y, _dropW, _btnH], _line, RULE_THIN] call FUNC(drawFrame);
     [_root, [_dropX + _pad, _y, _dropW - 2 * _pad, _btnH], "REMOVE", _mute, TEXT_BODY, true, "center"] call FUNC(drawText);
@@ -368,12 +397,26 @@ if (_templateId isNotEqualTo "") then {
 // FUNC(composeCardHead) - so it is said here only for the plain box.
 private _priority = _template getOrDefault ["priority", "normal"];
 if (_templateId isEqualTo "") then {
-    [_root, [_dx + _dw * 0.5, _y, _dw * 0.5 - _pad, _btnH], "PLAIN MESSAGE", _mute, TEXT_BODY, true, "right", true] call FUNC(drawText);
+    if (!_list) then {
+        [_root, [_dx + _dw * 0.5, _y, _dw * 0.5 - _pad, _btnH], "PLAIN MESSAGE", _mute, TEXT_BODY, true, "right", true] call FUNC(drawText);
+    };
+
+    // MY GRID (user, 2026-12-24: "a button to add my grid"): your grid at the
+    // end of what is typed (FUNC(myGrid)).
+    private _gridX = _dx + _pad * 2 + _actW;
+    private _gridW = [_dw * 0.16, _halfW] select _list;
+    [_root, [_gridX, _y, _gridW, _btnH], _ink, RULE_THICK] call FUNC(drawFrame);
+    [_root, [_gridX + _pad, _y, _gridW - 2 * _pad, _btnH], QUICK_GRID_WORD, _ink, TEXT_BODY, true, "center"] call FUNC(drawText);
+    [_root, [_gridX, _y, _gridW, _btnH], {
+        [] call FUNC(composeHarvest);
+        private _key = ((["freetext"] call EFUNC(messaging,template)) getOrDefault ["order", []]) param [0, "Text.A"];
+        private _typed = trim (GVAR(composeValues) getOrDefault [_key, ""]);
+        GVAR(composeValues) set [_key, ([_typed + " ", ""] select (_typed isEqualTo "")) + ([] call FUNC(myGrid))];
+        {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
+    }] call FUNC(drawHit);
 };
 
-_y = _y + _btnH + _padY;
-[_root, [_dx + _pad, _y, _dw - 2 * _pad, RULE_THIN * pixelH], _line] call FUNC(drawFill);
-_y = _y + _padY * 2;
+_y = _y + _btnH + _gapY;
 
 // ------------------------------------------------------------- the content --
 private _footH = _btnH + _padY * 3;
@@ -390,14 +433,19 @@ if (_templateId isEqualTo "") then {
     // the way to the server. See EFUNC(messaging,srvThreadFor).
     private _pinned = GVAR(composePin) isNotEqualTo [];
     private _pinW = _dw * 0.24;
+    // A list host: the pin's line full width, its two buttons under it, half each.
+    private _pinLabelW = [_dw - 2 * _pinW - 4 * _pad, _dw - 2 * _pad] select _list;
+    if (_list) then {_pinW = _halfW};
 
     [
-        _root, [_dx + _pad, _y, _dw - 2 * _pinW - 4 * _pad, _btnH],
+        _root, [_dx + _pad, _y, _pinLabelW, _btnH],
         // if/then, not select: select evaluates both halves, and mapGridPosition of
         // an empty pin threw on every redraw with no pin set (rpt 2026-10-08).
         if (_pinned) then {format ["MAP PIN - %1", mapGridPosition GVAR(composePin)]} else {"MAP PIN - NONE"},
         [_mute, _accent] select _pinned, TEXT_LABEL, true, "left", true
     ] call FUNC(drawText);
+
+    if (_list) then {_y = _y + _btnH + _gapY};
 
     // One button for both halves: pinning where you stand and taking the pin
     // off again are the same press twice.
@@ -406,10 +454,9 @@ if (_templateId isEqualTo "") then {
     [_root, [_hereX + _pad, _y, _pinW - 2 * _pad, _btnH], ["CURRENT LOC", "CLEAR PIN"] select _pinned, [_ink, _accent] select _pinned, TEXT_LABEL, true, "center"] call FUNC(drawText);
     [_root, [_hereX, _y, _pinW, _btnH], {
         [] call FUNC(composeHarvest);
-        // Pinned where his GPS says he is (tacbft_ew_fnc_gpsHere): the false
-        // fix when spoofed, no pin and a word on the rail when denied.
+        // Pinned where he stands.
         GVAR(composePin) = if (GVAR(composePin) isNotEqualTo []) then {[]} else {
-            if (isNil QEFUNC(ew,gpsHere)) then {getPosATL player} else {[true] call EFUNC(ew,gpsHere)}
+            getPosATL player
         };
         GVAR(composePinPick) = false;
         {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
@@ -428,7 +475,7 @@ if (_templateId isEqualTo "") then {
         {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
     }] call FUNC(drawHit);
 
-    _y = _y + _btnH + _padY;
+    _y = _y + _btnH + _gapY;
 
     if (GVAR(composePinPick)) then {
         private _markers = [8] call FUNC(markerGrids);
@@ -469,12 +516,13 @@ if (_templateId isEqualTo "") then {
     [_root, [_dx + _pad, _y, _dw - 2 * _pad, _rowH], "MESSAGE", _mute, TEXT_LABEL, true, "left", true] call FUNC(drawText);
 
     private _boxY = _y + _rowH;
-    private _boxH = _contentH - _rowH - _padY;
+    private _boxH = (_contentH - _rowH - _padY) * COMPOSE_BOX_K;
+    // A list host scrolls: the box is a few lines, not what the pane has left.
+    if (_list) then {_boxH = COMPOSE_LIST_BOX_LINES * ([TEXT_BODY] call FUNC(textH)) + 2 * _padY};
 
     [_root, [_dx + _pad, _boxY, _dw - 2 * _pad, _boxH], _line, RULE_THIN] call FUNC(drawFrame);
 
-    private _multi = ["RscEdit", "RscEditMulti"] select (isClass (configFile >> "RscEditMulti"));
-    private _edit = _display ctrlCreate [_multi, -1, _root];
+    private _edit = _display ctrlCreate [QGVAR(inputMulti), -1, _root];
     _edit ctrlSetPosition [_dx + _pad * 2, _boxY + _padY, _dw - 4 * _pad, _boxH - 2 * _padY];
     _edit ctrlSetBackgroundColor [0, 0, 0, 0];
     _edit ctrlSetTextColor _ink;
@@ -486,19 +534,23 @@ if (_templateId isEqualTo "") then {
     // next redraw - an @ mention's card switch is one.
     _edit setVariable [QGVAR(fieldEdit), true];
     _edit ctrlCommit 0;
+    _y = _boxY + _boxH + _gapY;
 } else {
     [[_dx, _dw, _y, _contentH]] call FUNC(composeCard);
+    // A list host's card is as tall as its lines (FUNC(composeCard)); SEND under it.
+    private _card = _root controlsGroupCtrl IDC_RD_CARD_BODY;
+    if (!isNull _card) then {_y = _y + ((ctrlPosition _card) # 3) + _gapY};
 };
 
 // ------------------------------------------------------------------ send ----
-private _sendY = _h - _footH + _padY;
+private _sendY = [_h - _footH + _padY, _y + _padY] select _list;
 [_root, [_dx + _pad, _sendY - _padY, _dw - 2 * _pad, RULE_THICK * pixelH], _ink] call FUNC(drawFill);
 
 // SEND IS AN INK CELL, the handoff's: the accent is the hover, not the rest
 // state - a card is mostly accent-free so REQ and a high-priority tag read.
 // Hover is accent-600 (the theme's accentHover), set on the fill itself by the
 // hit and its label, since a label over a hit takes the mouse as well.
-private _sendW = _dw * 0.22;
+private _sendW = [_dw * 0.22, _dw - 2 * _pad] select _list;
 private _sendFill = [_root, [_dx + _pad, _sendY, _sendW, _btnH], _ink] call FUNC(drawFill);
 private _sendLabel = [
     _root, [_dx + _pad * 2, _sendY, _sendW - 3 * _pad, _btnH],
@@ -523,18 +575,9 @@ private _sendHit = [_root, [_dx + _pad, _sendY, _sendW, _btnH], {
 } forEach [_sendHit, _sendLabel];
 
 // WHY IT WOULD NOT SEND, where the press was. Anything else is behind this
-// screen - see FUNC(composeSend).
-//
-// The link state stands in the same spot before the press: the player with a
-// finger over SEND is the one player who needs to know the send will crawl or
-// bounce. A refusal that has already happened still outranks it. There is no
-// "* REQUIRED" legend any more - required is the REQ meta inside the field,
-// which needs no key to read.
+// screen - see FUNC(composeSend). There is no "* REQUIRED" legend any more -
+// required is the REQ meta inside the field, which needs no key to read.
 private _hint = "";
-([] call EFUNC(messaging,linkState)) params ["_link"];
-if (_link > 0) then {
-    _hint = ["LINK DEGRADED - SENDS TRANSMIT LATE", "LINK NONET - POSITION JAMMED"] select (_link > 1);
-};
 // What an @ mention could not do - the deck has no card for the asset's type
 // (FUNC(composeMention)).
 if (GVAR(composeNote) isNotEqualTo "") then {
@@ -543,7 +586,7 @@ if (GVAR(composeNote) isNotEqualTo "") then {
 if (GVAR(composeError) isNotEqualTo "") then {
     _hint = toUpper GVAR(composeError);
 };
-private _alert = GVAR(composeError) isNotEqualTo "" || GVAR(composeNote) isNotEqualTo "" || _link > 0;
+private _alert = GVAR(composeError) isNotEqualTo "" || GVAR(composeNote) isNotEqualTo "";
 
 // A SUPPORT CARD'S VERDICT (user, 2026-11-02; FUNC(composeFire)) where nothing
 // above stands: a call for fire to a battery reads in range or CANTCO, danger
@@ -558,8 +601,10 @@ if (_fireHint) then {
     _alert = !_fireOk;
 };
 
+// A list host: SEND is the whole row, the line under it.
+private _hintRect = [[_dx + _sendW + _pad * 3, _sendY, _dw - _sendW - _pad * 4, _btnH], [_dx + _pad, _sendY + _btnH + _gapY, _dw - 2 * _pad, _btnH]] select _list;
 private _hintCtrl = [
-    _root, [_dx + _sendW + _pad * 3, _sendY, _dw - _sendW - _pad * 4, _btnH],
+    _root, _hintRect,
     _hint,
     [_mute, _accent] select _alert,
     TEXT_LABEL, true, "right", true

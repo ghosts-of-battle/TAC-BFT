@@ -5,13 +5,9 @@
  *
  * A MAN IS CALLED OUT ONCE (user, 2026-09-03: "do not double notify"). The
  * notification used to carry every matching tag joined together, so a team lead
- * on a CASEVAC tagged LEADERS, ISR and JFO read
- * "LEADERS ISR JFO CASEVAC TAC-BFT 6" - one banner that looks like three, and the
- * three words that mattered least pushed the callsign off the end of it.
- *
- * It got worse the day the job tags were widened. A lead carries isLeader,
- * isISR and isJFO because he tasks drones and fires, so three of the six job
- * chips name him and any two of them stack.
+ * flagged ISR, on a CASEVAC tagged LEADERS and ISR, read
+ * "LEADERS ISR CASEVAC TAC-BMS 6" - one banner that looks like two, and the
+ * words that mattered least pushed the callsign off the end of it.
  *
  * THE MOST SPECIFIC ONE WINS, because that is the one that tells him something
  * he did not already know:

@@ -18,7 +18,7 @@
  *
  * Arguments:
  * 0: The layer's display <DISPLAY>
- * 1: Device class in CfgJmfsbDevices <STRING>
+ * 1: Device class in CfgTacbftDevices <STRING>
  * 2: Edge for a side device - "left" or "right" <STRING>
  *
  * Return Value:
@@ -44,6 +44,11 @@ private _rows = [_screenPos] call FUNC(overlayRows);
 private _textH = _rows get "textH";
 private _wash = [_ground # 0, _ground # 1, _ground # 2, OVERLAY_WASH_ALPHA];
 
+// The key hints, beside each key in the screen (FUNC(overlayDraw) fills them).
+[_display, _device, _framePos, _screenPos] call FUNC(hintPlace);
+// The boot screen, the first time this device shows in a life (FUNC(boot)).
+[_display, _device, _screenPos] call FUNC(boot);
+
 private _frame = _display displayCtrl IDC_OVERLAY_FRAME;
 _frame ctrlSetText _texture;
 _frame ctrlSetPosition _framePos;
@@ -67,13 +72,12 @@ _ask ctrlSetBackgroundColor COLOUR_BAR_SCRIM;
 
 // The status cells: the row's type size; FUNC(overlayDraw) fits each cell's
 // text under it by measure every tick.
-private _statusTextH = _rows get "statusTextH";
 {
     private _cell = _display displayCtrl IDC_OVERLAY_CELL(_forEachIndex);
     _cell ctrlSetPosition _x;
     // Numbers: the monospace (the two type roles, notes 2026-10-30).
     _cell ctrlSetFont FONT_MONO_BOLD;
-    _cell ctrlSetFontHeight _statusTextH;
+    _cell ctrlSetFontHeight _textH;
 } forEach (_rows get "status");
 
 // The talking box on a wash of the ground, so it reads over any map.
@@ -108,10 +112,36 @@ private _fade = 1 - (GVAR(overlayOpacity) max 0 min 1);
 // centred the player on the old origin, not on the screen hole, and the phone
 // showed the squad's marks with the player off the edge (user screenshot,
 // 2026-10-20). ctrlMapSetPosition moves the control and its transform together.
-private _map = _display displayCtrl IDC_OVERLAY_MAP;
-_map ctrlMapSetPosition (_rows get "map");
-
+// The view's map (OVERLAY_MAP_IDCS).
 // Open on the player at the player's zoom; FUNC(overlayFollow) keeps it there.
-[_map] call FUNC(overlayFollow);
+{
+    private _map = _display displayCtrl _x;
+    _map ctrlMapSetPosition (_rows get "map");
+    // Where it stands, for the number key (tacbft_bft_fnc_drawMemberKey).
+    _map setVariable [QEGVAR(bft,mapRect), _rows get "map"];
+    // ...at the walking view's text size (user, 2026-12-24: "too small",
+    // after half and then a quarter more), times the player's Squad names
+    // size (user, 2026-12-24: "Add a setting to change it").
+    _map setVariable [QEGVAR(bft,memberKeySize), _textH * MEMBER_KEY_WALK_K * GVAR(squadNamesSize)];
+    // None on the flight panels (user, 2026-12-24: "not needed for flight").
+    _map setVariable [QEGVAR(bft,memberKeyOff), _device in FLY_PANEL_FRAMES];
+    [_map] call FUNC(overlayFollow);
+} forEach OVERLAY_MAP_IDCS;
+
+// THE COMPASS on the walking view's map, top left (user, 2026-12-24: "just a
+// simple arrow, no big box"; "always points north depending on where I
+// turn"), sized off the view's text. Shown over the map only
+// (FUNC(sidePage)); it turns itself (tacbft_tacpad_fnc_compass).
+ctrlDelete (_display getVariable [QGVAR(walkCompass), controlNull]);
+(_rows get "map") params ["_mapX", "_mapY"];
+// 25% smaller on the handhelds (user, 2026-12-24).
+private _compassLineH = ([TEXT_BODY] call EFUNC(tacpad,textH)) * (_textH / ([] call EFUNC(tacpad,fontH))) * HANDHELD_COMPASS_K;
+([_compassLineH] call EFUNC(tacpad,compassSize)) params ["_compassW", "_compassH"];
+private _compass = _display ctrlCreate [QEGVAR(tacpad,bodyPlain), -1];
+_compass ctrlSetPosition [_mapX + _textH * WALK_COMPASS_INSET_K * pixelW / pixelH, _mapY + _textH * WALK_COMPASS_INSET_K, _compassW, _compassH];
+_compass ctrlCommit 0;
+_compass ctrlEnable false;
+[_compass, [0, 0], _compassLineH] call EFUNC(tacpad,compass);
+_display setVariable [QGVAR(walkCompass), _compass];
 
 true

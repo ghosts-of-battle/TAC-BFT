@@ -1,0 +1,56 @@
+{
+ "texture": {
+  "size": [
+   2048,
+   2048
+  ],
+  "note": "device is portrait, centred in a square texture; left and right margins are transparent"
+ },
+ "device": {
+  "x": 0.1289,
+  "y": 0.0078,
+  "w": 0.7422,
+  "h": 0.9844
+ },
+ "screen": {
+  "x": 0.1758,
+  "y": 0.0938,
+  "w": 0.5732,
+  "h": 0.8516
+ },
+ "keys": [
+  {
+   "key": "UP",
+   "side": "right",
+   "x": 0.7739,
+   "y": 0.5142,
+   "w": 0.0781,
+   "h": 0.0977
+  },
+  {
+   "key": "DOWN",
+   "side": "right",
+   "x": 0.7739,
+   "y": 0.6207,
+   "w": 0.0781,
+   "h": 0.0977
+  },
+  {
+   "key": "LEFT",
+   "side": "right",
+   "x": 0.7739,
+   "y": 0.7271,
+   "w": 0.0781,
+   "h": 0.0977
+  },
+  {
+   "key": "RIGHT",
+   "side": "right",
+   "x": 0.7739,
+   "y": 0.8336,
+   "w": 0.0781,
+   "h": 0.0977
+  }
+ ],
+ "note": "dual flight secondary panel: arrows only, same slots as on the full panel"
+}

@@ -26,6 +26,8 @@
 #define FONT_BASE       0.0165
 #define ROW_LINES       2.7     // title + body + breathing room, in font heights
 #define ROW_GAP         0.5     // between rows, in font heights
+#define TEXT_INSET_Y    0.25    // the text's inset from a card's top and bottom, in font heights
+#define DEVICE_INSET    0.4     // the stack's inset from a device's screen edge, in font heights
 
 // The default accent (ember) and the server's machine id (FUNC(broadcast)).
 #define NOTE_DEFAULT    [ARR_4(0.871,0.361,0.188,1)]

@@ -1,9 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Steps the tablet's RADIO app to its previous or next tab - NETS, CALLS,
- * MANAGE - for the tab keys (numpad 7 / 8) while the tablet is up and RADIO is
- * the open app. The tab is the app's own (tacbft_tacpad_apps_radioTab in
+ * Steps the tablet's RADIO app to its previous or next tab - NETS, then the
+ * tabs addons add (RADIO_TABS_ALL; TAC-VOIP's CALLS and MANAGE) - for the tab
+ * keys while the tablet is up and RADIO is the open app. The tab is the app's own (tacbft_tacpad_apps_radioTab in
  * uiNamespace), and the app is redrawn on it next frame, as its tab row does.
  *
  * Arguments:
@@ -20,8 +20,9 @@
 
 params [["_step", 1, [0]]];
 
-private _tab = uiNamespace getVariable [QEGVAR(tacpad_apps,radioTab), RADIO_APP_TABS select 0];
-private _at = (RADIO_APP_TABS find _tab) max 0;
-uiNamespace setVariable [QEGVAR(tacpad_apps,radioTab), RADIO_APP_TABS select ((_at + _step + count RADIO_APP_TABS) mod count RADIO_APP_TABS)];
+private _tabs = RADIO_TABS_ALL;
+private _tab = uiNamespace getVariable [QEGVAR(tacpad_apps,radioTab), RADIO_TAB_NETS];
+private _at = (_tabs find _tab) max 0;
+uiNamespace setVariable [QEGVAR(tacpad_apps,radioTab), _tabs select ((_at + _step + count _tabs) mod count _tabs)];
 [{["radio"] call EFUNC(tacpad,openApp)}] call CBA_fnc_execNextFrame;
 true

@@ -59,14 +59,18 @@ private _high = (_template getOrDefault ["priority", "normal"]) isEqualTo CARD_P
 
 private _tagH = ([CARD_TAG_SIZE] call FUNC(textH)) + _padY;
 private _headH = ([CARD_TITLE_SIZE] call FUNC(textH)) + 2 * _padY;
-private _glyph = ([CARD_TAG_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixelW / pixelH;
-private _tagW = ((count _short) * _glyph + 2 * _pad) min (_w * CARD_TAG_MAX_W);
+private _tagW = (([_short, true] call FUNC(textWidth)) + _pad) min (_w * CARD_TAG_MAX_W);
 private _tagY = (_headH - _tagH) * 0.5;
 
 [_body, [0, _tagY, _tagW, _tagH], [_ink, _accent] select _high] call FUNC(drawFill);
 [_body, [0, _tagY, _tagW, _tagH], _short, _ground, CARD_TAG_SIZE, true, "center"] call FUNC(drawText);
 private _switchW = [0, _w * SHORT_SWITCH_W] select _hasShort;
-[_body, [_tagW + _pad * 2, 0, _w - _tagW - _pad * 3 - _switchW, _headH], _title, _ink, CARD_TITLE_SIZE, true] call FUNC(drawText);
+// A LIST HOST (HOST_LIST, the ATAK's pane) has the card's name in its header
+// (FUNC(readerDraw)): the tag and the switch only, and the facts one a line.
+private _list = HOST_LIST;
+if (!_list) then {
+    [_body, [_tagW + _pad * 2, 0, _w - _tagW - _pad * 3 - _switchW, _headH], _title, _ink, CARD_TITLE_SIZE, true] call FUNC(drawText);
+};
 
 // The REAL WORLD / SIMPLE switch: two segments, the view on is the ink fill.
 if (_hasShort) then {
@@ -124,6 +128,15 @@ if (_mustBe in ["issuer", "assignee", "leader"]) then {_badges pushBack format [
 if (_badges isEqualTo []) exitWith {_y + _padY};
 
 private _stripH = ([CARD_BADGE_SIZE] call FUNC(textH)) + 2 * _padY;
+if (_list) exitWith {
+    private _lineH = [CARD_BADGE_SIZE] call FUNC(textH);
+    private _allH = (count _badges) * _lineH + 2 * _padY;
+    [_body, [0, _y, _w, _allH], _surface] call FUNC(drawFill);
+    {
+        [_body, [_pad, _y + _padY + _forEachIndex * _lineH, _w - 2 * _pad, _lineH], _x, _muted, CARD_BADGE_SIZE, true] call FUNC(drawText);
+    } forEach _badges;
+    _y + _allH + _padY
+};
 [_body, [0, _y, _w, _stripH], _surface] call FUNC(drawFill);
 [_body, [_pad, _y, _w - 2 * _pad, _stripH], _badges joinString "   ", _muted, CARD_BADGE_SIZE, true] call FUNC(drawText);
 

@@ -11,7 +11,7 @@
  *
  * Return Value:
  * The strip, an empty map when nothing is on the keys <HASHMAP>:
- *   mode   ASK_MODE_ANSWER, ASK_MODE_CREW or ASK_MODE_LOCAL
+ *   mode   ASK_MODE_ANSWER, ASK_MODE_CREW, ASK_MODE_LOCAL or ASK_MODE_THREAD
  *   who    the call sign asking, or the requester a crew asks
  *   text   what is asked ("" for a crew's list)
  *   flash  FLASH <BOOL>

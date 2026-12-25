@@ -29,23 +29,40 @@
 // when that addon is not loaded, and HEMTT does not flag it as undefined in the
 // standalone build. Callers still gate on isNil QEFUNC(comp,fnc) first.
 #define OPTFUNC(comp,fnc)           (missionNamespace getVariable [QEFUNC(comp,fnc), {}])
+// The same, as a remoteExec target name: built at runtime so the standalone
+// build does not flag a host-mod function it does not ship. Gate on isNil first.
 
-// Display text for the mod's own 3DEN furniture. Literals rather than a
-// stringtable: these four are English-only and the mod inlines its display
-// strings everywhere else.
-#define TACBFT_ATTRIBUTES            "TAC-BFT Attributes"
-#define TACBFT_CATEGORY              "TAC-BFT"
+// The mod's name in Addon Options and keybinds.
+#define TACBFT_CATEGORY              "TAC-BMS"
 
-// Drawn from when an intel product does not name a colour, so two circles up at
-// the same time can be told apart instead of merging into one red smear. Every
-// entry is a CfgMarkerColors class that reads clearly as an OUTLINE on both the
-// satellite and the topographic map - no black, no white, nothing that vanishes
-// over a town. Lives here rather than in one addon because both the renderer
-// (common) and the ladder that keeps a colour per site (hacking) need it.
-#define INTEL_CIRCLE_COLOURS ["ColorRed", "ColorOrange", "ColorYellow", "ColorGreen", "ColorBlue", "ColorPink", "ColorBrown"]
+// THE CBA TABS (user, 2026-12-20: "not one 40 page long tab"; 2026-12-24:
+// "break up CBA into logical pages and tabs", "think usability"). One tab a
+// subject, about fifteen settings, never past thirty. Every single mission or
+// server value is a CBA setting (user, 2026-12-24: "all single mission values
+// need to go to CBA"); the mission's tac\bft\ files keep only the big data:
+// radio, cards, themes (docs/new/SETTINGS_CONFIG.md).
+//
+// The server's tabs are numbered in the order an admin sets a server up:
+// parts first, the common choices next, the rare tuning last.
+#define CAT_PARTS                    "TAC-BMS Server: 1 Parts"
+#define CAT_APPS                     "TAC-BMS Server: 2 Apps"
+#define CAT_SRV_MAP                  "TAC-BMS Server: 3 Map tracks"
+#define CAT_SRV_MSG                  "TAC-BMS Server: 4 Messages"
+#define CAT_SRV_TOOLS                "TAC-BMS Server: 5 Layers & tools"
+// Single server values are CBA settings too (user, 2026-12-24): battery and charge time.
+#define CAT_POWER                    "TAC-BMS Server: 6 Batteries"
+#define CAT_SRV_TUNE                 "TAC-BMS Server: 7 Tuning"
+#define CAT_SERVER                   "TAC-BMS Server: Admins"
+#define CAT_KEYS                     "TAC-BMS Player: Device keys"
+#define CAT_LOOK                     "TAC-BMS Player: Device look"
+#define CAT_BFT                      "TAC-BMS Player: Map BFT"
+#define CAT_DRAW                     "TAC-BMS Player: Draw, tools & ARTY"
+#define CAT_PAD                      "TAC-BMS Player: Tacpad & alerts"
+#define CAT_FLIGHT                   "TAC-BMS Player: Flight"
+#define CAT_VEHICLE                  "TAC-BMS Player: Vehicle"
+#define CAT_WATCH                    "TAC-BMS Player: Watch"
 
-#define TACBFT_TOOLBAR               "TAC-BFT"
-#define TACBFT_TOOLBAR_WIKI          "Wiki"
+
 
 // TACBFT Debug macros
 #include "\z\tacbft\addons\main\script_debug.hpp"
@@ -200,6 +217,8 @@
 
 #define QPATHTOF_SOUND(var1) QUOTE(PATHTOF2_SYS(PREFIX,COMPONENT,var1))
 #define QQPATHTOF_SOUND(var1) QUOTE(QPATHTOF_SOUND(var1))
+// A path quoted twice, for a path inside a QUOTE()d config string (ACE's).
+#define QQPATHTOF(var1) QUOTE(QPATHTOF(var1))
 
 #define HEARING(CLASSNAME) \
     class CLASSNAME: ItemCore { \

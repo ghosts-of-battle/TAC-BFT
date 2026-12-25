@@ -13,6 +13,8 @@
  * 0: Template id <STRING>
  * 1: Payload <ARRAY> - [fieldKey, value] pairs
  * 2: Include the template's own title as a first line <BOOL> (optional, default true)
+ * 3: Compact - one line per filled item, "LINE - info", no blank lines
+ *    (docs/new/DESIGN_OS.md 9a: read at a glance) <BOOL> (optional, default false)
  *
  * Return Value:
  * Rendered report <STRING>
@@ -23,7 +25,7 @@
  * Public: Yes
  */
 
-params [["_templateId", "", [""]], ["_payload", [], [[]]], ["_withTitle", true, [false]]];
+params [["_templateId", "", [""]], ["_payload", [], [[]]], ["_withTitle", true, [false]], ["_compact", false, [false]]];
 
 private _template = [_templateId] call FUNC(template);
 if (_template isEqualTo createHashMap) exitWith {""};
@@ -71,7 +73,7 @@ if (_templateId isEqualTo FRAGO_ID) exitWith {
         private _value = _values getOrDefault [_key, ""];
         private _prefix = _x get "prefix";
 
-        // FUNC(fieldText) - a tick as its prefix, a grid with its marker's
+        // FUNC(fieldText) - a tick as its words, a grid with its marker's
         // name, the rest as typed (split out 2026-11-09 for the FRAGO).
         private _text = [_x, _value, _values] call FUNC(fieldText);
 
@@ -87,6 +89,11 @@ if (_templateId isEqualTo FRAGO_ID) exitWith {
     } forEach _fields;
 
     if (_parts isNotEqualTo []) then {
+        // Compact (9a): the line and its answer on one line, no gap.
+        if (_compact) then {
+            _out pushBack format ["%1 - %2", toUpper _lineTitle, _parts joinString ", "];
+            continue;
+        };
         _out pushBack format ["%1 - %2", toUpper _lineTitle, _lineLabel];
         _out pushBack (_parts joinString ", ");
         _out pushBack "";

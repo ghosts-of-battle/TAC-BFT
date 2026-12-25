@@ -2,18 +2,8 @@
 
 `tacbft_common`
 
-The shared floor everything else stands on.
-
-Three things here matter more than the rest. The THREAT BOARD is where every
-tacbft sensor files what it saw, as a belief carrying its own doubt - position,
-error, and confidence that decays - so N sensors and M shooters cost N+M wires
-instead of N times M. The ALERT BUS is how any system tells players what it just
-did to them, because a system you cannot perceive is indistinguishable from bad
-luck. And findSite is the placement service every auto-sited asset goes through,
-so "radar in a lake" is solved once.
-
-Also hosts TAC-BFT - Core and TAC-BFT - Enemy, the two module classes that are facts
-about a mission rather than about one feature.
+The shared floor everything else stands on: the mission config loader, the
+radio set-up, admins and senders, the alert bus, the `#tacbft` admin surface.
 
 ## The admin surface
 
@@ -27,9 +17,15 @@ server alone answers it, from its own records (`adminCheck`): the machine runnin
 the server (a host or a single player has nothing to log in to), anyone logged in
 with `#login`, and the Steam ids on the server's admin list. That list lives in
 the server's `localNamespace`, which is not networked, and is built from sources
-(`adminSource`): the mod's list and the console's grants (adminpanel), TAC//PAC's
-admins (pac). The admin panel's testing switch is read once when the server
-loads.
+(`adminSource`): the CBA setting **Admins** (`tacbft_common_admins`, Steam IDs
+with a comma between; `adminsLoad`) and TAC//PAC's admins (pac). The setting is
+read once at mission start, so a change needs a restart. A player with a Zeus is
+an admin too, but not through a Zeus the admin panel's ZEUS button made: a
+revoked TEMP ADMIN or a `#logout` would stay an admin through it. `adminFlags`
+takes that Zeus away once its holder is no longer an admin (a revoke at once,
+a `#logout` within 5 s). `adminCheck` with strict set (`senderIsAdmin [true]`)
+counts only the host, `#login` and the listed sources other than "grants": the
+admin panel's code box uses it.
 
 The public flag `tacbft_common_isAdmin` is the server's copy for screens. A
 client asks for it at start, after `#login` / `#logout` and on a change of unit
@@ -57,55 +53,6 @@ The `#tacbft` surface follows the same rule: only the typer's machine runs a
 command, and a server command goes by `remoteExec` to `debugRunServer`, which
 checks the sender.
 
-## The pre-spawn gate
-
-`taorGate` answers one question — *may this side put something at this
-position?* — for every system that spawns at a computed position, because
-wrong-side sightings kept coming back one addon at a time and the answer belongs
-in one place.
-
-The rule has two halves, and which half applies depends on whether the side
-declared any ground of its own:
-
-| | |
-|---|---|
-| **has a TAOR** | inside it, minus its own blacklist markers. Overlaps with
- other sides' TAORs are *kept* — an insurgency draws the insurgents' ground over
- the players' on purpose, and subtracting it leaves them nowhere to operate |
-| **has none** | the whole map, minus everybody else's hostile ground. This is
- the hole the gate was written to close: an undeclared side — usually the
- players' — used to be waved through anywhere, red TAOR included |
-
-A refusal names the caller in the RPT, so the log says which system held its
-fire and where. Bulk callers filtering a whole list pass `_quiet` and report a
-count instead.
-
-`sideOfFaction` is the other half of `sideFromText`: a faction CLASS
-(`OPF_T_F`) turned back into a side, read from `CfgFactionClasses`. ALiVE's
-modules hold factions where this mod's modules hold side names, and telling
-whose ground is whose starts there.
-
-**With or without ALiVE (2026-11-02).** `aliveLoaded` is the one test and
-writes `<feature>: ALiVE not loaded - <what instead>` to the RPT once per
-feature. ALiVE is loaded when ALiVE's own main PBOs are - every CfgPatches
-class in `PATCHES_ALIVE` (`ALiVE_main`, `ALiVE_x_lib`, script_component.hpp;
-user: "use the alive main pbo names") - and the adapter's class with them, so
-a yes means the adapter's functions exist. ALiVE loaded with no commanders is
-not loaded (user: "same as not loaded"): once the adapter gives up on them
-(`tacbft_adapter_alive_absent`) `aliveLoaded` says no, and its line reads
-`ALiVE loaded with no commanders - treated as not loaded`. With ALiVE the next
-four are ALiVE's answers unchanged; without it - or once ALiVE is declared
-absent - they are the mission's own:
-
-| Function | With ALiVE | Without ALiVE |
-|---|---|---|
-| `groundFor` | the adapter's `taorFor` | area markers named `tacbft_taor_west` / `_east` / `_guer` (anything may follow), `tacbft_black_<side>` kept out |
-| `settlements` | ALiVE's settlement clusters | the map's capital, city and village locations |
-| `hostileCommander` | the first ALiVE commander hostile to a side | the mission's enemy (`enemySide`) when hostile, no control type |
-| `sideFaction` | - | the most common faction among a side's AI, or a named unit's |
-
-`taorGate` reads `groundFor`, so the pre-spawn gate holds without ALiVE too.
-
 <!-- generated below this line by tools/gen_addon_readmes.py - do not edit -->
 
 ## Requires
@@ -114,95 +61,95 @@ absent - they are the mission's own:
 
 ## Ships
 
-76 functions.
+39 functions.
+
+## Server settings
+
+Every single mission or server value of TAC-BFT is a CBA setting, global: the server's value goes to every player (docs/new/SETTINGS_CONFIG.md). Each addon adds its own in its `initSettings.inc.sqf`; the variable is `tacbft_<addon>_<name>`. The mission's `tac\bft\` files hold only the big data: the radio set-up (below) and the message cards. The mod no longer reads a `CfgTacbft` class.
+
+| Name | Tab, heading | Default | What |
+|---|---|---|---|
+| `perfLog` | 7 Tuning, Debug | on | Timings in the RPT: once a minute, the costly ticks' timings. For load tests. |
 
 ## CBA settings
 
-| Setting | Type | Name |
-|---|---|---|
-| `tacbft_common_isrVariable` | EDITBOX | ISR unit variable |
-| `tacbft_common_perfLog` | CHECKBOX | Log tick timings |
-| `tacbft_common_boardDebug` | CHECKBOX | Threat Board Debug |
+| Setting | Type | Tab | Name |
+|---|---|---|---|
+| `tacbft_common_admins` | EDITBOX | TAC-BFT Server: Admins | Admins (restart). Steam IDs, a comma between. |
+
+## The radio set-up
+
+`tacbft_common_fnc_radioPlan`: the PAC's, else a `tacbft_db_web` set-up, else the mission's `tac\bft\radio.hpp` (`description.ext` `CfgTacbftRadio`). Only the loaded radio mod's lines are read.
+
+```
+class CfgTacbftRadio {
+    class Default {
+        tfarSr = "PLT 100, SQD 1 111, SQD 2 121";
+        tfarLr = "COY 50, FIRES 60";
+        acre343 = "PLT 1, SQD 1 2";     // PRC-343: its channels, in chip order
+        acre152 = "COY 50, FIRES 60";     // PRC-152 and PRC-148
+        acre117 = "COY 50, FIRES 60";     // PRC-117F
+    };
+    class Presaves {
+        class Squad1 {
+            name = "SQUAD 1";
+            tfarSr = "SQD 1 111, PLT 100";
+        };
+    };
+};
+```
+
+- A line: channels in order, a comma between, each a name and a number - `PLT 100, SQD 1 111, SQD 2 121`. The last word is the number (`fnc_radioLine`).
+- The number is the frequency in MHz, the channel its place in the line. On the PRC-343 it is the channel: `PLT 1, SQD 1 2`.
+- The mod's own `Default` names nothing: eight channels a radio, numbers only. A chip with no name shows its frequency; on the PRC-343 its bank and channel (`B1 CH1`); on another ACRE radio its preset's name, if it has one.
+- No power, ear, volume or start channel.
+- `Default` is what every player gets at start. A line it leaves out is the mod's (`CfgTacbftRadio.hpp`); `""` sets nothing on that radio.
+- `Presaves`: any number. A presave's `name` (empty: its class name; not "default") is shown on the RADIO app. A line it leaves out: nothing on that radio. The mod has no presaves.
+- A presave is found by its name, not case sensitive: `[this, "SQUAD 1"] call tacbft_common_fnc_radioPresaveSet;` in the unit's init field. A name no presave has is named in the RPT once the settings are in.
+- Read once and kept. Not checked in game.
 
 ## Functions
 
-<details><summary>76</summary>
+<details><summary>97</summary>
 
 - `tacbft_common_fnc_addDebugCommand`
-- `tacbft_common_fnc_addItem`
-- `tacbft_common_fnc_addMultipleParachutesToObject`
-- `tacbft_common_fnc_addParachuteToObject`
 - `tacbft_common_fnc_adminCheck`
 - `tacbft_common_fnc_adminClaim`
 - `tacbft_common_fnc_adminFlags`
+- `tacbft_common_fnc_adminsLoad`
 - `tacbft_common_fnc_adminSource`
 - `tacbft_common_fnc_alert`
-- `tacbft_common_fnc_aliveLoaded`
 - `tacbft_common_fnc_artyGroups`
 - `tacbft_common_fnc_bloodType`
-- `tacbft_common_fnc_conditionalPFEH`
-- `tacbft_common_fnc_contactBest`
-- `tacbft_common_fnc_contactGet`
-- `tacbft_common_fnc_contactReport`
-- `tacbft_common_fnc_createPlayerMarker`
-- `tacbft_common_fnc_daysFromCivil`
+- `tacbft_common_fnc_canSetRadio`
 - `tacbft_common_fnc_debugCommand`
 - `tacbft_common_fnc_debugReply`
 - `tacbft_common_fnc_debugRunServer`
-- `tacbft_common_fnc_easterDate`
-- `tacbft_common_fnc_edenClassPickLoad`
-- `tacbft_common_fnc_edenClassPickSave`
-- `tacbft_common_fnc_edenDroneFactionLoad`
-- `tacbft_common_fnc_edenDroneFactionSave`
-- `tacbft_common_fnc_enemySide`
-- `tacbft_common_fnc_ensureSafeLanding`
-- `tacbft_common_fnc_findSite`
-- `tacbft_common_fnc_fireBarrage`
 - `tacbft_common_fnc_fromServer`
-- `tacbft_common_fnc_groundFor`
-- `tacbft_common_fnc_hostileCommander`
-- `tacbft_common_fnc_hudMove`
-- `tacbft_common_fnc_hudPos`
-- `tacbft_common_fnc_hudSetPos`
-- `tacbft_common_fnc_isISR`
-- `tacbft_common_fnc_isOverWater`
 - `tacbft_common_fnc_isUnconscious`
-- `tacbft_common_fnc_lambsOff`
-- `tacbft_common_fnc_listClasses`
-- `tacbft_common_fnc_listFactionDrones`
-- `tacbft_common_fnc_listGroupsWithPlayers`
-- `tacbft_common_fnc_modal`
-- `tacbft_common_fnc_objectFromString`
+- `tacbft_common_fnc_netRadios`
+- `tacbft_common_fnc_netState`
+- `tacbft_common_fnc_netSystem`
+- `tacbft_common_fnc_netTalkers`
 - `tacbft_common_fnc_onAlert`
-- `tacbft_common_fnc_onBarrage`
-- `tacbft_common_fnc_onModalClose`
-- `tacbft_common_fnc_onModalOpen`
 - `tacbft_common_fnc_perfAdd`
 - `tacbft_common_fnc_perfReport`
-- `tacbft_common_fnc_playerSides`
-- `tacbft_common_fnc_putContainerInVehicle`
-- `tacbft_common_fnc_readConfigToNamespace`
-- `tacbft_common_fnc_realisticGrid`
-- `tacbft_common_fnc_renderIntelCircle`
-- `tacbft_common_fnc_renderIntelIcons`
-- `tacbft_common_fnc_returnDepth`
+- `tacbft_common_fnc_radioLayout`
+- `tacbft_common_fnc_radioLayoutPick`
+- `tacbft_common_fnc_radioLine`
+- `tacbft_common_fnc_radioPlan`
+- `tacbft_common_fnc_radioPlanEntry`
+- `tacbft_common_fnc_radioPlanName`
+- `tacbft_common_fnc_radioPlanRun`
+- `tacbft_common_fnc_radioPlanSet`
+- `tacbft_common_fnc_radioPresaveSet`
+- `tacbft_common_fnc_radioSetChannel`
+- `tacbft_common_fnc_radioShort`
 - `tacbft_common_fnc_runAfterSettingsInit`
-- `tacbft_common_fnc_scatterPosition`
-- `tacbft_common_fnc_secret`
-- `tacbft_common_fnc_secretSet`
-- `tacbft_common_fnc_secretStatus`
 - `tacbft_common_fnc_sender`
 - `tacbft_common_fnc_senderIs`
 - `tacbft_common_fnc_senderIsAdmin`
-- `tacbft_common_fnc_setCtrlHeightToText`
-- `tacbft_common_fnc_setDatalink`
-- `tacbft_common_fnc_settlements`
-- `tacbft_common_fnc_sideFaction`
 - `tacbft_common_fnc_sideFromText`
-- `tacbft_common_fnc_sideOfFaction`
 - `tacbft_common_fnc_sideToText`
-- `tacbft_common_fnc_sortGroupsBySide`
-- `tacbft_common_fnc_taorGate`
-- `tacbft_common_fnc_uiSquare`
 
 </details>

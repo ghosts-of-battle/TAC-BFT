@@ -16,7 +16,7 @@
  * Tile ids in band order, the off ones dropped <ARRAY>
  *
  * Example:
- * private _order = [["drones", "jam", "pac"]] call tacbft_tacpad_apps_fnc_tileOrder
+ * private _order = [["weather", "timer", "pac"]] call tacbft_tacpad_apps_fnc_tileOrder
  *
  * Public: No
  */

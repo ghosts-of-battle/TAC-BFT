@@ -27,8 +27,13 @@
  * On the vanilla map, and in tablet mode with no device open (the keybind out
  * in the world), it is the dialog it always was.
  *
+ * A CALLER THAT SETS WHAT IT SHOWS DRAWS IT (argument 0 false): a compose, a
+ * thread - drawn once, with what it is to show (user, 2026-12-24: "The Medevac
+ * does absolutely nothing"). On a list host (HOST_LIST: the ATAK, the BMS
+ * handheld big) the reader is laid out by FUNC(readerPhone).
+ *
  * Arguments:
- * None
+ * 0: Draw it now - false when the caller sets the view and draws <BOOL> (optional, default true)
  *
  * Return Value:
  * Opened <BOOL>
@@ -38,6 +43,8 @@
  *
  * Public: Yes
  */
+
+params [["_draw", true, [true]]];
 
 if (!hasInterface) exitWith {false};
 
@@ -68,8 +75,6 @@ if (_inHost) then {
 };
 if (isNull _display) exitWith {false};
 
-([] call FUNC(theme)) params ["_ground", "_ink"];
-
 // The screen, as one group. Everything drawn on it is a child, so a redraw is
 // "delete this group's children" rather than a hunt through the display.
 // Wider, and the extra belongs to the compose side - asked for in red. Inside
@@ -77,21 +82,16 @@ if (isNull _display) exitWith {false};
 // user, 2026-10-21: TAC//MSG "filling the space like the other apps").
 private _w = ([READER_FILL_W, APP_DEVICE_FILL] select _inHost) * HOST_W;
 private _h = ([READER_FILL_H, APP_DEVICE_FILL] select _inHost) * HOST_H;
+private _rect = [HOST_X + (HOST_W - _w) / 2, HOST_Y + (HOST_H - _h) / 2, _w, _h];
+// MAP FIRST: MSG is a WIDE pane beside a strip of live map (FUNC(appPaneRect);
+// docs/new/PLAN_ATAK_STYLE.md step 13, owner 2026-12-09).
+private _paneRect = [[], [READER_APP] call FUNC(appPaneRect)] select _inHost;
+if (_paneRect isNotEqualTo []) then {_rect = _paneRect};
 
+// Its ground and frame are FUNC(readerGround)'s, from the first draw.
 private _root = _display ctrlCreate [QGVAR(panel), IDC_RD_ROOT];
-_root ctrlSetPosition [HOST_X + (HOST_W - _w) / 2, HOST_Y + (HOST_H - _h) / 2, _w, _h];
+_root ctrlSetPosition _rect;
 _root ctrlCommit 0;
-
-// SOLID INSIDE THE TABLET. The dialog has a backdrop dimming the world behind
-// it; on the device the map is directly underneath, and a see-through ground
-// would put the map's labels through the traffic.
-private _fill = _display ctrlCreate [QGVAR(fill), -1, _root];
-_fill ctrlSetPosition [0, 0, _w, _h];
-_fill ctrlSetBackgroundColor ([_ground, [_ground # 0, _ground # 1, _ground # 2, 1]] select _inHost);
-_fill ctrlCommit 0;
-_fill ctrlAddEventHandler ["MouseButtonDown", {true}];
-
-[_root, [0, 0, _w, _h], _ink, RULE_THICK] call FUNC(drawFrame);
 
 if (_inHost) then {
     // The open app: panels hidden under it, ESC and a map press close it - see
@@ -120,6 +120,7 @@ GVAR(composeToPick) = false;
 GVAR(composeMarker) = "";
 GVAR(composePin) = [];
 GVAR(composePinPick) = false;
+GVAR(composeAt) = [];
 GVAR(composeValues) = createHashMap;
 GVAR(composeGridText) = createHashMap;
 GVAR(composeTemplate) = "";
@@ -130,6 +131,6 @@ GVAR(composeTags) = "";
 GVAR(composeError) = "";
 GVAR(composeMissing) = [];
 
-[] call FUNC(readerDraw);
+if (_draw) then {[] call FUNC(readerDraw)};
 
 true

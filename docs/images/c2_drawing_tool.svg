@@ -1,0 +1,65 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 436' font-family='Segoe UI, Arial, sans-serif' font-size='11.5'>
+<rect width='760' height='436' fill='#ffffff'/>
+<defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#8a8880'/></marker><marker id='b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2a78d6'/></marker></defs>
+<text x='24' y='28' font-size='15' font-weight='600' fill='#1f1e1d' text-anchor='start'>One drawing tool makes lines, shapes and labels; a type gives them meaning</text>
+<rect x='24' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='49.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>SELECT</text>
+<rect x='79' y='48' width='51' height='36' rx='6' fill='#2a78d6' fill-opacity='0.12' stroke='#2a78d6' stroke-width='2'/>
+<text x='104.5' y='70' font-size='11.5' font-weight='600' fill='#1f1e1d' text-anchor='middle'>LINE</text>
+<rect x='134' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='159.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>FREE</text>
+<rect x='189' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='214.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>ARROW</text>
+<rect x='244' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='269.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>CORR</text>
+<rect x='299' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='324.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>RECT</text>
+<rect x='354' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='379.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>CIRCLE</text>
+<rect x='409' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='434.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>ELLIPSE</text>
+<rect x='464' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='489.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>AREA</text>
+<rect x='519' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='544.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>POINT</text>
+<rect x='574' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='599.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>LABEL</text>
+<rect x='629' y='48' width='51' height='36' rx='6' fill='none' stroke='#8a8880' stroke-width='1'/>
+<text x='654.5' y='70' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='middle'>UNDO</text>
+<rect x='24' y='96' width='470' height='300' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<path d='M54 346 L174 316 L284 336 L464 301' fill='none' stroke='#2a78d6' stroke-width='2'/>
+<rect x='50' y='342' width='8' height='8' fill='none' stroke='#2a78d6' stroke-width='1.5'/>
+<rect x='170' y='312' width='8' height='8' fill='none' stroke='#2a78d6' stroke-width='1.5'/>
+<rect x='280' y='332' width='8' height='8' fill='none' stroke='#2a78d6' stroke-width='1.5'/>
+<rect x='460' y='297' width='8' height='8' fill='none' stroke='#2a78d6' stroke-width='1.5'/>
+<text x='404' y='288' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>PL BLUE</text>
+<polygon points='304,166 404,146 444,216 344,246' fill='#2a78d6' fill-opacity='0.08' stroke='#2a78d6' stroke-width='1.5'/>
+<text x='354' y='201' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>OBJ RED</text>
+<path d='M144 296L314 216' fill='none' stroke='#2a78d6' stroke-width='2' marker-end='url(#b)'/>
+<text x='174' y='246' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>AXIS IRON</text>
+<path d='M44 136L264 126' fill='none' stroke='#7a4fbf' stroke-width='22' stroke-opacity='0.15'/><path d='M44 136L264 126' fill='none' stroke='#7a4fbf' stroke-width='1' stroke-dasharray='6 4'/>
+<text x='64' y='164' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>CORRIDOR HAWK 0-150</text>
+<circle cx='104' cy='246' r='34' fill='#c8372d' fill-opacity='0.08' stroke='#c8372d' stroke-width='1.5'/>
+<text x='76' y='250' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>NFA 1</text>
+<text x='354' y='376' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>label: BRIDGE OUT</text>
+<rect x='510' y='96' width='226' height='300' rx='8' fill='none' stroke='#8a8880' stroke-width='1.25'/>
+<text x='522' y='120' font-size='13' font-weight='600' fill='#1f1e1d' text-anchor='start'>SELECTED: LINE, 4 POINTS</text>
+<text x='522' y='148' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>TYPE</text>
+<text x='600' y='148' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>Phase line</text>
+<text x='522' y='172' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>NAME</text>
+<text x='600' y='172' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>BLUE</text>
+<text x='522' y='196' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>OWNER</text>
+<text x='600' y='196' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>Shared</text>
+<text x='522' y='220' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>ORDER</text>
+<text x='600' y='220' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>2 on the board</text>
+<text x='522' y='244' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>ALTITUDE</text>
+<text x='600' y='244' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>air types only</text>
+<text x='522' y='268' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>STYLE</text>
+<text x='600' y='268' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>from the type</text>
+<line x1='522' y1='288' x2='724' y2='288' stroke='#d8d6cf'/>
+<text x='522' y='312' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>Drag a handle to move a point</text>
+<text x='522' y='330' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>Press a segment to add a point</text>
+<text x='522' y='348' font-size='11.5' font-weight='400' fill='#1f1e1d' text-anchor='start'>Drag the shape to move it all</text>
+<text x='522' y='378' font-size='11.5' font-weight='600' fill='#1f1e1d' text-anchor='start'>SAVE   DUPLICATE   DELETE</text>
+<text x='24' y='424' font-size='11.5' font-weight='400' fill='#6b6a66' text-anchor='start'>MAP AND DRAW tab. The same tool runs in the C2 DRAW strip under the map tools and in the BFT-only view on tablets.</text>
+</svg>

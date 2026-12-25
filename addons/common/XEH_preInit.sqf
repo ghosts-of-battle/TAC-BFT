@@ -38,6 +38,10 @@ GVAR(runAfterSettingsInit) = [];
 // The TFAR radio the player is transmitting on, NET_TFAR_SW or NET_TFAR_LR;
 // "" when not (FUNC(netState)).
 GVAR(netTx) = "";
+// The radio layout the player picked on the RADIO app, "" for the first, and a
+// count that sets his radios again on a pick (FUNC(radioLayoutPick)).
+GVAR(radioLayoutId) = "";
+GVAR(radioLayoutStamp) = 0;
 
 #include "initSettings.inc.sqf"
 

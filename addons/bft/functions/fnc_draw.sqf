@@ -38,43 +38,12 @@ private _godView = GVAR(adminGodView) && GVAR(adminView) && {[ACE_player] call F
 private _myCodes = (_playerGroup getVariable [QGVAR(decryptCodes), []]) +
     (_playerGroup getVariable [QGVAR(encryptCodes), [str _playerSide]]);
 
-// DATA DENIAL TAKES THE OTHER GROUPS OFF THE MAP (user, 2026-08-31). A tracker
-// is a data product: it arrives over the same link TAC//MSG uses, so a hub that
-// denies that link has to take the picture with it, or jamming reads as "the
-// messages stopped" and nothing else.
-//
-// ONE DEFINITION OF DENIED, not a second copy of the band. The state comes from
-// EFUNC(messaging,linkState), which already answers "what is the data link doing
-// where I am standing" off the jamming registry's own field strength - so the
-// handset saying DENIED and the map going empty are the same fact, and neither
-// can drift from the other. No messaging addon, or no jamming: the link is up.
-//
-// YOUR OWN GROUP IS NOT DENIED. Self location is local - your men know where
-// they are without asking anyone - so the member marks below survive, and the
-// only thing that goes is everybody you were reading over the net. That is the
-// whole point of the effect: you can still see yourself, you have just lost
-// everyone else. An admin in god view keeps the full picture.
-private _dataDenied = false;
-if (!_godView && {!isNil "tacbft_messaging_fnc_linkState"}) then {
-    _dataDenied = (([] call tacbft_messaging_fnc_linkState) param [0, 0]) >= 2;
-};
-
-// GPS DENIAL TAKES THE WHOLE TRACKER OFF (user, 2026-10-24: "when gps is
-// jammed the bft needs to turn off, we could still see units on the map and
-// tablet"). No fix, no positions - your own group's included, and the virtual
-// friendlies. The jamming addon's own flag is the one truth; an admin in god
-// view keeps the picture. The marker clean-up below still runs, so last
-// tick's icons do not linger.
-private _gpsDenied = !_godView && {missionNamespace getVariable [QEGVAR(jamming,gpsDenied), false]};
-
 private _index = 0;
-private _memberGroups = [];
 
 {
     private _group = _x;
 
     if (units _group isEqualTo []) then {continue};
-    if (_gpsDenied) then {continue};
 
     // AN UNCONFIGURED GROUP DRAWS unless the mission said None. This
     // defaulted off in "Player" mode, which made every AI-only friendly
@@ -85,15 +54,15 @@ private _memberGroups = [];
     if (!_godView && {!(_group getVariable [QGVAR(visible), GVAR(autoEnable) > 0])}) then {continue};
 
     if (!_godView && _group isNotEqualTo _playerGroup) then {
-        // The link is down: nothing arrives from off your own group. Checked
-        // before the code test because a denied link does not care whose net
-        // it was - see _dataDenied above.
-        if (_dataDenied) then {continue};
-
         // Not our own group: we need a code in common with what they transmit.
         private _theirCodes = _group getVariable [QGVAR(encryptCodes), [str side _group]];
         if ((_myCodes arrayIntersect _theirCodes) isEqualTo []) then {continue};
     };
+
+    // THE GROUP MARKER IS THE OLDER PICTURE (PORT.md P7): the map now shows
+    // one track per device carrier or crewed vehicle (FUNC(trackTick)). The
+    // groupMarkers setting brings the per-group marker back.
+    if (!GVAR(groupMarkers)) then {continue};
 
     // YOUR OWN GROUP'S MARKER IS NOISE ON YOUR OWN MAP. It sits on top of you,
     // big enough to hide the ground you are actually reading, and it tells you
@@ -146,12 +115,6 @@ private _memberGroups = [];
         _marker setMarkerAlphaLocal ([0.6, 1] select ((_theirCodes arrayIntersect _myTransmit) isNotEqualTo []));
     };
 
-    // Member marks belong only to groups whose call signs we may read -
-    // never to a fuzzed side; a dot per man would undo the fuzz.
-    if (_godView || {side _group isEqualTo _playerSide}) then {
-        _memberGroups pushBack _group;
-    };
-
     GVAR(markers) pushBack _marker;
 } forEach allGroups;
 
@@ -164,13 +127,10 @@ private _memberGroups = [];
 // worse picture.
 GVAR(memberUnits) = [];
 if (GVAR(memberMarkers) > 0) then {
-    private _mGroups = [[_playerGroup], _memberGroups] select (GVAR(memberMarkers) > 1);
-    if (!(_playerGroup in _mGroups) && {!isNull _playerGroup}) then {
-        _mGroups pushBack _playerGroup;
-    };
-    {
-        GVAR(memberUnits) append (units _x select {alive _x});
-    } forEach _mGroups;
+    // YOUR OWN GROUP ONLY (user, 2026-12-24: "I should only see my group";
+    // another group's men had numbers - their places in their own group).
+    // Other groups are their group's mark.
+    GVAR(memberUnits) append (units _playerGroup select {alive _x});
     // YOU ARE NOT ALWAYS THE MARK THE MAP ALREADY SHOWS, AND THIS ASSUMED
     // YOU WERE. The line was `- [ACE_player]`, unconditionally, on the
     // reasoning that the engine draws your own icon so a second one would be
@@ -219,6 +179,14 @@ if (GVAR(memberVoiceRings) && {!isNil QEFUNC(voice,talking)}) then {
         GVAR(memberVoice) set [hashValue ACE_player, [ACE_player, [VOICE_RADIO, VOICE_DIRECT] select (_own isEqualTo VON_CHANNEL_DIRECT)]];
     };
 };
+// ACRE or TFAR: who is heard is theirs to say (tacbft_common_fnc_netTalkers),
+// the player included.
+if (GVAR(memberVoiceRings) && {isNil QEFUNC(voice,talking)}) then {
+    {
+        _x params ["_unit", "", "_kind"];
+        GVAR(memberVoice) set [hashValue _unit, [_unit, [VOICE_RADIO, VOICE_DIRECT] select (_kind isEqualTo VOICE_KIND_DIRECT)]];
+    } forEach ([] call EFUNC(common,netTalkers));
+};
 
 // Fewer marks than the last pass leaves orphans under the higher index
 // names - the delete-first at creation only ever covers names this pass
@@ -229,43 +197,3 @@ for "_i" from _index to (_prev - 1) do {
     deleteMarkerLocal format ["%1_%2", QGVAR(marker), _i];
 };
 missionNamespace setVariable [QGVAR(lastMarkerCount), _index];
-
-// ---------------------------------------------------------- virtual -----
-// THE FRIENDLIES THAT ARE NOT GROUPS. ALiVE simulates most of a side's
-// forces without spawning them; those are no group this pass can walk, but
-// the commander's COP knows where they are and says so to their own side.
-// Drawn faded, unnamed, from that picture - a tracker that showed only the
-// spawned quarter of the army was lying by omission.
-private _vIndex = 0;
-// ALiVE's picture only: without ALiVE nobody is simulated off-map, so there is
-// nothing to draw and the layer is simply empty (user, 2026-11-02).
-if (GVAR(showVirtual) && !_gpsDenied && {!isNil QEFUNC(adapter_alive,virtualFriendlies)}) then {
-    private _prefix = switch (_playerSide) do {
-        case west: {"b"};
-        case east: {"o"};
-        case independent: {"n"};
-        default {"n"};
-    };
-    private _types = createHashMapFromArray [
-        ["infantry", "inf"], ["motor", "motor_inf"], ["mech", "mech_inf"],
-        ["armor", "armor"], ["art", "art"], ["aa", "air"], ["at", "inf"], ["air", "plane"]
-    ];
-    {
-        _x params ["_at", "_type", "_count"];
-        private _name = format ["%1_%2", QGVAR(vmarker), _vIndex];
-        _vIndex = _vIndex + 1;
-        deleteMarkerLocal _name;
-        private _m = createMarkerLocal [_name, _at];
-        if (_m isEqualTo "") then {continue};
-        _m setMarkerShapeLocal "ICON";
-        _m setMarkerTypeLocal format ["%1_%2", _prefix, _types getOrDefault [_type, "unknown"]];
-        _m setMarkerColorLocal ([_playerSide, true] call BIS_fnc_sideColor);
-        _m setMarkerAlphaLocal 0.4;
-        _m setMarkerTextLocal "";
-    } forEach ([_playerSide] call EFUNC(adapter_alive,virtualFriendlies));
-};
-private _vPrev = missionNamespace getVariable [QGVAR(lastVirtualCount), 0];
-for "_i" from _vIndex to (_vPrev - 1) do {
-    deleteMarkerLocal format ["%1_%2", QGVAR(vmarker), _i];
-};
-missionNamespace setVariable [QGVAR(lastVirtualCount), _vIndex];

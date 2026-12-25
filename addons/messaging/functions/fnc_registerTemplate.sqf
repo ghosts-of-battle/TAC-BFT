@@ -6,7 +6,7 @@
  * asking the server what shape it is.
  *
  * FIELD KEYS ARE GENERATED FROM THE LINE TITLE, not from the field's label.
- * That is deliberate and it is a contract: the ALiVE forwarder maps a SALUTE
+ * That is deliberate and it is a contract: another mod may map a SALUTE
  * report by its S/A/L/U/T/E/R line titles and a SITREP by Callsign/Location/
  * Enemy/Friendly/Civ/Status/Remarks. Rename a line title and you have renamed
  * a field key. Rename a field's label and nothing breaks.
@@ -14,16 +14,17 @@
  * A line with no title falls back to its position, so CALL FOR FIRE's unnamed
  * lines get L9.A, L10.A and so on rather than colliding on "".
  *
- * THE MOD'S OWN CARD ALWAYS WINS (user, 2026-11-02: card changes reach the
- * game with the mod - nobody runs a script against the database). A card
- * registered with the option ["builtin", true] - one the mod carries
- * (FUNC(builtinCards), tacbft_support_fnc_builtinCards, PAC's OPORD and
- * METT-TC, all through FUNC(registerBuiltins)) - replaces, in its place in the
- * registry order, a card of the same id a mission's own deck registered first
- * (FUNC(loadTemplates)). A deck's card over a built-in one is refused like any
- * other id registered twice; the TAC//PAC deck never gets that far - pac
- * templatesApply skips the ids the mod carries. The mission cards the mod
- * replaced are said in one RPT line the next frame.
+ * WHOSE CARD IT IS (user, 2026-12-12: "if there is a pac the pac over writes the
+ * message templates"; CARD_SOURCES, lowest first): the mod's own (builtin), the
+ * mission's (cards.hpp, FUNC(loadTemplates)), the PAC's (pac). The option
+ * ["source", "..."] says which, none is the mission's. The highest one there is
+ * the card in use, whatever order they came in (FUNC(rankTemplate)), and taking
+ * one away (FUNC(dropTemplate)) brings the next one back. A built-in or a
+ * mission card registered twice is an error and the second is ignored; a PAC
+ * card replaces its own earlier one.
+ *
+ * A CARD SWITCHED OFF: the option ["hidden", true] takes the id out of every
+ * list. Messages already sent on it still draw.
  *
  * Arguments:
  * 0: Template id, lowercase, no spaces <STRING>
@@ -33,7 +34,9 @@
  *      field: ["prefix", "hint", "type"] or ["prefix", "hint", "type", options]
  * 4: Options <ARRAY> - [key, value] pairs, all optional (optional, default []).
  *    2026-11-09: shortLines / shortFields (the short form), assetOnly,
- *    answerOnly, assetThread, roots (who is offered it), openFields (FRAGO)
+ *    answerOnly, assetThread, roots (who is offered it), openFields (FRAGO).
+ *    2026-12-12: source (CARD_SOURCES), hidden
+ *    2026-12-13: starter - a built-in card another addon's built-in may replace
  *
  * Return Value:
  * Template id, "" if it was rejected <STRING>
@@ -52,21 +55,24 @@ params [
     ["_options", [], [[]]]
 ];
 
+private _opt = createHashMapFromArray _options;
+private _source = [_opt getOrDefault ["source", CARD_MISSION], CARD_BUILTIN] select ((_opt getOrDefault ["builtin", false]) isEqualTo true);
+if !(_source in CARD_SOURCES) then {_source = CARD_MISSION};
+
+if ((_opt getOrDefault ["hidden", false]) isEqualTo true && _id != "") exitWith {
+    [_id, _source, createHashMapFromArray [["hidden", true], ["raw", +[_id, _title, _short, _lines, _options]]]] call FUNC(rankTemplate);
+    _id
+};
+
 if (_id == "" || _title == "") exitWith {
     ERROR_1("template rejected - id and title are both required (id '%1')",_id);
     ""
 };
 
-private _opt = createHashMapFromArray _options;
-private _builtin = (_opt getOrDefault ["builtin", false]) isEqualTo true;
-
-// The mod's card over a mission deck's: replaced where it stands.
-private _replaces = false;
-if (_id in GVAR(templateIds) && _builtin) then {
-    _replaces = ((GVAR(templates) getOrDefault [_id, createHashMap]) getOrDefault ["builtin", false]) isNotEqualTo true;
-};
-if (_id in GVAR(templateIds) && !_replaces) exitWith {
-    ERROR_1("template '%1' registered twice - the second one is ignored",_id);
+// A starter (FUNC(builtinRequests)) gives way to another addon's own card.
+private _held = (GVAR(templateRanks) getOrDefault [_id, createHashMap]) getOrDefault [_source, createHashMap];
+if (_source in CARDS_ONCE && {_held isNotEqualTo createHashMap} && {!(_held getOrDefault ["starter", false])}) exitWith {
+    ERROR_2("template '%1' registered twice by the %2 - the second one is ignored",_id,_source);
     ""
 };
 
@@ -97,7 +103,10 @@ private _template = createHashMapFromArray [
     ["routing", _opt getOrDefault ["routing", ""]],
     ["anchor", _opt getOrDefault ["anchor", ""]],
     ["dangerClose", _dangerClose],
-    ["builtin", _builtin],
+    ["source", _source],
+    ["starter", (_opt getOrDefault ["starter", false]) isEqualTo true],
+    // As it came.
+    ["raw", +[_id, _title, _short, _lines, _options]],
     // THE CLASS OF A CARD (docs/DESIGN_MESSAGE_TEMPLATES.md, 2026-11-09) - who
     // is offered it, read by the reader (tacpad threadLegal) and the support
     // core: assetOnly - what the asset says, never in the requester's menu;
@@ -211,24 +220,6 @@ if (_shortLines isNotEqualTo []) then {
 };
 _template set ["shortKeys", _shortKeys];
 
-GVAR(templates) set [_id, _template];
-if (!_replaces) then {
-    GVAR(templateIds) pushBack _id;
-};
-
-// ONE LINE FOR EVERY MISSION CARD THE MOD REPLACED, the next frame: thirty
-// cards replaced at once are one line in the RPT, not thirty.
-if (_replaces) then {
-    private _due = localNamespace getVariable [QGVAR(builtinReplaced), []];
-    _due pushBack _id;
-    localNamespace setVariable [QGVAR(builtinReplaced), _due];
-    if (count _due > 1) exitWith {};
-    [{
-        private _replaced = localNamespace getVariable [QGVAR(builtinReplaced), []];
-        localNamespace setVariable [QGVAR(builtinReplaced), []];
-        private _replacedText = _replaced joinString ", ";
-        INFO_2("the mod's own cards replaced %1 of the mission deck's: %2",count _replaced,_replacedText);
-    }] call CBA_fnc_execNextFrame;
-};
+[_id, _source, _template] call FUNC(rankTemplate);
 
 _id

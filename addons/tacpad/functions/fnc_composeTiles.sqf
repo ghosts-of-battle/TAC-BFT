@@ -41,25 +41,26 @@ private _pad = PAD * HOST_W;
 private _padY = PAD * HOST_H;
 private _rowH = ROW_H * GVAR(textScale) * GVAR(uiScale) * HOST_H;
 
-private _tileW = (_w - _pad * (TILES_PER_ROW - 1)) / TILES_PER_ROW;
+// One a row on a list host (HOST_LIST, the ATAK's pane).
+private _perRow = [TILES_PER_ROW, 1] select HOST_LIST;
+private _tileW = (_w - _pad * (_perRow - 1)) / _perRow;
 private _headH = _rowH * 1.1;
-private _factH = _rowH * 0.62;
+private _factH = [CARD_BADGE_SIZE] call FUNC(textH);
 private _tileH = _headH + RULE_THICK * pixelH + 3 * _factH + 2 * _padY;
 private _tagH = ([CARD_TAG_SIZE] call FUNC(textH)) + _padY;
-private _glyph = ([CARD_TAG_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixelW / pixelH;
 
 {
     _x params ["_id", "_t"];
 
-    private _tx = (_forEachIndex % TILES_PER_ROW) * (_tileW + _pad);
-    private _ty = floor (_forEachIndex / TILES_PER_ROW) * (_tileH + _pad);
+    private _tx = (_forEachIndex % _perRow) * (_tileW + _pad);
+    private _ty = floor (_forEachIndex / _perRow) * (_tileH + _pad);
     private _high = (_t getOrDefault ["priority", "normal"]) isEqualTo CARD_PRIORITY_HIGH;
 
     [_body, [_tx, _ty, _tileW, _tileH], _ink, RULE_THICK] call FUNC(drawFrame);
 
     // ------------------------------------------------------------ header ---
     private _short = toUpper (_t getOrDefault ["short", _id]);
-    private _tagW = ((count _short) * _glyph + 2 * _pad) min (_tileW * CARD_TAG_MAX_W * 2);
+    private _tagW = (([_short, true] call FUNC(textWidth)) + _pad) min (_tileW * CARD_TAG_MAX_W * 2);
     private _tagY = _ty + (_headH - _tagH) * 0.5;
     [_body, [_tx + _pad * 2, _tagY, _tagW, _tagH], [_ink, _accent] select _high] call FUNC(drawFill);
     [_body, [_tx + _pad * 2, _tagY, _tagW, _tagH], _short, _ground, CARD_TAG_SIZE, true, "center"] call FUNC(drawText);
@@ -99,5 +100,5 @@ private _glyph = ([CARD_TAG_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixe
     _hit setVariable [QGVAR(pick), _id];
 } forEach _tiles;
 
-private _rows = ceil ((count _tiles) / TILES_PER_ROW);
+private _rows = ceil ((count _tiles) / _perRow);
 _rows * (_tileH + _pad) + _padY

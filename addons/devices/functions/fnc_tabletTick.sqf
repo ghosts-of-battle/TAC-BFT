@@ -2,10 +2,8 @@
 /*
  * Author: YonV
  * Keeps the tablet's rows current: the device bar, the notification line, the
- * net row and the who-is-talking chip whenever what they say has changed, the
- * live tiles on their own period when theirs has, every ground recoloured when
- * the scheme changes, and the right-hand column stacked from the panels' real
- * bottoms (FUNC(tabletStack)).
+ * net row and the readout whenever what they say has
+ * changed, and every ground recoloured when the scheme changes.
  *
  * DRAWN ON CHANGE, NOT ON THE TICK. A row with a button on it that is
  * redrawn every half second is a row whose button loses a press now and then
@@ -57,12 +55,31 @@ if (_themeKey isNotEqualTo (_keys getOrDefault ["theme", ""])) then {
     } forEach (_display getVariable [QGVAR(rowFills), []]);
     {
         _keys deleteAt _x;
-    } forEach ["bar", "notify", "nets", "talk", "tiles", "tilesDue"];
+    } forEach ["bar", "notify", "nets", "cursor"];
+    // Everything over the map carries the scheme's colours too.
+    [_display] call FUNC(mfBuild);
 };
+// THE NIGHT FRAME at dusk and dawn (FUNC(frameTexture)): the frame's art
+// swapped in place - the day and night copies are the same shape.
+private _frameCtrl = _display displayCtrl IDC_TABLET_FRAME;
+private _frameTexture = [configFile >> "CfgTacbftDevices" >> ((_display getVariable [QGVAR(hintArgs), [""]]) # 0)] call FUNC(frameTexture);
+if (_frameTexture isNotEqualTo "" && {_frameTexture isNotEqualTo (_keys getOrDefault ["frame", ""])}) then {
+    _keys set ["frame", _frameTexture];
+    _frameCtrl ctrlSetText _frameTexture;
+};
+
+// The F keys' alerts and the pages MORE turns to (FUNC(mfLive)).
+[_display] call FUNC(mfLive);
 
 // RF's summary, rebuilt only after RF said a link changed - the same summary
 // the walking view reads (FUNC(overlayRf)); the walking view is down while
 // this dialog is up, so nothing else is keeping it.
+// A change of radio silence (FUNC(radioSilent)) changes its receive-only flags.
+private _silent = [] call FUNC(radioSilent);
+if (_silent isNotEqualTo GVAR(silentSeen)) then {
+    GVAR(silentSeen) = _silent;
+    GVAR(overlayRfDirty) = true;
+};
 if (GVAR(overlayRfDirty)) then {
     GVAR(overlayRfDirty) = false;
     GVAR(overlayRf) = [] call FUNC(overlayRf);
@@ -71,23 +88,28 @@ if (GVAR(overlayRfDirty)) then {
 [_bodies getOrDefault ["bar", controlNull], _keys] call FUNC(tabletBar);
 [_bodies getOrDefault ["notify", controlNull], _keys] call FUNC(tabletNotify);
 [_bodies getOrDefault ["nets", controlNull], _keys] call FUNC(tabletNets);
-[_bodies getOrDefault ["talk", controlNull], _keys] call FUNC(tabletTalk);
-
-// The tiles are the shell's own band, drawn one row wide into the tile row,
-// asked on the period they keep on the vanilla map - and, like every other
-// row, redrawn only when what they say has changed: each redraw deletes and
-// recreates every tile's button, and the row stays up while an app is open.
-if (diag_tickTime >= (_keys getOrDefault ["tilesDue", 0])) then {
-    _keys set ["tilesDue", diag_tickTime + TABLET_TILE_PERIOD];
-    private _tilesKey = str ([] call EFUNC(tacpad_apps,tileData));
-    if (_tilesKey isNotEqualTo (_keys getOrDefault ["tiles", ""])) then {
-        _keys set ["tiles", _tilesKey];
-        [_bodies getOrDefault ["tiles", controlNull], "", true] call EFUNC(tacpad_apps,panelTiles);
-    };
+// The live tiles: a refresh writes the new values into the tiles already there
+// (tacbft_tacpad_apps_fnc_panelTiles builds again only when the band's shape
+// changes); a press opens the tile's app.
+private _tilesBody = _bodies getOrDefault ["tiles", controlNull];
+if (!isNull _tilesBody && {CBA_missionTime >= (_keys getOrDefault ["tilesAt", 0])}) then {
+    _keys set ["tilesAt", CBA_missionTime + TABLET_TILES_PERIOD];
+    [_tilesBody, "", true] call EFUNC(tacpad_apps,panelTiles);
 };
+// The key hints (FUNC(hintPlace)): what each frame key does now. An app opened
+// since builds its controls over them, so they are laid again on top.
+private _hintApp = uiNamespace getVariable [QEGVAR(tacpad,appCurrent), ""];
+if (_hintApp isNotEqualTo (_keys getOrDefault ["hintApp", ""])) then {
+    _keys set ["hintApp", _hintApp];
+    ([_display] + (_display getVariable [QGVAR(hintArgs), []])) call FUNC(hintPlace);
+};
+[_display, [true] call FUNC(hintWords)] call FUNC(hintDraw);
 
-[] call FUNC(tabletStack);
+// The readout over the map's foot (FUNC(tabletCursor)).
+[_display] call FUNC(tabletCursor);
 
-// The call's window, drawn last so it is on top of any row or panel rebuilt
-// this tick; it has no buttons, so drawing it every tick loses no press.
-[_display] call FUNC(tabletCall);
+// The call's window, when a mod added calling (the "tabletWindow" call hook,
+// tacbft_tacpad_callHooks - TAC-VOIP), drawn last so it is on top of any row
+// or panel rebuilt this tick; it has no buttons, so drawing it every tick
+// loses no press.
+[_display] call (EGVAR(tacpad,callHooks) getOrDefault ["tabletWindow", {false}]);

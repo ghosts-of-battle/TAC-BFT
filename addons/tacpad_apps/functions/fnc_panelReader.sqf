@@ -2,7 +2,7 @@
 /*
  * Author: YonV
  * TAC//MSG reader, built to the design: a net selector across the top, traffic
- * as three-line entries with a precedence badge and a time, and OPEN FULL / NEW
+ * as three-line entries with a precedence badge and a time, and TAC//MSG (the full app) / NEW
  * across the bottom.
  *
  * A THREAD OPENS IN THE RAIL, not over the map. Reading a report and looking at
@@ -122,9 +122,9 @@ private _index = EGVAR(messaging,index);
 // mission showed one tab called ALL and the strip looked broken - and a player
 // could not select the net they were about to send on.
 //
-// FILTERED TO THIS MAN (user, 2026-09-03) - the mission's TACBFTFR_Nets narrowed
-// by his role, plus his own squad. It used to be the addon setting, unfiltered,
-// with every squad in the task force appended. See EFUNC(messaging,railNets).
+// THIS MAN'S NETS (user, 2026-09-03) - the MSG nets (the mission's setting
+// namedBoxes), plus his own squad, not every squad in the task force.
+// See EFUNC(messaging,railNets).
 private _nets = +([player] call EFUNC(messaging,railNets));
 
 // Anything the index knows about that is not configured still gets a tab, so a
@@ -174,7 +174,7 @@ if (GVAR(readerLog)) exitWith {
                 private _grid = if (isNil QEFUNC(devices,overlayGrid)) then {
                     mapGridPosition _hpos
                 } else {
-                    ([_hpos] call EFUNC(devices,overlayGrid)) select 0
+                    [_hpos] call EFUNC(devices,overlayGrid)
                 };
                 format ["%1 >", _grid]
             };
@@ -230,10 +230,6 @@ if !(_active in _nets) then {_active = "ALL"; GVAR(readerNet) = "ALL"};
 
 // With no shared mailboxes configured there is only ALL, and "0 NETS" is a
 // count of a thing the player never asked about. Say how much traffic there is.
-//
-// UNLESS THE SPECTRUM HAS SOMETHING TO SAY. Inside a jammer's field the link
-// state takes the readout - a man whose rail has gone quiet reads WHY in the
-// same place he reads how busy it is when it has not.
 private _netCount = {
     params ["_net"];
     private _c = 0;
@@ -249,19 +245,14 @@ private _netCount = {
 
 // THE HEADER'S LIVE NUMBER (notes, 2026-10-30): what is unread, before how
 // many nets or threads there are.
-([] call EFUNC(messaging,linkState)) params ["_link"];
 private _newCount = ["ALL"] call _netCount;
-if (_link > 0) then {
-    [_id, ["LINK DEGRADED", "LINK NONET"] select (_link > 1), true] call EFUNC(tacpad,headerMeta);
-} else {
-    [_id, switch (true) do {
-        case (_newCount > 0): {format ["%1 NEW", _newCount]};
-        // Plural only when the count is not one (review 2026-11-01, item
-        // 2.7: the header read "1 NETS").
-        case (count _nets < 2): {format ["%1 THREAD%2", count _index, ["S", ""] select (count _index isEqualTo 1)]};
-        default {format ["%1 NET%2", count _nets - 1, ["S", ""] select (count _nets isEqualTo 2)]};
-    }] call EFUNC(tacpad,headerMeta);
-};
+[_id, switch (true) do {
+    case (_newCount > 0): {format ["%1 NEW", _newCount]};
+    // Plural only when the count is not one (review 2026-11-01, item
+    // 2.7: the header read "1 NETS").
+    case (count _nets < 2): {format ["%1 THREAD%2", count _index, ["S", ""] select (count _index isEqualTo 1)]};
+    default {format ["%1 NET%2", count _nets - 1, ["S", ""] select (count _nets isEqualTo 2)]};
+}] call EFUNC(tacpad,headerMeta);
 
 // NET TABS AS CHIPS (notes, 2026-10-30): ALL first, then every net with a
 // tab, each a chip with its unread count - the selected one the accent
@@ -285,11 +276,14 @@ private _chipStep = _tabH + _padY;
     if (_d > -1) then {_lab = _lab select [_d + 1]};
     // A support asset's box by its call sign (2026-11-01, design D1): the net
     // a thread to HOG lives in is HOG, not SUPPORT:CAS:0.
-    private _asset = [_net] call EFUNC(support,boxName);
+    private _asset = [_net] call OPTFUNC(support,boxName);
     if (_asset isNotEqualTo "") then {_lab = _asset};
     private _c = [_net] call _netCount;
     private _label = toUpper (format ["%1%2", _lab, ["", format [" %1", _c]] select (_c > 0)]);
-    private _cw = [_label, _chipText, false] call EFUNC(tacpad,chipWidth);
+    // WIDER (user, 2026-12-03: "what does this say make it wider" - a short
+    // net name, C2, wrapped to two lines in its chip). The measured width plus
+    // air, and never narrower than READER_CHIP_MIN tab heights.
+    private _cw = (([_label, _chipText, false] call EFUNC(tacpad,chipWidth)) + 2 * _pad) max (_tabH * READER_CHIP_MIN * pixelW / pixelH);
     if (_chipX + _cw > _w - _pad * 2 && _chipX > _pad * 2) then {
         _chipX = _pad * 2;
         _chipY = _chipY + _chipStep;
@@ -360,20 +354,29 @@ if (_rows isEqualTo []) then {
     _row = _row + 1;
 } else {
     {
+        // A PRESS OPENS THE FULL TAC//MSG ON THAT THREAD (user, 2026-12-03:
+        // "when clicked on should open in the full messaging app"), the way
+        // the FLASH banner's OPEN does (tacpad fnc_readerFlash).
         _row = _row + ([_body, _row, _x, {
             params ["_ctrl"];
             private _threadId = _ctrl getVariable [QGVAR(threadId), ""];
             if (_threadId == "") exitWith {};
 
-            GVAR(readerThread) = _threadId;
-            [_threadId, {["reader"] call EFUNC(tacpad,rebuild)}] call EFUNC(messaging,open);
-            {["reader"] call EFUNC(tacpad,rebuild)} call CBA_fnc_execNextFrame;
+            // Deferred: the panel this row is on goes when the reader opens.
+            [{
+                params ["_id"];
+                if (isNull (uiNamespace getVariable [QEGVAR(tacpad,reader), displayNull])) then {[false] call EFUNC(tacpad,openReader)};
+                EGVAR(tacpad,composeOn) = false;
+                EGVAR(tacpad,readerThread) = _id;
+                [_id, {{[] call EFUNC(tacpad,readerDraw)} call CBA_fnc_execNextFrame}] call EFUNC(messaging,open);
+                [] call EFUNC(tacpad,readerDraw);
+            }, [_threadId]] call CBA_fnc_execNextFrame;
         }] call FUNC(readerRow));
     } forEach (_rows select [0, TRAFFIC_MAX]);
 };
 
 // ------------------------------------------------------------- the feet -----
-// OPEN FULL is the accent action, NEW is the outlined one - the design gives
+// TAC//MSG (was OPEN FULL; user, 2026-12-03: "needs better name") is the accent action, NEW is the outlined one - the design gives
 // exactly one loud button per screen. The tally sits opposite them, which is
 // where the design puts the thing you read rather than press.
 //
@@ -392,7 +395,7 @@ private _footY = _bodyH - _btnH - _padY * 2;
 // a control touching the frame reads as part of the frame.
 private _btnX = _pad * 2;
 [_body, [_btnX, _footY, _btnW, _btnH], _accent] call EFUNC(tacpad,drawFill);
-[_body, [_btnX + _pad, _footY, _btnW - 2 * _pad, _btnH], "OPEN FULL", _ground, TEXT_TITLE, true] call EFUNC(tacpad,drawText);
+[_body, [_btnX + _pad, _footY, _btnW - 2 * _pad, _btnH], "TAC//MSG", _ground, TEXT_TITLE, true] call EFUNC(tacpad,drawText);
 [_body, [_btnX, _footY, _btnW, _btnH], {[] call EFUNC(tacpad,openReader)}] call EFUNC(tacpad,drawHit);
 
 private _newX = _btnX + _btnW + _pad * 2;

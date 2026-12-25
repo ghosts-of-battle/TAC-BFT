@@ -1,28 +1,24 @@
 // CBA Settings [ADDON: tacbft_common]
+// The admins and the debug switch (docs/new/SETTINGS_CONFIG.md). The radio
+// set-up is the mission's tac\bft\radio.hpp (CfgTacbftRadio.hpp).
 
-[
-    QGVAR(isrVariable), "EDITBOX",
-    ["ISR unit variable", "Name of the unit variable marking someone as an ISR operator. Gates the hacking tablet and Intel Hunt processing. Set it on a unit with: this setVariable ['isISR', true]"],
-    ["TAC-BFT - Mission & Admin", "Common"],
-    "isISR",
-    true
-] call CBA_fnc_addSetting;
-
-// THE TICK TIMINGS (code review R9, 2026-10-31): the RF mesh and the APS watch
-// once a minute in the RPT, against their budgets (FUNC(perfReport)).
+// THE TICK TIMINGS, for load tests. Read once a minute (FUNC(perfReport)).
 [
     QGVAR(perfLog), "CHECKBOX",
-    ["Log tick timings", "Once a minute, write how long the costly ticks took - the RF mesh and the APS watch: runs, average and worst ms, and how often they went over budget - to the RPT. For load tests."],
-    ["TAC-BFT - Mission & Admin", "Common"],
+    ["Timings in the RPT", "Once a minute, how long the costly ticks took, written to the RPT. For load tests."],
+    [CAT_SRV_TUNE, "Debug"],
     true,
     true
 ] call CBA_fnc_addSetting;
 
-// The threat board's own debug - every contact filed, in the RPT.
+// WHO IS AN ADMIN (user, 2026-12-13), by Steam id. Read once by the server when
+// the settings load (FUNC(adminsLoad)), so a change waits for a restart.
 [
-    QGVAR(boardDebug), "CHECKBOX",
-    ["Threat Board Debug", "Log every contact tacbft's sensors file on a side's threat board - what that side knows, where, how wrong it might be, and which sensor said so."],
-    ["TAC-BFT - Mission & Admin", "Common"],
-    false,
+    QGVAR(admins), "EDITBOX",
+    ["Admins", "Steam IDs, a comma between. An admin may do everything. The server's host, anyone logged in with #login and anyone with a Zeus are admins too."],
+    [CAT_SERVER, "Admins"],
+    "",
+    true,
+    {},
     true
 ] call CBA_fnc_addSetting;

@@ -27,22 +27,14 @@ private _out = [
     format ["G:%1", groupId (group _unit)]
 ];
 
-// HIS ROLE'S OWN LIST, when the mission keeps one - see FUNC(roleNets).
-// His personal box and his own squad's net are never gated: a man can
-// always read his own mail and his own squad, whatever his role says.
-([_unit] call FUNC(roleNets)) params ["_gated", "_allowed"];
-private _fnc_mayRead = {
-    params ["_name"];
-    !_gated || {_name in _allowed}
-};
+// No role decides what he reads (user, 2026-12-20: "there are no roles in
+// bft").
 
 // Shared boxes are readable by everyone. cTab called them file boxes and filed
 // them side-wide; a box only one person can read is a personal box with extra
 // steps.
 {
-    // The box id carries its kind as a prefix - the role config names the
-    // net, not the id, so the comparison is made on the name.
-    if ((_y get "kind") == "named" && {[_x select [2]] call _fnc_mayRead}) then {
+    if ((_y get "kind") == "named") then {
         _out pushBackUnique _x;
     };
 } forEach GVAR(boxes);
@@ -51,9 +43,7 @@ private _fnc_mayRead = {
 // squad traffic is the platoon's to read, not private mail. DELIVERY is still
 // to the squad's own members; reading a net is not membership of it.
 {
-    if ([_x] call _fnc_mayRead) then {
-        _out pushBackUnique format ["G:%1", _x];
-    };
+    _out pushBackUnique format ["G:%1", _x];
 } forEach ([] call FUNC(squadNets));
 
 _out

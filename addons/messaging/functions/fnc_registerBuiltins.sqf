@@ -2,12 +2,8 @@
 /*
  * Author: YonV
  * Registers cards the mod carries, on this machine, each with the option
- * ["builtin", true]. THE MOD'S OWN CARD ALWAYS WINS (user, 2026-11-02: card
- * changes reach the game with the mod - nobody runs a script against the
- * database): a mission's own deck (TACBFTFR_Templates, FUNC(loadTemplates))
- * registered first is replaced where it stands (FUNC(registerTemplate)), and
- * the TAC//PAC deck, which arrives later, adds only the ids the mod does not
- * have (pac templatesApply).
+ * ["builtin", true]: the lowest of the four sources (FUNC(rankTemplate)), so a
+ * mission's, an admin's or the PAC's card of the same id stands over it.
  *
  * WHEN: messaging's preInit for its own cards (FUNC(builtinCards)), the
  * support core's preInit for its (tacbft_support_fnc_builtinCards), PAC's

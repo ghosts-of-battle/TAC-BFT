@@ -39,7 +39,9 @@ private _bodies = createHashMap;
 private _fills = [];
 {
     _x params ["_row", "_token", "_drawn"];
-    (_rows get _row) params ["_rx", "_ry", "_rw", "_rh"];
+    (_rows getOrDefault [_row, [0, 0, 0, 0]]) params ["_rx", "_ry", "_rw", "_rh"];
+    // A row with no room (FUNC(tabletRows)) is not built.
+    if (_rw <= 0 || _rh <= 0) then {continue};
 
     private _group = _display ctrlCreate [QEGVAR(tacpad,panel), -1];
     _group ctrlSetPosition [_rx, _ry, _rw, _rh];
@@ -57,14 +59,15 @@ private _fills = [];
         _bodies set [_row, _body];
     };
 } forEach [
-    ["bar", "ink", true],
+    ["bar", "bar", true],
     ["notify", "surface", true],
-    ["tiles", "ground", true],
-    ["rule", "ink", false],
-    ["nets", "ink", true],
-    ["borderL", "ink", false],
-    ["borderR", "ink", false],
-    ["borderB", "ink", false]
+    // The live tiles (FUNC(tabletRows)), drawn by tacbft_tacpad_apps.
+    ["tiles", "bar", true],
+    ["cursor", "bar", true],
+    ["nets", "bar", true],
+    // MAP FIRST's hint strip on the key edge; the hints are laid over it
+    // (FUNC(hintPlace)).
+    ["hints", "bar", false]
 ];
 
 // THE RECESS round the screen: dark bands, no light rim (user, 2026-10-21:
@@ -95,23 +98,6 @@ private _fills = [];
     _piece ctrlSetTextColor COLOUR_RECESS;
     _piece ctrlCommit 0;
 } forEach CORNER_PIECES;
-
-// THE TALKING CHIP, at its fixed place in the map area - created before the
-// shell builds its panels, so none of them is ever under it. Dark in every
-// scheme, as the walking view's chip is: its text carries its own colours.
-// Hidden until somebody talks (FUNC(tabletTalk)).
-(_rows get "map") params ["_mx", "_my", "_mw", "_mh"];
-TABLET_TALK params ["_cx", "_cy", "_cw", "_ch"];
-private _talkRect = [_mx + _cx * _mw, _my + _cy * _mh, _cw * _mw, _ch * _mh];
-private _talk = _display ctrlCreate [QEGVAR(tacpad,panel), -1];
-_talk ctrlSetPosition _talkRect;
-_talk ctrlCommit 0;
-[_talk, [0, 0, _talkRect select 2, _talkRect select 3], COLOUR_BAR] call EFUNC(tacpad,drawFill);
-private _talkBody = _display ctrlCreate [QEGVAR(tacpad,bodyPlain), -1, _talk];
-_talkBody ctrlSetPosition [0, 0, _talkRect select 2, _talkRect select 3];
-_talkBody ctrlCommit 0;
-_talk ctrlShow false;
-_bodies set ["talk", _talkBody];
 
 _display setVariable [QGVAR(rowBodies), _bodies];
 _display setVariable [QGVAR(rowFills), _fills];

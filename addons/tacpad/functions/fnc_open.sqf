@@ -63,6 +63,8 @@ private _built = 0;
         // switch, which is the only reason the settings strip can be pressed a
         // second time to bring everything back.
         if (GVAR(hideAll) && {!(_x in GVAR(pinned))}) then {_wanted = false};
+        // THE MAP ALONE: the tablet (MAP FIRST) builds no panel (GVAR(mapOnly)).
+        if (GVAR(mapOnly)) then {_wanted = false};
 
         // NOT ON THIS DEVICE. A host's layout table maps a panel to [] when
         // the device has no place for it: the tablet draws the live tiles in

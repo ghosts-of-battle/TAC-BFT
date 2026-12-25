@@ -7,8 +7,9 @@
  * It is drawn on the walking view itself (FUNC(radioDraw)), over the map, the
  * squad list and the net row, so the player keeps walking while he works it:
  * numpad 0 / . move the cursor, the device keys F1-F4 are its soft keys,
- * numpad 7 / 8 step its tabs. It opens on CALLS while a call is live or
- * ringing, on NETS otherwise. Only while the walking view is up; the voice
+ * numpad 7 / 8 step its tabs: NETS, then the tabs other addons add
+ * (GVAR(radioPages) - TAC-VOIP's CALLS and MANAGE). It opens on NETS, or where
+ * the "radioOpen" call hook says. Only while the walking view is up; the voice
  * addon must be loaded.
  *
  * Arguments:
@@ -31,11 +32,12 @@ if (_open && {isNull (uiNamespace getVariable [QGVAR(overlayDisplay), displayNul
 GVAR(radioOpen) = _open;
 GVAR(radioCursor) = 0;
 GVAR(radioGroupMode) = false;
-GVAR(quickOpen) = false;
 
+// NETS, unless the mod that added calling opens it on another of its tabs
+// (the "radioOpen" call hook - TAC-VOIP: CALLS while a call is up or ringing).
 if (_open) then {
-    private _busy = !isNil QEFUNC(voice,calls) && {(([] call OPTFUNC(voice,calls)) findIf {(_x param [1, ""]) in [CALL_LIVE, CALL_OUTGOING, CALL_RINGING]}) >= 0};
-    GVAR(radioTab) = ["nets", "calls"] select _busy;
+    private _tab = [] call (EGVAR(tacpad,callHooks) getOrDefault ["radioOpen", {""}]);
+    GVAR(radioTab) = [RADIO_TAB_NETS, _tab] select (_tab in RADIO_TABS_ALL);
 };
 
 [] call FUNC(overlayTick);

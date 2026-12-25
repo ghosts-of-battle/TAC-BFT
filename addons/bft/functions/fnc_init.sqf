@@ -28,8 +28,8 @@ if (!hasInterface) exitWith {};
 // his own marker silently stops. It looked like the tracker breaking; it was the
 // tracker correctly drawing a group that had never been turned on.
 //
-// Registered once. FUNC(init) is called again whenever the enabled setting is
-// toggled, and a second handler would set the same variable twice.
+// Registered once. FUNC(init) may be called again, and a second handler
+// would set the same variable twice.
 if (!GVAR(groupWatch)) then {
     GVAR(groupWatch) = true;
     ["group", {[] call FUNC(autoEnable)}] call CBA_fnc_addPlayerEventHandler;
@@ -39,6 +39,12 @@ if (!GVAR(groupWatch)) then {
 if (!GVAR(loopRunning)) then {
     GVAR(loopRunning) = true;
     [] call FUNC(loop);
+};
+
+// The track table's tick (FUNC(trackTick)). One per client; it idles while the
+// mission has BFT off.
+if (GVAR(trackPfh) < 0) then {
+    GVAR(trackPfh) = [{[] call FUNC(trackTick)}, TRACK_TICK] call CBA_fnc_addPerFrameHandler;
 };
 
 [] call FUNC(settingsAdd);

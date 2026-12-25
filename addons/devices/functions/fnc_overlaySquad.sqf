@@ -1,22 +1,20 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The squad list's lines, one per living member of the player's group in
+ * The squad list's lines, one per other living member of the player's group in
  * the group's own order: "<N> <NAME>", the number in his fire team's colour
  * (the number tacbft_bft_fnc_memberNumber gives him everywhere), then his
  * flags.
+ *
+ * You are not on it, so alone you have no list, and the SQUAD LIST setting takes it
+ * off (user, 2026-12-12).
  *
  * FLAGS (docs/DESIGN_PHONE_WALKING.md, "Map overlays"):
  * - TX red: talking on a radio net; VOX magenta: talking in direct voice.
  *   Read from FUNC(voiceTalkers), the voice API's own talking list - this
  *   file names no radio mod. No voice addon, no TX / VOX.
- * - + red: wounded - ACE's bleeding or unconscious state, or vanilla damage
- *   where ACE medical is absent.
- * - ·· : no RF link to him. A player's RF nodes carry his UID between
- *   underscores (the adapters' "<mod>_<uid>_<kind>" ids), so he is linked
- *   when any node the player reaches carries it. Shown only for players, and
- *   only while the player has RF nodes of his own - an AI or a mission
- *   without RF is unknown, not unlinked.
+ * - + red: wounded; ·· : no RF link to him. Both are FUNC(overlayMemberFlags)'
+ *   tests, which the walking map's member marks share (FUNC(overlayMarks)).
  * - ★: your buddy, the man you paired with by ACE interaction
  *   (tacbft_bft_fnc_buddyOf; user, 2026-11-05) - a star texture, not a glyph,
  *   so it shows whatever the font carries.
@@ -36,19 +34,19 @@
 params [["_rf", createHashMap, [createHashMap]]];
 
 private _unit = call CBA_fnc_currentUnit;
-if (isNull _unit || {isNull group _unit}) exitWith {[]};
+if (!GVAR(squadList) || {isNull _unit} || {isNull group _unit}) exitWith {[]};
 
 private _teams = createHashMapFromArray TEAM_HTML;
 private _voice = [] call FUNC(voiceTalkers);
-private _peers = _rf getOrDefault ["peers", []];
-private _haveRf = (_rf getOrDefault ["nodes", []]) isNotEqualTo [];
 private _hasBft = !isNil QEFUNC(bft,memberNumber);
 private _buddy = objNull;
 if (!isNil QEFUNC(bft,buddyOf)) then {_buddy = [_unit] call EFUNC(bft,buddyOf)};
 
+// The names in the scheme's ink, as the list's panel is its ground.
+private _listText = [["ink"] call EFUNC(tacpad,theme)] call EFUNC(tacpad,hexOf);
 private _lines = [];
 {
-    if (!alive _x) then {continue};
+    if (!alive _x || _x isEqualTo _unit) then {continue};
 
     private _number = if (_hasBft) then {[_x] call EFUNC(bft,memberNumber)} else {_forEachIndex + 1};
     private _flags = [];
@@ -61,20 +59,13 @@ private _lines = [];
         _flags pushBack format ["<t color='%1'>VOX</t>", HTML_VOX];
     };
 
-    private _wounded = lifeState _x isEqualTo "INCAPACITATED"
-        || {_x getVariable ["ace_isUnconscious", false]}
-        || {(_x getVariable ["ace_medical_woundBleeding", 0]) > 0}
-        || {damage _x > WOUNDED_DAMAGE};
+    // The same two tests the map's member marks use (FUNC(overlayMarks)).
+    ([_x, _rf] call FUNC(overlayMemberFlags)) params ["_wounded", "_noLink"];
     if (_wounded) then {
         _flags pushBack format ["<t color='%1'>+</t>", HTML_TX];
     };
-
-    private _uid = getPlayerUID _x;
-    if (_haveRf && _x isNotEqualTo _unit && _uid isNotEqualTo "" && {isPlayer _x}) then {
-        private _tag = format ["_%1_", _uid];
-        if ((_peers findIf {_tag in _x}) < 0) then {
-            _flags pushBack format ["<t color='%1'>%2</t>", HTML_DIM, toString [183, 183]];
-        };
+    if (_noLink) then {
+        _flags pushBack format ["<t color='%1'>%2</t>", HTML_DIM, toString [183, 183]];
     };
 
     if (_x isEqualTo _buddy) then {
@@ -82,10 +73,10 @@ private _lines = [];
     };
 
     _lines pushBack format [
-        "<t font='RobotoCondensedBold' color='%1'>%2</t> <t color='%3'>%4</t> %5",
+        "<t align='left'><t font='RobotoCondensedBold' color='%1'>%2</t> <t color='%3'>%4</t></t><t align='right'>%5 </t>",
         _teams getOrDefault [assignedTeam _x, _teams get "MAIN"],
         _number,
-        HTML_TEXT,
+        _listText,
         [toUpper name _x] call EFUNC(tacpad,xmlSafe),
         _flags joinString " "
     ];

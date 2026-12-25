@@ -43,6 +43,8 @@ private _padY = PAD * HOST_H;
 private _rowH = ROW_H * GVAR(textScale) * GVAR(uiScale) * HOST_H;
 private _mute = [_ink # 0, _ink # 1, _ink # 2, 0.62];
 private _dim = [_ink # 0, _ink # 1, _ink # 2, 0.42];
+// A list host's rows at least a list row (HOST_LIST, the ATAK's pane).
+if (HOST_LIST) then {_rowH = _rowH max LIST_ROW_ONE};
 
 [
     _root, [_dx + _pad, _top, _dw - 2 * _pad, _rowH],
@@ -64,7 +66,7 @@ _body ctrlCommit 0;
 
 // The scrollbar owns the right edge of a scrolling group, so the rows stop short
 // of it rather than running under it.
-private _scrollW = 14 * pixelW;
+private _scrollW = [] call FUNC(scrollW);
 private _listW = _bodyW - _scrollW - _pad;
 
 private _targets = [] call FUNC(composeTargets);

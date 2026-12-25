@@ -108,7 +108,7 @@ _legal = _legal select {
 };
 
 if (_asset && _mine && !isNil QEFUNC(support,threadCards)) then {
-    {_legal pushBackUnique _x} forEach (([_assetBox, _current] call EFUNC(support,threadCards)) + ([_assetBox, _rootId] call EFUNC(support,threadCards)));
+    {_legal pushBackUnique _x} forEach (([_assetBox, _current] call OPTFUNC(support,threadCards)) + ([_assetBox, _rootId] call OPTFUNC(support,threadCards)));
 };
 
 // A report hosting a support request: the starters, to anyone it reached.
@@ -120,7 +120,7 @@ if (!_asset && _rootId in REPORT_HOSTS && !isNil QEFUNC(support,mailboxes)) then
 
 private _support = (QUICK_SUPPORT findIf {(_x select 0) isEqualTo _current}) >= 0;
 if ((_asset || (_mine && _support)) && !isNil QEFUNC(support,assetCard)) then {
-    _legal = _legal select {!([_x] call EFUNC(support,assetCard))};
+    _legal = _legal select {!([_x] call OPTFUNC(support,assetCard))};
 };
 
 _legal

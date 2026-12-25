@@ -4,9 +4,9 @@
  * Draws the small devices' RADIO app over the walking view's map, squad list
  * and net row (docs/DESIGN_VOICE.md, "Phone and side RADIO app"; the
  * voice_phone_app_* and voice_side_app_* images): the tab strip, the header
- * line, the rows with the cursor's row outlined, the group chips on CALLS, and
- * the four soft keys - along the bottom on the phone, a 2 x 2 grid on the side
- * devices, whose rows stack onto two lines.
+ * line, the rows with the cursor's row outlined, a page's chips (TAC-VOIP's
+ * group chips on CALLS), and the four soft keys - along the bottom on the
+ * phone, a 2 x 2 grid on the side devices, whose rows stack onto two lines.
  *
  * A TITLE LAYER TAKES NO MOUSE, so this is keys only: numpad 0 / . move the
  * cursor, the device keys F1-F4 are the soft keys, numpad 7 / 8 the tabs
@@ -103,15 +103,17 @@ private _fnc_t = {
 [[_ax, _ay, _aw, _ah], _solid] call _fnc_box;
 
 // ------------------------------------------------------------ tabs ----
+// NETS, then the tabs other addons add (GVAR(radioPages)).
+private _tabs = RADIO_TABS_ALL;
 private _stripH = _lineH * 1.3;
-private _tabW = (_aw - 2 * _gapX) / (count RADIO_APP_TABS + 1);
+private _tabW = (_aw - 2 * _gapX) / (count _tabs + 1);
 [[_ax + _gapX, _ay, _tabW, _stripH], ["RADIO", _ink, true] call _fnc_t] call _fnc_text;
 {
     private _on = _x isEqualTo GVAR(radioTab);
     private _tx = _ax + _gapX + (_forEachIndex + 1) * _tabW;
     [[_tx, _ay, _tabW, _stripH], [toUpper _x, [_muted, _ink] select _on, _on] call _fnc_t] call _fnc_text;
     if (_on) then {[[_tx, _ay + _stripH - _gapY, _tabW * 0.8, _gapY * 0.6], _accent] call _fnc_box};
-} forEach RADIO_APP_TABS;
+} forEach _tabs;
 [[_ax, _ay + _stripH, _aw, NET_EDGE_PX * pixelH], _ink] call _fnc_box;
 
 private _y = _ay + _stripH + _gapY;
@@ -142,10 +144,12 @@ private _rowH = _lineH * ([1.35, 2.3] select _portrait);
 private _fits = floor ((_rowsBottom - _y) / _rowH) max 1;
 private _cursor = GVAR(radioCursor) min ((count _list - 1) max 0);
 private _start = [(_cursor - _fits + 1) max 0, 0] select GVAR(radioGroupMode);
-private _calls = GVAR(radioTab) isEqualTo "calls";
+// A page may put its last column (an action word) right of the name on the
+// phone, and say what its empty list means (FUNC(radioRows)).
+private _rightLast = _view getOrDefault ["rightLast", false];
 
 if (_list isEqualTo []) then {
-    [[_ax + _gapX, _y, _aw - 2 * _gapX, _lineH], [["Nothing here.", "Nobody to call."] select _calls, _muted] call _fnc_t] call _fnc_text;
+    [[_ax + _gapX, _y, _aw - 2 * _gapX, _lineH], [_view getOrDefault ["empty", RADIO_EMPTY_TEXT], _muted] call _fnc_t] call _fnc_text;
 };
 {
     _x params ["_name", "_tag", "_cols"];
@@ -161,7 +165,7 @@ if (_list isEqualTo []) then {
     if (_portrait) then {
         [[_ax + _gapX, _ry + _gapY, _innerW, _lineH], _first] call _fnc_text;
         private _second = +_cols;
-        if (_calls && {_cols isNotEqualTo []}) then {
+        if (_rightLast && {_cols isNotEqualTo []}) then {
             (_cols select -1) params ["_text", "_tone"];
             [[_ax + _gapX, _ry + _gapY, _innerW, _lineH], [_text, _tones getOrDefault [_tone, _ink], true] call _fnc_t, "right"] call _fnc_text;
             _second deleteAt (count _second - 1);

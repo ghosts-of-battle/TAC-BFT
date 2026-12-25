@@ -54,9 +54,10 @@ private _fnc_pct = {
 };
 private _fnc_rounds = {
     params ["_rounds", "_mags"];
-    format ["%1  %2 MAG%3",
+    // Short, to fit its row (user, 2026-12-24): "2000 RDS", "x3" only past one mag.
+    format ["%1%2",
         [format ["%1 %2", _rounds, ["RDS", "RD"] select (_rounds isEqualTo 1)], WORD_EMPTY] select (_rounds <= 0),
-        _mags, ["S", ""] select (_mags == 1)
+        ["", format [" x%1", _mags]] select (_mags > 1)
     ]
 };
 
@@ -92,17 +93,18 @@ if (_damage isEqualTo []) then {
 
 ([_vehicle] call FUNC(vehicleFuel)) params ["_fuel", "_range"];
 private _fuelTone = switch (true) do {
-    case (_fuel < FUEL_ALERT): {TONE_ALERT};
-    case (_fuel < FUEL_WARN): {TONE_WARN};
+    case (_fuel < GVAR(vehicleFuelCritical)): {TONE_ALERT};
+    case (_fuel <= GVAR(vehicleFuelLow)): {TONE_WARN};
     default {TONE_OK};
 };
 private _fuelValue = [_fuel] call _fnc_pct;
-if (_fuel < FUEL_ALERT) then {
+if (_fuel < GVAR(vehicleFuelCritical)) then {
     _fuelValue = format ["%1 %2", WORD_FUEL_ALERT, _fuelValue];
 };
 _left pushBack ["gap"];
 _left pushBack ["head", "FUEL", ""];
-_left pushBack ["bar", "TANK", _fuel, _fuelTone, _fuelValue];
+// The word FUEL in the fuel's colour, the number plain (user, 2026-12-24).
+_left pushBack ["bar", "FUEL", _fuel, _fuelTone, _fuelValue, true];
 _left pushBack ["row", "RANGE",
     ["MEASURING", format ["~%1 KM", round (_range / METRES_PER_KM)]] select (_range >= 0),
     "muted", ["dim", "ink"] select (_range >= 0), false, 0
@@ -162,7 +164,7 @@ if (isNil QEFUNC(aps,charges)) then {
         _right pushBack ["row", "NOT FITTED", "", "dim", "dim", false, 0];
     };
     if (_fit isNotEqualTo APS_FIT_NONE) then {
-        private _charges = [_vehicle] call EFUNC(aps,charges);
+        private _charges = [_vehicle] call OPTFUNC(aps,charges);
         private _hkHold = _vehicle getVariable [QEGVAR(aps,hkHold), false];
         private _chargesSaid = format ["L %1/%2  R %3/%4", _vehicle getVariable [QEGVAR(aps,ammoL), 0], _max, _vehicle getVariable [QEGVAR(aps,ammoR), 0], _max];
         if (_charges <= 0) then {

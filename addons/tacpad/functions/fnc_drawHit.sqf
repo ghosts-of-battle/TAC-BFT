@@ -45,6 +45,11 @@ _ctrl setVariable [QGVAR(hitHandler), _handler];
 
 [_ctrl, _handler] call FUNC(hotspot);
 
+// The player's own button colours, on a box framed this frame (FUNC(drawFrame)).
+(_parent getVariable [QGVAR(buttonBack), []]) params [["_backFrame", -1], ["_backPos", []], ["_back", controlNull]];
+private _isButton = _backFrame isEqualTo diag_frameNo && _backPos isEqualTo _pos && {!isNull _back};
+if (_isButton) then {_back ctrlSetBackgroundColor ([GVAR(buttonColour), [0, 0, 0, 0]] call FUNC(rgbOf))};
+
 // Labels drawn into this same group THIS FRAME, registered by FUNC(drawText) -
 // so this is a handful of controls rather than a walk over every control on the
 // display, once per hit. Same group means the same coordinate space, so
@@ -69,6 +74,12 @@ _pos params ["_hx", "_hy", "_hw", "_hh"];
         || {_ly + _lh > _hy + _hh + 1e-4}) then {continue};
 
     _x setVariable [QGVAR(hitCtrl), _ctrl];
+    if (_isButton && GVAR(buttonText) isNotEqualTo "") then {
+        private _said = +(_x getVariable [QGVAR(said), []]);
+        if (_said isEqualTo []) exitWith {};
+        _said set [1, [GVAR(buttonText), _said # 1] call FUNC(rgbOf)];
+        ([_x] + _said) call FUNC(retext);
+    };
     _x ctrlAddEventHandler ["MouseButtonDown", {
         params ["_label", "_button"];
         if (_button isNotEqualTo 0) exitWith {false};

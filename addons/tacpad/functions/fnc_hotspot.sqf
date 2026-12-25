@@ -36,7 +36,7 @@
  * None
  *
  * Example:
- * [_hit, {["comms"] call tacbft_tacpad_fnc_openApp}] call tacbft_tacpad_fnc_hotspot
+ * [_hit, {["squad"] call tacbft_tacpad_fnc_openApp}] call tacbft_tacpad_fnc_hotspot
  *
  * Public: Yes
  */

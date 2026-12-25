@@ -16,16 +16,14 @@
  * - MESH: hops to the nearest relay on RF's data net ("2H"), "DIR" when only
  *   direct peers are in reach, red "--" with no path at all. From the RF
  *   client slice via FUNC(overlayRf), cached in GVAR(overlayRf).
- * - JAM: the jamming addon's shared calculator, any domain, as a percent.
  * - GPS: the grid you are in (FUNC(overlayGrid): 8 or 10 figures by Device
- *   grid digits) - red NO FIX when denied, amber when SUSPECT.
- * - DRONES: the hostile-drone scanner's state as the DRONES tile words it -
- *   CLR / WARN / ALERT (user, 2026-11-01; it was "mine+level", read as a count).
+ *   grid digits).
  * - MSG: unread messages in the messaging index, red above none.
- * FIRES and BATT are gone (2026-10-21): placeholders that only said --.
+ * - BATT: the battery of the device in use (tacbft_power_fnc_level), "--"
+ * with batteries off. FIRES went (2026-10-21): a placeholder that only said --.
  *
  * Every reach into another addon is guarded, because none of them is
- * required - a mission without jamming gets a dim JAM cell, not an error.
+ * required - a mission without RF gets a dim MESH cell, not an error.
  *
  * Arguments:
  * None
@@ -41,6 +39,19 @@
 
 createHashMapFromArray [
     ["NET", {
+        // THE VOICE SERVER'S LINK while it carries the voice (2026-12-04: the
+        // room was live and no screen said so): ON, JOIN, or OFF in red. The
+        // % of free channels is the game VON's.
+        private _roomState = [] call OPTFUNC(adapter_livekit,roomState);
+        if (isNil "_roomState") then {_roomState = [""]};
+        private _room = _roomState param [0, "", [""]];
+        if (_room isNotEqualTo "") exitWith {
+            switch (_room) do {
+                case NET_ROOM_LIVE: {["NET", NET_ROOM_ON_TEXT, STATE_OK]};
+                case NET_ROOM_JOINING: {["NET", NET_ROOM_JOIN_TEXT, STATE_WARN]};
+                default {["NET", NET_ROOM_OFF_TEXT, STATE_ALERT]};
+            };
+        };
         if (isNil QEFUNC(voice,channelUse)) exitWith {["NET", "--", STATE_OFF]};
         ([] call OPTFUNC(voice,channelUse)) params [["_used", -1, [0]], ["_of", 0, [0]]];
         if (_used < 0 || _of <= 0) exitWith {["NET", "--", STATE_OFF]};
@@ -64,46 +75,36 @@ createHashMapFromArray [
         ["MESH", "--", STATE_ALERT]
     }],
 
-    ["JAM", {
-        if (isNil QEFUNC(jamming,jamFactor)) exitWith {["JAM", "--", STATE_OFF]};
-        private _jam = ([getPosASL (call CBA_fnc_currentUnit), 0, JAM_DOMAIN_ANY] call EFUNC(jamming,jamFactor)) param [0, 0];
-        private _pct = round (_jam * PERCENT);
-        if (_pct <= 0) exitWith {["JAM", "0%", STATE_OK]};
-        ["JAM", format ["%1%2", _pct, "%"], [STATE_WARN, STATE_ALERT] select (_pct >= JAM_ALERT_PCT)]
-    }],
 
     ["GPS", {
-        ([] call FUNC(overlayGrid)) params ["_grid", "_gps"];
-        private _state = switch (_gps) do {
-            case GPS_STATE_NOFIX: {STATE_ALERT};
-            case GPS_STATE_SUSPECT: {STATE_WARN};
-            default {STATE_OK};
-        };
-        ["GPS", _grid, _state]
+        ["GPS", [] call FUNC(overlayGrid), STATE_OK]
     }],
 
-    ["DRONES", {
-        // THE HOSTILE-DRONE STATE, AS A WORD (user, 2026-11-01): the scanner
-        // answers a level - 0 clear, 1 warn, 2 alert - not a count, and
-        // "0+2" read as two drones. The cell now reads as the DRONES tile.
-        private _sweep = if (isNil QEFUNC(hud,sweep)) then {[]} else {[] call EFUNC(hud,sweep)};
-        private _level = _sweep param [0, 0];
-        if !(_level isEqualType 0) then {_level = 0};
-        _level = (round _level) max 0 min (count DRONE_STATE_WORDS - 1);
-        ["DRONES", DRONE_STATE_WORDS select _level, [STATE_OK, STATE_WARN, STATE_ALERT] select _level]
+    // YOUR SPEED (user, 2026-12-24: "in between grid and heading, put a speed
+    // box"), your vehicle's in one.
+    ["SPD", {
+        ["SPD", format [SPD_FORMAT, round speed vehicle (call CBA_fnc_currentUnit)], STATE_OK]
     }],
+
+    // WHERE YOU FACE (user, 2026-12-24: "there should be something in the bar
+    // up top that says ... what I'm facing"): your heading, your vehicle's in one.
+    ["HDG", {
+        private _unit = call CBA_fnc_currentUnit;
+        private _heading = (round getDirVisual vehicle _unit) mod HDG_DEGREES;
+        ["HDG", ([_heading, HDG_DIGITS] call CBA_fnc_formatNumber) + toString [HDG_DEGREE_SIGN], STATE_OK]
+    }],
+
 
     ["BATT", {
-        // The player's own sets, as RF's server last told him; the lowest.
-        private _sets = ((call CBA_fnc_currentUnit) getVariable [QEGVAR(rf,batteries), []]) select {(_x param [1, -1]) >= 0};
-        if (_sets isEqualTo []) exitWith {[BATT_ICON, "--", STATE_OFF]};
-        private _low = selectMin (_sets apply {_x select 1});
+        // The device in use (tacbft_power_fnc_level); -1 with batteries off.
+        private _low = if (isNil QEFUNC(power,level)) then {POWER_NONE} else {[] call OPTFUNC(power,level)};
+        if (_low < 0) exitWith {[BATT_ICON, "--", STATE_OFF]};
         private _state = switch (true) do {
             case (_low <= BATT_ALERT_K): {STATE_ALERT};
             case (_low <= BATT_WARN_K): {STATE_WARN};
             default {STATE_OK};
         };
-        [BATT_ICON, format ["%1%2", round (_low * PERCENT), "%"], _state]
+        [BATT_ICON, format ["%1%2", round (_low * PERCENT), "%"], _state, [_low] call FUNC(battIcon)]
     }],
 
     ["MSG", {

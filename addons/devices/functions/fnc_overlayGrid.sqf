@@ -6,44 +6,31 @@
  * "8 or 10 player choice"). The map's
  * own edge numbers were too small to read.
  *
- * THE DEVICE IS THE RECEIVER. With EW loaded the position is the GPS's own
- * (tacbft_ew_fnc_gpsState) - a spoofed set shows where the spoofer put it, an
- * anti-spoof set in a spoofer's field is flagged, and with no fix there is no
- * grid. The ten figures come from tacbft_maptools_fnc_gridText when map tools
+ * The ten figures come from tacbft_maptools_fnc_gridText when map tools
  * is loaded, so the readout agrees with its GRID tool; otherwise from the
  * engine's own square.
  *
- * ANY POSITION, THE SAME DIGITS (review 2026-11-01, item 2.7: "6 figures on
- * DRONES > Enemy, 8 in the header"). Given a position it answers that place's
- * grid at the player's digit count, with no GPS state - a grid the screens
- * draw for a fix, a log entry or a contact reads the way the header does.
+ * ANY POSITION, THE SAME DIGITS (review 2026-11-01, item 2.7). Given a
+ * position it answers that place's grid at the player's digit count - a grid
+ * the screens draw for a fix, a log entry or a contact reads the way the
+ * header does.
  *
  * Arguments:
- * 0: Position - [] for where the player's GPS says he is <ARRAY> (optional, default [])
+ * 0: Position - [] for where the player is <ARRAY> (optional, default [])
  *
  * Return Value:
- * [text, GPS state - "" good, GPS_STATE_SUSPECT or GPS_STATE_NOFIX] <ARRAY>
+ * Grid text <STRING>
  *
  * Example:
- * ([] call tacbft_devices_fnc_overlayGrid) params ["_text", "_state"]
- * ([getPosASL _target] call tacbft_devices_fnc_overlayGrid) select 0
+ * [] call tacbft_devices_fnc_overlayGrid
+ * [getPosASL _target] call tacbft_devices_fnc_overlayGrid
  *
  * Public: Yes
  */
 
 params [["_at", [], [[]]]];
 
-private _pos = _at;
-private _state = "";
-if (_at isEqualTo []) then {
-    _pos = getPosASL (call CBA_fnc_currentUnit);
-    if (!isNil QEFUNC(ew,gpsState)) then {
-        ([] call EFUNC(ew,gpsState)) params [["_gps", ""], "", ["_gpsPos", _pos]];
-        if (_gps in [GPS_STATE_NOFIX, GPS_STATE_SUSPECT]) then {_state = _gps};
-        _pos = _gpsPos;
-    };
-};
-if (_state isEqualTo GPS_STATE_NOFIX) exitWith {[GRID_NO_FIX, _state]};
+private _pos = [_at, getPosASL (call CBA_fnc_currentUnit)] select (_at isEqualTo []);
 
 private _perAxis = (GVAR(gridDigits) max (GRID_DIGIT_CHOICES select 0) min (GRID_DIGIT_CHOICES select 1)) / 2;
 private _full = if (isNil QEFUNC(maptools,gridText)) then {""} else {[_pos] call OPTFUNC(maptools,gridText)};
@@ -57,4 +44,4 @@ if (count _axes != 2 || {count (_axes select 0) != GRID_AXIS_FULL}) then {
     _axes = [_cell select [0, _half], _cell select [_half, _half]];
 };
 
-[(_axes apply {_x select [0, _perAxis]}) joinString " ", _state]
+(_axes apply {_x select [0, _perAxis]}) joinString " "

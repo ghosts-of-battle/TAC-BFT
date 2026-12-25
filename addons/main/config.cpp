@@ -16,7 +16,4 @@ class CfgPatches {
     };
 };
 
-#include "CfgEden.hpp"
 #include "CfgWeapons.hpp"
-#include "CfgModuleCategories.hpp"
-#include "DisplayEden.hpp"

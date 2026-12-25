@@ -1,0 +1,47 @@
+{
+ "texture": {
+  "size": [
+   1024,
+   1024
+  ]
+ },
+ "screen": {
+  "cx": 0.5,
+  "cy": 0.5,
+  "r": 0.2168
+ },
+ "safe_rect": {
+  "x": 0.359,
+  "y": 0.359,
+  "w": 0.2821,
+  "h": 0.2821,
+  "note": "largest square that fits inside the round screen; keep text inside it"
+ },
+ "screen_note": "the screen is cut out of the art; draw the theme ground behind the art and the screen content on top",
+ "keys": [
+  {
+   "key": "F3",
+   "cx": 0.7766,
+   "cy": 0.3272,
+   "r": 0.0391
+  },
+  {
+   "key": "F4",
+   "cx": 0.7766,
+   "cy": 0.6728,
+   "r": 0.0391
+  },
+  {
+   "key": "F1",
+   "cx": 0.2234,
+   "cy": 0.3272,
+   "r": 0.0391
+  },
+  {
+   "key": "F2",
+   "cx": 0.2234,
+   "cy": 0.6728,
+   "r": 0.0391
+  }
+ ]
+}

@@ -48,6 +48,12 @@ private _padY = PAD * HOST_H;
 private _rowH = ROW_H * GVAR(textScale) * GVAR(uiScale) * HOST_H;
 private _mute = [_ink # 0, _ink # 1, _ink # 2, 0.62];
 private _dim = [_ink # 0, _ink # 1, _ink # 2, 0.42];
+// A LIST HOST (HOST_LIST, the ATAK's pane): one card a row, full width - its
+// tag and name, then what it asks for - the picked one outlined; headings at
+// least a list row.
+private _list = HOST_LIST;
+if (_list) then {_rowH = _rowH max LIST_ROW_ONE};
+private _cols = [PICK_COLS, 1] select _list;
 
 private _threadId = GVAR(composeThread);
 
@@ -90,9 +96,11 @@ _body ctrlCommit 0;
 
 // The scrollbar owns the right edge of a scrolling group, so the cards stop
 // short of it rather than being clipped in half by it.
-private _scrollW = 14 * pixelW;
-private _colW = (_bodyW - _scrollW - _pad) / 2;
-private _cardH = _rowH * 2.7;
+private _scrollW = [] call FUNC(scrollW);
+private _colW = (_bodyW - _scrollW - _pad * (_cols - 1)) / _cols;
+// The tag and the title on one line, what there is to fill in under them.
+private _headH = ([CARD_TAG_SIZE] call FUNC(textH)) + 2 * _padY;
+private _cardH = _headH + ([TEXT_BODY] call FUNC(textH)) + 3 * _padY;
 
 // NO PLAIN-MESSAGE CARDS. The plain box is the composer's DEFAULT state -
 // asked in red: "is not the default a plain text message window" - so the
@@ -101,7 +109,7 @@ private _cardH = _rowH * 2.7;
 // A TEMPLATE ONLY A LEADER MAY SEND IS NOT OFFERED TO ANYONE ELSE. The server
 // refuses it anyway (senderMustBe, FUNC(srvThreadFor)); hiding it here is so a
 // rifleman does not fill in a METT-TC and learn at SEND that it was not his.
-private _isLeader = (player getVariable ["isLeader", false]) isEqualTo true;
+private _isLeader = leader group player isEqualTo player;
 _ids = _ids select {
     ((([_x] call EFUNC(messaging,template)) getOrDefault ["senderMustBe", "any"]) isNotEqualTo "leader") || _isLeader
 };
@@ -117,17 +125,38 @@ if (_threadId isNotEqualTo "") then {
 private _tileY = [_body, _tiles, _bodyW - _scrollW] call FUNC(composeTiles);
 
 private _tagH = ([CARD_TAG_SIZE] call FUNC(textH)) + _padY;
-private _glyph = ([CARD_TAG_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixelW / pixelH;
+
+// Under headings (user, 2026-12-13: "where are all the templates"), PICK_GROUPS'
+// order; what is in none of them comes last.
+private _grouped = [];
+private _left = +(_cards apply {_x # 0});
+{
+    _x params ["_word", "_members"];
+    private _in = _members select {_x in _left};
+    _left = _left - _in;
+    if (_in isNotEqualTo []) then {_grouped pushBack [_word, _in]};
+} forEach PICK_GROUPS;
+if (_left isNotEqualTo []) then {_grouped pushBack [PICK_OTHER, _left]};
+
+private _places = [];
+private _cardY = _tileY;
+{
+    _x params ["_word", "_in"];
+    if (count _grouped > 1) then {
+        [_body, [0, _cardY, _bodyW - _scrollW, _rowH], _word, _mute, TEXT_LABEL, true, "left", true] call FUNC(drawText);
+        _cardY = _cardY + _rowH + _padY;
+    };
+    {
+        _places pushBack [_x, (_forEachIndex % _cols) * (_colW + _pad), _cardY + floor (_forEachIndex / _cols) * (_cardH + _padY)];
+    } forEach _in;
+    _cardY = _cardY + ceil ((count _in) / _cols) * (_cardH + _padY) + _padY;
+} forEach _grouped;
 
 {
-    _x params ["_id", "_t"];
-
-    private _col = _forEachIndex % 2;
-    private _cx = _col * (_colW + _pad);
-    private _cy = _tileY + floor (_forEachIndex / 2) * (_cardH + _pad);
+    _x params ["_id", "_cx", "_cy"];
+    private _t = [_id] call EFUNC(messaging,template);
 
     private _on = _id isEqualTo GVAR(composeTemplate);
-    private _plain = _id isEqualTo "";
     private _fields = count (_t getOrDefault ["order", []]);
     private _flash = (_t getOrDefault ["priority", "normal"]) isEqualTo CARD_PRIORITY_HIGH;
 
@@ -139,24 +168,20 @@ private _glyph = ([CARD_TAG_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixe
     // The tag: what the report is called on the net, in the card header's
     // box - ink, or the accent when sending it makes somebody's screen go red.
     private _short = toUpper (_t getOrDefault ["short", _id]);
-    private _tagW = ((count _short) * _glyph + 2 * _pad) min (_colW * CARD_TAG_MAX_W * 2);
-    private _tagY = _cy + _padY * 0.5 + (_rowH * 0.7 - _tagH) * 0.5;
+    private _tagW = (([_short, true] call FUNC(textWidth)) + _pad) min (_colW * CARD_TAG_MAX_W * 2);
+    private _tagY = _cy + _padY + (_headH - _tagH) * 0.5;
     [_body, [_cx + _pad, _tagY, _tagW, _tagH], [_ink, _accent] select _flash] call FUNC(drawFill);
     [_body, [_cx + _pad, _tagY, _tagW, _tagH], _short, _ground, CARD_TAG_SIZE, true, "center"] call FUNC(drawText);
 
     [
-        _body, [_cx + _pad, _cy + _rowH * 0.85, _colW - 2 * _pad, _rowH],
-        [_t getOrDefault ["title", _id], "PLAIN MESSAGE"] select _plain,
+        _body, [_cx + _tagW + 2 * _pad, _cy + _padY, _colW - _tagW - 3 * _pad, _headH],
+        _t getOrDefault ["title", _id],
         _ink, TEXT_TITLE, true
     ] call FUNC(drawText);
 
     [
-        _body, [_cx + _pad, _cy + _rowH * 1.85, _colW - 2 * _pad, _rowH * 0.8],
-        if (_plain) then {
-            "Type it yourself - no form"
-        } else {
-            [format ["%1 fields to fill", _fields], "Nothing to fill in - one press"] select (_fields isEqualTo 0)
-        },
+        _body, [_cx + _pad, _cy + _padY + _headH, _colW - 2 * _pad, _cardH - _headH - 2 * _padY],
+        [format ["%1 fields to fill", _fields], "Nothing to fill in - one press"] select (_fields isEqualTo 0),
         _mute, TEXT_BODY
     ] call FUNC(drawText);
 
@@ -181,19 +206,28 @@ private _glyph = ([CARD_TAG_SIZE] call FUNC(textH)) / 1.25 * CARD_GLYPH_W * pixe
         GVAR(composeFrago) = [];
         GVAR(composeShortOn) = [] call FUNC(composeShortDefault);
         GVAR(composePick) = false;
+        // Opened on a point (a marker's TEMPLATE): the card's location line
+        // takes it, shown as its grid.
+        if (GVAR(composeAt) isNotEqualTo []) then {
+            private _anchor = ([_picked] call EFUNC(messaging,template)) getOrDefault ["anchor", ""];
+            if (_anchor isNotEqualTo "") then {
+                GVAR(composeValues) set [_anchor, GVAR(composeAt)];
+                GVAR(composeGridText) set [_anchor, mapGridPosition GVAR(composeAt)];
+            };
+        };
         GVAR(composeMarker) = "";
         GVAR(composePin) = [];
         GVAR(composePinPick) = false;
         {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
     }] call FUNC(drawHit);
     _hit setVariable [QGVAR(pick), _id];
-} forEach _cards;
+} forEach _places;
 
 // Under the cards, never over them: with no legal report the deck is one card
 // long - PLAIN MESSAGE - and this says why.
 if (_ids isEqualTo []) then {
     [
-        _body, [0, _tileY + _cardH + _pad + _padY, _bodyW - _scrollW, _rowH],
+        _body, [0, _cardY + _padY, _bodyW - _scrollW, _rowH],
         "NO REPORT CAN BE SENT INTO THIS THREAD", _dim, TEXT_TITLE
     ] call FUNC(drawText);
 };

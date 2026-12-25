@@ -55,7 +55,6 @@ if (_box isEqualTo createHashMap) then {
         ["id", _id],
         ["kind", _kind],
         ["displayName", _displayName],
-        ["roles", []],
         ["uids", []],
         // Only a shared box is worth keeping between missions. A personal box
         // belongs to a player who may never join again, and a group box belongs

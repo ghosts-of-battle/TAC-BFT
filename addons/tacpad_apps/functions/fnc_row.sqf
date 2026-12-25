@@ -49,14 +49,15 @@ if (isNull _display) exitWith {controlNull};
 ([] call EFUNC(tacpad,theme)) params ["_ground", "_ink", "_accent", "_line"];
 
 private _w = (ctrlPosition _body) # 2;
-private _scale = EGVAR(tacpad,textScale);
+// A list that scrolls keeps its bar clear of the words.
+if (ctrlClassName _body isEqualTo QEGVAR(tacpad,body)) then {_w = _w - ([] call EFUNC(tacpad,scrollW))};
 // THE ROW RHYTHM (notes, 2026-10-30): the host class's pixels, grown by the
 // text scale only when the type would overflow them; the type is held to the
 // row either way.
 private _rowH = ROW_H_SCREEN;
 private _y = _index * _rowH;
 private _pad = PAD * HOST_W;
-private _size = [TEXT_BODY] call EFUNC(tacpad,textSize);
+private _size = TEXT_BODY;
 private _lineH = [TEXT_BODY] call EFUNC(tacpad,textH);
 if (_lineH > _rowH) then {_size = _size * _rowH / _lineH};
 
@@ -83,14 +84,27 @@ private _valueX = _w * _valueAt;
 private _labelW = [_w - _textX - _pad, (_valueX - _textX - _pad) max 0] select _column;
 _text ctrlSetPosition [_textX, _y, _labelW, _rowH];
 
-private _fontH = TEXT_BASE * pixelH * pixelGrid * HOST_K * _scale;
+private _fontH = [] call EFUNC(tacpad,fontH);
+// NOTHING WRAPS UNDER THE ROW (user, 2026-12-13: "wraped text hidden"): the words
+// are set smaller when they do not fit the room they have.
+private _fnc_fit = {
+    params ["_words", "_room"];
+    private _wide = 0;
+    {
+        _x params ["_said", "_face"];
+        _wide = _wide + (_said getTextWidth [_face, _fontH * _size]);
+    } forEach _words;
+    _size * ((_room * ROW_TEXT_FIT_K / (_wide max pixelW)) min 1)
+};
+private _labelSize = [[[[_label, FONT_LABEL]], [[_label, FONT_LABEL], [_value, FONT_MONO_BOLD]]] select (_value != "" && !_column), _labelW] call _fnc_fit;
+private _valueSize = [_labelSize, [[[_value, FONT_MONO_BOLD]], _w - _valueX - _pad] call _fnc_fit] select _column;
 private _colour = [_ink, _accent] select _accented;
 // The label in the sans, the value in the monospace (the two type roles).
 private _line1 = format [
     "<t font='%4' size='%3' color='%1'>%2</t>",
     _colour call BIS_fnc_colorRGBAtoHTML,
     [_label] call EFUNC(tacpad,xmlSafe),
-    _size,
+    _labelSize,
     FONT_LABEL
 ];
 if (_value != "") then {
@@ -98,7 +112,7 @@ if (_value != "") then {
         "<t font='%4' size='%3' align='%5' color='%1'>%2</t>",
         _ink call BIS_fnc_colorRGBAtoHTML,
         [_value] call EFUNC(tacpad,xmlSafe),
-        _size,
+        _valueSize,
         FONT_MONO_BOLD,
         ["right", "left"] select _column
     ];

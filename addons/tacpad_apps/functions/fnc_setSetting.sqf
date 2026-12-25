@@ -46,6 +46,10 @@ if (isNil "CBA_settings_fnc_set") then {
     [_name, _value, false, "client", true] call CBA_settings_fnc_set;
 };
 
+// What was asked and what the setting now holds, in the RPT: a press that
+// changes nothing on screen can then be told from one that never landed.
+INFO_3("setSetting %1: asked %2, now %3",_name,_value,missionNamespace getVariable [ARR_2(_name,"")]);
+
 // The settings that repaint rather than rebuild announce themselves, because a
 // colour change has to reach panels that are already drawn.
 [_name + "_changed", []] call CBA_fnc_localEvent;
@@ -55,11 +59,12 @@ if (!_apply) exitWith {};
 // A knob that turned a panel on or off has changed which panels should exist,
 // so the shell rebuilds the lot; everything else only needs a repaint and a
 // redraw of the contents. Rebuilding both ways is cheap and always correct.
-[] call EFUNC(tacpad,open);
-
-// Reopen the settings screen so its own rows show what they now say. It was
-// destroyed by the rebuild, and a settings list that still reads OFF after you
-// turned something on is worse than no list.
+// THE NEXT FRAME, NOT INSIDE THE PRESS (2026-12-04, the scheme cards "not
+// changing"): the rebuild deletes the settings page, and with it the button
+// whose handler is still running - every other press that rebuilds already
+// waits a frame. Then the settings screen is reopened so its own rows show
+// what they now say.
 [{
+    [] call EFUNC(tacpad,open);
     ["settings"] call EFUNC(tacpad,openApp);
 }] call CBA_fnc_execNextFrame;

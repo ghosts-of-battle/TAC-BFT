@@ -15,6 +15,12 @@ texHeaders.bin
 Thumbs.db
 *.zip
 
+# Rust build output (extensions/)
+extensions/*/target/
+
 # local tool state
 .mcp.json
 **/AGENTS.md
+
+# Scratch backups, never shipped.
+backups/

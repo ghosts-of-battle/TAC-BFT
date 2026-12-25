@@ -1,7 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Runs on a timer. Closes threads nobody has touched, drops the bodies of
+ * Runs on a timer. Closes threads nobody has touched (and sends their readers
+ * a fresh index, so the thread reads CLOSED there too), drops the bodies of
  * ephemeral threads that have fallen out of every mailbox, and forgets old
  * draft nonces.
  *
@@ -26,12 +27,32 @@ private _now = CBA_missionTime;
 private _idle = GVAR(idleClose) * 60;
 
 if (_idle > 0) then {
+    private _closed = [];
     {
         if (!(_y get "closed") && {_now - (_y get "lastActivity") > _idle}) then {
             _y set ["closed", true];
             _y set ["status", "CLOSED"];
+            _closed pushBack _y;
         };
     } forEach GVAR(threads);
+
+    // Its readers hear of it: a fresh index for each (FUNC(srvIndexPush)), so
+    // the thread reads CLOSED and offers no reply the server would refuse.
+    // A reader sees one of its mailboxes (FUNC(srvBoxesFor)) or was called into it.
+    if (_closed isNotEqualTo []) then {
+        private _boxes = [];
+        private _uids = [];
+        {
+            {_boxes pushBackUnique _x} forEach (_x getOrDefault ["boxes", []]);
+            {_uids pushBackUnique _x} forEach (_x getOrDefault ["participants", []]);
+        } forEach _closed;
+        {
+            private _unit = _x;
+            if (getPlayerUID _unit in _uids || {([_unit] call FUNC(srvBoxesFor)) findIf {_x in _boxes} >= 0}) then {
+                [_unit] call FUNC(srvIndexPush);
+            };
+        } forEach allPlayers;
+    };
 };
 
 // A thread that no mailbox still lists is unreachable: nothing can index it and
@@ -56,6 +77,7 @@ private _dead = (keys GVAR(threads)) select {!(_x in _live)};
     private _marker = _thread getOrDefault ["marker", ""];
     if (_marker != "") then {
         [_marker, []] remoteExecCall [QFUNC(cltMarker), TARGET_ALL];
+        GVAR(ticSides) deleteAt _marker;
     };
 
     GVAR(threads) deleteAt _x;

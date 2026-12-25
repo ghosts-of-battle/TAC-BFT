@@ -21,7 +21,9 @@
  * 4: Scrolling body <BOOL> (optional, default false)
  * 5: Dock - "" centred, APP_DOCK_RIGHT a full-height column against the host's
  *    right edge that leaves the map beside it in view (the DRONES board's MAP
- *    tab); on a device host it keeps its width <STRING> (optional, default "")
+ *    tab); on a device host it keeps its width. APP_DOCK_MENU on a device host:
+ *    a drop-down under the tablet bar's MENU word, its own width and height
+ *    <STRING> (optional, default "")
  *
  * Return Value:
  * 0: The app's group <CONTROL>
@@ -42,6 +44,7 @@ params [
     ["_dock", "", [""]]
 ];
 private _docked = _dock isEqualTo APP_DOCK_RIGHT;
+private _dropDown = _dock isEqualTo APP_DOCK_MENU && HOST_DEVICE;
 
 if (isNull _display) exitWith {[controlNull, controlNull]};
 
@@ -74,7 +77,8 @@ private _headerH = (HEADER_H * GVAR(textScale) * GVAR(uiScale) * HOST_H) max ([T
 // edge instead of hiding half the page beyond both edges.
 // A DOCKED COLUMN keeps its width on a device host too - the map beside it is
 // the point of docking - and fills the height; centred apps fill both.
-if (HOST_DEVICE) then {
+private _askedH = _hf * HOST_H;
+if (HOST_DEVICE && !_dropDown) then {
     if (!_docked) then {_wf = APP_DEVICE_FILL};
     _hf = APP_DEVICE_FILL;
 };
@@ -82,10 +86,28 @@ if (_docked) then {_hf = APP_DEVICE_FILL};
 private _w = (_wf min 1) * HOST_W;
 private _h = (_hf min 1) * HOST_H;
 private _x0 = [HOST_X + (HOST_W - _w) / 2, HOST_X + HOST_W - _w] select _docked;
+private _y0 = HOST_Y + (HOST_H - _h) / 2;
+if (_dropDown) then {
+    _x0 = HOST_X + HOST_W * MENU_DROP_RIGHT - _w;
+    _y0 = HOST_Y;
+};
+// MAP FIRST: a SIDE or WIDE pane beside the live map, where the host puts it
+// (FUNC(appPaneRect); docs/new/PLAN_ATAK_STYLE.md step 13). The drop-down
+// stays a drop-down.
+private _app = uiNamespace getVariable [QGVAR(appCurrent), ""];
+private _paneRect = [[_app] call FUNC(appPaneRect), []] select _dropDown;
+if (_paneRect isNotEqualTo []) then {
+    _paneRect params ["_px", "_py", "_pw", "_ph"];
+    _x0 = _px;
+    _y0 = _py;
+    _w = _pw;
+    _h = _ph;
+    if (([_app] call FUNC(appPane)) isEqualTo PANE_SMALL) then {_h = _askedH min _ph};
+};
 
 private _group = _display ctrlCreate [QGVAR(panel), -1];
 _group setVariable [QGVAR(owned), true];   // see FUNC(build)
-_group ctrlSetPosition [_x0, HOST_Y + (HOST_H - _h) / 2, _w, _h];
+_group ctrlSetPosition [_x0, _y0, _w, _h];
 _group ctrlCommit 0;
 uiNamespace setVariable [QGVAR(appGroup), _group];
 
@@ -129,7 +151,8 @@ _header ctrlSetBackgroundColor _ink;
 _header ctrlCommit 0;
 
 [_group, [_bx + _pad, _by, (_w - 2 * _bx) * 0.7, _headerH], _title, _ground, TEXT_TITLE, true] call FUNC(drawText);
-[_group, [_bx + (_w - 2 * _bx) * 0.7, _by, (_w - 2 * _bx) * 0.3 - _pad, _headerH], "CLOSE", _ground, TEXT_TITLE, true, "right"] call FUNC(drawText);
+// A LIST HOST's one-line header (HOST_LIST, the ATAK): the name and X.
+[_group, [_bx + (_w - 2 * _bx) * 0.7, _by, (_w - 2 * _bx) * 0.3 - _pad, _headerH], [APP_CLOSE_WORD, LIST_CLOSE_WORD] select HOST_LIST, _ground, TEXT_TITLE, true, "right"] call FUNC(drawText);
 
 // NO SCROLLBAR BY DEFAULT. An app that knows how many rows it has should be the
 // size of them - a bar down the side of a screen that could have been an inch

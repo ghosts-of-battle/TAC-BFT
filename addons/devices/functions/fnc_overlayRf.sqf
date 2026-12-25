@@ -18,10 +18,9 @@
  * the hops to it are its own link's hops. No relay seen but peers in reach
  * reads "direct only".
  *
- * RECEIVE ONLY: EMCON 3 (SILENT) on any of his sets, as tacbft_ew's client
- * slice tells him (FUNC(emconLevel)); never without EW. Any one set at SILENT
- * closes every radio net of his in voice, so it marks every net here. The
- * summary is rebuilt when that level changes as well (XEH_postInit).
+ * RECEIVE ONLY: voice has him on radio silence (FUNC(radioSilent)), which
+ * closes every radio net of his, so it marks every net here. The summary is
+ * rebuilt when that changes as well (FUNC(overlayTick), FUNC(tabletTick)).
  *
  * Arguments:
  * None
@@ -44,7 +43,7 @@ private _peers = [];
 private _relayHops = -1;
 private _meshReach = 0;
 private _ready = !isNil QEFUNC(rf,reach) && {!isNil QEFUNC(rf,link)} && {!isNil QEFUNC(rf,quality)};
-private _receiveOnly = ([] call FUNC(emconLevel)) >= EMCON_RECEIVE_ONLY;
+private _receiveOnly = [] call FUNC(radioSilent);
 
 if (_ready) then {
     private _slice = missionNamespace getVariable [QEGVAR(rf,slice), []];
@@ -61,8 +60,8 @@ if (_ready) then {
             _x params [["_net", "", [""]]];
             if (_net isEqualTo "") then {continue};
 
-            private _reach = [_node, _net] call EFUNC(rf,reach);
-            private _quality = [_node, _net] call EFUNC(rf,quality);
+            private _reach = [_node, _net] call OPTFUNC(rf,reach);
+            private _quality = [_node, _net] call OPTFUNC(rf,quality);
             private _path = (_nets getOrDefault [_net, [false, false]]) select 0;
             _nets set [_net, [_path || _quality > 0, _receiveOnly]];
             _peers append _reach;
@@ -71,7 +70,7 @@ if (_ready) then {
                 _meshReach = _meshReach max (count _reach);
                 private _links = createHashMap;
                 {
-                    _links set [_x, [_node, _x, _net] call EFUNC(rf,link)];
+                    _links set [_x, [_node, _x, _net] call OPTFUNC(rf,link)];
                 } forEach _reach;
                 {
                     private _lastHop = _y param [2, ""];

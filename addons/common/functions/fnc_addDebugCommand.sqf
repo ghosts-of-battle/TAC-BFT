@@ -28,9 +28,9 @@ Returns:
     BOOL - true if registered, false if the name was already taken.
 
 Example:
-    ["ew.zones", "list live EW zones", {
+    ["bft.groups", "count the groups", {
         params ["_args", "_caller"];
-        format ["%1 zones", count (call EFUNC(jamming,getZones))]
+        format ["%1 groups", count allGroups]
     }] call tacbft_common_fnc_addDebugCommand
 
 Author:

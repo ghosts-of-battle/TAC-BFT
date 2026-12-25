@@ -21,6 +21,8 @@
  * 2: Open on the template picker <BOOL> (optional, default false)
  * 3: Addressees for a new message, "" for the current net <STRING> (optional, default "")
  * 4: Answers to start with, as [key, value] pairs <ARRAY> (optional, default [])
+ * 5: A point the template picked next takes as its location (its anchor),
+ *    [] for none - a marker's TEMPLATE (user, 2026-12-24) <ARRAY> (optional, default [])
  *
  * Return Value:
  * Opened <BOOL>
@@ -36,7 +38,8 @@ params [
     ["_templateId", "", [""]],
     ["_pick", false, [false]],
     ["_to", "", [""]],
-    ["_values", [], [[]]]
+    ["_values", [], [[]]],
+    ["_at", [], [[]]]
 ];
 
 if (!hasInterface) exitWith {false};
@@ -55,9 +58,11 @@ if (_templateId isEqualTo FRAGO_ID && _threadId isNotEqualTo "") exitWith {
 
 // THE SCREEN FIRST, THE STATE SECOND. Opening the reader clears compose - a
 // reader opened from the keybind must never come up mid-message - so the state
-// is set after it, not before.
-if (isNull (uiNamespace getVariable [QGVAR(reader), displayNull])) then {
-    [] call FUNC(openReader);
+// is set after it, not before. Opened undrawn: drawn with nothing in it, a list
+// host's reader closes itself (FUNC(openReader)); it is drawn below, composing.
+private _fresh = isNull (uiNamespace getVariable [QGVAR(reader), displayNull]);
+if (_fresh) then {
+    [false] call FUNC(openReader);
 };
 
 if (isNull (uiNamespace getVariable [QGVAR(reader), displayNull])) exitWith {false};
@@ -79,6 +84,7 @@ GVAR(composeValues) = createHashMap;
 GVAR(composeGridText) = createHashMap;
 GVAR(composeMarker) = "";
 GVAR(composePin) = [];
+GVAR(composeAt) = _at;
 
 GVAR(composePinPick) = false;
 GVAR(composeTo) = _to;
@@ -109,8 +115,14 @@ GVAR(toSupport) = [];
 // player can see what they are answering.
 GVAR(readerThread) = _threadId;
 
-// NEXT FRAME. This is called from a button handler, and the redraw deletes the
+// A READER OPENED JUST NOW IS DRAWN NOW: it has no button under the press, and
+// left empty for a frame it would show nothing. One already up is drawn NEXT
+// FRAME: this is called from a button handler, and the redraw deletes the
 // button whose handler is running.
+if (_fresh) exitWith {
+    [] call FUNC(readerDraw);
+    true
+};
 {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
 
 true

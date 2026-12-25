@@ -6,6 +6,7 @@ their own integrations; this only carries the shared core across.
     python tools/sync_out.py <jmsb|ghost|diviner>            dry run: report only
     python tools/sync_out.py <target> --apply                write, with backups
     python tools/sync_out.py <target> --apply --add-addons   also add whole addons the host lacks
+    python tools/sync_out.py <target> --apply --add-addon wrist   add only that addon
 
 Rules (docs/PORT.md "Sync"):
 - Line merge, not file copy. Each host file is renamed forward to tacbft and
@@ -49,19 +50,19 @@ TEXT_EXT = {'.sqf', '.hpp', '.cpp', '.inc', '.ext', '.h', '.txt', '.md', '.xml',
 TARGETS = {
     'jmsb': {
         'path': r'D:\Git\jmsb-custom-mod',
-        'prefix': 'jmfsb', 'PREFIX': 'JMFSB', 'brand': 'JMSB',
+        'prefix': 'jmfsb', 'PREFIX': 'JMFSB', 'Prefix': 'Jmfsb', 'brand': 'JMSB',
         'fwd': [('1st Joint Multi-Functional Strike Battalion', 'TAC-BFT'), ('JMSB', 'TAC-BFT')],
         'rev': [],
     },
     'ghost': {
         'path': r'D:\Git\ghost',
-        'prefix': 'ghost', 'PREFIX': 'GHOST', 'brand': 'Ghost',
+        'prefix': 'ghost', 'PREFIX': 'GHOST', 'Prefix': 'Ghost', 'brand': 'Ghost',
         'fwd': [('Ghosts of Battle', 'TAC-BFT'), ('Ghost', 'TAC-BFT')],
         'rev': [],
     },
     'diviner': {
         'path': r'D:\Git\DIVINER',
-        'prefix': 'ghostD', 'PREFIX': 'GHOST', 'brand': 'Ghosts of Battle',  # macros are GHOST_ (GHOST_CATEGORY)
+        'prefix': 'ghostD', 'PREFIX': 'GHOST', 'Prefix': 'Ghost', 'brand': 'Ghosts of Battle',  # macros are GHOST_ (GHOST_CATEGORY)
         # radio_mesh and the mission contract still say ghost_ in DIVINER.
         # Its brand icon kept ghost's name: media\images\Icons\ghosticon.paa.
         'fwd': [('Ghosts of Battle', 'TAC-BFT'), ('ghosticon', 'tacbfticon'), ('ghost_', 'tacbft_'), ('GHOST_', 'TACBFT_')],
@@ -96,11 +97,13 @@ def rename(text, pairs):
 
 
 def fwd_pairs(t):
-    return [(t['PREFIX'], 'TACBFT'), (t['prefix'], 'tacbft')] + t['fwd']
+    # Mixed case (CfgTacbftDevices, honourTacbftAdmin) after the brand words,
+    # so "Ghosts of Battle" is not read as a prefix.
+    return [(t['PREFIX'], 'TACBFT'), (t['prefix'], 'tacbft')] + t['fwd'] + [(t['Prefix'], 'Tacbft')]
 
 
 def rev_pairs(t):
-    return t['rev'] + [('TACBFT', t['PREFIX']), ('tacbft', t['prefix']), ('TAC-BFT', t['brand'])]
+    return t['rev'] + [('TACBFT', t['PREFIX']), ('tacbft', t['prefix']), ('Tacbft', t['Prefix']), ('TAC-BFT', t['brand'])]
 
 
 def path_pairs(t):
@@ -241,7 +244,9 @@ def main():
     ap.add_argument('target', choices=sorted(TARGETS))
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--add-addons', action='store_true')
+    ap.add_argument('--add-addon', action='append', default=[], help='add this one addon the host lacks (repeatable)')
     ap.add_argument('--path', help='host repo, overrides the default')
+    ap.add_argument('--skip-addon', action='append', default=[], help='leave this addon out of the run (repeatable) - work in progress')
     a = ap.parse_args()
 
     t = TARGETS[a.target]
@@ -262,8 +267,10 @@ def main():
         if addon in HOST_ADDONS:
             report['host_only'].append(addon + '/ (whole addon)')
             continue
+        if addon in a.skip_addon:
+            continue
         dst_dir = os.path.join(host_addons, rename(addon, path_pairs(t)))
-        if not os.path.isdir(dst_dir) and not a.add_addons:
+        if not os.path.isdir(dst_dir) and not a.add_addons and addon not in a.add_addon:
             report['new_addon'].append(addon)
             continue
         core_rels = []

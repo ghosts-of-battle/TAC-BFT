@@ -156,7 +156,7 @@ private _tags = (GVAR(composeTags) splitString ",") apply {trim _x} select {_x i
 // read the asset's call sign itself; this machine's rows can, and tell it
 // first (EFUNC(support,mailboxFiled)) - else the ROGER comes from "CAS:0".
 if (_addressees isNotEqualTo [] && !isNil QEFUNC(support,mailboxFiled)) then {
-    [_addressees] call EFUNC(support,mailboxFiled);
+    [_addressees] call OPTFUNC(support,mailboxFiled);
 };
 
 ([_templateId, _payload, _addressees, _threadId, "", _tags, +GVAR(composePin)] call EFUNC(messaging,submit)) params ["_ok", "_why"];
@@ -183,7 +183,7 @@ if (!_ok) exitWith {
 if (_threadId isEqualTo "" && !isNil QEFUNC(support,boxName)) then {
     ([false, _templateId] call FUNC(composeToSupport)) params ["_supShow", "_supCard", "_supRows"];
     private _supBoxes = _supRows apply {_x select 0};
-    private _toAsset = (_addressees findIf {_x in _supBoxes || ([_x] call EFUNC(support,boxName)) isNotEqualTo ""}) >= 0;
+    private _toAsset = (_addressees findIf {_x in _supBoxes || ([_x] call OPTFUNC(support,boxName)) isNotEqualTo ""}) >= 0;
     if (_supShow && _supCard && !_toAsset) then {
         INFO_2("'%1' sent to %2 - no support asset addressed, no AI answers it",_templateId,_addressees);
         [NO_ASSET_TITLE, format [NO_ASSET_TEXT, toUpper (_template getOrDefault ["short", _templateId])], "high"] call EFUNC(messaging,notify);

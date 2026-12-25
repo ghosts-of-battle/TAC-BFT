@@ -73,4 +73,6 @@ if (GVAR(ticMarker)) then {
     // thread. A marker nobody removes is why old missions end up wallpapered
     // in red.
     _thread set ["marker", _name];
+    // Whose it is, for DELETE (FUNC(srvTicClear)).
+    GVAR(ticSides) set [_name, _side];
 };

@@ -17,7 +17,7 @@
  * mode: a light panel at 0200 is a torch in the face.
  *
  * Arguments:
- * 0: Token - "ground", "ink", "accent", "line", the derived "accentTint", "accentHover",
+ * 0: Token - "ground", "ink", "accent", "line", "bar", "barText", "barActive", "barActiveText", the derived "accentTint", "accentHover",
  *    "accentText", "accentDeep", "surface", "muted", "dim", the fixed "swatchGreen" / "swatchYellow",
  *    or "" for the first four <STRING> (optional, default "")
  *
@@ -181,6 +181,8 @@ private _ground = _set # 0;
 private _ink = _set # 1;
 private _accent = _set # 2;
 private _solidGround = [_ground # 0, _ground # 1, _ground # 2, 1];
+// A night scheme: its ground is darker than its ink.
+private _night = ((_ground # 0) + (_ground # 1) + (_ground # 2)) < ((_ink # 0) + (_ink # 1) + (_ink # 2));
 
 switch (_token) do {
     case "ground": {_ground};
@@ -204,5 +206,14 @@ switch (_token) do {
     // scheme does not repaint, because GREEN must still read as green on it
     case "swatchGreen": {SWATCH_GREEN};
     case "swatchYellow": {SWATCH_YELLOW};
+    // A BAND ACROSS A SCREEN (a device's top bar, its net row, the map's
+    // border) and what stands on it. By day it is the ink with the ground on
+    // it. On a night scheme that was a near-white band (user, 2026-12-04:
+    // "the night has white in it"): there it is the ground raised a step, with
+    // the ink on it, and the cell that stands out raised a step more.
+    case "bar": {[_ink, [_solidGround, _ink, MIX_BAR_NIGHT] call _mix] select _night};
+    case "barText": {[_solidGround, _ink] select _night};
+    case "barActive": {[_solidGround, [_solidGround, _ink, MIX_BAR_ACTIVE_NIGHT] call _mix] select _night};
+    case "barActiveText": {_ink};
     default {_set};
 };

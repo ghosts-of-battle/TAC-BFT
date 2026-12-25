@@ -29,6 +29,7 @@ if (_slot < 0) exitWith { -1 };
 
 private _row = count GVAR(slots);
 private _ctrls = [_display, _slot, _row] call FUNC(place);
+if (_ctrls isEqualTo []) exitWith { -1 };
 _ctrls params ["_panel", "_bar", "_txt"];
 
 _bar ctrlSetBackgroundColor _colour;
@@ -70,6 +71,19 @@ _txt ctrlSetStructuredText parseText format [
     [_text] call _fnc_safe
 ];
 
+// AS TALL AS ITS TEXT (user, 2026-12-24, the flight panels: "the message
+// doesn't fit in the card. It cut the text off"): placed again taller when
+// the wrapped text needs it; past the screen's bottom it keeps ROW_LINES.
+_txt ctrlCommit 0;
+private _fh = ctrlFontHeight _txt;
+private _lines = ROW_LINES max (ctrlTextHeight _txt / _fh + 2 * TEXT_INSET_Y);
+if (_lines > ROW_LINES) then {
+    if (([_display, _slot, _row, _lines] call FUNC(place)) isEqualTo []) then {
+        _lines = ROW_LINES;
+        [_display, _slot, _row] call FUNC(place);
+    };
+};
+
 {
     _x ctrlSetFade 1;
     _x ctrlCommit 0;
@@ -78,7 +92,7 @@ _txt ctrlSetStructuredText parseText format [
     _x ctrlCommit 0.25;
 } forEach _ctrls;
 
-GVAR(slots) pushBack [_slot, CBA_missionTime + GVAR(duration)];
+GVAR(slots) pushBack [_slot, CBA_missionTime + GVAR(duration), _lines];
 
 if (GVAR(pfh) < 0) then {
     GVAR(pfh) = [FUNC(tick), TICK_INTERVAL, []] call CBA_fnc_addPerFrameHandler;

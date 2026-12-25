@@ -35,19 +35,17 @@
  * border"). The side devices' inset of a share of the hole's shorter side is
  * gone.
  *
- * TEXT HAS A FLOOR. At the design's own numbers a side device's text came out
- * at six or seven pixels (user, 2026-10-21: "hard to read"). Text is raised
- * to OVERLAY_TEXT_MIN of the screen's height, at most OVERLAY_TEXT_SCALE_MAX
- * times the design, and every text row grows with it - but never past the
- * point where the map would keep less than OVERLAY_MAP_MIN of the screen.
+ * THE TEXT IS THE ONE SIZE of the whole suite (user, 2026-12-13: "set one font
+ * size for the whole ui on all devices"; tacbft_tacpad_fnc_fontH). Every row
+ * grows with it - but never past the point where the map would keep less than
+ * OVERLAY_MAP_MIN of the screen.
  *
  * Arguments:
  * 0: Screen rectangle [x, y, w, h] <ARRAY>
  *
  * Return Value:
- * Rows <HASHMAP>: portrait <BOOL>, unitW / unitH (one design unit) <NUMBER>,
- * gapX / gapY <NUMBER>, textScale <NUMBER>, textH <NUMBER>, statusTextH (a
- * status cell's type size before it is fitted to its text) <NUMBER>, content
+ * Rows <HASHMAP>: portrait <BOOL>, role (FUNC(overlayRole)) <STRING>, unitW / unitH (one design unit) <NUMBER>,
+ * gapX / gapY <NUMBER>, textScale <NUMBER>, textH <NUMBER>, content
  * (the rim's inside) <ARRAY>, status (cell rects), map, talk, call, nets
  * (rects) <ARRAY>, squad (one or two rects) <ARRAY>, squadRows <NUMBER>,
  * netCellH, netCellW (widest a net cell may be) <NUMBER>
@@ -84,17 +82,29 @@ _sw = _sw - 2 * _insetX;
 _sh = _sh - 2 * _insetY;
 
 // Status cells per row, left to right and then down.
-private _layout = [STATUS_LAYOUT_LANDSCAPE, STATUS_LAYOUT_PORTRAIT] select _portrait;
+// A portrait screen puts every cell it shows on one row (user, 2026-12-22: the
+// side device's bar wrapped, BATT on a row of its own; "get all of those 1, 2,
+// 3, 4, 5 fields on the top bar"); FUNC(overlayDraw) sets the text smaller by
+// the measured ratio when a cell's is wider than its room.
+// ONE LINE on a flight panel (user, 2026-12-24: "the grid, the heading, and
+// the battery are all on one line"): values only (FUNC(overlayDraw)).
+private _layout = if (_portrait) then {
+    STATUS_LAYOUT_PORTRAIT
+} else {
+    STATUS_LAYOUT_LANDSCAPE
+};
 private _statusRows = count _layout;
 
-private _statusU = [PHONE_ROW_STATUS * _statusRows, SIDE_ROW_STATUS] select _portrait;
+private _statusU = [PHONE_ROW_STATUS, SIDE_ROW_STATUS] select _portrait;
 private _netsU = [PHONE_ROW_NETS, SIDE_ROW_NETS] select _portrait;
 
-// How much the text, and the rows that carry it, grow over the design.
 private _designText = DESIGN_TEXT * _unitH;
 private _rowsH = (_statusU + _netsU) * _unitH;
-private _scale = (OVERLAY_TEXT_MIN * safeZoneH / (_designText max pixelH)) max 1;
-_scale = _scale min OVERLAY_TEXT_SCALE_MAX min (((1 - OVERLAY_MAP_MIN) * _sh / (_rowsH max pixelH)) max 1);
+// The text is the one size of the whole suite (user, 2026-12-13); the rows grow
+// with it as far as the map can give them the room.
+private _textH = [false] call EFUNC(tacpad,fontH);
+private _scale = (_textH / (_designText max pixelH)) max 1;
+_scale = _scale min (((1 - OVERLAY_MAP_MIN) * _sh / (_rowsH max pixelH)) max 1);
 private _rowUnit = _unitH * _scale;
 
 private _statusH = _statusU * _rowUnit;
@@ -103,22 +113,38 @@ private _statusH = _statusU * _rowUnit;
 // either way (user, 2026-11-07), the portrait screen's page marker in a row
 // of its own under them.
 private _netCellH = ([NET_CELL_PX_PHONE, NET_CELL_PX_PORTRAIT] select _portrait) * pixelH;
-private _netsH = if (_portrait) then {
-    ((ceil (NET_PAGE_SIZE / NET_COLS_PORTRAIT)) + NET_PAGE_MARK_ROWS) * (_netCellH + _gapY) + _gapY
-} else {
-    _netCellH + 2 * _gapY
+// With TFAR or ACRE a row per radio carried, either way (FUNC(overlayRadioRows)).
+private _radios = [] call FUNC(netChannels);
+private _radioAll = count _radios;
+// TWO FLIGHT PANELS AS ONE (FUNC(overlayPair), GVAR(overlayRole) set by
+// FUNC(overlayTick)): the radio rows split between them
+// (FUNC(pairRadioRows)); game voice's page of four net buttons 1-2 under the
+// F-key panel, 3-4 under the map panel, the page marker under the F-key one.
+// A panel with no radio of its own has no band, and the map panel no status
+// row: the F-key panel has it (user, 2026-12-24: "like an extension of each
+// other"; the aircraft "needs to be in the center").
+private _role = missionNamespace getVariable [QGVAR(overlayRole), ""];
+private _radioCount = count ([_radios, _role] call FUNC(pairRadioRows));
+private _netsH = switch (true) do {
+    case (_radioAll > 0 && _radioCount isEqualTo 0): {0};
+    case (_radioCount > 0): {_radioCount * (_netCellH + _gapY) + _gapY};
+    case (_portrait && _role isNotEqualTo ""): {(1 + NET_PAGE_MARK_ROWS * parseNumber (_role isEqualTo PAIR_ROLE_MAIN)) * (_netCellH + _gapY) + _gapY};
+    case (_portrait): {((ceil (NET_PAGE_SIZE / NET_COLS_PORTRAIT)) + NET_PAGE_MARK_ROWS) * (_netCellH + _gapY) + _gapY};
+    default {_netCellH + 2 * _gapY};
 };
 
 // The phone's status block is a line of text per row, a gutter above each
 // row and under the last.
 if (!_portrait) then {
-    private _line = _designText * _scale / OVERLAY_CELL_TEXT_FIT;
-    _statusH = _statusRows * _line + (_statusRows + 1) * _gapY;
+    _statusH = _statusRows * _textH / OVERLAY_CELL_TEXT_FIT + (_statusRows + 1) * _gapY;
 };
+// Never less than the text's own line a row.
+_statusH = _statusH max (_statusRows * _textH / OVERLAY_CELL_TEXT_FIT + (_statusRows + 1) * _gapY);
+if (_role isEqualTo PAIR_ROLE_MAIN) then {_statusH = 0};
 
 // The cells: each row's are equal shares of the content's width. A cell
 // past the layout's slots lands on its last row.
-private _cellH = (_statusH - (_statusRows + 1) * _gapY) / _statusRows;
+private _cellH = ((_statusH - (_statusRows + 1) * _gapY) / _statusRows) max 0;
 private _status = [];
 private _row = 0;
 private _col = 0;
@@ -137,9 +163,6 @@ for "_i" from 0 to (OVERLAY_STATUS_CELLS - 1) do {
         _row = _row + 1;
     };
 };
-// A cell's type: the row's size, held to the cell's height. FUNC(overlayDraw)
-// fits each cell's text under it by measure.
-private _statusTextH = (_designText * _scale) min (_cellH * OVERLAY_CELL_TEXT_FIT);
 
 // The map: everything between the status rows and the nets, every device.
 private _mapY = _sy + _statusH;
@@ -149,7 +172,7 @@ private _map = [_sx, _mapY, _sw, _mapH];
 // A text row is never under the hand devices' row height (the row rhythm).
 // On a portrait screen the squad list and the chip share the map's top, half
 // each.
-private _lineH = (DESIGN_LINE * _rowUnit) max (ROW_PX_DEVICE * pixelH);
+private _lineH = (DESIGN_LINE * _rowUnit) max (ROW_PX_DEVICE * pixelH) max (_textH * TEXT_LEADING);
 private _halfW = (_sw - 3 * _gapX) / 2;
 private _talkW = [(DESIGN_TALK_W * _unitW * _scale) min (_sw - 2 * _gapX), _halfW] select _portrait;
 private _talk = [_sx + _sw - _gapX - _talkW, _mapY + _gapY, _talkW, _lineH];
@@ -167,13 +190,13 @@ private _squad = [[_sx + _gapX, _mapY + _gapY, _squadW, _mapH - 3 * _gapY - _lin
 
 createHashMapFromArray [
     ["portrait", _portrait],
+    ["role", _role],
     ["unitW", _unitW],
     ["unitH", _unitH],
     ["gapX", _gapX],
     ["gapY", _gapY],
     ["textScale", _scale],
-    ["textH", _designText * _scale],
-    ["statusTextH", _statusTextH],
+    ["textH", _textH],
     ["lineH", _lineH],
     ["content", [_sx, _sy, _sw, _sh]],
     ["map", _map],

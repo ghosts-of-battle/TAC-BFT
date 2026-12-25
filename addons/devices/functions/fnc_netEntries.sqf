@@ -13,13 +13,13 @@
  *   and the rows draw it with a red outline.
  * - THE EAR TAG (L / B / R) rides on each cell. VON cannot pan voice, so the
  *   ear pans the net's beeps and static.
- * - A RINGING CALL with no call net yet gets a RING entry of its own (kind
- *   NET_KIND_RING), last, so the row shows the ring the notification line
- *   names.
- * - RECEIVE ONLY: a radio net while any set of his is at EMCON 3 (SILENT),
- *   as tacbft_ew's slice says (FUNC(emconLevel)) - voice closes all his radio
- *   nets then (tacbft_voice_fnc_blockLevel). A radio net is one an RF net
- *   carries (tacbft_voice_fnc_rfNet): not VEH, not DIRECT. Never without EW.
+ * - A RING CELL (kind NET_KIND_RING), last, only from the mod that added
+ *   calling (the "netRing" call hook, tacbft_tacpad_callHooks - TAC-VOIP: a
+ *   ringing call with no call net yet). The base BFT has no calling (O27).
+ * - RECEIVE ONLY: a radio net while voice has him on radio silence
+ *   (FUNC(radioSilent)) - voice closes all his radio nets then
+ *   (tacbft_voice_fnc_blockLevel). A radio net is one an RF net carries
+ *   (tacbft_voice_fnc_rfNet): not VEH, not DIRECT.
  * - TRANSMITTING is the player himself among the net's talkers - the voice
  *   API lists him there while he talks (user, 2026-10-21: "need feedback
  *   that you're talking on a net").
@@ -41,13 +41,13 @@
  */
 
 // The suite voice, ACRE or TFAR, whichever is loaded (docs/PORT.md P6). ACRE
-// and TFAR rows are radios: read only, always reachable, never on EMCON.
+// and TFAR rows are radios: read only, always reachable, never on radio silence.
 private _nets = [] call EFUNC(common,netState);
 if (_nets isEqualTo []) exitWith {[]};
 private _hasRf = !isNil QEFUNC(voice,rfNet);
 
 private _out = [];
-private _silent = ([] call FUNC(emconLevel)) >= EMCON_RECEIVE_ONLY;
+private _silent = [] call FUNC(radioSilent);
 private _me = call CBA_fnc_currentUnit;
 {
     _x params [["_netId", "", [""]], ["_name", "", [""]], ["_kind", "", [""]], ["_active", false, [false]], ["_muted", false, [false]], ["_ear", "B", [""]], ["_reach", false, [false]], ["_talkers", [], [[]]], ["_quality", -1, [0]]];
@@ -60,12 +60,8 @@ private _me = call CBA_fnc_currentUnit;
     _out pushBack [0, _label, _active, _netId, _reach, _ear, _muted, _kind, _quality, _tx, _receiveOnly];
 } forEach _nets;
 
-if (!isNil QEFUNC(voice,calls)) then {
-    private _ringing = (([] call OPTFUNC(voice,calls)) findIf {(_x param [1, ""]) isEqualTo CALL_RINGING}) >= 0;
-    private _callNet = (_out findIf {(_x select 7) isEqualTo VOICE_KIND_CALL}) >= 0;
-    if (_ringing && !_callNet) then {
-        _out pushBack [0, "RING", false, "", true, "", false, NET_KIND_RING, 1, false, false];
-    };
-};
+// A mod that added calling may add cells after the nets (the "netRing" call
+// hook - TAC-VOIP's RING cell for a ringing call with no call net yet).
+_out append ([_out] call (EGVAR(tacpad,callHooks) getOrDefault ["netRing", {[]}]));
 
 _out

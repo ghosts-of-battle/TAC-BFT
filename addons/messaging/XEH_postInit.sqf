@@ -21,15 +21,14 @@ if (isServer) then {
     // and the callsigns it referred to - so a net came up already full of last
     // week's traffic addressed to people who were not on it.
     //
-    // Everything the server does at startup reads a setting - which mailboxes
-    // exist, how long a thread may idle - so it waits for CBA to finish settling
-    // settings rather than reading nil.
+    // The server's startup waits for CBA's settings to be in: the nets are a
+    // server CBA setting (GVAR(namedBoxes)), so they are opened once, after
+    // that.
     [{
         // THE UNIT'S OWN LIST WINS - TAC//PAC's nets section when the unit
-        // keeps its nets in the database, else the mission's TACBFTFR_Nets
-        // { nets[] = {{name, description}, ...} }, else the setting - see
-        // FUNC(netNames). Nets that only arrive with PAC's boot are opened
-        // then, by FUNC(netsApply).
+        // keeps its nets in the database, else a TAC-Web set-up, else the
+        // setting "MSG nets" (GVAR(namedBoxes)) - see FUNC(netNames). Nets
+        // that only arrive with PAC's boot are opened then, by FUNC(netsApply).
         private _names = [] call FUNC(netNames);
 
         {
@@ -67,8 +66,8 @@ if (hasInterface) then {
     params ["_args", "_caller"];
     private _visible = [_caller] call FUNC(srvBoxesFor);
     format [
-        "enabled %1 | %2 thread(s), %3 message(s), %4 box(es) | you see: %5",
-        GVAR(enabled),
+        "on %1 | %2 thread(s), %3 message(s), %4 box(es) | you see: %5",
+        GVAR(on),
         count GVAR(threads),
         count GVAR(messages),
         count GVAR(boxes),
@@ -231,3 +230,17 @@ if (hasInterface) then {
     } forEach _rows;
     nil
 }, true] call EFUNC(common,addDebugCommand);
+
+// DELETE on a TIC mark, in the devices' radial menu (FUNC(ticRadialTarget)).
+if (hasInterface && {!isNil QEFUNC(tacpad,registerRadial)}) then {
+    ["tic", FUNC(ticRadialTarget), "target", TIC_RADIAL_ORDER] call EFUNC(tacpad,registerRadial);
+    ["tic", FUNC(ticRadialItems), "items", TIC_RADIAL_ORDER] call EFUNC(tacpad,registerRadial);
+};
+
+// THE SUBSCRIBED NETS, sent at every join (FUNC(subscribe), FUNC(srvSubs)): the
+// server forgets them between missions, the profile does not.
+if (hasInterface) then {
+    [{!isNull player}, {
+        [player, GVAR(netSubs)] remoteExecCall [QFUNC(srvSubs), SERVER_OWNER];
+    }] call CBA_fnc_waitUntilAndExecute;
+};

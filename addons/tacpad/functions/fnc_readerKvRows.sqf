@@ -7,8 +7,8 @@
  *
  * EMPTY LINES ARE LEFT OUT (user, 2026-11-02: "the 2 column view in the
  * message history is hard to read"). An optional line nobody filled is not a
- * row with a dash in it. A ticked box reads as its own word - the label
- * SECURITY, the value RED - and a grid at the player's own digit count
+ * row with a dash in it. A ticked box reads as its own word; a one-letter
+ * code as its hint (Possible enemy troops, not P) - and a grid at the player's own digit count
  * (tacbft_devices_fnc_overlayGrid), the engine's square without devices.
  *
  * Arguments:
@@ -64,7 +64,14 @@ private _rows = [];
             case "bool": {
                 private _on = _v isEqualTo true;
                 if (_v isEqualType "") then {_on = (toLower _v) in READER_KV_TICKED};
-                ["", [_prefix, READER_KV_YES] select (_prefix isEqualTo "")] select _on
+                // Its words, not its letter (user, 2026-12-24, 9-line line 6:
+                // "a P ... Security pickup site. That needs to be a full word",
+                // "for all 4 options there").
+                // A word (GREEN, LAND) stays as it is.
+                private _hint = trim (_x getOrDefault ["hint", ""]);
+                private _code = count _prefix isEqualTo 1 && _hint isNotEqualTo "";
+                private _word = [[_prefix, READER_KV_YES] select (_prefix isEqualTo ""), _hint] select _code;
+                ["", _word] select _on
             };
             // A position is drawn as a grid; a grid typed by hand is a string.
             case "grid": {
@@ -72,7 +79,7 @@ private _rows = [];
                 if (_v isEqualType "") then {_grid = trim _v};
                 if (_v isEqualType []) then {
                     if (count _v >= 2) then {
-                        _grid = if (isNil QEFUNC(devices,overlayGrid)) then {mapGridPosition _v} else {([_v] call EFUNC(devices,overlayGrid)) select 0};
+                        _grid = if (isNil QEFUNC(devices,overlayGrid)) then {mapGridPosition _v} else {[_v] call EFUNC(devices,overlayGrid)};
                     };
                 };
                 // Picked from a map marker: its name beside the grid (user,

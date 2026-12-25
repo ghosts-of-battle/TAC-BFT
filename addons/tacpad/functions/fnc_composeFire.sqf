@@ -37,9 +37,9 @@ private _key = [_live, GVAR(composeTo), GVAR(composeTemplate), GVAR(composeValue
 if (_key isNotEqualTo GVAR(composeFireKey)) then {
     GVAR(composeFireKey) = _key;
     if (_live) then {
-        GVAR(composeFire) = [GVAR(composeTo), GVAR(composeTemplate), GVAR(composeValues)] call EFUNC(support,cardPreview);
+        GVAR(composeFire) = [GVAR(composeTo), GVAR(composeTemplate), GVAR(composeValues)] call OPTFUNC(support,cardPreview);
     } else {
-        GVAR(composeFire) = [] call EFUNC(support,cardPreview);
+        GVAR(composeFire) = [] call OPTFUNC(support,cardPreview);
     };
     if (GVAR(composeFire) isNotEqualTo []) then {[true] call FUNC(composeFireTick)};
 };

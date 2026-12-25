@@ -58,8 +58,9 @@ private _under = READER_KV_UNDER_PX * pixelH;
 private _capW = _w * READER_KV_LABEL_MAX;
 
 // The labels first, each in the widest box it may have, and measured as drawn.
+// None is fitted: a label or a value here may wrap, and its box grows with it.
 private _labels = _rows apply {
-    [_parent, [_x0, _y0, _capW, _lineH], _x param [0, ""], _muted, READER_K_SIZE] call FUNC(drawText)
+    [_parent, [_x0, _y0, _capW, _lineH], _x param [0, ""], _muted, READER_K_SIZE, false, "left", false, "", false] call FUNC(drawText)
 };
 private _longest = 0;
 {_longest = _longest max (ctrlTextWidth _x)} forEach _labels;
@@ -80,7 +81,7 @@ private _drawn = 0;
     private _colour = [_ink, _accentText] select _critical;
 
     // Beside the label first; a value that wraps there goes under it instead.
-    private _valueCtrl = [_parent, [_valueX, _rowY, _valueW, _lineH], _value, _colour, _valueSize, _critical] call FUNC(drawText);
+    private _valueCtrl = [_parent, [_valueX, _rowY, _valueW, _lineH], _value, _colour, _valueSize, _critical, "left", false, "", false] call FUNC(drawText);
     private _valueH = ctrlTextHeight _valueCtrl;
     private _rowH = 0;
 
@@ -88,10 +89,10 @@ private _drawn = 0;
         ctrlDelete _valueCtrl;
         _labelCtrl ctrlSetPosition [_x0, _rowY, _labelW, _labelH];
         _labelCtrl ctrlCommit 0;
-        [_labelCtrl, _label, _muted, READER_K_SIZE, false, "left"] call FUNC(retext);
+        [_labelCtrl, _label, _muted, READER_K_SIZE, false, "left", false, "", false] call FUNC(retext);
 
         private _valueY = _rowY + _labelH + _under;
-        _valueCtrl = [_parent, [_x0, _valueY, _w, _lineH], _value, _colour, _valueSize, _critical] call FUNC(drawText);
+        _valueCtrl = [_parent, [_x0, _valueY, _w, _lineH], _value, _colour, _valueSize, _critical, "left", false, "", false] call FUNC(drawText);
         _valueH = (ctrlTextHeight _valueCtrl) max _lineH;
         _valueCtrl ctrlSetPosition [_x0, _valueY, _w, _valueH];
         _valueCtrl ctrlCommit 0;
@@ -106,7 +107,7 @@ private _drawn = 0;
         private _labelY = _rowY + ((_lineH - _labelH) max 0) * 0.5;
         _labelCtrl ctrlSetPosition [_x0, _labelY, _labelW, _labelH];
         _labelCtrl ctrlCommit 0;
-        [_labelCtrl, _label, _muted, READER_K_SIZE, false, "right"] call FUNC(retext);
+        [_labelCtrl, _label, _muted, READER_K_SIZE, false, "right", false, "", false] call FUNC(retext);
         _rowH = _valueH max (_labelY - _rowY + _labelH);
     };
 

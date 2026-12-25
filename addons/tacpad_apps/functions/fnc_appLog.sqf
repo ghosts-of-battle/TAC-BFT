@@ -21,4 +21,9 @@
  * Public: No
  */
 
+params [["_display", displayNull, [displayNull]]];
+
+// MAP FIRST shows no shell panels: the log is drawn in its own pane there
+// (FUNC(appLogPane)).
+if ((uiNamespace getVariable [QEGVAR(tacpad,paneHandler), {}]) isNotEqualTo {}) exitWith {[_display] call FUNC(appLogPane)};
 {[] call FUNC(openLog)} call CBA_fnc_execNextFrame;

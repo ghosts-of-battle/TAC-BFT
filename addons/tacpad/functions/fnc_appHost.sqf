@@ -14,7 +14,7 @@
  * being open raises QGVAR(appClosed) with its id.
  *
  * THE APP IT REPLACES GOES NEXT FRAME. This is reached from presses inside
- * other apps - COMPOSE in the comms app opens the reader - and deleting the
+ * other apps - OPEN FULL on the docked reader opens the reader - and deleting the
  * group that holds the running handler is how a press takes its own button
  * with it. The old group is hidden now and deleted a frame later.
  *

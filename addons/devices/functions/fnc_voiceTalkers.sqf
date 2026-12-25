@@ -5,10 +5,12 @@
  * and the talking chip: everyone the voice API says the player hears
  * (tacbft_voice_fnc_talking), and the player himself while he transmits (the
  * tacbft_voice_talk event, kept in GVAR(talkSelf) by XEH_postInit). A net of
- * kind "direct" is direct voice (VOX); any other net is a radio net (TX).
+ * kind "direct" is direct voice (VOX); any other net is a radio net (TX). With
+ * ACRE or TFAR loaded instead, tacbft_common_fnc_netTalkers says the same from
+ * their own state.
  *
  * Built once per frame and kept, because three readers ask in the same frame.
- * Empty when the voice addon is not loaded - the flags then simply never show.
+ * Empty with no voice mod loaded - the flags then simply never show.
  *
  * Arguments:
  * None
@@ -48,6 +50,11 @@ if (!isNil QEFUNC(voice,talking) && {!isNil QEFUNC(voice,netState)}) then {
             _out set [hashValue _unit, [_unit, _how, _netId]];
         };
     } forEach _heard;
+} else {
+    {
+        _x params ["_unit", "_netId", "_kind"];
+        _out set [hashValue _unit, [_unit, [VOICE_RADIO, VOICE_DIRECT] select (_kind isEqualTo VOICE_KIND_DIRECT), _netId]];
+    } forEach ([] call EFUNC(common,netTalkers));
 };
 
 GVAR(talkersCache) = [diag_frameNo, _out];

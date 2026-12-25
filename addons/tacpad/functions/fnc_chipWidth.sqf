@@ -23,7 +23,7 @@
 
 params [["_label", "", [""]], ["_size", TEXT_LABEL, [0]], ["_tracked", true, [false]]];
 
-private _fontH = ([_size * CHIP_SIZE_K] call FUNC(textH)) / 1.25;
+private _fontH = ([_size] call FUNC(textH)) / TEXT_LEADING;
 private _n = count _label;
 private _glyphs = _n;
 if (_tracked) then {

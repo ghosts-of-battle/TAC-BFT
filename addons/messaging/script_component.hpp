@@ -19,10 +19,10 @@
 //  thread   id kind subject rootTemplateId status issuerUid claimedBy
 //           participants boxes anchorPos anchorLabel parentThreadId
 //           lastActivity closed messages
-//  box      id kind displayName roles uids retention forwardToAlive threads
+//  box      id kind displayName uids retention forwardToAlive threads
 //  index    threadId boxId subject status priority claimedBy lastActivity unread
 //
-// A TEMPLATE is also a HashMap, but it is built from templates.inc.sqf in
+// A TEMPLATE is also a HashMap, but it is built from fnc_builtinCards in
 // preInit on every machine and never crosses the wire at all.
 
 // Zero padding on generated ids, so M0042 sorts next to M0041 in a log.
@@ -31,6 +31,10 @@
 // Seconds between sweeps. The sweep only walks threads, so it is cheap; the
 // interval is about how quickly an abandoned thread tidies itself, not load.
 #define SWEEP_INTERVAL 60
+// The setting GVAR(idleClose): minutes with nothing new before a thread closes. 0: never.
+#define IDLE_CLOSE_MIN 0
+#define IDLE_CLOSE_MAX 240
+#define IDLE_CLOSE_DEFAULT 60
 
 // Hard caps. A long session must not grow the store without bound, and a client
 // that has been connected for six hours must not be handed a six-hour index.
@@ -57,6 +61,13 @@
 // The server's machine id - where a client sends a request by remoteExecCall
 // (review S7). CBA events carry no sender, so nothing that needs trust uses one.
 #define SERVER_OWNER 2
+// TIC marks (FUNC(srvTic)): their names' start, the radial's word for one, how
+// near a press (screen units) picks one, and the providers' order - before
+// the tracks' (bft, 10).
+#define TIC_PREFIX QGVAR(tic_)
+#define TIC_RADIAL_KIND "tic"
+#define TIC_HIT_R 0.03
+#define TIC_RADIAL_ORDER 5
 
 // remoteExecCall target for "every machine" - a server push the whole server
 // takes, such as a marker removed with its thread.
@@ -89,12 +100,33 @@
 #define COLOUR_NORMAL [0.871, 0.361, 0.188, 1]
 #define COLOUR_HIGH [1, 0.30, 0.30, 1]
 
-// --- The cards the mod carries (user, 2026-11-02: "the mod's own card always
-// wins", FUNC(builtinCards), FUNC(registerBuiltins)) ---------------------------
-// Every card the mod defines is built in and is the one used; the TAC//PAC
-// deck adds only the ids the mod does not have (pac templatesApply). The
-// reports and the replies every thread takes are messaging's; the support
-// cards are the support core's (tacbft_support_fnc_builtinCards).
+// --- Whose card it is (user, 2026-12-12) --------------------------------------
+// Lowest first; the highest there is, is the one in use (FUNC(rankTemplate)):
+// the mod's own, the mission's cards.hpp, the PAC's.
+#define CARD_BUILTIN "builtin"
+#define CARD_MISSION "mission"
+#define CARD_PAC "pac"
+#define CARD_SOURCES [CARD_BUILTIN, CARD_MISSION, CARD_PAC]
+// The setting GVAR(templateSet) (user, 2026-12-12): the built-in cards, the same
+// in their short form, or the mission's cards over the built-in ones.
+#define TEMPLATE_SET_NATO "nato"
+#define TEMPLATE_SET_SHORT "short"
+#define TEMPLATE_SET_CUSTOM "custom"
+// THE MISSION'S CARDS (the mission's tac\bft\cards.hpp, description.ext
+// CfgTacbftCards; docs/new/SETTINGS_CONFIG.md "cards.hpp"): one class a card,
+// its name the card's id, its code the web generator's text,
+// ["Title", "Short", [lines], [options]] (FUNC(loadTemplates)).
+#define CFG_TACBFT_CARDS "CfgTacbftCards"
+#define CARD_CODE_KEY "code"
+#define CARD_CODE_COUNTS [3, 4]
+// The sources that name an id once; the PAC replaces its own.
+#define CARDS_ONCE [CARD_BUILTIN, CARD_MISSION]
+// The most lines a card may have, and fields a line (FUNC(cardCheck)).
+#define CARD_LINES_MAX 40
+#define CARD_FIELDS_MAX 12
+#define CARD_ID_PATTERN "[A-Za-z][A-Za-z0-9_]{0,31}"
+// What a field can be (FUNC(validate), the composer).
+#define FIELD_TYPES ["text", "textarea", "number", "choice", "bool", "grid", "callsign", "time"]
 #define KIND_REPLY "reply"
 #define KIND_BOTH "both"
 #define PRIORITY_FLASH "high"
@@ -131,6 +163,28 @@
 #define REPORT_STATES ["GREEN", "AMBER", "RED", "BLACK"]
 #define CASEVAC_PATIENTS_MAX 99
 #define SITREP_COUNT_MAX 999
+#define MARKS_TARGET ["SMOKE", "LASER", "IR", "TRACER", "NONE"]
+// The requests and the calls for fire (FUNC(builtinRequests), FUNC(builtinFires)).
+#define DANGER_CLOSE_CAS 300
+#define DANGER_CLOSE_ARTY 600
+#define CARD_HEADING_MAX 360
+#define CARD_ALT_MAX 20000
+#define CARD_STATION_MAX 999
+#define CARD_LASER_MIN 1111
+#define CARD_LASER_MAX 1788
+#define CARD_ROUTE_POINTS 4
+#define CARD_PAX_MAX 99
+#define CARD_PASSES_MAX 4
+#define CARD_QRF_ACTIONS ["CORDON", "BLOCK", "CCP", "REINFORCE", "ASSAULT"]
+#define CARD_RESUPPLY_ITEMS 4
+#define CARD_RESUPPLY_METHODS ["AIRDROP", "SLING", "LANDED", "VEHICLE"]
+#define CARD_FIRE_METRES_MAX 5000
+#define CARD_FIRE_POLAR_MAX 30000
+#define CARD_FIRE_ROUNDS_MAX 200
+#define CARD_FIRE_VOLLEYS_MAX 99
+#define CARD_FIRE_INTERVAL_MAX 600
+#define CARD_FIRE_MINUTES_MAX 60
+#define CARD_FIRE_GUNS_MAX 99
 // Cards retired (report-card review, 2026-11-02): `accepted` and `ontask` -
 // `wilco` and `inprogress` carry the DETAIL line; `nineline` - "CAS REQUEST
 // and CAS 9-line do not need both". Never built in; a deck's copy is skipped.
@@ -150,3 +204,12 @@
 // suffix. Written by tacpad's composer, read by messaging's render / subject /
 // srvForward and tacpad's readerKvRows. The same word in both addons.
 #define MARKER_NAME_SUFFIX "#marker"
+
+// WHO SEES WHICH NET (FUNC(netSeen); user, 2026-12-24): MEDICAL and MIST for
+// medics only, C2 and its sub-nets for group leaders only, the rest for all.
+#define NET_MEDIC_ONLY ["MEDICAL", "MEDICAL.MIST"]
+#define NET_LEADERS_ONLY ["C2"]
+#define NET_SUB_SEP "."
+#define ACE_MEDIC_CLASS_VAR "ace_medical_medicClass"
+// A msg.* test message's sender, by the call sign it is filed under (FUNC(srvSubmit)).
+#define TEST_SENDER_UID "TEST:%1"

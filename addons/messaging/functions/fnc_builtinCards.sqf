@@ -1,13 +1,10 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The reports and the replies every thread takes, as the mod carries them
- * (user, 2026-11-02: card changes reach the game with the mod - nobody runs a
- * script against the database). FUNC(registerBuiltins) registers them in this
- * addon's preInit; the mod's own card always wins - the TAC//PAC deck adds
- * only the ids the mod does not have (pac templatesApply). The support cards
- * are the support core's (tacbft_support_fnc_builtinCards); these work without
- * it.
+ * The reports and the replies every thread takes, as the mod carries them.
+ * FUNC(registerBuiltins) registers them in this
+ * addon's preInit; a mission's, an admin's or the PAC's card of the same id
+ * stands over one (FUNC(rankTemplate), 2026-12-12).
  *
  * Each card as the report-card review left it (docs/REVIEW_REPORT_CARDS_
  * 2026-11-02.md, user decisions 2026-11-02): required is only what the
@@ -17,7 +14,7 @@
  * shortened"), CONTACTREP titled SALUTE ("call it a salute"); the SITREP a
  * report and a reply ("after contact a sitrep should be sent"); WILCO and ON
  * TASK carry the asset's DETAIL line. LINE TITLES ARE FIELD KEYS
- * (FUNC(registerTemplate)): the ALiVE forwarder reads SALUTE's S/A/L/U/T/E/R
+ * (FUNC(registerTemplate)): another mod may read SALUTE's S/A/L/U/T/E/R
  * and SITREP's Location/Enemy/Friendly/Civ/Status/Remarks.
  *
  * Arguments:
@@ -223,6 +220,10 @@ _cards pushBack ["uxo9", "UXO / IED 9-LINE", "UXO", [
     ["shortLines", ["2", "4", "9"]],
     ["subject", "UXO {4.A} - {2.A}"]
 ]];
+
+// The requests, the calls for fire and the orders.
+_cards append ([] call FUNC(builtinRequests));
+_cards append ([] call FUNC(builtinFires));
 
 // MESSAGE: free text, a report or a reply.
 _cards pushBack ["freetext", "MESSAGE", "MSG", [

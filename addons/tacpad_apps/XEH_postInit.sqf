@@ -9,37 +9,13 @@ if (!hasInterface) exitWith {};
 // Full-size apps a tile or a reader hand-off opens. Anything not registered is
 // a no-op rather than an error, so a tile for an app that does not exist yet
 // sits there inert instead of throwing.
-["comms", FUNC(appComms)] call EFUNC(tacpad,registerApp);
-
-["squad", FUNC(appSquad)] call EFUNC(tacpad,registerApp);
-["weather", FUNC(appWeather)] call EFUNC(tacpad,registerApp);
-
-// ARTY, the artillery team's calculator (user, 2026-10-25), and the
-// counter-battery radar's last fix, which tacbft_reaction sends the team with
-// its TAC//MSG report: kept here for the tile and the calculator's RADAR FIX.
-["arty", FUNC(appArty)] call EFUNC(tacpad,registerApp);
-[QEGVAR(reaction,cbFix), {
-    params [["_pos", [], [[]]], ["_at", 0, [0]], ["_what", "", [""]]];
-    if (_pos isEqualTo []) exitWith {};
-    GVAR(artyFix) = [_pos, _at, _what];
-}] call CBA_fnc_addEventHandler;
-
-// The other three tiles. Every tile on the band now opens something - a tile
-// that logs "no app registered" and does nothing is the exact failure this
-// suite has spent the week chasing.
-
-// The whole sweep on one page - the tile band's sixth tile opens it.
-["scanner", FUNC(appScanner)] call EFUNC(tacpad,registerApp);
-
-// Drones and jamming are two different things with a page each - the DRONES
-// tile opens one, the JAM tile the other. The scanner stays the whole-sweep
-// view.
-["drones", FUNC(appDrones)] call EFUNC(tacpad,registerApp);
-["jam", FUNC(appJamming)] call EFUNC(tacpad,registerApp);
-
-// The player's own clock, off the band.
-["timer", FUNC(appTimer)] call EFUNC(tacpad,registerApp);
-["radio", FUNC(appRadio)] call EFUNC(tacpad,registerApp);
+// No COMMS app: messaging is TAC//MSG, the reader (O19, owner 2026-12-06).
+// The other apps register themselves from their own addons (tacbft_app_squad,
+// _weather, _arty, _timer;
+// DESIGN_OS.md 7.4 step 11, O29), under this same gate.
+// No TAC//VOIP app here: the suite voice's RADIO board is TAC-VOIP's
+// (tacbft_app_voip, DESIGN_OS.md 7.0b, O27 / O28), registered as "radio" when
+// that voice is loaded.
 
 // A message arriving while the map is open should show up in the docked reader.
 //
@@ -80,15 +56,6 @@ addMissionEventHandler ["Map", {
     };
 }];
 
-// The intrusion suite, reached from its own tile. It is the interface now -
-// hacking's own dialog is gone, and with it fnc_themeTablet, which existed only
-// to repaint that dialog in the suite's colours after hacking announced it.
-["hack", FUNC(appHack)] call EFUNC(tacpad,registerApp);
-
-// TAC//INTEL - the files a hack recovered, filed against the side that
-// recovered them. See EFUNC(hacking,productPackage).
-["intel", FUNC(appIntel)] call EFUNC(tacpad,registerApp);
-
 // NO TAC//SUPPORT APP (user, 2026-11-01, docs/DESIGN_SUPPORT_MESSAGING.md
 // step 9: "no support interface. The support system stays. The JTAC requests
 // support by sending a message to the asset"). Support is called from TAC//MSG.
@@ -101,35 +68,21 @@ if (!isNil QEFUNC(support,onAck)) then {
     [{
         params [["_assetId", ""], ["_ok", true], ["_said", ""]];
         ["SUPPORT", _said, ["high", "normal"] select _ok] call EFUNC(messaging,notify);
-    }] call EFUNC(support,onAck);
+    }] call OPTFUNC(support,onAck);
 };
 
 ["settings", FUNC(appSettings)] call EFUNC(tacpad,registerApp);
 // LOG - the notices log as an app again (user, 2026-11-09: "add back in the
 // logs app"): the MENU row and the LOG tile open the reader's LOG view.
 [LOG_APP, FUNC(appLog)] call EFUNC(tacpad,registerApp);
+// MAP FIRST: the picked notice ringed on the map (FUNC(appLogPane)).
+[LOG_APP, {
+    if (GVAR(logPick) isEqualTo []) exitWith {[]};
+    [["pick", GVAR(logPick) # 0, GVAR(logPick) # 1]]
+}] call EFUNC(tacpad,registerPaneLayer);
 // The tablet bar's MENU: every app and the settings (user, 2026-10-30).
 [MENU_APP, FUNC(appMenu)] call EFUNC(tacpad,registerApp);
 
-// Each client publishes its own radio state, because only his own client knows
-// it - see FUNC(radioState). Five seconds is slower than a man can change net
-// and far slower than it matters.
-[LINKFUNC(radioPublish), 5, []] call CBA_fnc_addPerFrameHandler;
-
-// THE RADIO BOARD'S RECENT CONTACTS: the people of each call that went live,
-// kept off the voice API's call events - see FUNC(radioCalls). The HACK
-// board's LOG of the current hack - see FUNC(appHackTrack).
-GVAR(radioRecent) = [];
-GVAR(radioLast) = ["", -1];
-GVAR(hackLog) = [];
-[QEGVAR(voice,callState), {_this call FUNC(radioCalls)}] call CBA_fnc_addEventHandler;
-
-// A ring, a call changing state or a net changing redraws the open RADIO board
-// at once rather than on its next look (FUNC(appRadio)) - never under a press.
-{
-    [_x, {
-        if ((uiNamespace getVariable [QEGVAR(tacpad,appCurrent), ""]) isEqualTo "radio" && {[] call EFUNC(tacpad,appIdle)}) then {
-            {["radio"] call EFUNC(tacpad,openApp)} call CBA_fnc_execNextFrame;
-        };
-    }] call CBA_fnc_addEventHandler;
-} forEach [QEGVAR(voice,callRing), QEGVAR(voice,callState), QEGVAR(voice,netsChanged)];
+// The radio state each client publishes (tacbft_app_voip_fnc_radioPublish),
+// the RADIO board's recent contacts and its redraws are TAC-VOIP's
+// (tacbft_app_voip).

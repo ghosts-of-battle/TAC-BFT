@@ -1,0 +1,98 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 470'>
+<rect width='1000' height='470' fill='#1c1d20'/>
+<text x='20.0' y='28.0' font-family="Segoe UI, Arial, sans-serif" font-size='16' font-weight='700' fill='#e6edf3' text-anchor='start'>AIR BOARD: tablet app for C2, JFO and air leads</text>
+<text x='20.0' y='46.0' font-family="Segoe UI, Arial, sans-serif" font-size='11' font-weight='400' fill='#8b98a5' text-anchor='start'>Full-class devices. One row per aircraft. Data from each aircraft STATE page and auto reports.</text>
+<rect x='20.0' y='60.0' width='960.0' height='380.0' rx='6' fill='#0e1317' fill-opacity='1' stroke='#55585e' stroke-width='1.5'/>
+<text x='32.0' y='80.0' font-family="Consolas, 'Courier New', monospace" font-size='11' font-weight='700' fill='#7fb2ff' text-anchor='start'>AIR BOARD</text>
+<text x='968.0' y='80.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#8b98a5' text-anchor='end'>1547Z   5 aircraft   2 on station</text>
+<text x='32.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>CALLSIGN</text>
+<text x='132.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>TYPE</text>
+<text x='222.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>CREW</text>
+<text x='282.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>MISSION</text>
+<text x='372.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>STATUS</text>
+<text x='482.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>FUEL</text>
+<text x='552.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>WEAPONS</text>
+<text x='672.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>TOS LEFT</text>
+<text x='747.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>TASK</text>
+<text x='882.0' y='106.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#8b98a5' text-anchor='start'>LAST</text>
+<line x1='28.0' y1='112.0' x2='972.0' y2='112.0' stroke='#334' stroke-width='1'/>
+<rect x='28.0' y='119.0' width='944.0' height='24.0' rx='2' fill='none' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='32.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>HAWG 1</text>
+<text x='132.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>AH-99</text>
+<text x='222.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>2 P</text>
+<text x='282.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>CAS</text>
+<text x='372.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#3ecf8e' text-anchor='start'>ON STATION</text>
+<text x='482.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>62%</text>
+<text x='552.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>HELL 1  DAGR 6</text>
+<text x='672.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>18 min</text>
+<text x='747.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>NOMAD 1 9-LINE</text>
+<text x='882.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#f2b544' text-anchor='start'>IN 1546Z</text>
+<text x='32.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>HAWG 2</text>
+<text x='132.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>AH-99</text>
+<text x='222.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>2 P</text>
+<text x='282.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>CAS</text>
+<text x='372.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#3ecf8e' text-anchor='start'>ON STATION</text>
+<text x='482.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#f2b544' text-anchor='start'>33% JOKER</text>
+<text x='552.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>HELL 4  DAGR 12</text>
+<text x='672.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>6 min</text>
+<text x='747.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>-</text>
+<text x='882.0' y='164.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#f2b544' text-anchor='start'>JOKER 1544Z</text>
+<text x='32.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>DUSTOFF</text>
+<text x='132.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>UH-80</text>
+<text x='222.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>2 P</text>
+<text x='282.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>MEDEVAC</text>
+<text x='372.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='start'>EN ROUTE</text>
+<text x='482.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>71%</text>
+<text x='552.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>-</text>
+<text x='672.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>-</text>
+<text x='747.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>LZ BRONZE</text>
+<text x='882.0' y='194.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>WHEELS UP 1541Z</text>
+<text x='32.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>REAPER</text>
+<text x='132.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>MQ-4</text>
+<text x='222.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>AI</text>
+<text x='282.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>ISR</text>
+<text x='372.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#3ecf8e' text-anchor='start'>ON STATION</text>
+<text x='482.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>80%</text>
+<text x='552.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>-</text>
+<text x='672.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>2:10</text>
+<text x='747.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>NAI 3</text>
+<text x='882.0' y='224.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>ON STN 1450Z</text>
+<text x='32.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>LIFT 1</text>
+<text x='132.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>CH-67</text>
+<text x='222.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>2 P</text>
+<text x='282.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>LIFT</text>
+<text x='372.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#8b98a5' text-anchor='start'>ON GROUND</text>
+<text x='482.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>95%</text>
+<text x='552.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>-</text>
+<text x='672.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>-</text>
+<text x='747.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>PZ IRON  8 PAX</text>
+<text x='882.0' y='254.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#8b98a5' text-anchor='start'>WHEELS DN 1530Z</text>
+<rect x='28.0' y='298.0' width='600.0' height='100.0' rx='2' fill='#121a20' fill-opacity='1' stroke='#334' stroke-width='1'/>
+<text x='36.0' y='314.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='start'>MAP: hooked aircraft and its task</text>
+<circle cx='220.0' cy='360.0' r='4' fill='#7fb2ff' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='210.0' y='380.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#7fb2ff' text-anchor='start'>HAWG 1</text>
+<line x1='220.0' y1='360.0' x2='360.0' y2='340.0' stroke='#f2b544' stroke-width='1' stroke-dasharray='4 3'/>
+<polygon points='360,332 368,340 360,348 352,340' fill='none' stroke='#ff6b5b'/>
+<text x='372.0' y='343.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#ff6b5b' text-anchor='start'>TGT 0633 3961</text>
+<rect x='640.0' y='300.0' width='158.0' height='26.0' rx='3' fill='none' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='719.0' y='317.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#7fb2ff' text-anchor='middle'>MESSAGE</text>
+<rect x='805.0' y='300.0' width='158.0' height='26.0' rx='3' fill='none' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='884.0' y='317.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#7fb2ff' text-anchor='middle'>TASK</text>
+<rect x='640.0' y='332.0' width='158.0' height='26.0' rx='3' fill='none' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='719.0' y='349.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#7fb2ff' text-anchor='middle'>SET MISSION</text>
+<rect x='805.0' y='332.0' width='158.0' height='26.0' rx='3' fill='none' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='884.0' y='349.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#7fb2ff' text-anchor='middle'>HOOK ON MAP</text>
+<rect x='640.0' y='364.0' width='158.0' height='26.0' rx='3' fill='none' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='719.0' y='381.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#7fb2ff' text-anchor='middle'>SORT</text>
+<rect x='805.0' y='364.0' width='158.0' height='26.0' rx='3' fill='none' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='884.0' y='381.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#7fb2ff' text-anchor='middle'>FILTER</text>
+<rect x='28.0' y='418.0' width='74.0' height='16.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='65.0' y='430.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='middle'>1 AIR</text>
+<rect x='108.0' y='418.0' width='74.0' height='16.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='145.0' y='430.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='middle'>2 C2</text>
+<rect x='188.0' y='418.0' width='74.0' height='16.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='225.0' y='430.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='middle'>3 FIRES</text>
+<rect x='268.0' y='418.0' width='74.0' height='16.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='305.0' y='430.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='middle'>4 SQD</text>
+<text x='20.0' y='462.0' font-family="Segoe UI, Arial, sans-serif" font-size='10.5' font-weight='400' fill='#8b98a5' text-anchor='start'>Rows come from the aircraft themselves; AI aircraft fill what the game knows. TASK opens a message template addressed to that aircraft.</text>
+</svg>

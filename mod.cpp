@@ -1,5 +1,5 @@
-name = "TAC-BFT";
-description = "Ghosts of Battle - TAC-BFT";
+name = "TAC-BMS";
+description = "Ghosts of Battle - TAC-BMS";
 author = "YonV";
-overview = "TAC-BFT - Ghosts of Battle";
+overview = "TAC-BMS - Ghosts of Battle";
 dir = "@tacbft";

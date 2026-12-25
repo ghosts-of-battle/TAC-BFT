@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * [QEGVAR(devices,keyF1), ["", "comms", "squad"], 1] call tacbft_tacpad_apps_fnc_settingCycle
+ * [QEGVAR(devices,keyF1), ["", "msg", "squad"], 1] call tacbft_tacpad_apps_fnc_settingCycle
  *
  * Public: No
  */

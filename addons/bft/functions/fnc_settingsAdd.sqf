@@ -33,7 +33,7 @@ private _main = [
     QPATHTOF(ui\icons\BFT.paa),
     {},
     {
-        GVAR(enabled)
+        GVAR(on)
         && GVAR(mapSettings)
         && {visibleMap}
         && {leader group ACE_player isEqualTo ACE_player}

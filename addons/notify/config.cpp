@@ -8,7 +8,7 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"tacbft_main", "tacbft_common"};
         author = QAUTHOR;
-        authors[] = {"TAC-BFT"};
+        authors[] = {"TAC-BMS"};
         authorUrl = URL;
         VERSION_CONFIG;
     };

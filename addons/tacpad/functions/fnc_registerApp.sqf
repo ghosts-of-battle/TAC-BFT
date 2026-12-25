@@ -14,7 +14,7 @@
  * None
  *
  * Example:
- * ["squad", FUNC(appSquad)] call tacbft_tacpad_fnc_registerApp
+ * ["squad", tacbft_app_squad_fnc_app] call tacbft_tacpad_fnc_registerApp
  *
  * Public: Yes
  */

@@ -63,22 +63,12 @@ private _fnc_notSent = {
     [false, _reason]
 };
 
-if (!GVAR(enabled)) exitWith {["messaging is disabled"] call _fnc_notSent};
+if (!GVAR(on)) exitWith {["messaging is disabled"] call _fnc_notSent};
 
 ([_templateId, _payload] call FUNC(validate)) params ["_ok", "_why"];
 if (!_ok) exitWith {[_why] call _fnc_notSent};
 
 if (_addressees isEqualTo [] && _threadId == "") exitWith {["no addressee"] call _fnc_notSent};
-
-// THE EW GATE. The spectrum gets an opinion about the data link: inside a
-// jammer's core nothing leaves this set, and inside its falloff the send goes
-// out late. One read, at the single door every sender walks through, so the
-// TIC button, the ACE report and the composer cannot disagree about whether
-// the net is up. RECEIVING IS NEVER GATED - the server still pushes, the same
-// way a jammed radio still crackles; going quiet on receive would be
-// indistinguishable from the engine being broken.
-([] call FUNC(linkState)) params ["_link", "_factor"];
-if (_link >= 2) exitWith {["link denied - your position is jammed"] call _fnc_notSent};
 
 // The nonce is what makes a double-click harmless: the server keeps the ones it
 // has seen and drops a repeat, so a laggy send button cannot file two CASEVACs.
@@ -93,20 +83,9 @@ if (count _pin < 2) then {_pin = []};
 
 private _event = [player, _nonce, _templateId, _payload, _addressees, _threadId, _parentId, "", _tags, _pin];
 
-if (_link isEqualTo 1) then {
-    // DEGRADED TRANSMITS LATE, NOT NEVER. A message that silently vanishes is
-    // indistinguishable from a bug; a message that arrives seconds late is
-    // jamming a player can feel and move out of. The delay scales with the
-    // field strength at the moment of the press, and the set says what it is
-    // doing rather than looking slow.
-    private _delay = 1 + ceil (_factor * 9);
-    [{_this remoteExecCall [QFUNC(srvSubmit), SERVER_OWNER]}, _event, _delay] call CBA_fnc_waitAndExecute;
-    [_templateId, format ["Link degraded - transmitting in %1 s.", _delay]] call FUNC(notify);
-} else {
-    // By remoteExecCall, so the server knows which machine sent it and files
-    // it under that machine's player (review S7).
-    _event remoteExecCall [QFUNC(srvSubmit), SERVER_OWNER];
-};
+// By remoteExecCall, so the server knows which machine sent it and files it
+// under that machine's player (review S7).
+_event remoteExecCall [QFUNC(srvSubmit), SERVER_OWNER];
 
 // Where it went, for the RPT (2026-11-02): a card filed on a net rather than
 // to an asset's box is answered by nobody, and this is the line that says so.

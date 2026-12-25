@@ -6,6 +6,7 @@ prefix = "tacbft"
 include = [
     "mod.cpp",
     "README.md",
+    "mission/**/*",
 ]
 
 # Source material that must never reach a PBO.

@@ -7,17 +7,22 @@ PREP(theme);
 PREP(hexOf);
 PREP(rgbOf);
 PREP(place);
+// The grid layout helper every workspace places its panels with (O38).
+PREP(grid);
+PREP(gridTracks);
 
 // The drawing vocabulary. Every panel is built from these four, so a kicker is
 // the same kicker and a 2px rule is the same 2px rule wherever it appears.
 PREP(textH);
-PREP(textPx);
+PREP(fontH);
 PREP(textSize);
 PREP(xmlSafe);
 
 // Formatting a roster reads the same everywhere, so these sit with the shell
 // rather than with the panels - the reader needs them and cannot reach up.
 PREP(clock);
+PREP(chatKey);
+PREP(chatRows);
 PREP(rankShort);
 PREP(roleShort);
 PREP(drawFill);
@@ -31,6 +36,9 @@ PREP(headerMeta);
 // place; a change key to skip a redraw that would draw the same; one redraw
 // per frame.
 PREP(retext);
+PREP(textAt);
+PREP(textWidth);
+PREP(scrollW);
 PREP(changed);
 PREP(liveStore);
 PREP(liveApply);
@@ -39,6 +47,14 @@ PREP(nextFrameOnce);
 // Panel lifecycle
 PREP(register);
 PREP(registerApp);
+// The apps any mod declares in CfgTacbftApps (MENU, app keys, hints).
+PREP(appConfig);
+PREP(appAllowed);
+PREP(appPane);
+PREP(appPaneRect);
+PREP(registerPaneLayer);
+PREP(readerPaneLayer);
+PREP(readerRadialItems);
 PREP(build);
 PREP(open);
 PREP(close);
@@ -55,6 +71,20 @@ PREP(openApp);
 PREP(appAlive);
 PREP(appIdle);
 PREP(appFrame);
+PREP(appFit);
+PREP(radioRegister);
+PREP(radioBoard);
+PREP(radioInput);
+PREP(radioPress);
+PREP(radioKeepScroll);
+PREP(radioRefresh);
+PREP(radioSetups);
+PREP(radioSetupSet);
+PREP(radioSetupLoad);
+// The reach bars beside a man (the voice mod's spec, "reach")
+PREP(reachBars);
+PREP(reachPaint);
+PREP(reachTick);
 PREP(appClose);
 PREP(appExits);
 PREP(appHost);
@@ -63,16 +93,33 @@ PREP(appHost);
 PREP(openReader);
 PREP(readerClose);
 PREP(readerDraw);
+PREP(readerGround);
 PREP(readerInput);
 PREP(readerThreadView);
+PREP(readerThreadList);
+// A list host's layout of the reader (the ATAK phones, the BMS handheld big).
+PREP(readerPhone);
+PREP(readerChannels);
+PREP(readerThreads);
+PREP(readerThreadRows);
+PREP(readerNetList);
+PREP(readerPick);
+PREP(readerLineSend);
+PREP(readerTilePress);
+PREP(readerThreadAct);
+PREP(phoneButton);
+PREP(phoneLine);
 PREP(readerNetView);
 PREP(readerComposer);
 PREP(readerRail);
+PREP(readerRoster);
 PREP(readerList);
 PREP(readerRow);
 PREP(readerChip);
 // The one chip primitive (notes, 2026-10-30), and its measure
 PREP(drawChip);
+PREP(listRow);
+PREP(listHead);
 PREP(chipWidth);
 PREP(readerPreview);
 PREP(readerCard);
@@ -82,6 +129,7 @@ PREP(readerKv);
 PREP(readerReplies);
 PREP(readerQuick);
 PREP(readerQuickTiles);
+PREP(replyList);
 // What a thread takes from this player (2026-11-02) - one rule for every
 // place that offers a reply - and a new task for its asset, in it.
 PREP(threadLegal);
@@ -94,6 +142,7 @@ PREP(composeFrago);
 PREP(composeFragoPayload);
 PREP(fragoSame);
 PREP(composePreviewText);
+PREP(composePreviewFit);
 PREP(composeShortDefault);
 PREP(readerCallUnits);
 PREP(readerMarkers);
@@ -109,6 +158,7 @@ PREP(composeTargets);
 // Composing, drawn into the reader's right pane rather than into a window of
 // its own: the message body, the template picker, the picked template's card.
 PREP(composeOpen);
+PREP(myGrid);
 PREP(composePane);
 PREP(composePicker);
 PREP(composeToPicker);
@@ -168,6 +218,7 @@ PREP(markerGrids);
 
 // Quick answers on the walking view: numpad 6-9 answer what an asset asks.
 PREP(askLocal);
+PREP(askThread);
 PREP(askChanged);
 PREP(askTraffic);
 PREP(askChoice);
@@ -176,3 +227,30 @@ PREP(askItems);
 PREP(askCurrent);
 PREP(askView);
 PREP(askKey);
+PREP(registerRadial);
+PREP(radialAttach);
+PREP(radialContext);
+PREP(radialItems);
+PREP(radialSeat);
+PREP(allInAsk);
+PREP(allInRadial);
+PREP(allInSeats);
+PREP(allInShow);
+PREP(srvAllIn);
+PREP(radialOpen);
+PREP(radialPick);
+PREP(radialHover);
+PREP(radialSub);
+PREP(radialTextW);
+PREP(readerRadialSend);
+PREP(radialClose);
+PREP(pointBox);
+PREP(pointBoxAt);
+PREP(compass);
+PREP(compassSize);
+PREP(compassTick);
+PREP(helpShow);
+PREP(helpHide);
+PREP(hoverHelp);
+PREP(radialBusy);
+PREP(mapDragBreak);

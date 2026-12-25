@@ -1,0 +1,7 @@
+// TAC-BFT: the mission's radio set-up, message cards, vehicle seats and quick replies, in tac\bft\. Add this
+// line to your description.ext.
+#include "tac\bft\bft.hpp"
+
+// Every other TAC-BFT value is a CBA setting (Addon Options). This line makes
+// the game read this mission's cba_settings.sqf.
+cba_settings_hasSettingsFile = 1;

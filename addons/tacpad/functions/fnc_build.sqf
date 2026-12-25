@@ -111,9 +111,9 @@ if (_chrome) then {
     // size nobody could read. Bold uppercase carries it on its own.
     private _title = _display ctrlCreate [QGVAR(cell), IDC_TITLE(_slot), _group];
     _title ctrlSetPosition [_bx + _pad, _by, (_w - 2 * _bx) * 0.58, _headerH];
-    _title ctrlSetFontHeight (TEXT_BASE * pixelH * pixelGrid * HOST_K * GVAR(textScale) * GVAR(uiScale));
+    _title ctrlSetFontHeight ([] call FUNC(fontH));
     _title ctrlSetStructuredText parseText format [
-        "<t font='RobotoCondensedBold' size='0.85' color='%1'>%2</t>",
+        "<t font='RobotoCondensedBold' size='1' color='%1'>%2</t>",
         _ink call BIS_fnc_colorRGBAtoHTML,
         [toUpper (_panel get "title")] call FUNC(xmlSafe)
     ];
@@ -124,7 +124,7 @@ if (_chrome) then {
     // the title's box ends, so the two can never print over each other.
     private _meta = _display ctrlCreate [QGVAR(cell), IDC_META(_slot), _group];
     _meta ctrlSetPosition [_bx + (_w - 2 * _bx) * 0.58, _by, (_w - 2 * _bx) * 0.42 - _pad, _headerH];
-    _meta ctrlSetFontHeight (TEXT_BASE * pixelH * pixelGrid * HOST_K * GVAR(textScale) * GVAR(uiScale));
+    _meta ctrlSetFontHeight ([] call FUNC(fontH));
     _meta ctrlCommit 0;
 };
 

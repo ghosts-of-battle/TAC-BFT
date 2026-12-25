@@ -109,7 +109,7 @@ TAC//MSG draws - the rail, the list and its filter, the thread and net views,
 the composer, the template and recipient pickers, the report card, the quick
 replies, the FLASH banner - is drawn into that root or onto the device, and
 its edit boxes are created into the device dialog, which takes keyboard
-focus. The comms app's COMPOSE, NEW, OPEN FULL on the docked reader and the
+focus. Device key 1 (TAC//MSG; COMMS merged in, O19), NEW, OPEN FULL on the docked reader and the
 keybind all arrive here. On the vanilla map, and in tablet mode with no device
 open, the reader is the dialog it always was.
 
@@ -137,6 +137,23 @@ view is a list of rows and is not changed.
 
 ## Composing
 
+**On the tablet the contacts are under the traffic** (user, 2026-12-13):
+`readerRoster` draws ON NET, every player by squad, in the lower part of the
+traffic column (`READER_LIST_SHARE`); it scrolls. Press a man, or MSG on a squad,
+to write. The nets have their own column left of the traffic, over the map, kept
+open (`PANE_MSG`; user, 2026-12-20: "add the nets here" - it was a NET drop-down),
+and the traffic column is `READER_PANE_LIST_W` of the pane. In the dialog ON NET is
+the rail's foot, as it was. The window's ground is made again on every redraw (`readerGround`).
+
+**Reach bars** (user, 2026-12-24): with ACRE or TFAR, every other man on ON NET
+has his reach by radio left of his role - three bars rising left to right
+(`reachBars`). The bars he is reached with are in the ink, the rest dim; all
+three red when he is out of reach; all dim while it is not known yet. The voice
+mod's addon works it out (its RADIO spec's `reach`, `radioRegister`; the
+radio_acre and radio_tfar READMEs say how). `reachTick` asks it every
+`REACH_EVERY_S` (3) seconds, only for the men whose bars are drawn, and stops
+when none are. Without ACRE or TFAR there are no bars. Not checked in game.
+
 **There is no compose window.** Composing is a state of the reader's right pane:
 NEW and + TEMPLATE switch what the right third of the screen is showing, and the
 nets, the traffic list and the thread being answered all stay on screen while the
@@ -150,7 +167,7 @@ thread it opens is the same kind of thing as every other thread.
 
 | | |
 |---|---|
-| `composeOpen` | put the pane into compose — thread, template, whether to open on the picker, addressees, answers to start with |
+| `composeOpen` | put the pane into compose — thread, template, whether to open on the picker, addressees, answers to start with, a point the picked card takes as its location |
 | `composePane` | header, addressing, the message box or the card, SEND |
 | `composePicker` | the deck as cards, two up, with what each one will ask for |
 | `composeCard` | the inserted template's lines, two columns, a control per field type |
@@ -291,7 +308,13 @@ to call ai support"; built, not seen in game). The tiles are
    player crew it went to - gets the rule below.
 3. **Every other thread:** the one-tap replies (no fields) its card answers
    with (`replyableWith`, where the card names any), then the player's Quick
-   replies setting - as before.
+   replies setting - as before. **MY GRID is the first tile** (2026-12-24),
+   where the thread takes words: `MY GRID <grid>` sent in one press, on the
+   tablet and on the device keys (`myGrid`; the map tools' ten-digit grid
+   when loaded). SEND SITREP comes after it.
+
+**MY GRID in compose** (2026-12-24). Beside + TEMPLATE on a plain message:
+your grid at the end of what is typed.
 
 Only what the server would take is drawn: a card the deck lacks, one the
 thread's state refuses (`allowedFrom`), or one only the issuer, the
@@ -344,11 +367,8 @@ is asked for, and there are three honest ways to answer it: **CURRENT LOC**,
 Either button stores a real position and shows it as a grid, so the thread
 anchors somewhere the map can pin and the text can still be typed over.
 
-**"Where I am" is where the GPS says** (`tacbft_ew_fnc_gpsHere`, when EW is
-loaded) - CUR LOC on a card, CURRENT LOC on the compose pin and + GRID in a
-reply all take it: the false position when the set is spoofed (it does not
-know), the held fix with a warning on the rail when it is SUSPECT, and
-nothing - with "NO GPS FIX" on the rail - when it is denied. Type the grid.
+**"Where I am" is where he stands** - CUR LOC on a card, CURRENT LOC on the
+compose pin and + GRID in a reply all take it.
 
 The one exception is FILE CASEVAC FOR *name* in the squad app, which fills the
 pick-up site with that man's position — because the button names the man it is
@@ -494,13 +514,11 @@ All eight are switchable in game from the settings app, which shows them as the
 three tokens they are made of rather than as eight words. The website offers
 the same eight (DIVINER_Web `src/schemes.php`).
 
-**A mission can add its own row.** `TACBFT_TacpadSchemes` in the mission's
-`config\config_tacpad.hpp` — one class per preset, `name` plus `ground`, `ink`
-and `accent` — is drawn under the shipped eight as MISSION PRESETS. Each one is
-the `custom` scheme with its three tokens filled in, so a unit palette costs the
-mission one file and this addon nothing: there is no extra scheme name here,
-and there is nothing for a mission that does not define any to fall over.
-See `tacbft_tacpad_apps_fnc_missionSchemes`.
+**A mission can add its own row.** Two themes in the mission's
+`tac\bft\themes.hpp` (class `CfgTacbftThemes`, Theme1 / Theme2), each a name
+and five colours, are drawn under the shipped eight as THIS MISSION'S. Each one
+is the `custom` scheme with its tokens filled in: there is no extra scheme name
+here, and an empty name is no theme. See `tacbft_tacpad_apps_fnc_missionSchemes`.
 
 Reading the player's Arma interface colours was tried and **dropped**. It made
 the tacpad a different mod on every machine, and the near-white ink most people
@@ -520,9 +538,9 @@ Two levers, deliberately separate:
 | `uiScale` | a **scale** — the same layout, smaller or larger: panels, rows and type together |
 
 A player who wants big text on a small suite can have both. The settings screen's
-**UI SIZE** section steps `uiScale` by 1, 5 or 10 percent in either direction with
-a RESET TO 100%, because "a bit smaller" is a press rather than a number to look
-up; the slider behind it is still in Addon Options.
+**DISPLAY** section steps `uiScale` and `textScale` with - and +, 5 and 10 percent
+a press, with a row that puts both back to 100%; the sliders behind them are
+still in Addon Options.
 
 `uiScale` multiplies a panel's placed **width and height**, not its position — a
 suite taken down ten percent keeps every panel where its corner was and gives the
@@ -608,6 +626,53 @@ that type's questions to ask instead (`ASK_CREW_QUESTIONS`). `askChoice`
 (Public) puts a local choice on the same keys. The ECOTI building mark uses
 it for its colour.
 
+ALL IN? (user, 2026-12-24) is a crew's question to every passenger aboard, in
+any vehicle with more than `ALL_IN_SEATS_OVER` (3) passenger seats - cargo and
+fire-from seats, never the crew's (`allInSeats`). The crew asks it from the
+radial menu (`allInRadial`), or with ALL IN? from a support request's crew
+questions. The server (`srvAllIn`) puts it on every passenger's F7 / F8
+(`allInShow`, through `askChoice`). The first answer settles it for all: it
+comes down everywhere, and the crew get a popup with the answer and who gave
+it, timed by the notification Duration setting. Crew or passenger is the
+radial menu's seat test (`radialSeat`).
+
+## Calling hooks
+
+The base BFT has no calling (docs/new/DESIGN_OS.md O27). `GVAR(callHooks)`
+(`tacbft_tacpad_callHooks`, made in `XEH_preInit`) is id -> code, filled at
+postInit by the mod that adds calling - TAC-VOIP's `tacbft_app_voip`. Every
+place TAC-BFT keeps for calling asks it, and with nothing registered shows
+nothing for calling. The ids, their arguments and answers are listed in
+`XEH_preInit.sqf`. Here: the reader's quick CALL (`readerQuick`) is drawn only
+while "dial" is registered, and rings through it.
+
+## The radial wheel
+
+The ATAK tap wheel (user, 2026-12-24). A map opts in with `radialAttach`: the
+MAP FIRST tablet and the ATAK device do. A left press held `RADIAL_HOLD_S`
+without moving opens `radialOpen` on that point.
+
+- **The ring**: dark, centred on the press, one segment an item, one white line
+  icon a segment, no words. At most `RADIAL_RING_MAX` (8) segments; with more,
+  the last is MORE, which turns the page. The map is not dimmed.
+- **The name**: the segment under the mouse is lit, and its name shows in the
+  last row of the tapped-point box (`radialHover`, `radialPick`). A disabled
+  item is faded there and on the ring, and does nothing. A destructive one
+  (DELETE) has its icon in the bad colour.
+- **The tapped-point box**, top right of the map, top left when the ring is
+  under it: what was pressed (its name, or POINT), grid, height MSL, range and
+  bearing from me, then the provider's own lines.
+- A press off the ring, or ESC, closes it. A press on an item closes it and
+  runs the item.
+- Who fills it: target providers say what is under the press, item providers
+  what can be done with it (`registerRadial`). An item is
+  `[label, code, enabled, danger, icon]`. The icon is optional: without it the
+  wheel picks one by label (`RADIAL_ICONS`), else a plain one.
+- The art is `tools/gen_radial_art.py`. It draws the ring in 1 to 8 segments
+  and the lit segments, and renders the icons into `data/radial`. The icons
+  come from `art/radial/icons`, `art/key_icons` and `art/bar_icons`. Re-run it
+  after changing the ring's radii, the count or `RADIAL_ICONS`.
+
 <!-- generated below this line by tools/gen_addon_readmes.py - do not edit -->
 
 ## Requires
@@ -622,6 +687,8 @@ it for its colour.
 
 ## CBA settings
 
+The player's own, in Addon Options.
+
 | Setting | Type | Name |
 |---|---|---|
 | `tacbft_tacpad_enabled` | CHECKBOX | Enable tacpad |
@@ -632,9 +699,13 @@ it for its colour.
 | `tacbft_tacpad_customGround` | EDITBOX | Custom: ground |
 | `tacbft_tacpad_customInk` | EDITBOX | Custom: text |
 | `tacbft_tacpad_customAccent` | EDITBOX | Custom: accent |
+| `tacbft_tacpad_buttonColour` | EDITBOX | Button colour |
+| `tacbft_tacpad_buttonText` | EDITBOX | Button text colour |
 | `tacbft_tacpad_quickReplies` | EDITBOX | Quick replies |
 | `tacbft_tacpad_uiScale` | SLIDER | UI size |
 | `tacbft_tacpad_textScale` | SLIDER | Text size |
+| `tacbft_tacpad_compassDay` | COLOR | Compass day colour |
+| `tacbft_tacpad_compassNight` | COLOR | Compass night colour |
 
 ## Functions
 
@@ -743,6 +814,7 @@ it for its colour.
 - `tacbft_tacpad_fnc_readerQuick`
 - `tacbft_tacpad_fnc_readerQuickTiles`
 - `tacbft_tacpad_fnc_readerRail`
+- `tacbft_tacpad_fnc_readerRoster`
 - `tacbft_tacpad_fnc_readerReplies`
 - `tacbft_tacpad_fnc_readerRow`
 - `tacbft_tacpad_fnc_readerThreadView`
@@ -758,7 +830,6 @@ it for its colour.
 - `tacbft_tacpad_fnc_starterInReport`
 - `tacbft_tacpad_fnc_taskInThread`
 - `tacbft_tacpad_fnc_textH`
-- `tacbft_tacpad_fnc_textPx`
 - `tacbft_tacpad_fnc_textSize`
 - `tacbft_tacpad_fnc_theme`
 - `tacbft_tacpad_fnc_threadLegal`

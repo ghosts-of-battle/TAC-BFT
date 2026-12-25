@@ -37,6 +37,8 @@ _display setVariable [QGVAR(exitWired), true];
 _display displayAddEventHandler ["KeyDown", {
     params ["", "_key"];
     if (_key isNotEqualTo KEY_ESCAPE) exitWith {false};
+    // ESC that closed the radial menu closes nothing else.
+    if ([] call FUNC(radialBusy)) exitWith {[] call FUNC(radialClose); true};
     [] call FUNC(appClose)
 }];
 
@@ -45,10 +47,13 @@ private _map = _display displayCtrl IDC_HOST_MAP;
 if (!isNull _map) then {
     _map ctrlAddEventHandler ["MouseButtonDown", {
         params ["", "_button"];
-        if (_button isNotEqualTo 0) exitWith {false};
+        if (_button isNotEqualTo 0 || {[] call FUNC(radialBusy)}) exitWith {false};
         // AN APP THAT HOLDS THE MAP keeps it: a press there is the app's input
         // (a support target, a grid), not a way out. FUNC(appClose) releases it.
         if ((uiNamespace getVariable [QGVAR(appMapClaim), ""]) isNotEqualTo "") exitWith {false};
+        // MAP FIRST: the app is a pane and the map beside it stays live
+        // (docs/new/PLAN_ATAK_STYLE.md step 13); its CLOSE or ESC closes it.
+        if ((uiNamespace getVariable [QGVAR(paneHandler), {}]) isNotEqualTo {}) exitWith {false};
         [] call FUNC(appClose)
     }];
 };

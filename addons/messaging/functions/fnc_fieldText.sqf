@@ -1,7 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * One field's value as the card prints it - a tick as its prefix, a grid as
+ * One field's value as the card prints it - a tick as its prefix (a
+ * one-letter code as its hint, P as Possible enemy troops), a grid as
  * the grid with the marker's name beside it, anything else as it was typed.
  * FUNC(render)'s own reading, split out (2026-11-09) so a FRAGO's changed
  * lines read the same way (FUNC(fragoLines)). "" when there is nothing to say.
@@ -34,7 +35,13 @@ switch (_field getOrDefault ["type", "text"]) do {
         private _on = if (_value isEqualType false) then {_value} else {
             _value isEqualType "" && {(toLower _value) in ["true", "yes", "x", "1"]}
         };
-        if (_on) then {[_prefix, "yes"] select (_prefix == "")} else {""};
+        // Its words, not its letter (user, 2026-12-24, 9-line line 6: "a P
+        // ... Security pickup site. That needs to be a full word", "for all
+        // 4 options there"): a one-letter code reads as its hint; a word
+        // (GREEN, LAND, RTB) stays as it is.
+        private _hint = trim (_field getOrDefault ["hint", ""]);
+        private _code = count trim _prefix isEqualTo 1 && _hint != "";
+        if (_on) then {[[_prefix, "yes"] select (_prefix == ""), _hint] select _code} else {""};
     };
     case "grid": {
         // A position, or the grid a player typed.

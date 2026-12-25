@@ -13,7 +13,7 @@ class CfgPatches {
             "cba_xeh"
         };
         author = QAUTHOR;
-        authors[] = {"TAC-BFT"};
+        authors[] = {"TAC-BMS"};
         authorUrl = URL;
         VERSION_CONFIG;
     };

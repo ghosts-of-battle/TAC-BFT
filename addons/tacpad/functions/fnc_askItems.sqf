@@ -13,6 +13,8 @@
  *   RIGHT, and one of them the distance pick - 25 to 400 m and BACK.
  * - A CREW'S QUESTIONS: ASK_CREW_QUESTIONS for the card it was sent.
  * - A LOCAL CHOICE: its words (FUNC(askChoice)).
+ * - A THREAD'S REPLIES (FUNC(askThread)): the tablet's quick tiles for the
+ *   thread (FUNC(readerQuickTiles)) that file, compose or task in one press.
  *
  * Arguments:
  * 0: Id - thread id or local key <STRING>
@@ -36,6 +38,15 @@ if (_kind isEqualTo ASK_MODE_LOCAL) exitWith {
 };
 
 if (isNil QEFUNC(messaging,template)) exitWith {[]};
+
+// A thread's replies (FUNC(askThread)): the tablet's quick tiles for it, the
+// ones a key can do.
+if (_kind isEqualTo ASK_MODE_THREAD) exitWith {
+    ((missionNamespace getVariable [QEGVAR(messaging,cache), createHashMap]) getOrDefault [_id, []]) params [["_thread", createHashMap], ["_messages", []]];
+    if (count _thread isEqualTo 0) exitWith {[]};
+    (([_thread, _messages, [_id, _thread] call FUNC(threadLegal)] call FUNC(readerQuickTiles)) param [1, []]) select {(_x param [1, ""]) in ASK_THREAD_ACTS}
+};
+
 private _rootId = _ask getOrDefault ["rootId", ""];
 
 if (_kind isEqualTo ASK_MODE_CREW) exitWith {

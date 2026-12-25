@@ -39,4 +39,4 @@ if (_open) exitWith {[true] call FUNC(composeFireTick)};
 
 GVAR(composeFireKey) = [];
 GVAR(composeFire) = [];
-if (!isNil QEFUNC(support,cardPreview)) then {[] call EFUNC(support,cardPreview)};
+if (!isNil QEFUNC(support,cardPreview)) then {[] call OPTFUNC(support,cardPreview)};

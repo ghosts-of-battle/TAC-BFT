@@ -4,7 +4,7 @@
  * The key: opens the tablet, or closes it if it is open.
  *
  * Arguments:
- * 0: Device class in CfgJmfsbDevices <STRING> (optional, default "large")
+ * 0: Device class in CfgTacbftDevices <STRING> (optional, default "large")
  *
  * Return Value:
  * Now open <BOOL>

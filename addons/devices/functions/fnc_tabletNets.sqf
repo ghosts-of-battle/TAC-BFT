@@ -8,23 +8,15 @@
  * makes that net the active one (FUNC(netSelect)), as its SELECT NET key
  * does; the frame's LEFT / RIGHT keys page the live tiles, not the nets.
  *
- * ONE PAGE OF FOUR (user, 2026-11-07): the twelve net buttons are three pages
- * of four (FUNC(netButtons)); the row shows the page the walking view shows,
- * numbered 1-4, with a < 2/3 > pager left of GLOBAL while more than one page
- * has nets (FUNC(netPageStep)).
+ * ALL EIGHT (user, 2026-12-13: "8 radio or von chips in this view"): every net
+ * button at once (FUNC(netButtons)), numbered 1-8; with TFAR or ACRE a row per
+ * radio carried, its layout's channels (FUNC(radioRowsDraw)).
  *
  * THE OUTLINE IS THE NET'S STATE, the walking view's answer (FUNC(netOutline)):
- * green good, amber weak or jammed, red no route (never hidden), dim muted.
+ * green good, amber weak, red no route (never hidden), dim muted.
  * Each label carries its SELECT NET number. The tag at a cell's right is its ear (L / B / R); a muted
  * net's name is dim; a ringing call with no call net yet is a RING cell in the
  * alert colour.
- *
- * THE GLOBAL BUTTON (user, 2026-10-21: "give leaders a tablet button to use
- * the global net"; "not is leader but atl tl's and all of hhc"): a man the
- * comm plan puts on C2 - TLs, ATLs, all of HHC - or an admin, under game
- * voice, gets a GLOBAL cell at the row's right end (tacbft_voice_fnc_canGlobal). A press puts him on Global
- * - the cell goes red, push-to-talk reaches everyone - and a second press
- * takes him back to his active net (tacbft_voice_fnc_global).
  *
  * DARK ROW, LIGHT ACTIVE CELL (art/images/tablet_screen.png): the row and the
  * idle cells are ink with labels in the ground colour; only the active net is
@@ -33,6 +25,12 @@
  * Arguments:
  * 0: The row's body <CONTROL>
  * 1: The rows' last drawn keys <HASHMAP>
+ * 3: The chips' font height, -1 for the one text size (the ATAK's is smaller) <NUMBER> (optional, default -1)
+ * 2: The ATAK's radio chips (user, 2026-12-24): with TFAR or ACRE only, one
+ *    chip a radio - its short name and channel - for the first TABLET_NET_STACK
+ *    radios, stacked one above the other at the bottom; nothing without TFAR
+ *    or ACRE ("the radio chips are only visible if TFAR or ACRE are loaded")
+ *    <BOOL> (optional, default false)
  *
  * Return Value:
  * Redrawn <BOOL>
@@ -43,40 +41,58 @@
  * Public: No
  */
 
-params [["_body", controlNull, [controlNull]], ["_keys", createHashMap, [createHashMap]]];
+params [["_body", controlNull, [controlNull]], ["_keys", createHashMap, [createHashMap]], ["_activeOnly", false, [false]], ["_fontH", -1, [0]]];
 if (isNull _body) exitWith {false};
 
-// ONE PAGE OF THE TWELVE NET BUTTONS (user, 2026-11-07; FUNC(netButtons)):
-// [label, active, outline, ear, muted, ring, transmitting, receive only] per
-// cell of the page shown, [] for an empty one.
-private _buttons = [] call FUNC(netButtons);
-_buttons params ["", "_page", "_pages"];
-private _cells = ([_buttons] call FUNC(overlayNets)) apply {
-    if (_x isEqualTo []) then {[]} else {
-        _x params ["", "_label", "_active", "", "", "_ear", "_muted", "_kind", "", ["_tx", false, [false]], ["_receiveOnly", false, [false]]];
-        [[_label, format ["%1 %2", NET_TX_TAG, _label]] select _tx, _active, [[_x] call FUNC(netOutline), COLOUR_TX] select _tx, _ear, _muted, _kind isEqualTo NET_KIND_RING, _tx, _receiveOnly]
-    };
+// TFAR and ACRE: a row of chips per radio carried (FUNC(radioRowsDraw)).
+private _radioRows = [] call FUNC(netChannels);
+if (_radioRows isNotEqualTo [] && !_activeOnly) exitWith {[_body, _keys, _radioRows] call FUNC(radioRowsDraw)};
+
+// [label, active, outline, ear, muted, ring, transmitting, receive only,
+// transmit risk (FUNC(netRisk))] per net button, [] for an empty one.
+private _cells = if (_activeOnly) then {
+    // THE ATAK'S CHIPS (user, 2026-12-24: "two chips ... one above the other
+    // ... first radio, second radio. Or SR LR for TFAR"; "the second chip is
+    // only loaded if there's an LR or a second radio"): each radio's lit
+    // channel, its short name in front.
+    ((_radioRows select [0, TABLET_NET_STACK]) apply {
+        _x params ["_short", "", ["_chips", [], [[]]]];
+        private _lit = _chips select {_x # 1};
+        if (_lit isEqualTo []) then {[]} else {
+            (_lit # 0) params ["_name", "", "_ear", "_tx"];
+            private _label = format ["%1 %2", _short, _name];
+            [[_label, format ["%1 %2", NET_TX_TAG, _label]] select _tx, true, [COLOUR_NET_OK, COLOUR_TX] select _tx, _ear, false, false, _tx, false, [_name] call FUNC(netRisk)]
+        };
+    }) select {_x isNotEqualTo []}
+} else {
+    ([[], true] call FUNC(overlayNets)) apply {
+        if (_x isEqualTo []) then {[]} else {
+            _x params ["", "_label", "_active", "", "", "_ear", "_muted", "_kind", "", ["_tx", false, [false]], ["_receiveOnly", false, [false]]];
+            [[_label, format ["%1 %2", NET_TX_TAG, _label]] select _tx, _active, [[_x] call FUNC(netOutline), COLOUR_TX] select _tx, _ear, _muted, _kind isEqualTo NET_KIND_RING, _tx, _receiveOnly, [_x param [3, ""], _x param [11, ""]] call FUNC(netRisk)]
+        };
+    }
 };
-private _paged = count _pages > 1;
-private _mark = format [NET_PAGE_MARK, (_pages find _page) + 1, count _pages];
 
-private _global = !isNil QEFUNC(voice,global)
-    && {(missionNamespace getVariable [QEGVAR(voice,system), ""]) isEqualTo VOICE_SYSTEM_VON}
-    && {[player] call OPTFUNC(voice,canGlobal)};
-private _globalOn = _global && {missionNamespace getVariable [QEGVAR(voice,globalOn), false]};
-
-private _key = str [_cells, _global, _globalOn, _paged, _mark];
+private _key = str [_cells, _activeOnly];
 if (_key isEqualTo (_keys getOrDefault ["nets", ""])) exitWith {false};
 _keys set ["nets", _key];
 
 {ctrlDelete _x} forEach (allControls (ctrlParent _body) select {(ctrlParentControlsGroup _x) isEqualTo _body});
+// The ATAK with no TFAR / ACRE radio: no chips at all.
+if (_activeOnly && {_cells isEqualTo []}) exitWith {true};
 
-([] call EFUNC(tacpad,theme)) params ["_ground", "_ink", "_accent", "_line"];
-private _solid = [_ground # 0, _ground # 1, _ground # 2, 1];
+([] call EFUNC(tacpad,theme)) params ["", "", "_accent", "_line"];
+// The row is the scheme's bar (FUNC(theme)): _ink its colour, _solid what
+// stands on it - the ink and the ground by day, dark with light words on a
+// night scheme.
+private _ink = ["bar"] call EFUNC(tacpad,theme);
+private _solid = ["barText"] call EFUNC(tacpad,theme);
+private _activeFill = ["barActive"] call EFUNC(tacpad,theme);
+private _activeText = ["barActiveText"] call EFUNC(tacpad,theme);
 (ctrlPosition _body) params ["", "", "_w", "_h"];
 private _unitW = _w / TABLET_DESIGN_W;
 private _gapX = TABLET_GAP * _unitW;
-private _gapY = _h * TABLET_GAP / TABLET_ROW_NETS;
+private _gapY = _h * TABLET_NET_GAP_Y / TABLET_ROW_NETS;
 
 // The row is ink, so what is dim on it is the ground moved towards the ink by
 // the shell's own dim mix - the "dim" token turned over.
@@ -94,7 +110,7 @@ private _noVoice = switch (true) do {
     default {""};
 };
 if (_cells isEqualTo [] && _noVoice isNotEqualTo "") exitWith {
-    [_body, [_gapX, 0, _w - 2 * _gapX, _h], _noVoice, _dimOnInk, TABLET_TEXT_NET, true] call EFUNC(tacpad,drawText);
+    [_body, [_gapX, 0, _w - 2 * _gapX, _h], _noVoice, _dimOnInk, TEXT_BODY, true] call EFUNC(tacpad,drawText);
     true
 };
 // ON NO NET THE ROW KEEPS ITS SHAPE (review 2026-11-01, item 2.6): it was one
@@ -102,79 +118,63 @@ if (_cells isEqualTo [] && _noVoice isNotEqualTo "") exitWith {
 // appeared. Now the cells are drawn as usual and the first one is a dim cell
 // reading NO NET - same height, same place.
 private _noNet = _cells isEqualTo [];
+// THE ATAK'S CHIP AS WIDE AS ITS WORDS at the one text size, grown to the
+// left (user, 2026-12-24, S20: "The radio chip is unreadable" - the name was
+// shrunk to fit a fixed width).
+if (_activeOnly) then {
+    private _chipH = (_h - (TABLET_NET_STACK + 1) * _gapY) / TABLET_NET_STACK;
+    if (_fontH <= 0) then {_fontH = [] call EFUNC(tacpad,fontH)};
+    private _need = selectMax (_cells apply {(_x # 0) getTextWidth [FONT_LABEL_BOLD, _fontH]}) / NET_CHIP_FIT_K + 2 * _chipH * pixelW / pixelH + 2 * _gapX;
+    if (_need > _w) then {
+        (ctrlPosition _body) params ["_bx", "_by"];
+        _body ctrlSetPosition [(_bx - (_need - _w)) max 0, _by, _need, _h];
+        _body ctrlCommit 0;
+        _w = _need;
+    };
+};
 
 // NO "0 <" / "> ." ENDS (user, 2026-10-21, the corners: the font has no
 // arrow glyphs, so a bare "0" and "." sat in the screen's corners). The
 // frame's own LEFT / RIGHT keys step the nets.
 
-// The GLOBAL button, at the right end.
-private _globalW = [0, TABLET_NET_GLOBAL_W * _unitW] select _global;
-if (_global) then {
-    private _rect = [_w - _gapX - _globalW, _gapY, _globalW, _h - 2 * _gapY];
-    [_body, _rect, [_ink, COLOUR_TX] select _globalOn] call EFUNC(tacpad,drawFill);
-    [_body, _rect, [_dimOnInk, COLOUR_TX] select _globalOn, NET_EDGE_PX] call EFUNC(tacpad,drawFrame);
-    [_body, _rect, [GLOBAL_LABEL_OFF, GLOBAL_LABEL_ON] select _globalOn, [_solid, COLOUR_TEXT] select _globalOn, TABLET_TEXT_NET, true, "center"] call EFUNC(tacpad,drawText);
-    [_body, _rect, {[] call OPTFUNC(voice,global)}] call EFUNC(tacpad,drawHit);
-};
-
-// A PAGE'S FOUR EQUAL CELLS ACROSS THE WIDTH whatever the count (notes,
-// 2026-10-30; four since the net pages, 2026-11-07), NET_CELL_PX_TABLET tall,
+// EIGHT EQUAL CELLS ACROSS THE WIDTH whatever the count, the row's height,
 // an empty one a dim outline. The legend - the keys - is a tooltip over the
 // row: text only on hover.
-// THE PAGER (< 2/3 >) between the cells and GLOBAL: its room is kept whether
-// or not there is more than one page, so the cells never jump; its buttons
-// and marker are drawn only while there is. The frame's LEFT / RIGHT keys
-// stay on the live tiles (user, 2026-10-31), so these buttons are how the
-// tablet turns the net pages.
-private _count = NET_PAGE_SIZE;
-private _pagerW = TABLET_NET_PAGER_W * _unitW;
-private _inner = _w - ([0, _globalW + _gapX] select _global) - _pagerW - _gapX;
-private _cellW = (_inner - (_count + 1) * _gapX) / _count;
-private _cellH = (_h - 2 * _gapY) min (NET_CELL_PX_TABLET * pixelH);
+// The ATAK's chips are stacked instead: the row's width each, TABLET_NET_STACK
+// to the height, the last one at the bottom.
+private _count = [NET_BUTTONS, count _cells] select _activeOnly;
+private _cellW = [(_w - (_count + 1) * _gapX) / _count, _w - 2 * _gapX] select _activeOnly;
+// THE CELLS FILL THE ROW (user, 2026-12-04: "never asked for these to be
+// shorter the big gray box yes not the chips"): they were capped at a count
+// of screen pixels, thin on a large screen.
+private _cellH = [_h - 2 * _gapY, (_h - (TABLET_NET_STACK + 1) * _gapY) / TABLET_NET_STACK] select _activeOnly;
 private _cellY = (_h - _cellH) / 2;
 // The ear tag sits in a square at the cell's right end.
 private _tagW = _cellH * pixelW / pixelH;
 
-if (_paged) then {
-    private _px = _gapX + _count * (_cellW + _gapX);
-    private _arrowW = _pagerW * TABLET_NET_PAGER_ARROW_K;
-    [_body, [_px + _arrowW, _cellY, _pagerW - 2 * _arrowW, _cellH], _mark, _solid, TABLET_TEXT_NET, true, "center"] call EFUNC(tacpad,drawText);
-    {
-        _x params ["_ax", "_glyph", "_step"];
-        private _rect = [_ax, _cellY, _arrowW, _cellH];
-        [_body, _rect, _dimOnInk, RULE_THIN] call EFUNC(tacpad,drawFrame);
-        [_body, _rect, _glyph, _solid, TABLET_TEXT_NET, true, "center"] call EFUNC(tacpad,drawText);
-        private _hit = [_body, _rect, {
-            params ["_ctrl"];
-            if !([_ctrl getVariable [QGVAR(pageStep), 0]] call FUNC(netPageStep)) exitWith {};
-            // Redrawn the next frame rather than inside the press, which
-            // would delete the button under it.
-            [{_this call FUNC(tabletTick)}, [ctrlParent _ctrl, -1]] call CBA_fnc_execNextFrame;
-        }] call EFUNC(tacpad,drawHit);
-        _hit setVariable [QGVAR(pageStep), _step];
-        _hit ctrlSetTooltip TABLET_NET_LEGEND;
-    } forEach [[_px, NET_PAGE_PREV_TEXT, -1], [_px + _pagerW - _arrowW, NET_PAGE_NEXT_TEXT, 1]];
-};
-
 for "_i" from 0 to (_count - 1) do {
-    private _rect = [_gapX + _i * (_cellW + _gapX), _cellY, _cellW, _cellH];
+    private _rect = if (_activeOnly) then {
+        [_gapX, _gapY + (TABLET_NET_STACK - _count + _i) * (_cellH + _gapY), _cellW, _cellH]
+    } else {
+        [_gapX + _i * (_cellW + _gapX), _cellY, _cellW, _cellH]
+    };
     if ((_cells param [_i, []]) isEqualTo []) then {
         ([_body, _rect, _dimOnInk, RULE_THIN] call EFUNC(tacpad,drawFrame)) apply {_x ctrlSetTooltip TABLET_NET_LEGEND};
         if (_noNet && _i isEqualTo 0) then {
-            ([_body, _rect, TEXT_NO_NET, _dimOnInk, TABLET_TEXT_NET, true, "center"] call EFUNC(tacpad,drawText)) ctrlSetTooltip TABLET_NET_LEGEND;
+            ([_body, _rect, TEXT_NO_NET, _dimOnInk, TEXT_BODY, true, "center"] call EFUNC(tacpad,drawText)) ctrlSetTooltip TABLET_NET_LEGEND;
         };
         continue;
     };
-    (_cells select _i) params ["_label", "_active", "_outline", "_ear", "_muted", "_ring", "_tx", "_receiveOnly"];
+    (_cells select _i) params ["_label", "_active", "_outline", "_ear", "_muted", "_ring", "_tx", "_receiveOnly", "_risk"];
     private _fill = switch (true) do {
         case (_tx): {COLOUR_TX};
         case (_ring): {COLOUR_ALERT};
-        default {[_ink, _solid] select _active};
+        default {[_ink, _activeFill] select _active};
     };
     // A muted net's name is dim on the active cell too (user, 2026-11-01).
     private _text = switch (true) do {
         case (_ring || _tx): {COLOUR_TEXT};
-        case (_active): {[_ink, _dimOnGround] select _muted};
+        case (_active): {[_activeText, _dimOnGround] select _muted};
         case (_muted): {_dimOnInk};
         default {_solid};
     };
@@ -183,17 +183,23 @@ for "_i" from 0 to (_count - 1) do {
     [_body, _rect, _outline, NET_EDGE_PX] call EFUNC(tacpad,drawFrame);
     // The label's box stops where the ear tag's begins (user, 2026-10-31:
     // "overlapping text"), so a long name never runs under the tag.
-    // RECEIVE ONLY (EMCON 3, FUNC(overlayNets)): a grey R in a tag's square
+    // RECEIVE ONLY (radio silence, FUNC(overlayNets)): a grey R in a tag's square
     // at the LEFT end, the ear keeping the right.
     _rect params ["_cx", "_cy", "_cw", "_ch"];
     private _roW = [0, _tagW] select _receiveOnly;
     private _labelW = _cw - _roW - ([0, _tagW] select (_ear isNotEqualTo ""));
-    ([_body, [_cx + _roW, _cy, _labelW, _ch], _label, _text, TABLET_TEXT_NET, true, "center"] call EFUNC(tacpad,drawText)) ctrlSetTooltip TABLET_NET_LEGEND;
+    ([_body, [_cx + _roW, _cy, _labelW, _ch], _label, _text, TEXT_BODY, true, "center"] call EFUNC(tacpad,drawText)) ctrlSetTooltip TABLET_NET_LEGEND;
     if (_ear isNotEqualTo "") then {
-        [_body, [_cx + _cw - _tagW, _cy, _tagW, _ch], _ear, COLOUR_DIM, TABLET_TEXT_NET, true, "center"] call EFUNC(tacpad,drawText);
+        [_body, [_cx + _cw - _tagW, _cy, _tagW, _ch], _ear, COLOUR_DIM, TEXT_BODY, true, "center"] call EFUNC(tacpad,drawText);
     };
     if (_receiveOnly) then {
-        [_body, [_cx, _cy, _tagW, _ch], NET_RX_TAG, COLOUR_DIM, TABLET_TEXT_NET, true, "center"] call EFUNC(tacpad,drawText);
+        [_body, [_cx, _cy, _tagW, _ch], NET_RX_TAG, COLOUR_DIM, TEXT_BODY, true, "center"] call EFUNC(tacpad,drawText);
+    };
+    // THE TRANSMIT RISK (owner, 2026-12-24; FUNC(setNetRisk)): a bar along the
+    // cell's inside bottom, green clear, yellow risky, red dangerous - as on the
+    // walking devices (FUNC(netRiskBar)). Not on a RING cell, which is no net.
+    if (!_ring) then {
+        [_body, [_cx, _cy, _cw, _ch], _risk] call FUNC(tabletRiskBar);
     };
     // A MUTED NET IS STRUCK THROUGH (user, 2026-11-01: "when a channel is
     // muted put a red line through it"): one straight bar in the alert red,
@@ -204,13 +210,22 @@ for "_i" from 0 to (_count - 1) do {
         private _lineH = NET_EDGE_PX * pixelH;
         [_body, [_cx, _cy + (_ch - _lineH) / 2, _cw, _lineH], COLOUR_ALERT] call EFUNC(tacpad,drawFill);
     };
-    // The press: the cell's number is its SELECT NET number.
+    // The press: the cell's number is its SELECT NET number. The ATAK's one
+    // chip only says the net (owner, 2026-12-24: "I don't want a radio channel
+    // changer").
+    if (_activeOnly) then {continue};
     private _hit = [_body, _rect, {
         params ["_ctrl"];
         [_ctrl getVariable [QGVAR(netIndex), 0]] call FUNC(netSelect);
     }] call EFUNC(tacpad,drawHit);
     _hit setVariable [QGVAR(netIndex), _i + 1];
     _hit ctrlSetTooltip TABLET_NET_LEGEND;
+};
+// The ATAK's chips at its own text size, centred on their cells.
+if (_activeOnly) then {
+    {
+        [_x, _fontH] call EFUNC(tacpad,textAt);
+    } forEach (allControls (ctrlParent _body) select {(ctrlParentControlsGroup _x) isEqualTo _body && {!isNil {_x getVariable QEGVAR(tacpad,said)}}});
 };
 
 true

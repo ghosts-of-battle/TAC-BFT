@@ -24,13 +24,16 @@
  * 1: Position [x, y, w, h], relative to the parent <ARRAY>
  * 2: Text <STRING>
  * 3: RGBA <ARRAY>
- * 4: Size, as a multiple of the body size <NUMBER> (optional, default 1)
+ * 4: The line's type role, TEXT_LABEL to TEXT_DISPLAY; all are one size (FUNC(textSize)) <NUMBER> (optional, default 1)
  * 5: Bold <BOOL> (optional, default false)
  * 6: Alignment - "left", "right" or "center" <STRING> (optional, default "left")
  * 7: Track the letters, and uppercase them <BOOL> (optional, default false) -
  *    a line longer than TRACK_MAX_CHARS is uppercased and not spaced (FUNC(retext))
  * 8: Font - "" for the label role (the condensed sans), FONT_MONO for a value
  *    (numbers, grids, times, callsigns), or a font name <STRING> (optional, default "")
+ * 9: Fit - a line wider than the rectangle is set smaller until it fits
+ *    (FUNC(retext)), or its end wraps out of the one-line box and is
+ *    not seen <BOOL> (optional, default true)
  *
  * Return Value:
  * The control <CONTROL>
@@ -50,22 +53,21 @@ params [
     ["_bold", false, [false]],
     ["_align", "left", [""]],
     ["_tracked", false, [false]],
-    ["_font", "", [""]]
+    ["_font", "", [""]],
+    ["_fit", true, [false]]
 ];
 
 if (isNull _parent) exitWith {controlNull};
 
 _pos params ["_x", "_y", "_w", "_h"];
 
-private _fontH = TEXT_BASE * pixelH * pixelGrid * HOST_K * GVAR(textScale) * GVAR(uiScale);
+private _fontH = [] call FUNC(fontH);
 
 // One line occupies a little more than its font height. The box is shrunk to
 // that and dropped to the middle of what the caller asked for, which is what
 // puts the text in the centre rather than against the top edge. FUNC(textH)
 // returns the same number, so a caller can size a cell to fit its own label.
-// The apps' label and body text, one pixel up (FUNC(textSize)) - the same
-// size FUNC(retext) sets the words at.
-private _lineH = [[_size] call FUNC(textSize)] call FUNC(textH);
+private _lineH = [_size] call FUNC(textH);
 
 // THE BOX IS THE LINE. It was `_lineH max _h` while the top was still dropped
 // by half the difference - so whenever the line was SHORTER than the caller's
@@ -88,8 +90,9 @@ _ctrl ctrlSetPosition [_x, _y + ((_h - _lineH) max 0) * 0.5, _w, _lineH];
 _ctrl ctrlSetFontHeight _fontH;
 // The words, the face, the tracking and the escaping are FUNC(retext)'s, so a
 // live screen that updates this line on a tick writes it the same way.
-[_ctrl, _text, _color, _size, _bold, _align, _tracked, _font] call FUNC(retext);
+// Committed first: a fitted line is measured against the box it stands in.
 _ctrl ctrlCommit 0;
+[_ctrl, _text, _color, _size, _bold, _align, _tracked, _font, _fit] call FUNC(retext);
 
 // REGISTERED FOR THE HIT THAT MAY COVER IT. A structured text control takes the
 // mouse press and cannot act on it, so a label lying over a button is a hole in

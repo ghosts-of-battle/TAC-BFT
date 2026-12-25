@@ -1,7 +1,16 @@
 // Templates - built on every machine in preInit, never sent over the wire.
 PREP(registerTemplate);
-// The cards the mod carries - the mod's own card always wins (2026-11-02).
+// Which source's card is in use (built-in, mission, PAC - 2026-12-12).
+PREP(rankTemplate);
+PREP(templateSources);
+PREP(pickTemplate);
+PREP(dropTemplate);
+// A mission card checked and cleaned (FUNC(loadTemplates)).
+PREP(cardCheck);
+// The cards the mod carries.
 PREP(builtinCards);
+PREP(builtinRequests);
+PREP(builtinFires);
 PREP(registerBuiltins);
 PREP(template);
 PREP(templateIds);
@@ -25,10 +34,11 @@ PREP(notify);
 PREP(netLevel);
 PREP(squadNets);
 PREP(setNetLevel);
+PREP(subscribe);
+PREP(srvSubs);
 PREP(follow);
 
 // Client
-PREP(linkState);
 PREP(submit);
 PREP(request);
 PREP(open);
@@ -37,8 +47,8 @@ PREP(cltReceive);
 PREP(cltThread);
 PREP(netStream);
 PREP(roleTag);
-PREP(roleNets);
 PREP(railNets);
+PREP(netSeen);
 PREP(netNames);
 PREP(netsApply);
 PREP(platoonTags);
@@ -69,8 +79,10 @@ PREP(srvRequestThread);
 PREP(srvMarkRead);
 PREP(srvClaim);
 PREP(srvSweep);
-PREP(srvForward);
 PREP(srvTic);
+PREP(srvTicClear);
+PREP(ticRadialTarget);
+PREP(ticRadialItems);
 // Server hook: run after a message is filed (srvSubmit) - how the support
 // core answers its threads without this addon knowing it (2026-11-01).
 PREP(onFiled);

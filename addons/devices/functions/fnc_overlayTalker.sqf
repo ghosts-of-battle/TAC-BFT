@@ -3,8 +3,12 @@
  * Author: YonV
  * The talking box (docs/DESIGN_VOICE.md, "Nets on the devices": name, net and
  * ear): "<N> <NAME> on <NET> [EAR]" for the last man heard, held for TALK_HOLD
- * seconds after he stops - or, while a call rings, "RINGING <NAME>". On a call
- * net it reads "<NAME> on CALL - <n> on [EAR]".
+ * seconds after he stops.
+ *
+ * CALLS ARE THE MOD'S THAT ADDED CALLING (tacbft_tacpad_callHooks - TAC-VOIP;
+ * DESIGN_OS.md O27): the "talker" hook's ring line outranks a voice and its
+ * idle line (the live call's clock) shows when nobody has talked lately; on a
+ * call net "<n> on" is the "callSize" hook's. With none registered, nets only.
  *
  * Read from FUNC(voiceTalkers) (the voice API's own talking list); a radio
  * speaker wins over a direct one when two talk at once. Remembers the last
@@ -24,19 +28,11 @@
  */
 
 private _unit = call CBA_fnc_currentUnit;
-if (isNull _unit || {isNull group _unit} || {isNil QEFUNC(voice,netState)}) exitWith {""};
+if (isNull _unit || {isNull group _unit} || {([] call EFUNC(common,netSystem)) isEqualTo ""}) exitWith {""};
 
 // A ring outranks a voice: it is the one thing that will not wait.
-private _calls = [] call OPTFUNC(voice,calls);
-private _ring = _calls select {(_x param [1, ""]) isEqualTo CALL_RINGING};
-if (_ring isNotEqualTo []) exitWith {
-    private _from = ((_ring select 0) param [2, []]) select {!isNull _x && _x isNotEqualTo _unit};
-    format [
-        "<t color='%1'>%2</t> <t color='%3'>RINGING</t> <t color='%4'>%5</t>",
-        HTML_TX, DOT_TEXT, HTML_TEXT, HTML_DIM,
-        [toUpper ((_from apply {name _x}) joinString ", ")] call EFUNC(tacpad,xmlSafe)
-    ]
-};
+([] call (EGVAR(tacpad,callHooks) getOrDefault ["talker", {[]}])) params [["_ringLine", "", [""]], ["_liveLine", "", [""]]];
+if (_ringLine isNotEqualTo "") exitWith {_ringLine};
 
 private _best = objNull;
 private _bestVoice = 0;
@@ -54,24 +50,8 @@ if (!isNull _best) then {
     GVAR(overlayTalker) = [_best, _bestVoice, time, _bestNet];
 };
 
-// THE LIVE CALL'S CLOCK lives here now (notes, 2026-10-30: the call strip
-// only while a key is wanted): "CALL 02:14 - NAMES" whenever nobody has
-// talked lately.
-private _liveLine = "";
-private _live = _calls select {(_x param [1, ""]) isEqualTo CALL_LIVE};
-if (_live isNotEqualTo []) then {
-    (_live select 0) params ["", "", ["_members", [], [[]]], "", ["_startedAt", CBA_missionTime, [0]]];
-    private _s = floor ((CBA_missionTime - _startedAt) max 0);
-    _liveLine = format [
-        "<t color='%1'>%2</t> <t font='%3' color='%4'>%5:%6</t> <t color='%7'>%8</t>",
-        HTML_OK, DOT_TEXT, FONT_MONO, HTML_TEXT,
-        [floor (_s / SECONDS_PER_MINUTE), 2] call CBA_fnc_formatNumber,
-        [_s mod SECONDS_PER_MINUTE, 2] call CBA_fnc_formatNumber,
-        HTML_DIM,
-        [toUpper (((_members select {!isNull _x && _x isNotEqualTo _unit}) apply {name _x}) joinString ", ")] call EFUNC(tacpad,xmlSafe)
-    ];
-};
-
+// Whenever nobody has talked lately, the hook's idle line shows (TAC-VOIP:
+// the live call's clock, notes 2026-10-30).
 GVAR(overlayTalker) params [["_who", objNull, [objNull]], ["_how", 0, [0]], ["_at", 0, [0]], ["_netId", "", [""]]];
 if (isNull _who || {time - _at > TALK_HOLD}) exitWith {_liveLine};
 
@@ -82,7 +62,7 @@ private _number = if (isNil QEFUNC(bft,memberNumber)) then {
 };
 
 // The net as the player has it: its name, ear and kind.
-private _state = [] call OPTFUNC(voice,netState);
+private _state = [] call EFUNC(common,netState);
 private _i = _state findIf {(_x param [0, ""]) isEqualTo _netId};
 (_state param [_i max 0, []]) params [["_id", "", [""]], ["_name", "", [""]], ["_kind", "", [""]], "", "", ["_ear", "", [""]]];
 if (_i < 0 || _id isNotEqualTo _netId) then {
@@ -92,8 +72,7 @@ if (_i < 0 || _id isNotEqualTo _netId) then {
 
 private _onCall = "";
 if (_kind isEqualTo VOICE_KIND_CALL) then {
-    private _live = _calls select {(_x param [1, ""]) isEqualTo CALL_LIVE};
-    _onCall = format [" %1 %2 on", MIDDOT, count ((_live param [0, []]) param [2, []])];
+    _onCall = format [" %1 %2 on", MIDDOT, [] call (EGVAR(tacpad,callHooks) getOrDefault ["callSize", {0}])];
 };
 
 private _where = switch (true) do {

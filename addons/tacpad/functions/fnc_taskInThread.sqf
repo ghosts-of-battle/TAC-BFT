@@ -54,7 +54,7 @@ private _rowAt = _rows findIf {
 };
 private _to = "";
 if (_rowAt >= 0 && !isNil QEFUNC(support,boxName)) then {
-    _to = [(_rows select _rowAt) getOrDefault ["boxId", ""]] call EFUNC(support,boxName);
+    _to = [(_rows select _rowAt) getOrDefault ["boxId", ""]] call OPTFUNC(support,boxName);
 };
 
 private _opened = [_threadId, _cardId] call FUNC(composeOpen);

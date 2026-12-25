@@ -57,8 +57,7 @@ switch (_source) do {
         format [CAS_METRES_FORMAT, round (getTerrainHeightASL [_target select 0, _target select 1])]
     };
     case AUTO_FRIENDLIES: {
-        private _here = if (isNil QEFUNC(ew,gpsHere)) then {getPosATL player} else {[] call EFUNC(ew,gpsHere)};
-        if (_here isEqualTo []) exitWith {""};
+        private _here = getPosATL player;
         private _dir = _target getDir _here;
         private _word = CAS_COMPASS select ((round (_dir / CAS_COMPASS_STEP)) mod (count CAS_COMPASS));
         format [CAS_FRIENDLIES_FORMAT, _word, round (_target distance2D _here)]

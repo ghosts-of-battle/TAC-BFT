@@ -66,7 +66,7 @@ private _ackX = _dx + _dw - _side - 2 * _btnW - _pad * 2;
 private _pinX = _ackX - _btnW - _pad * 2;
 private _folX = _pinX - _btnW - _pad * 2;
 
-private _chipH = _rowH * 0.85;
+private _chipH = (_rowH * 0.85) max ([READER_K_SIZE] call FUNC(textH));
 private _chipW = [_root, [_bx, _y + (_btnH - _chipH) * 0.5], _chipH, _thread getOrDefault ["priority", ""]] call FUNC(readerChip);
 private _titleX = _bx + _chipW + _pad * 3;
 [_root, [_titleX, _y, _folX - _titleX - _pad * 2, _btnH], toUpper (_thread getOrDefault ["subject", ""]), _ink, READER_TITLE_SIZE, true] call FUNC(drawText);
@@ -82,32 +82,14 @@ private _folLabel = switch (_over) do {
 [_root, [_folX, _y, _btnW, _btnH], _ink, RULE_THIN] call FUNC(drawFrame);
 [_root, [_folX + _pad * 2, _y, _btnW - _pad * 4, _btnH], _folLabel, [_ink, _accent] select (_over >= 0), READER_BTN_SIZE, true] call FUNC(drawText);
 private _folHit = [_root, [_folX, _y, _btnW, _btnH], {
-    params ["_ctrl"];
-    private _th = _ctrl getVariable [QGVAR(followThread), ""];
-    if (_th == "" || {isNil QEFUNC(messaging,follow)}) exitWith {};
-
-    private _cur = (missionNamespace getVariable [QEGVAR(messaging,threadFollow), createHashMap]) getOrDefault [_th, -1];
-    [_th, [0, 1, -1] select (_cur + 1)] call EFUNC(messaging,follow);
-    {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
+    ["follow", _this # 0] call FUNC(readerThreadAct);
 }] call FUNC(drawHit);
 _folHit setVariable [QGVAR(followThread), _threadId];
 
 // PIN TO MAP: the thread's anchor, as a marker on this player's map.
 [_root, [_pinX, _y, _btnW, _btnH], _ink, RULE_THIN] call FUNC(drawFrame);
 [_root, [_pinX + _pad * 2, _y, _btnW - _pad * 4, _btnH], "PIN TO MAP", _ink, READER_BTN_SIZE, true] call FUNC(drawText);
-[_root, [_pinX, _y, _btnW, _btnH], {
-    private _t = ((missionNamespace getVariable [QEGVAR(messaging,cache), createHashMap]) getOrDefault [GVAR(readerThread), []]) param [0, createHashMap];
-    private _anchor = _t getOrDefault ["anchorPos", []];
-    if (_anchor isEqualTo []) exitWith {
-        ["READER", "This thread has no grid to pin.", "high"] call EFUNC(messaging,notify);
-    };
-
-    private _m = createMarkerLocal [format ["tacbft_reader_%1_%2", GVAR(readerThread), diag_frameNo], _anchor];
-    _m setMarkerTypeLocal "mil_objective";
-    _m setMarkerColorLocal "ColorRed";
-    _m setMarkerTextLocal (_t getOrDefault ["subject", "THREAD"]);
-    ["READER", "Pinned to your map.", "normal"] call EFUNC(messaging,notify);
-}] call FUNC(drawHit);
+[_root, [_pinX, _y, _btnW, _btnH], {["pin"] call FUNC(readerThreadAct)}] call FUNC(drawHit);
 
 // ACK SENDS WHAT THE STATE MACHINE WILL TAKE: roger where roger is legal (it
 // moves the task to RECEIPT), otherwise the word itself as free text.
@@ -120,12 +102,7 @@ private _ackId = switch (true) do {
 [_root, [_ackX + _pad * 2, _y, _btnW - _pad * 4, _btnH], ["ACK", "CLOSED"] select _closed, _ground, READER_BTN_SIZE, true] call FUNC(drawText);
 if (_ackId != "") then {
     private _hit = [_root, [_ackX, _y, _btnW, _btnH], {
-        params ["_ctrl"];
-        if ((_ctrl getVariable [QGVAR(ackTemplate), ""]) == "roger") exitWith {
-            ["roger", [], [], GVAR(readerThread)] call EFUNC(messaging,submit);
-        };
-        private _key = ((["freetext"] call EFUNC(messaging,template)) getOrDefault ["order", []]) param [0, "Text.A"];
-        ["freetext", [[_key, "ROGER"]], [], GVAR(readerThread)] call EFUNC(messaging,submit);
+        ["ack", _this # 0] call FUNC(readerThreadAct);
     }] call FUNC(drawHit);
     _hit setVariable [QGVAR(ackTemplate), _ackId];
 };
@@ -144,7 +121,7 @@ if (_rowAt >= 0) then {
 // A thread in a support asset's box is TO the asset, by its call sign
 // (2026-11-01, design D1) - not "SUPPORT:CAS:0 NET".
 private _asset = "";
-if (_net isNotEqualTo "" && !isNil QEFUNC(support,boxName)) then {_asset = [_net] call EFUNC(support,boxName)};
+if (_net isNotEqualTo "" && !isNil QEFUNC(support,boxName)) then {_asset = [_net] call OPTFUNC(support,boxName)};
 private _meta = [format ["THREAD %1", _threadId]];
 if (_asset isNotEqualTo "") then {
     _meta pushBack format ["TO %1", _asset];

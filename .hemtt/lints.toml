@@ -50,9 +50,6 @@ options.allow_no_extension = true
 [stringtables.usage]
 options.ignore_unused = true
 
-[sqf]
-enabled = true
-
 [sqf.var_all_caps]
 enabled = true
 options.ignore = [

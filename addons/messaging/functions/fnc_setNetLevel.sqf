@@ -1,7 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Sets a shared net's subscription level for THIS player and keeps it.
+ * Sets a shared net's subscription level for THIS player and keeps it: alert
+ * subscribes, muted does not (2026-12-24, FUNC(subscribe) does the work).
  *
  * Written to the player's profile, not the mission: which nets a man wants
  * ringing is a personal preference that should survive tonight's restart,
@@ -27,7 +28,5 @@ params [["_net", "", [""]], ["_level", 0, [0]]];
 _net = trim _net;
 if (_net == "") exitWith {};
 
-GVAR(netLevels) set [_net, 0 max (_level min 1)];
-
-profileNamespace setVariable [QGVAR(netLevels), GVAR(netLevels) toArray false];
-saveProfileNamespace;
+// The level IS the subscription now (user, 2026-12-24): 0 subscribes, 1 does not.
+[_net, _level isEqualTo 0] call FUNC(subscribe);

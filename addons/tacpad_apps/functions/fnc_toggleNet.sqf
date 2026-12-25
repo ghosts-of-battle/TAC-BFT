@@ -1,11 +1,11 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Flips one shared net between ALERT and MUTED for this player and redraws the
- * settings page it was pressed on.
+ * Subscribes this player to one shared net, or takes him off it (2026-12-24),
+ * and redraws the settings page it was pressed on.
  *
- * The level itself is the messaging addon's - see
- * tacbft_messaging_fnc_setNetLevel, which also persists it to the profile -
+ * The subscription itself is the messaging addon's - see
+ * tacbft_messaging_fnc_subscribe, which also persists it to the profile -
  * this only owns the press.
  *
  * Arguments:
@@ -19,9 +19,9 @@
 
 params [["_net", "", [""]]];
 
-if (_net == "" || {isNil QEFUNC(messaging,setNetLevel)}) exitWith {};
+if (_net == "" || {isNil QEFUNC(messaging,subscribe)}) exitWith {};
 
-private _level = (missionNamespace getVariable [QEGVAR(messaging,netLevels), createHashMap]) getOrDefault [_net, 0];
-[_net, parseNumber (_level == 0)] call EFUNC(messaging,setNetLevel);
+// Subscribed or not (user, 2026-12-24): one switch per net.
+[_net] call EFUNC(messaging,subscribe);
 
-{["settings", ["nets"]] call EFUNC(tacpad,openApp)} call CBA_fnc_execNextFrame;
+{["settings", ["alerts"]] call EFUNC(tacpad,openApp)} call CBA_fnc_execNextFrame;

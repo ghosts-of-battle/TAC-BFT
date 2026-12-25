@@ -17,8 +17,7 @@
  * EFUNC(support,canTask)) is asked once per opening: the CHANGE press clears
  * GVAR(toSupport), and the gate's answer is kept until it does again.
  *
- * THE ETA IS TO WHERE HIS GPS SAYS HE IS (decision D2), as CURRENT LOC reads
- * it (EFUNC(ew,gpsHere), quiet - this is polled): no fix, no ETA.
+ * THE ETA IS TO WHERE HE STANDS (decision D2), as CURRENT LOC reads it.
  *
  * THE @ LIST ASKS FOR EVERY TYPE (2026-11-01): the CC line's @ mentions pass
  * card "" (FUNC(composeCcDrop)), so a `cas` card being written does not hide
@@ -49,14 +48,14 @@ private _fresh = _askedAt >= 0 && diag_tickTime < _askedAt + TO_SUPPORT_POLL && 
 if (!_force && _fresh) exitWith {[_show, _forCard, +_rows]};
 
 if (_askedAt < 0) then {
-    _show = ([player] call EFUNC(support,canTask)) select 0;
+    _show = ([player] call OPTFUNC(support,canTask)) select 0;
 };
 
 _forCard = false;
 _rows = [];
 if (_show) then {
-    private _here = if (isNil QEFUNC(ew,gpsHere)) then {getPosATL player} else {[] call EFUNC(ew,gpsHere)};
-    ([_here, _for] call EFUNC(support,mailboxes)) params [["_matched", false, [false]], ["_found", [], [[]]]];
+    private _here = getPosATL player;
+    ([_here, _for] call OPTFUNC(support,mailboxes)) params [["_matched", false, [false]], ["_found", [], [[]]]];
     _forCard = _matched;
     _rows = _found;
 };

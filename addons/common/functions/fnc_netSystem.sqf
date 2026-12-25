@@ -5,9 +5,9 @@
  * or none (docs/PORT.md P6).
  *
  * THE SUITE VOICE FIRST. A host mod that ships its own voice (jmsb) keeps it;
- * the standalone mod reads whichever radio mod the mission loaded. ACRE before
- * TFAR, arbitrarily - a mission with both has bigger problems than which one
- * the row reads.
+ * the standalone mod reads whichever radio mod the mission loaded. One is ever
+ * loaded; two is a hard error (XEH_postInit, DESIGN_OS.md 7.0b), so the order
+ * below is no feature.
  *
  * Arguments:
  * None
@@ -23,7 +23,9 @@
 
 switch (true) do {
     case (!isNil QEFUNC(voice,netState)): {NET_SYSTEM_VOICE};
-    case (!isNil "acre_api_fnc_getCurrentRadioList"): {NET_SYSTEM_ACRE};
-    case (!isNil "TFAR_fnc_activeSwRadio"): {NET_SYSTEM_TFAR};
+    // ACRE and TFAR only when their bridge is on (the mission's settings
+    // radio_acre on, radio_tfar on).
+    case (!isNil "acre_api_fnc_getCurrentRadioList" && {missionNamespace getVariable [QEGVAR(radio_acre,on), true]}): {NET_SYSTEM_ACRE};
+    case (!isNil "TFAR_fnc_activeSwRadio" && {missionNamespace getVariable [QEGVAR(radio_tfar,on), true]}): {NET_SYSTEM_TFAR};
     default {""};
 }

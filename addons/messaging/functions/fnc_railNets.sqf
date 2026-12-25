@@ -8,16 +8,10 @@
  * this is every fucking thing"). Fifteen squad nets he cannot read, on a
  * fifteen-row rail, above the three or four he can.
  *
- * TWO THINGS WERE WRONG, and both were in the drawing rather than in the
- * permission - FUNC(srvBoxesFor) has always been right, which is why the header
- * said 1 NETS while the rail listed thirty:
- *
- *   1. Every declared squad's net was appended, for everybody. That was once
- *      the ask and is not any more: a man sees HIS OWN squad and no other.
- *   2. The named nets came off GVAR(namedBoxes) - the ADDON SETTING - so the
- *      mission's own TACBFTFR_Nets was ignored on the client and the role gate
- *      was never applied. That is how a rail could show MEDICAL.mist to a role
- *      that does not carry it, and miss the four arm nets that role does.
+ * Every declared squad's net was appended, for everybody. That was once the
+ * ask and is not any more: a man sees the MSG nets and HIS OWN squad, no other.
+ * No role decides which nets are his (user, 2026-12-20: "there are no roles in
+ * bft").
  *
  * ONE FUNCTION, THREE CALLERS. The reader rail, the tacpad panel's tab strip
  * and the compose target list each built this by hand, and the three had
@@ -42,21 +36,13 @@
 
 params [["_unit", player, [objNull]]];
 
-// THE SAME LIST THE SERVER OPENS MAILBOXES FOR - TAC//PAC's nets, the
-// mission's TACBFTFR_Nets, or the setting, in that order - see FUNC(netNames).
+// THE SAME LIST THE SERVER OPENS MAILBOXES FOR - see FUNC(netNames).
 private _out = [] call FUNC(netNames);
+// Less the nets that are not his to see (FUNC(netSeen)).
+_out = _out select {[_unit, _x] call FUNC(netSeen)};
 
-// HIS ROLE DECIDES WHICH OF THEM ARE HIS. Ungated missions - nobody declares
-// nets[] on a role - keep the whole list, so a mission that never asked for
-// role gating is not silently stripped. See FUNC(roleNets).
-([_unit] call FUNC(roleNets)) params ["_gated", "_allowed"];
-if (_gated) then {
-    _out = _out select {_x in _allowed};
-};
-
-// AND HIS OWN SQUAD, WHICH IS NEVER GATED and never listed in a role's nets[]:
-// he reads it because he is in it, not because a config granted it. Last,
-// because it is the one row he can always find.
+// AND HIS OWN SQUAD: he reads it because he is in it. Last, because it is the
+// one row he can always find.
 private _own = groupId (group _unit);
 if (_own isNotEqualTo "") then {
     _out pushBackUnique _own;

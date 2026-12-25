@@ -94,7 +94,7 @@ _group ctrlCommit 0;
 private _net = (_entry getOrDefault ["boxId", ""]) select [2];
 // A support asset's box by its call sign (2026-11-01, design D1).
 private _asset = "";
-if (!isNil QEFUNC(support,boxName)) then {_asset = [_entry getOrDefault ["boxId", ""]] call EFUNC(support,boxName)};
+if (!isNil QEFUNC(support,boxName)) then {_asset = [_entry getOrDefault ["boxId", ""]] call OPTFUNC(support,boxName)};
 private _strip = if (_asset isNotEqualTo "") then {
     format ["FLASH - INCOMING FROM %1", _asset]
 } else {
@@ -161,7 +161,7 @@ private _open = [_group, [_openX, _cy, _btnW, _btnH], {
     [{
         params ["_id"];
         [] call FUNC(readerFlash);
-        if (isNull (uiNamespace getVariable [QGVAR(reader), displayNull])) then {[] call FUNC(openReader)};
+        if (isNull (uiNamespace getVariable [QGVAR(reader), displayNull])) then {[false] call FUNC(openReader)};
         GVAR(composeOn) = false;
         GVAR(readerThread) = _id;
         [_id, {{[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame}] call EFUNC(messaging,open);

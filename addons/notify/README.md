@@ -15,6 +15,13 @@ The old
 `tacbft_notify_post` CBA event is gone: any client could raise it to put any
 text on every screen. A client telling itself something calls `notify`.
 
+**On the carried device (2026-12-24).** While the walking view of a phone or
+side device is up, the stack pops up inside that device's screen, from its
+top down, and fades after Duration (default 8 s, the player's setting). A row
+that does not fit the screen waits its turn. The devices addon publishes the
+screen as `tacbft_devices_notifyRect`. With no device up, or with the tablet
+open, the stack stays in its Corner.
+
 <!-- generated below this line by tools/gen_addon_readmes.py - do not edit -->
 
 ## Requires
@@ -27,6 +34,8 @@ text on every screen. A client telling itself something calls `notify`.
 7 functions.
 
 ## CBA settings
+
+The player's own, in Addon Options.
 
 | Setting | Type | Name |
 |---|---|---|

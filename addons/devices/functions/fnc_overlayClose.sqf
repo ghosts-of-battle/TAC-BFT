@@ -1,7 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Takes the walking-view layer down, if it is up.
+ * Takes a walking-view layer down, if it is up - one slot's, or both
+ * (OVERLAY_SLOTS: the second device's is its own layer).
  *
  * DOWN, NOT HIDDEN. A named title layer is not cleared by leaving a mission -
  * tacbft_hud learned that over eight builds with its readouts sitting on the
@@ -10,10 +11,10 @@
  * one cutRsc; there is nothing to save by keeping an empty layer around.
  *
  * Arguments:
- * None
+ * 0: Slot, 0 or 1; -1 for both <NUMBER> (optional, default -1)
  *
  * Return Value:
- * Was up <BOOL>
+ * One was up <BOOL>
  *
  * Example:
  * [] call tacbft_devices_fnc_overlayClose
@@ -21,11 +22,17 @@
  * Public: No
  */
 
-private _display = uiNamespace getVariable [QGVAR(overlayDisplay), displayNull];
-if (isNull _display) exitWith {false};
+params [["_slot", -1, [0]]];
 
-QGVAR(overlay) cutText ["", "PLAIN", 0, false];
-uiNamespace setVariable [QGVAR(overlayDisplay), displayNull];
-GVAR(overlayKey) = "";
+private _was = false;
+for "_i" from 0 to (OVERLAY_SLOTS - 1) do {
+    if (_slot >= 0 && _i isNotEqualTo _slot) then {continue};
+    private _var = OVERLAY_DISPLAY_VARS select _i;
+    if (isNull (uiNamespace getVariable [_var, displayNull])) then {continue};
+    (OVERLAY_LAYERS select _i) cutText ["", "PLAIN", 0, false];
+    uiNamespace setVariable [_var, displayNull];
+    GVAR(overlayKeys) set [_i, ""];
+    _was = true;
+};
 
-true
+_was

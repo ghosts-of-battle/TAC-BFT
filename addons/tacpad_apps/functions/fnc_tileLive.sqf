@@ -29,7 +29,12 @@
 
 params [["_tile", [], [[]]]];
 
-_tile params ["", "_kicker", "_qualifier", "_value", "_detail", ["_state", "rest"]];
+_tile params ["", "_kicker", "_qualifier", "_value", "_detail", ["_state", "rest"], "", ["_wordRGBA", [], [[]]]];
+// A provider's own colour for the qualifier's word (the 8th element): the
+// FUEL word's green, yellow or red on VEHICLE, the number under it plain
+// (user, 2026-12-24: "I did not want the 100% be colored. I want the word
+// fuel to be colored"). Not on the alert block, where every word is the ground.
+private _own = count _wordRGBA isEqualTo 4 && {!(_state in ["alert", "stale"])};
 
 ([] call EFUNC(tacpad,theme)) params ["_ground", "_ink", "_accent", "_line"];
 private _solid = [_ground # 0, _ground # 1, _ground # 2, 1];
@@ -71,11 +76,13 @@ _values pushBack [_kicker, switch (true) do {
 // the line and ink at rest - and on the alert block, ground with the accent.
 if (_qualifier isNotEqualTo "") then {
     _values pushBack ["", switch (true) do {
+        case (_own): {_line};
         case (_alert): {_solid};
         case (_live): {[_tone # 0, _tone # 1, _tone # 2, TILE_BADGE_ALPHA]};
         default {_line};
     }];
     _values pushBack [_qualifier, switch (true) do {
+        case (_own): {_wordRGBA};
         case (_alert): {_accent};
         case (_live): {_ground};
         case (_stale): {_dim};
@@ -84,6 +91,7 @@ if (_qualifier isNotEqualTo "") then {
 };
 
 _values pushBack [_value, switch (true) do {
+    case (_own): {_ink};
     case (_alert): {_solid};
     case (_live): {_tone};
     case (_stale): {_dim};

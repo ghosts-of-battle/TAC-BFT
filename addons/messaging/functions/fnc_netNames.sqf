@@ -3,12 +3,11 @@
  * Author: YonV
  * The named nets, in the order they are drawn and opened, from ONE place.
  *
- * THREE SOURCES, ASKED IN ORDER. TAC//PAC's structure first - its "nets"
- * section is the unit's database (or profile) copy of config_nets.hpp, each
- * net a record {id, name, order}, so a unit that keeps its nets in the
- * database gets them here without a mission file. Then the mission's own
- * TACBFTFR_Nets, read exactly as the server always read it. Then the addon
- * setting, for a mission that declares none.
+ * THREE SOURCES, ASKED IN ORDER. A PAC addon's structure first, when one is
+ * loaded - its "nets" section, each net a record {id, name, order}. Then a
+ * set-up a storage addon put in tacbft_db_web, in the setting's place
+ * (2026-12-15). Then the server's CBA setting GVAR(namedBoxes)
+ * ("Nets"), a comma between.
  *
  * The server opens a mailbox per name (XEH_postInit, FUNC(netsApply)) and
  * every client draws its rail from the same list (FUNC(railNets)), which is
@@ -38,11 +37,7 @@ if (_pac isEqualType createHashMap && {count _pac > 0}) exitWith {
     _rows apply {_x # 1}
 };
 
-private _cfg = missionConfigFile >> "TACBFTFR_Nets" >> "nets";
-if (isArray _cfg) exitWith {
-    ((getArray _cfg) apply {
-        if (_x isEqualType []) then {_x param [0, ""]} else {_x}
-    }) select {_x isEqualType "" && _x isNotEqualTo ""}
-};
+private _web = (createHashMapFromArray (missionNamespace getVariable [QEGVAR(db,web), []])) getOrDefault ["nets", []];
+if (_web isNotEqualTo []) exitWith {+_web};
 
 (((missionNamespace getVariable [QGVAR(namedBoxes), ""]) splitString ",") apply {trim _x}) select {_x isNotEqualTo ""}

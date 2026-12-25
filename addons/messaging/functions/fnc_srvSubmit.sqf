@@ -74,7 +74,7 @@ _tags = (_tags select {_x isEqualType ""}) apply {toUpper (trim _x)};
 _tags = _tags select {_x isNotEqualTo ""};
 if (count _tags > TAG_MAX) then {_tags resize TAG_MAX};
 
-if (!GVAR(enabled)) exitWith {};
+if (!GVAR(on)) exitWith {};
 if (!isPlayer _unit || {!alive _unit}) exitWith {};
 
 // The nonce is what makes a double-click harmless: a repeat is dropped rather
@@ -82,7 +82,11 @@ if (!isPlayer _unit || {!alive _unit}) exitWith {};
 if (_nonce == "" || {_nonce in GVAR(nonces)}) exitWith {};
 GVAR(nonces) set [_nonce, CBA_missionTime];
 
-private _uid = getPlayerUID _unit;
+// FILED UNDER ANOTHER CALL SIGN, FROM ANOTHER MAN (user, 2026-12-24: "I need
+// a script to send test messages that are not from me, so I can reply to them
+// appropriately"): the msg.* tests' sender is not the player, so he answers
+// them as the receiver (tacbft_tacpad_fnc_readerQuickTiles).
+private _uid = [getPlayerUID _unit, format [TEST_SENDER_UID, _asCallsign]] select (_asCallsign isNotEqualTo "");
 
 private _fnc_refuse = {
     params ["_why"];
@@ -96,7 +100,7 @@ if (_template isEqualTo createHashMap) exitWith {["no such template"] call _fnc_
 ([_templateId, _payload] call FUNC(validate)) params ["_ok", "_why"];
 if (!_ok) exitWith {[_why] call _fnc_refuse};
 
-([_unit, _template, _payload, _threadId, _pin] call FUNC(srvThreadFor)) params ["_thread", "_threadWhy", "_isRoot"];
+([_unit, _template, _payload, _threadId, _pin, _uid] call FUNC(srvThreadFor)) params ["_thread", "_threadWhy", "_isRoot"];
 if (_threadWhy != "") exitWith {[_threadWhy] call _fnc_refuse};
 
 if (_isRoot && {_addressees isEqualTo []}) exitWith {

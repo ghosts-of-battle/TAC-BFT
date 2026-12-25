@@ -14,6 +14,56 @@ squad's traffic immediately.
 The UI is `tacbft_tacpad`'s — TAC//MSG on the map screen. This is the engine
 under it, and it is usable from script on its own.
 
+## Whose card is used
+
+The server's CBA setting `templateSet` ("Message cards", TAC-BFT Server: 4 Messages):
+
+| Value | Cards |
+|---|---|
+| `"nato"` (default) | the built-in ones, every line |
+| `"short"` | the built-in ones, opened on their short form |
+| `"custom"` | the mission's cards (`cards.hpp`) over the built-in ones |
+
+A mission card counts only on custom (`fnc_templateSources`, `fnc_pickTemplate`).
+The PAC's cards count on all three.
+
+### The mission's cards
+
+The mission's `tac\bft\cards.hpp`, `description.ext` `CfgTacbftCards`: one
+class per card, no limit.
+
+```
+class CfgTacbftCards {
+    class medevac {
+        code = "[""9-LINE"",""9LINE"",[...],[...]]";   // from the web site's card maker
+    };
+};
+```
+
+- The class name is the card's id. One that exists is replaced, a new one is
+  added.
+- `code`: the card from the web site's card maker, as text (quotes doubled),
+  one SQF array `["Title", "Short", [lines], [options]]` - the lines and
+  options `fnc_registerTemplate` takes. `["", "", [], [["hidden", true]]]`
+  takes a card out.
+
+`fnc_loadTemplates` reads them in preInit on every machine, after the built-in
+cards, with `parseSimpleArray` (values only, never runs code), checks each
+with `fnc_cardCheck` and registers it as the mission's source. A card that
+does not read is one WARNING line in the RPT and is skipped. They do not
+change in game.
+
+Highest first: the PAC's, the mission's (cards.hpp), the built-in one
+(`fnc_rankTemplate`; user, 2026-12-12). Taking one away brings the next one
+back (`fnc_dropTemplate`). A card can be switched off (`hidden`); messages
+already sent on it still draw. The format, and what a PAC calls:
+`docs/new/MISSION_FILE.md`.
+
+There is no in-game card editor (taken out 2026-12-20).
+
+A set-up a storage addon (the PAC addon) put in `tacbft_db_web` stands where
+the mission's cards stand: a mission card with the same id gives way to it.
+
 ## The chain, and where it stops
 
 Four links, and **every one of them is designed to fail quietly**, which is what
@@ -182,7 +232,7 @@ both but not on screen is the reader.
 built, not seen in game). `submit` validates on the sender's machine first; a
 refusal there never reaches the server, so the server's RPT has nothing. Every
 local refusal - a required field empty, a number out of range, no addressee,
-the link jammed, messaging off - is now a `NOT SENT` popup upper right with the
+messaging off - is now a `NOT SENT` popup upper right with the
 reason, and one RPT line on the sender's machine:
 `(messaging) INFO: not sent '<template>' - <reason>`. A send that left is one
 line too, `sent '<template>' to [<addressees>] (thread '<id>')`, so the RPT
@@ -243,7 +293,7 @@ Addressees are mailbox ids: `P:<uid>` for one player, `G:<groupId>` for a group,
 
 ## Templates
 
-All thirteen cTab reports are here, one for one, in `templates.inc.sqf` — the
+All thirteen cTab reports are here, one for one, in `fnc_builtinCards` — the
 TAC-BFT smart-card deck plus SITREP and CALL FOR FIRE. Six reply templates were
 added, because a threaded system that cannot answer a report is a noticeboard.
 
@@ -269,9 +319,8 @@ seen in game). Every card the mod defines is built in and is the one used.
 in its preInit (`builtinCards` - the reports and the replies every thread
 takes, below), the support core's in its preInit (support README, "The
 cards the mod carries"), PAC's OPORD and METT-TC in its postInit. A
-mission's own deck (`TACBFTFR_Templates`), registered first, is replaced
-where it stands for every id the mod carries - one RPT line, the next frame,
-names the cards replaced. The TAC//PAC deck arrives later: pac
+mission's card (cards.hpp) stands over the built-in one of its id, on Custom -
+one RPT line, the next frame, names the cards that stand over another. The TAC//PAC deck arrives later: pac
 `templatesApply` skips every id the mod carries and every retired id
 (`CARDS_RETIRED`: `accepted`, `ontask`, `nineline` - `tacbft_messaging_retiredCards`)
 and adds only the cards the mod does not have - a unit's own. One RPT line
@@ -283,8 +332,16 @@ core): SALUTE (`contactrep`, the original full card), MIST (the original full
 card), TROOPS IN CONTACT (`tic`), SITREP (kind `both`), the 6-LINE CASEVAC
 (`casevac`), VEHICLE REPORT (DEFREP) (`defrep`), MESSAGE (`freetext`), and
 the replies ROGER, WILCO, ON TASK (both with the asset's DETAIL line),
-CANTCO and CLOSE THREAD. METT-TC and OPORD are PAC's (pac
-`registerTemplates`).
+CANTCO and CLOSE THREAD.
+
+**The request cards** (2026-12-13; `fnc_builtinRequests`, `fnc_builtinFires`):
+CHECK-IN, BDA, CAS (9-LINE) and the replies of its attack run (READBACK, IN,
+CLEARED HOT, ABORT), ON STATION, PICKUP, INSERTION, EXTRACTION,
+PARADROP, JUMP, QRF LINK-UP, RESUPPLY, OPORD, METT-TC, and CALL FOR FIRE by
+GRID, POLAR and SHIFT. One player to another. Each is a **starter** (option
+`["starter", true]`): a built-in card another addon registers under the same id
+(the support core's, PAC's) takes its place. `docs/new/BUILT_IN_TEMPLATES.hpp`
+lists every built-in card in the mission file's form.
 
 **The report-card review** (`docs/REVIEW_REPORT_CARDS_2026-11-02.md`, user
 decisions 2026-11-02; built, not seen in game) is in the built-in cards: the
@@ -312,7 +369,7 @@ every field `registerTemplate` builds:
 
 | Option | Default | Means |
 |---|---|---|
-| `markerOnly` | `false` | a grid only a map marker answers ("REQUEST ON STATION should require a map marker"). `validate` refuses a value that is not a position - typed text - and, when the field is required, none, with `PICK A MAP MARKER FOR THE <line label>` (`MARKER_ONLY_WHY`): REQUEST ON STATION's AREA says `PICK A MAP MARKER FOR THE AREA`. The composer offers the marker list alone (tacpad README). Any grid picked from a marker carries the marker's name in the payload as `<key>#marker` (`MARKER_NAME_SUFFIX`, 2026-11-05); `render`, `subject` and `srvForward` print `041117 (LZ RAVEN)` |
+| `markerOnly` | `false` | a grid only a map marker answers ("REQUEST ON STATION should require a map marker"). `validate` refuses a value that is not a position - typed text - and, when the field is required, none, with `PICK A MAP MARKER FOR THE <line label>` (`MARKER_ONLY_WHY`): REQUEST ON STATION's AREA says `PICK A MAP MARKER FOR THE AREA`. The composer offers the marker list alone (tacpad README). Any grid picked from a marker carries the marker's name in the payload as `<key>#marker` (`MARKER_NAME_SUFFIX`, 2026-11-05); `render` and `subject` print `041117 (LZ RAVEN)` |
 | `choicesFrom` | `""` | a choice whose picks the composer fills at runtime ("we have pre made crates so the requested items should be a drop down of them") - `logiCatalog` on RESUPPLY's items. The card's own `choices` stay empty, so `validate` passes any answer; the reader matches it (support_logistics) |
 
 **A required exclusive tick group means "tick one"** (2026-11-02): ticks
@@ -348,16 +405,26 @@ guaranteed to survive a `remoteExec`.
 |---|---|
 | message | id seq threadId parentId fromUid fromCallsign templateId payload sentTime gameTime priority transition readBy |
 | thread | id kind subject rootTemplateId status issuerUid claimedBy participants boxes anchorPos anchorLabel parentThreadId lastActivity closed messages |
-| box | id kind displayName roles uids retention forwardToAlive threads |
+| box | id kind displayName uids retention forwardToAlive threads |
 | index | threadId boxId subject status priority templateId replies claimedBy lastActivity anchorPos unread |
 
-A template is a HashMap too, but it is built from `templates.inc.sqf` in preInit
+A template is a HashMap too, but it is built from `fnc_builtinCards` in preInit
 on every machine and never crosses the wire at all.
 
 ## Deliberate deviations from `work/mess.json`
 
 - **`gfa_atak` became `tacbft_messaging`**, using the standard `GVAR`/`QGVAR`
   macros like every other addon.
+
+## Net subscriptions (2026-12-24)
+
+A named net (`B:` box) notifies only the players who subscribed to it. The
+player ticks the box beside the net in the MSG rail, or switches it in
+SETTINGS > ALERTS. `fnc_subscribe` keeps the list on his profile and sends it
+to the server (`fnc_srvSubs`), and `fnc_srvMembers` counts subscribers as the
+net's members, so they get the body pushed and a notification. Everyone else
+sees the message in the index and the unread badge, with no notification. His
+squad and messages to him always notify.
 
 ## Not built yet
 
@@ -376,29 +443,37 @@ compose and inbox UI is tacpad's TAC//MSG, and so are the autofills a field's
 
 ## Ships
 
-61 functions.
+65 functions.
+
+## Server settings
+
+CBA settings, global: the server's value goes to every player. Addon Options (the TAC-BFT Server tabs) or the mission's `cba_settings.sqf` (docs/new/SETTINGS_CONFIG.md). Marked "restart": read once at start, so a change waits for the next mission. The variable is `tacbft_messaging_<name>`.
+
+| Name | Tab, heading | Default | What |
+|---|---|---|---|
+| `on` | 1 Parts, Map and messages | on | Messages (TAC//MSG). Off: nobody can send a message. Read on each send. |
+| `templateSet` | 4 Messages, Messages | NATO | Message cards: NATO, Short or Mission's own ("Whose card is used" above). |
+| `namedBoxes` | 4 Messages, Messages | `C2, C2.reports, AIR, FIRES, FIRES.cas, FIRES.arty, FIRES.trans, MEDICAL, MEDICAL.mist, MEDICAL.medevac` | Nets, below. Restart (the server opens them at start). |
+| `commandGroup` | 4 Messages, Messages | empty | The group a report's ROUTING tick also goes to, by its name in the roster. Empty: no ROUTING tick. |
+| `idleClose` | 4 Messages, Messages | `60` (0-240) | Minutes with nothing new before a thread closes itself; its readers get a fresh index, so it reads CLOSED there too. 0: never. |
+| `ticBroadcast` | 4 Messages, TIC | on | A TIC goes to everyone on the sender's side and raises the alert. |
+| `ticMarker` | 4 Messages, TIC | on | A TIC puts a marker on the contact's grid for the sender's side. |
+| `ticMarkerType` | 4 Messages, TIC | `loc_Attack` | The map marker a TIC puts down, by its class name. |
+| `ticMarkerColor` | 4 Messages, TIC | `ColorRed` | The TIC marker's colour, by its class name. |
+
+**Nets** is the nets list: one name per net, a comma between, in the order the MSG app lists them. A dot puts a net under another: `FIRES.cas` shows as CAS under FIRES. Do not list squads: each player has his own squad's net. A PAC's or a TAC-Web set-up's nets are used in its place (`fnc_netNames`). The cards: "The mission's cards" above.
 
 ## CBA settings
 
-| Setting | Type | Name |
-|---|---|---|
-| `tacbft_messaging_enabled` | CHECKBOX | Enable messaging |
-| `tacbft_messaging_namedBoxes` | EDITBOX | Shared mailboxes |
-| `tacbft_messaging_commandGroup` | EDITBOX | Command group |
-| `tacbft_messaging_idleClose` | SLIDER | Idle close (min) |
-| `tacbft_messaging_ewLink` | CHECKBOX | EW link state |
-| `tacbft_messaging_ticBroadcast` | CHECKBOX | TIC alerts the side |
-| `tacbft_messaging_ticMarker` | CHECKBOX | TIC drops a map marker |
-| `tacbft_messaging_ticMarkerType` | EDITBOX | TIC marker type |
-| `tacbft_messaging_ticMarkerColor` | EDITBOX | TIC marker colour |
-| `tacbft_messaging_aliveReports` | CHECKBOX | Post reports to ALiVE |
-| `tacbft_messaging_aliveLocality` | LIST | ALiVE report locality |
-| `tacbft_messaging_sitrepMarkerType` | EDITBOX | SITREP marker type |
-| `tacbft_messaging_seedTest` | CHECKBOX | Seed test traffic |
+The player's own.
+
+| Setting | Type | Name | Tab |
+|---|---|---|---|
+| `tacbft_messaging_seedTest` | CHECKBOX | Seed test traffic | TAC-BFT Player: Tacpad & alerts > Messages |
 
 ## Functions
 
-<details><summary>61</summary>
+<details><summary>60</summary>
 
 - `tacbft_messaging_fnc_builtinCards`
 - `tacbft_messaging_fnc_cltCacheClear`
@@ -413,7 +488,6 @@ compose and inbox UI is tacpad's TAC//MSG, and so are the autofills a field's
 - `tacbft_messaging_fnc_fieldText`
 - `tacbft_messaging_fnc_follow`
 - `tacbft_messaging_fnc_fragoLines`
-- `tacbft_messaging_fnc_linkState`
 - `tacbft_messaging_fnc_loadTemplates`
 - `tacbft_messaging_fnc_netLevel`
 - `tacbft_messaging_fnc_netNames`
@@ -431,7 +505,6 @@ compose and inbox UI is tacpad's TAC//MSG, and so are the autofills a field's
 - `tacbft_messaging_fnc_registerTemplate`
 - `tacbft_messaging_fnc_render`
 - `tacbft_messaging_fnc_request`
-- `tacbft_messaging_fnc_roleNets`
 - `tacbft_messaging_fnc_roleTag`
 - `tacbft_messaging_fnc_seedTest`
 - `tacbft_messaging_fnc_setNetLevel`
@@ -440,7 +513,6 @@ compose and inbox UI is tacpad's TAC//MSG, and so are the autofills a field's
 - `tacbft_messaging_fnc_srvBoxesFor`
 - `tacbft_messaging_fnc_srvClaim`
 - `tacbft_messaging_fnc_srvDeliver`
-- `tacbft_messaging_fnc_srvForward`
 - `tacbft_messaging_fnc_srvIndexFor`
 - `tacbft_messaging_fnc_srvIndexPush`
 - `tacbft_messaging_fnc_srvMarkRead`
@@ -449,12 +521,14 @@ compose and inbox UI is tacpad's TAC//MSG, and so are the autofills a field's
 - `tacbft_messaging_fnc_srvRequestIndex`
 - `tacbft_messaging_fnc_srvRequestThread`
 - `tacbft_messaging_fnc_srvSubmit`
+- `tacbft_messaging_fnc_srvSubs`
 - `tacbft_messaging_fnc_srvSweep`
 - `tacbft_messaging_fnc_srvTagged`
 - `tacbft_messaging_fnc_srvThreadFor`
 - `tacbft_messaging_fnc_srvTic`
 - `tacbft_messaging_fnc_subject`
 - `tacbft_messaging_fnc_submit`
+- `tacbft_messaging_fnc_subscribe`
 - `tacbft_messaging_fnc_tagCallout`
 - `tacbft_messaging_fnc_tagMatch`
 - `tacbft_messaging_fnc_tagSet`

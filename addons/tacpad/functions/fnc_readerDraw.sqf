@@ -10,7 +10,9 @@
  *
  * Laid out in fractions of the reader's own rectangle, which is a fraction of
  * the host - the vanilla map's safe zone in native mode, the device screen in
- * tablet mode - so the same layout serves both.
+ * tablet mode - so the same layout serves both. A list host (HOST_LIST: the
+ * ATAK phones, the BMS handheld's big screen) gets the same reader laid out for
+ * its short, wide screen (FUNC(readerPhone)).
  *
  * Arguments:
  * None
@@ -43,12 +45,22 @@ if (!isNull _old) then {
     if (!isNull _card) then {
         GVAR(composeScroll) = [GVAR(composeTemplate), GVAR(composeThread), (ctrlScrollValues _card) select 0];
     };
+    private _roster = _old controlsGroupCtrl IDC_RD_ROSTER;
+    if (!isNull _roster) then {GVAR(readerRosterScroll) = (ctrlScrollValues _roster) select 0};
+    // On a list host the third column is the scrolled group: its place is
+    // kept with the view it belongs to (FUNC(readerPhone)).
+    if (HOST_LIST) then {
+        _display setVariable [QGVAR(listScroll), [[GVAR(composeOn), GVAR(composePick), GVAR(composeToPick), GVAR(composeTemplate), GVAR(composeThread), GVAR(readerThread), GVAR(readerNet)], (ctrlScrollValues _old) select 0]];
+    };
     ctrlDelete _old;
 };
+ctrlDelete (_shell controlsGroupCtrl IDC_RD_PANE_HEAD);
 
 ([] call FUNC(theme)) params ["", "_ink"];
 private _dim = ["dim"] call FUNC(theme);
 
+// The window first: it is wider while a message is written (FUNC(readerGround)).
+([_shell] call FUNC(readerGround)) params ["_baseW", "_paneRailW"];
 private _pos = ctrlPosition _shell;
 private _w = _pos # 2;
 private _h = _pos # 3;
@@ -56,8 +68,33 @@ private _pad = PAD * HOST_W;
 private _padY = PAD * HOST_H;
 private _rowH = ROW_H * GVAR(textScale) * GVAR(uiScale) * HOST_H;
 
+// A LIST HOST (HOST_LIST: the ATAK phones, the BMS handheld's big screen) has
+// its own layout for its short, wide screen: FUNC(readerPhone).
+if (HOST_LIST) exitWith {[_shell] call FUNC(readerPhone)};
+
+// MAP FIRST'S WIDE PANE (docs/new/PLAN_ATAK_STYLE.md step 13): a header band
+// with NEW over the list and the thread, and the nets column left of them, kept
+// open (user, 2026-12-20: "add the nets here"; it was a NET drop-down).
+private _paneMode = (uiNamespace getVariable [QGVAR(paneHandler), {}]) isNotEqualTo {};
+private _headH = 0;
+if (_paneMode) then {
+    // The buttons' height, and the inset above and under them (user, 2026-12-13:
+    // "to narrow needs to be taller" - the inset was taken out of the button).
+    _headH = ([READER_BTN_SIZE] call FUNC(textH)) + (3 + 2 * READER_INSET) * _padY;
+    private _head = _display ctrlCreate [QGVAR(panel), IDC_RD_PANE_HEAD, _shell];
+    _head ctrlSetPosition [0, 0, _w, _headH];
+    _head ctrlCommit 0;
+    // NEW (in CLASSIC it sits by the filter - FUNC(readerList)).
+    private _newRect = [READER_INSET * _pad, READER_INSET * _padY, _baseW * READER_LIST_W * READER_PANE_NEW_K, _headH - 2 * READER_INSET * _padY];
+    [_head, _newRect, ["accent"] call FUNC(theme)] call FUNC(drawFill);
+    [_head, _newRect, "NEW", ["ground"] call FUNC(theme), READER_BTN_SIZE, true, "center"] call FUNC(drawText);
+    [_head, _newRect, {["", "", false] call FUNC(composeOpen)}] call FUNC(drawHit);
+    [_head, [0, _headH - RULE_THICK * pixelH, _w, RULE_THICK * pixelH], _dim] call FUNC(drawFill);
+};
+_h = _h - _headH;
+
 private _content = _display ctrlCreate [QGVAR(panel), IDC_RD_CONTENT, _shell];
-_content ctrlSetPosition [0, 0, _w, _h];
+_content ctrlSetPosition [0, _headH, _w, _h];
 _content ctrlCommit 0;
 
 // Everything below draws into the content group rather than the shell, so the
@@ -65,17 +102,28 @@ _content ctrlCommit 0;
 private _root = _content;
 
 private _ruleW = RULE_THICK * pixelW;
-private _railW = _w * READER_RAIL_W;
-private _listW = _w * READER_LIST_W;
-private _lx = _railW + _ruleW;
+private _railW = [_w * READER_RAIL_W, _paneRailW] select _paneMode;
+// The list wider on the tablet (user, 2026-12-20: "make wider").
+private _listW = _baseW * ([READER_LIST_W, READER_PANE_LIST_W] select _paneMode);
+private _lx = [_railW + _ruleW, 0] select (_railW isEqualTo 0);
 private _detailX = _lx + _listW + _ruleW;
-// One pad short of the edge, as the compose pane has always been laid out against.
+// One pad short of the edge, as the compose pane has always been laid out
+// against.
 private _detailW = _w - _detailX - _pad;
 
-[_root, _railW, _h] call FUNC(readerRail);
-[_root, _lx, _listW, _h] call FUNC(readerList);
-
-[_root, [_railW, 0, _ruleW, _h], _dim] call FUNC(drawFill);
+// The nets; on the tablet the contacts are under the list, not in the column.
+if (_railW > 0) then {
+    [_root, _railW, _h, !_paneMode] call FUNC(readerRail);
+    [_root, [_railW, 0, _ruleW, _h], _dim] call FUNC(drawFill);
+};
+// The traffic, and in MAP FIRST the contacts under it (FUNC(readerRoster)).
+private _listH = _h * ([1, READER_LIST_SHARE] select _paneMode);
+[_root, _lx, _listW, _listH] call FUNC(readerList);
+if (_paneMode) then {
+    [_root, [_lx, _listH, _listW, RULE_THICK * pixelH], _dim] call FUNC(drawFill);
+    private _rosterY = _listH + READER_INSET * _padY;
+    [_root, [_lx, _rosterY, _listW, _h - _rosterY]] call FUNC(readerRoster);
+};
 [_root, [_lx + _listW, 0, _ruleW, _h], _dim] call FUNC(drawFill);
 
 // CLOSE, top-right of the window, on every view (user, 2026-09-05), and the

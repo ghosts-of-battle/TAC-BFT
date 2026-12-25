@@ -21,9 +21,10 @@ class CfgPatches {
             "cba_xeh"
         };
         author = QAUTHOR;
-        authors[] = {"Jacco Douma", "TAC-BFT"};
+        authors[] = {"Jacco Douma", "TAC-BMS"};
         VERSION_CONFIG;
     };
 };
 
 #include "CfgEventHandlers.hpp"
+#include "CfgMeasures.hpp"

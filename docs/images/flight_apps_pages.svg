@@ -1,0 +1,230 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1120 470'>
+<rect width='1120' height='470' fill='#1c1d20'/>
+<text x='20.0' y='28.0' font-family="Segoe UI, Arial, sans-serif" font-size='16' font-weight='700' fill='#e6edf3' text-anchor='start'>Flight apps: new pages on the air display</text>
+<text x='20.0' y='46.0' font-family="Segoe UI, Arial, sans-serif" font-size='11' font-weight='400' fill='#8b98a5' text-anchor='start'>Same portrait frame, F1-F4 soft keys, net chips at the bottom. Content is a placeholder.</text>
+<rect x='20.0' y='70.0' width='250.0' height='380.0' rx='10' fill='#3a3c40' fill-opacity='1' stroke='#55585e' stroke-width='1.5'/>
+<rect x='60.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='75.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>◀</text>
+<rect x='160.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='175.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>▶</text>
+<rect x='32.0' y='98.0' width='190.0' height='340.0' rx='0' fill='#0e1317' fill-opacity='1' stroke='#000' stroke-width='1'/>
+<text x='216.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#7fb2ff' text-anchor='end'>TASK</text>
+<!-- screen 32 98 -->
+<rect x='232.0' y='134.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='246.0' y='152.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F1</text>
+<rect x='161.4' y='140.0' width='57.6' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='215.0' y='151.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>READBACK</text>
+<rect x='232.0' y='212.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='246.0' y='230.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F2</text>
+<rect x='180.0' y='218.0' width='39.0' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='215.0' y='229.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>STEER</text>
+<rect x='232.0' y='290.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='246.0' y='308.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F3</text>
+<rect x='198.6' y='296.0' width='20.4' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='215.0' y='307.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>IN</text>
+<rect x='232.0' y='368.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='246.0' y='386.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F4</text>
+<rect x='180.0' y='374.0' width='39.0' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='215.0' y='385.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>ABORT</text>
+<rect x='36.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='57.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#7fb2ff' text-anchor='middle'>1 AIR</text>
+<rect x='82.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='103.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>2 C2</text>
+<rect x='128.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='149.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>3 FIRES</text>
+<rect x='174.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='195.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>4 SQD</text>
+<text x='38.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#e6edf3' text-anchor='start'>042° 110kt 400ft</text>
+<text x='38.0' y='132.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#f2b544' text-anchor='start'>CAS 9-LINE  NOMAD 1</text>
+<text x='38.0' y='152.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>1 IP  HAMMER</text>
+<text x='38.0' y='167.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>2 HDG 095  OFFSET L</text>
+<text x='38.0' y='182.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>3 DIST 6.2 km</text>
+<text x='38.0' y='197.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#ffffff' text-anchor='start'>4 ELEV 120 m</text>
+<text x='38.0' y='212.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>5 BMP x2 IN TREES</text>
+<text x='38.0' y='227.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#ffffff' text-anchor='start'>6 0633 3961</text>
+<text x='38.0' y='242.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>7 MARK  LASER 1688</text>
+<text x='38.0' y='257.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>8 FRIENDLIES S 600</text>
+<text x='38.0' y='272.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>9 EGRESS N  ALT 1500</text>
+<text x='38.0' y='298.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#8b98a5' text-anchor='start'>restrictions: run in 080-110</text>
+<rect x='38.0' y='310.0' width='178.0' height='20.0' rx='2' fill='none' fill-opacity='1' stroke='#f2b544' stroke-width='1'/>
+<text x='127.0' y='324.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#f2b544' text-anchor='middle'>TASKED  >  IN  >  CLEARED HOT</text>
+<text x='38.0' y='350.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#7fb2ff' text-anchor='start'>STEER: IP  096°  4.1 km  1:52</text>
+<text x='38.0' y='368.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#e6edf3' text-anchor='start'>TOT 1545Z</text>
+<rect x='290.0' y='70.0' width='250.0' height='380.0' rx='10' fill='#3a3c40' fill-opacity='1' stroke='#55585e' stroke-width='1.5'/>
+<rect x='330.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='345.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>◀</text>
+<rect x='430.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='445.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>▶</text>
+<rect x='302.0' y='98.0' width='190.0' height='340.0' rx='0' fill='#0e1317' fill-opacity='1' stroke='#000' stroke-width='1'/>
+<text x='486.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#7fb2ff' text-anchor='end'>STATE</text>
+<!-- screen 302 98 -->
+<rect x='502.0' y='134.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='516.0' y='152.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F1</text>
+<rect x='450.0' y='140.0' width='39.0' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='485.0' y='151.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>JOKER</text>
+<rect x='502.0' y='212.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='516.0' y='230.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F2</text>
+<rect x='450.0' y='218.0' width='39.0' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='485.0' y='229.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>BINGO</text>
+<rect x='502.0' y='290.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='516.0' y='308.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F3</text>
+<rect x='456.2' y='296.0' width='32.8' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='485.0' y='307.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>SEND</text>
+<rect x='502.0' y='368.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='516.0' y='386.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F4</text>
+<rect x='437.6' y='374.0' width='51.4' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='485.0' y='385.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>WEAPONS</text>
+<rect x='306.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='327.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#7fb2ff' text-anchor='middle'>1 AIR</text>
+<rect x='352.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='373.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>2 C2</text>
+<rect x='398.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='419.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>3 FIRES</text>
+<rect x='444.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='465.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>4 SQD</text>
+<text x='308.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#e6edf3' text-anchor='start'>042° 110kt 400ft</text>
+<text x='308.0' y='134.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='start'>FUEL</text>
+<rect x='308.0' y='140.0' width='90.0' height='10.0' rx='0' fill='#222' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<rect x='308.0' y='140.0' width='56.0' height='10.0' rx='0' fill='#3ecf8e' fill-opacity='1' stroke='none' stroke-width='1'/>
+<text x='402.0' y='149.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#e6edf3' text-anchor='start'>62%</text>
+<text x='308.0' y='166.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>ENDURANCE  41 min  (measured)</text>
+<line x1='339.5' y1='138.0' x2='339.5' y2='152.0' stroke='#f2b544' stroke-width='1.5'/>
+<line x1='326.0' y1='138.0' x2='326.0' y2='152.0' stroke='#ff6b5b' stroke-width='1.5'/>
+<text x='308.0' y='182.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#8b98a5' text-anchor='start'>JOKER 35%   BINGO 20%</text>
+<text x='308.0' y='204.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='start'>WEAPONS</text>
+<text x='312.0' y='220.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>20mm</text>
+<text x='452.0' y='220.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='end'>412</text>
+<text x='312.0' y='235.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>DAGR</text>
+<text x='452.0' y='235.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='end'>6</text>
+<text x='312.0' y='250.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#f2b544' text-anchor='start'>HELLFIRE</text>
+<text x='452.0' y='250.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#f2b544' text-anchor='end'>1</text>
+<text x='312.0' y='265.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='start'>FLARE</text>
+<text x='452.0' y='265.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#e6edf3' text-anchor='end'>24</text>
+<text x='308.0' y='290.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='start'>DAMAGE</text>
+<circle cx='314.0' cy='301.0' r='3.5' fill='#3ecf8e' fill-opacity='1' stroke='#3ecf8e' stroke-width='1'/>
+<text x='322.0' y='304.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>ENGINE</text>
+<circle cx='404.0' cy='301.0' r='3.5' fill='#3ecf8e' fill-opacity='1' stroke='#3ecf8e' stroke-width='1'/>
+<text x='412.0' y='304.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>MAIN ROTOR</text>
+<circle cx='314.0' cy='316.0' r='3.5' fill='#f2b544' fill-opacity='1' stroke='#f2b544' stroke-width='1'/>
+<text x='322.0' y='319.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>TAIL ROTOR</text>
+<circle cx='404.0' cy='316.0' r='3.5' fill='#3ecf8e' fill-opacity='1' stroke='#3ecf8e' stroke-width='1'/>
+<text x='412.0' y='319.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>HYDRAULICS</text>
+<circle cx='314.0' cy='331.0' r='3.5' fill='#3ecf8e' fill-opacity='1' stroke='#3ecf8e' stroke-width='1'/>
+<text x='322.0' y='334.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>AVIONICS</text>
+<circle cx='404.0' cy='331.0' r='3.5' fill='#3ecf8e' fill-opacity='1' stroke='#3ecf8e' stroke-width='1'/>
+<text x='412.0' y='334.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>FUEL TANK</text>
+<text x='308.0' y='360.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='start'>ON STATION 12 min  LEFT 18</text>
+<text x='308.0' y='378.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='start'>last sent: STATE 1538Z</text>
+<rect x='560.0' y='70.0' width='250.0' height='380.0' rx='10' fill='#3a3c40' fill-opacity='1' stroke='#55585e' stroke-width='1.5'/>
+<rect x='600.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='615.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>◀</text>
+<rect x='700.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='715.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>▶</text>
+<rect x='572.0' y='98.0' width='190.0' height='340.0' rx='0' fill='#0e1317' fill-opacity='1' stroke='#000' stroke-width='1'/>
+<text x='756.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#7fb2ff' text-anchor='end'>AIRSPACE</text>
+<!-- screen 572 98 -->
+<rect x='772.0' y='134.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='786.0' y='152.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F1</text>
+<rect x='713.8' y='140.0' width='45.2' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='755.0' y='151.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>FILTER</text>
+<rect x='772.0' y='212.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='786.0' y='230.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F2</text>
+<rect x='726.2' y='218.0' width='32.8' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='755.0' y='229.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>NEXT</text>
+<rect x='772.0' y='290.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='786.0' y='308.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F3</text>
+<rect x='732.4' y='296.0' width='26.6' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='755.0' y='307.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>MAP</text>
+<rect x='772.0' y='368.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='786.0' y='386.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F4</text>
+<rect x='707.6' y='374.0' width='51.4' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='755.0' y='385.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>REQUEST</text>
+<rect x='576.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='597.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#7fb2ff' text-anchor='middle'>1 AIR</text>
+<rect x='622.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='643.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>2 C2</text>
+<rect x='668.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='689.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>3 FIRES</text>
+<rect x='714.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='735.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>4 SQD</text>
+<text x='578.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#e6edf3' text-anchor='start'>042° 110kt 400ft</text>
+<text x='578.0' y='132.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#8b98a5' text-anchor='start'>NEAR ME   my alt 400 ft</text>
+<rect x='576.0' y='139.0' width='130.0' height='26.0' rx='2' fill='none' fill-opacity='1' stroke='#ff6b5b' stroke-width='1'/>
+<text x='580.0' y='150.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>ROZ 1</text>
+<text x='580.0' y='161.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='start'>0-1500 ft</text>
+<text x='700.0' y='150.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#ff6b5b' text-anchor='end'>HOT</text>
+<text x='700.0' y='161.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#ff6b5b' text-anchor='end'>INSIDE</text>
+<rect x='576.0' y='169.0' width='130.0' height='26.0' rx='2' fill='none' fill-opacity='1' stroke='#2a3038' stroke-width='1'/>
+<text x='580.0' y='180.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>CORR BLUE</text>
+<text x='580.0' y='191.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='start'>500-2000 ft</text>
+<text x='700.0' y='180.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#3ecf8e' text-anchor='end'>OPEN</text>
+<text x='700.0' y='191.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='end'>1.2 km</text>
+<rect x='576.0' y='199.0' width='130.0' height='26.0' rx='2' fill='none' fill-opacity='1' stroke='#2a3038' stroke-width='1'/>
+<text x='580.0' y='210.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>NFA OBJ</text>
+<text x='580.0' y='221.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='start'>ALL ft</text>
+<text x='700.0' y='210.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#f2b544' text-anchor='end'>ON</text>
+<text x='700.0' y='221.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='end'>3.4 km</text>
+<rect x='576.0' y='229.0' width='130.0' height='26.0' rx='2' fill='none' fill-opacity='1' stroke='#2a3038' stroke-width='1'/>
+<text x='580.0' y='240.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>KB 07</text>
+<text x='580.0' y='251.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='start'>0-10000 ft</text>
+<text x='700.0' y='240.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='end'>COLD</text>
+<text x='700.0' y='251.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='end'>5.0 km</text>
+<rect x='576.0' y='259.0' width='130.0' height='26.0' rx='2' fill='none' fill-opacity='1' stroke='#2a3038' stroke-width='1'/>
+<text x='580.0' y='270.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#e6edf3' text-anchor='start'>HOLD EAST</text>
+<text x='580.0' y='281.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='start'>1000-3000 ft</text>
+<text x='700.0' y='270.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#3ecf8e' text-anchor='end'>OPEN</text>
+<text x='700.0' y='281.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#8b98a5' text-anchor='end'>6.8 km</text>
+<rect x='576.0' y='308.0' width='182.0' height='34.0' rx='2' fill='none' fill-opacity='1' stroke='#ff6b5b' stroke-width='1'/>
+<text x='580.0' y='322.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#ff6b5b' text-anchor='start'>IN ROZ 1 (HOT) inside its band</text>
+<text x='580.0' y='336.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>climb above 1500 or exit west</text>
+<rect x='830.0' y='70.0' width='250.0' height='380.0' rx='10' fill='#3a3c40' fill-opacity='1' stroke='#55585e' stroke-width='1.5'/>
+<rect x='870.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='885.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>◀</text>
+<rect x='970.0' y='78.0' width='30.0' height='12.0' rx='2' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='985.0' y='88.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#8b98a5' text-anchor='middle'>▶</text>
+<rect x='842.0' y='98.0' width='190.0' height='340.0' rx='0' fill='#0e1317' fill-opacity='1' stroke='#000' stroke-width='1'/>
+<text x='1026.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#7fb2ff' text-anchor='end'>THREAT</text>
+<!-- screen 842 98 -->
+<rect x='1042.0' y='134.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='1056.0' y='152.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F1</text>
+<rect x='990.0' y='140.0' width='39.0' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='1025.0' y='151.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>RANGE</text>
+<rect x='1042.0' y='212.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='1056.0' y='230.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F2</text>
+<rect x='983.8' y='218.0' width='45.2' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='1025.0' y='229.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>FILTER</text>
+<rect x='1042.0' y='290.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='1056.0' y='308.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F3</text>
+<rect x='996.2' y='296.0' width='32.8' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='1025.0' y='307.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>MARK</text>
+<rect x='1042.0' y='368.0' width='28.0' height='28.0' rx='3' fill='#2a2c30' fill-opacity='1' stroke='#666' stroke-width='1'/>
+<text x='1056.0' y='386.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='700' fill='#e6edf3' text-anchor='middle'>F4</text>
+<rect x='990.0' y='374.0' width='39.0' height='15.0' rx='2' fill='#0e1317' fill-opacity='1' stroke='#7fb2ff' stroke-width='1'/>
+<text x='1025.0' y='385.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='400' fill='#7fb2ff' text-anchor='end'>SHARE</text>
+<rect x='846.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='867.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#7fb2ff' text-anchor='middle'>1 AIR</text>
+<rect x='892.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='913.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>2 C2</text>
+<rect x='938.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='959.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>3 FIRES</text>
+<rect x='984.0' y='421.0' width='43.0' height='13.0' rx='1' fill='none' fill-opacity='1' stroke='#556' stroke-width='1'/>
+<text x='1005.0' y='431.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#e6edf3' text-anchor='middle'>4 SQD</text>
+<text x='848.0' y='112.0' font-family="Consolas, 'Courier New', monospace" font-size='10' font-weight='400' fill='#e6edf3' text-anchor='start'>042° 110kt 400ft</text>
+<circle cx='923.0' cy='248.0' r='40' fill='none' fill-opacity='1' stroke='#334' stroke-width='1' stroke-dasharray='3 3'/>
+<circle cx='923.0' cy='248.0' r='80' fill='none' fill-opacity='1' stroke='#334' stroke-width='1' stroke-dasharray='3 3'/>
+<circle cx='923.0' cy='248.0' r='110' fill='none' fill-opacity='1' stroke='#334' stroke-width='1' stroke-dasharray='3 3'/>
+<text x='1035.0' y='246.0' font-family="Consolas, 'Courier New', monospace" font-size='8' font-weight='400' fill='#8b98a5' text-anchor='start'>10</text>
+<polygon points='923.0,240 928.0,254 918.0,254' fill='#7fb2ff'/>
+<circle cx='978.0' cy='193.0' r='30' fill='#ff6b5b' fill-opacity='0.12' stroke='#ff6b5b' stroke-width='1' stroke-dasharray='4 2'/>
+<polygon points='978.0,185 986.0,193 978.0,201 970.0,193' fill='none' stroke='#ff6b5b'/>
+<text x='978.0' y='158.0' font-family="Consolas, 'Courier New', monospace" font-size='8.5' font-weight='400' fill='#ff6b5b' text-anchor='middle'>SA  4 km</text>
+<polygon points='863.0,213 868.0,218 863.0,223 858.0,218' fill='#ff6b5b'/>
+<polygon points='878.0,283 883.0,288 878.0,293 873.0,288' fill='#ff6b5b'/>
+<text x='863.0' y='208.0' font-family="Consolas, 'Courier New', monospace" font-size='8' font-weight='400' fill='#ff6b5b' text-anchor='middle'>UAS</text>
+<line x1='923.0' y1='248.0' x2='993.0' y2='293.0' stroke='#f2b544' stroke-width='1.5' stroke-dasharray='5 3'/>
+<text x='913.0' y='328.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='700' fill='#f2b544' text-anchor='start'>LAUNCH 122°</text>
+<rect x='846.0' y='366.0' width='182.0' height='32.0' rx='2' fill='none' fill-opacity='1' stroke='#f2b544' stroke-width='1'/>
+<text x='850.0' y='379.0' font-family="Consolas, 'Courier New', monospace" font-size='9.5' font-weight='700' fill='#f2b544' text-anchor='start'>MISSILE LAUNCH 122° 1546Z</text>
+<text x='850.0' y='393.0' font-family="Consolas, 'Courier New', monospace" font-size='9' font-weight='400' fill='#e6edf3' text-anchor='start'>MARK sets the bearing line</text>
+<text x='20.0' y='462.0' font-family="Segoe UI, Arial, sans-serif" font-size='10.5' font-weight='400' fill='#8b98a5' text-anchor='start'>TASK: tasking card from MSG with steering.  STATE: own fuel, weapons, damage, joker and bingo.  AIRSPACE: measures by altitude band.  THREAT: air defence, drones, launches.</text>
+</svg>

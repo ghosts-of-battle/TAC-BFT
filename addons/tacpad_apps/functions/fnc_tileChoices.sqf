@@ -20,6 +20,8 @@
  */
 
 private _out = +TILE_CHOICES;
+// Not a built-in tile whose app is off (its CBA setting tacbft_app_<id>_on).
+_out = _out select {missionNamespace getVariable [format ["%1_app_%2_on", QUOTE(PREFIX), _x # 0], true]};
 // The tablet has no PAC tile to place (TILES_NATIVE_ONLY; user, 2026-11-01).
 if (HOST_DEVICE) then {
     _out = _out select {!((_x # 0) in TILES_NATIVE_ONLY)};

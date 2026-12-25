@@ -15,6 +15,4 @@ class CfgPatches {
 };
 
 #include "CfgEventHandlers.hpp"
-#include "CfgFactionClasses.hpp"
-#include "ui\RscModal.hpp"
-#include "gui.hpp"
+#include "CfgTacbftRadio.hpp"

@@ -15,6 +15,8 @@
  * 1: Template <HASHMAP>
  * 2: Payload <ARRAY>
  * 3: Thread id, "" to open a new one <STRING>
+ * 4: Map pin <ARRAY> (optional, default [])
+ * 5: The sender's UID, "" for the unit's (a msg.* test files as someone else) <STRING> (optional, default "")
  *
  * Return Value:
  * 0: Thread <HASHMAP>, empty when refused
@@ -34,10 +36,11 @@ params [
     ["_threadId", "", [""]],
     // An explicit pin from the composer. It beats the template's own anchor,
     // because it is the one the sender chose on purpose.
-    ["_pin", [], [[]]]
+    ["_pin", [], [[]]],
+    ["_uid", "", [""]]
 ];
 
-private _uid = getPlayerUID _unit;
+if (_uid isEqualTo "") then {_uid = getPlayerUID _unit};
 private _templateId = _template get "id";
 private _transition = _template get "transitionsTo";
 
@@ -168,10 +171,9 @@ private _satisfied = switch (_mustBe) do {
     // every reply until somebody claims deadlocks a task nobody can claim.
     case "assignee": {(_thread get "claimedBy") in ["", _uid]};
     case "boxMember": {_addressed};
-    // The mission's own flag - the one a lead's role sets (isLeader) and the
-    // one every tag rule already reads. METT-TC is the only template that
-    // asks for it: an estimate is a leader's to give.
-    case "leader": {(_unit getVariable ["isLeader", false]) isEqualTo true};
+    // A group's leader, from the game (TAC-BFT has no roles). METT-TC is the
+    // only template that asks for it: an estimate is a leader's to give.
+    case "leader": {leader group _unit isEqualTo _unit};
     default {true};
 };
 if (!_satisfied) exitWith {

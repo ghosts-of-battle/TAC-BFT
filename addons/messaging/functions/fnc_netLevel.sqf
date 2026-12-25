@@ -5,8 +5,9 @@
  *
  * A thread the player has explicitly followed or muted answers with that -
  * the per-thread override beats the net's own level either way, which is what
- * the handoff asks of it. Otherwise a shared net answers with its subscription
- * level, and anything personal or group is always loud: your own name and your
+ * the handoff asks of it. Otherwise a shared net alerts only if this player is
+ * subscribed to it (FUNC(subscribe), 2026-12-24), else it is muted
+ * - and anything personal or group is always loud: your own name and your
  * own squad are not subscriptions, they are you.
  *
  * Levels are 0 ALERT / 1 MUTED. The handoff's BADGE and MUTE collapse into
@@ -35,4 +36,5 @@ if (_override >= 0) exitWith {_override};
 
 if ((_boxId select [0, 2]) != "B:") exitWith {0};
 
-GVAR(netLevels) getOrDefault [_boxId select [2], 0]
+// A named net rings only its subscribers (FUNC(subscribe), user 2026-12-24).
+parseNumber !((toUpper (_boxId select [2])) in GVAR(netSubs))

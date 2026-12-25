@@ -52,6 +52,8 @@ if (isNull _body) exitWith {0};
 
 private _rowH = ROW_H_SCREEN;
 private _w = (ctrlPosition _body) # 2;
+// A list that scrolls keeps its bar clear of the words.
+if (ctrlClassName _body isEqualTo QEGVAR(tacpad,body)) then {_w = _w - ([] call EFUNC(tacpad,scrollW))};
 private _pad = PAD * HOST_W;
 private _padY = PAD * HOST_H;
 private _top = _index * _rowH;

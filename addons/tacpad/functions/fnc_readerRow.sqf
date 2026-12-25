@@ -57,7 +57,10 @@ private _body = [[_muted, _ink] select _selected, _dim] select _closed;
 private _label = [[_muted, _deep] select _selected, _dim] select _closed;
 
 // ------------------------------------------------------------- meta line ---
-private _chipH = _rowH * 0.75;
+// At least the chip word's line, or its frame cuts through the word (user's
+// screenshot, 2026-12-24: ROUTINE overlapping); FUNC(readerList) gives the row
+// the same height.
+private _chipH = (_rowH * READER_CHIP_K) max ([READER_K_SIZE] call FUNC(textH));
 private _chipW = [_root, [_left, _y], _chipH, _entry getOrDefault ["priority", ""]] call FUNC(readerChip);
 private _type = ([_entry getOrDefault ["templateId", ""]] call EFUNC(messaging,template)) getOrDefault ["short", ""];
 [_root, [_left + _chipW + _pad * 2, _y, _textW * 0.5, _chipH], _type, _label, READER_K_SIZE, true, "left", true] call FUNC(drawText);

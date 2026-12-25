@@ -5,6 +5,7 @@ if (!hasInterface) exitWith {};
 GVAR(slots) = [];      // [slotIndex, expireTime] for every slot in use
 GVAR(queue) = [];      // [title, text, colour] waiting for a free slot
 GVAR(pfh) = -1;
+GVAR(rectSeen) = [];  // the carried device's screen the stack was last laid in (FUNC(tick))
 
 // No tacbft_notify_post CBA event any more (review R1): any client could raise
 // it to put any text on every screen. Posts to other players go through

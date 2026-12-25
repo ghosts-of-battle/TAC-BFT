@@ -8,8 +8,9 @@
  * CALL IS A REPLY TOO (user, 2026-10-21: "add to the tac/msg app a call as a
  * reply button"): it rings the thread's people who are in game - its authors
  * and participants (FUNC(readerCallUnits)) - the way the squad roster's CALL
- * does (tacbft_tacpad_apps_fnc_radioDial: a new call, or into the live one you
- * own). Drawn only with game voice; dim when nobody on the thread is in game.
+ * does (the "dial" call hook: a new call, or into the live one you own).
+ * Drawn only when a mod has added calling (TAC-VOIP, DESIGN_OS.md O27); dim
+ * when nobody on the thread is in game.
  *
  * THE TILES ARE FUNC(readerQuickTiles): what the asset just asked (a
  * `prompt` card's answers), a support card's own row to its sender (doc 6.2,
@@ -106,48 +107,9 @@ private _tileW = (_bw - _pad * 2 * (READER_TILES - 1)) / READER_TILES;
     [_root, [_tx, _ty, _tileW, _tileH], _ink, RULE_THICK] call FUNC(drawFrame);
     [_root, [_tx + _pad * 3, _ty, _tileW - _pad * 4, _tileH], _word, _ink, READER_TILE_SIZE, true] call FUNC(drawText);
 
+    // What a press does: FUNC(readerTilePress), shared with a list host's thread.
     private _hit = [_root, [_tx, _ty, _tileW, _tileH], {
-        params ["_ctrl"];
-        private _act = _ctrl getVariable [QGVAR(quickAct), ""];
-        private _id = _ctrl getVariable [QGVAR(quickId), ""];
-        private _payload = _ctrl getVariable [QGVAR(quickPayload), []];
-
-        // A card is filed as itself, so the thread's state still moves; one
-        // with a line left to fill opens in the composer, on this thread; a
-        // phrase is a free-text reply carrying the words on the tile.
-        switch (_act) do {
-            case QUICK_FILE: {
-                [_id, _payload, [], GVAR(readerThread)] call EFUNC(messaging,submit);
-                if (GVAR(readerAdjust) isNotEqualTo []) then {
-                    GVAR(readerAdjust) = [];
-                    {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
-                };
-            };
-            case QUICK_OPEN: {
-                [GVAR(readerThread), _id] call FUNC(composeOpen);
-            };
-            case QUICK_PICK: {
-                GVAR(readerAdjust) = [GVAR(readerThread), _payload param [0, ""]];
-                {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
-            };
-            case QUICK_BACK: {
-                GVAR(readerAdjust) = [];
-                {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
-            };
-            // SEND SITREP on a TIC thread (user, 2026-11-02): the SITREP in
-            // the composer, in this thread, its location and ACE state filled.
-            case QUICK_SITREP: {
-                [GVAR(readerThread)] call FUNC(sitrepAfterTic);
-            };
-            // A NEW TASK IN THE THREAD (2026-11-02): the asset's own card -
-            // a new CAS REQUEST, a NEXT LIFT - in the composer, in this thread.
-            case QUICK_TASK: {
-                [GVAR(readerThread), _id] call FUNC(taskInThread);
-            };
-            default {
-                ["freetext", [[_ctrl getVariable [QGVAR(quickKey), ""], _ctrl getVariable [QGVAR(quickText), ""]]], [], GVAR(readerThread)] call EFUNC(messaging,submit);
-            };
-        };
+        _this call FUNC(readerTilePress);
     }] call FUNC(drawHit);
     _hit setVariable [QGVAR(quickAct), _act];
     _hit setVariable [QGVAR(quickId), _id];
@@ -181,45 +143,27 @@ private _fnc_action = {
 };
 
 // + TEMPLATE turns this pane into the composer, on this thread.
-[_bx, "+ TEMPLATE", !_closed, false, {
-    [GVAR(readerThread), "", true] call FUNC(composeOpen);
-}] call _fnc_action;
+[_bx, "+ TEMPLATE", !_closed, false, {["template"] call FUNC(readerThreadAct)}] call _fnc_action;
 
-// + GRID: your own grid, into the box - your GPS grid (tacbft_ew_fnc_gpsHere,
-// when EW is loaded): the false one when spoofed, nothing and a word on the
-// rail when it is denied.
+// + GRID: your own grid, into the box.
 private _gridX = _bx + _actW + _pad * 2;
-[_gridX, "+ GRID", _free, false, {
-    private _d = uiNamespace getVariable [QGVAR(reader), displayNull];
-    if (isNull _d) exitWith {};
-    private _ctrl = _d displayCtrl IDC_RD_INPUT;
-    private _at = if (isNil QEFUNC(ew,gpsHere)) then {getPosATL player} else {[true] call EFUNC(ew,gpsHere)};
-    if (_at isEqualTo []) exitWith {};
-    // At the player's own figures, tacbft_devices_gridDigits (tablet review
-    // 2026-11-01, 2.7), through the devices' one grid formatter; the engine's
-    // square where the devices are not loaded.
-    private _grid = if (isNil QEFUNC(devices,overlayGrid)) then {mapGridPosition _at} else {([_at] call EFUNC(devices,overlayGrid)) select 0};
-    _ctrl ctrlSetText trim format ["%1 %2", trim (ctrlText _ctrl), _grid];
-    ctrlSetFocus _ctrl;
-}] call _fnc_action;
+[_gridX, "+ GRID", _free, false, {["grid"] call FUNC(readerThreadAct)}] call _fnc_action;
 
 // + MARKER: a marker's name and grid, sent in one press, off a list that opens
 // upwards over the spine.
 private _markerX = _gridX + _actW + _pad * 2;
 private _markerOpen = GVAR(readerMarkers) && _free;
-[_markerX, "+ MARKER", _free, _markerOpen, {
-    GVAR(readerMarkers) = !GVAR(readerMarkers);
-    {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
-}] call _fnc_action;
+[_markerX, "+ MARKER", _free, _markerOpen, {["marker"] call FUNC(readerThreadAct)}] call _fnc_action;
 
-// CALL: ring the thread's people in game. Only with game voice and the
-// tablet apps' dialler; dim, with no press, when none of them is in game.
+// CALL: ring the thread's people in game. Only when a mod has added calling
+// (the "dial" call hook, GVAR(callHooks) - TAC-VOIP); dim, with no press, when
+// none of them is in game.
 private _callX = _markerX + _actW + _pad * 2;
-if (!isNil QEFUNC(tacpad_apps,radioDial) && {!isNil QEFUNC(voice,call)}) then {
+if ("dial" in GVAR(callHooks)) then {
     private _reachable = ([_callUids] call FUNC(readerCallUnits)) isNotEqualTo [];
     [_callX, "CALL", _reachable, false, compile format [
-        "private _units = [%1] call %2; if (_units isEqualTo []) exitWith {['READER', 'CALL - nobody on this thread is in game', 'normal'] call %3}; [_units] call %4",
-        str _callUids, QFUNC(readerCallUnits), QEFUNC(messaging,notify), QEFUNC(tacpad_apps,radioDial)
+        "private _units = [%1] call %2; if (_units isEqualTo []) exitWith {['READER', 'CALL - nobody on this thread is in game', 'normal'] call %3}; [_units] call (%4 get 'dial')",
+        str _callUids, QFUNC(readerCallUnits), QEFUNC(messaging,notify), QGVAR(callHooks)
     ]] call _fnc_action;
 };
 

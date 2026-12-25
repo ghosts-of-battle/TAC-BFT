@@ -7,8 +7,9 @@
  *
  *   RING                 the alert colour, a call ringing
  *   muted                dim
+ *   a radio channel      green while its radio is on it, else dim
  *   quality >= GOOD      green (NET_QUALITY_GOOD, tacbft_voice_fnc_netQuality)
- *   quality above 0      amber - reachable but weak or jammed
+ *   quality above 0      amber - reachable but weak
  *   0                    red - on the net, no route
  *
  * Arguments:
@@ -25,12 +26,12 @@
 
 params [["_entry", [], [[]]]];
 
-_entry params ["", "", "", "", ["_reach", false, [false]], "", ["_muted", false, [false]], ["_kind", "", [""]], ["_quality", -1, [0]]];
+_entry params ["", "", ["_active", false, [false]], "", ["_reach", false, [false]], "", ["_muted", false, [false]], ["_kind", "", [""]], ["_quality", -1, [0]]];
 if (_quality < 0) then {_quality = parseNumber _reach};
 
 switch (true) do {
     case (_kind isEqualTo NET_KIND_RING): {COLOUR_ALERT};
-    case (_muted): {COLOUR_DIM};
+    case (_muted || (_kind isEqualTo NET_KIND_CHANNEL && !_active)): {COLOUR_DIM};
     case (_quality >= NET_QUALITY_GOOD): {COLOUR_NET_OK};
     case (_quality > 0): {COLOUR_WARN};
     default {COLOUR_NET_BAD};

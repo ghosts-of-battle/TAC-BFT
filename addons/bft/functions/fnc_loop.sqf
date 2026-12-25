@@ -22,7 +22,7 @@
 
 // Markers are cleared before the check, so switching the system off takes the
 // picture with it rather than freezing it.
-if (!GVAR(enabled)) exitWith {
+if (!GVAR(on)) exitWith {
     GVAR(loopRunning) = false;
 };
 

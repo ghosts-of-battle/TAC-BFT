@@ -167,11 +167,11 @@ if (_first > 0) then {
         _x params ["_text", "_isHead", ["_asks", false]];
         if (_rowY + _rowH * 0.7 > _floor) exitWith {};
         private _ctrl = if (_asks) then {
-            [_root, [_x0, _rowY, _w0, _rowH], _text, _accentText, READER_TITLE_SIZE, true] call FUNC(drawText)
+            [_root, [_x0, _rowY, _w0, _rowH], _text, _accentText, READER_TITLE_SIZE, true, "left", false, "", false] call FUNC(drawText)
         } else {
             [
                 _root, [_x0, _rowY, _w0, _rowH],
-                _text, [_ink, _muted] select _isHead, [READER_BODY_SIZE, READER_K_SIZE] select _isHead, _isHead, "left", _isHead
+                _text, [_ink, _muted] select _isHead, [READER_BODY_SIZE, READER_K_SIZE] select _isHead, _isHead, "left", _isHead, "", false
             ] call FUNC(drawText)
         };
         private _lineH = ([_rowH, _rowH * 0.8] select _isHead) max ((ctrlTextHeight _ctrl) + _rowH * 0.1);

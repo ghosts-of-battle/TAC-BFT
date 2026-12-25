@@ -126,11 +126,15 @@ if (_cached isNotEqualTo []) then {
     _cachedThread set ["closed", (_entry getOrDefault ["status", ""]) in ["CLOSED", "ABORTED"]];
 };
 
+// Shown on another screen, the aircraft's own: no banner and no pop-up here.
+private _elsewhere = [_message, _entry] call GVAR(elsewhere);
+
 // The screens' hooks (FUNC(onReceive)), not a CBA event: any client could
 // raise that one on every machine and fake a FLASH banner (review S7).
 {
-    [_message, _entry] call _x;
+    [_message, _entry, _elsewhere] call _x;
 } forEach (localNamespace getVariable [QGVAR(receiveHooks), []]);
+if (_elsewhere) exitWith {};
 
 private _template = [_message get "templateId"] call FUNC(template);
 private _title = format ["%1 %2", _template getOrDefault ["short", "MSG"], _message get "fromCallsign"];
@@ -151,9 +155,9 @@ if (_tags isEqualType []) then {
 };
 
 // ONE TAG ON THE BANNER, not every tag that happened to name him (user,
-// 2026-09-03: "do not double notify"). A lead carries isLeader, isISR and
-// isJFO, so three of the six job chips name the same man and the title read
-// like three notifications stacked. FUNC(tagCallout) picks the most specific -
+// 2026-09-03: "do not double notify"). A leader who is also flagged ISR is
+// named by two of the job chips, and the title read like two notifications
+// stacked. FUNC(tagCallout) picks the most specific -
 // his name, then his squad, then his platoon, then a job - because that is the
 // one telling him something he did not already know.
 //

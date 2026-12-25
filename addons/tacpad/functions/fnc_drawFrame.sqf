@@ -47,6 +47,18 @@ _pos params ["_x", "_y", "_w", "_h"];
 private _bx = _weight * pixelW;
 private _by = _weight * pixelH;
 
+// A BUTTON OF THE PLAYER'S OWN COLOUR (user, 2026-12-12): a box framed here and
+// made pressable by FUNC(drawHit) the same frame is a button. Its ground is laid
+// now, under the label still to come, clear until the hit claims it; a box
+// already filled - the one picked, an alert - keeps its own.
+if (GVAR(buttonColour) isNotEqualTo "" && {
+    (_parent getVariable [QGVAR(filledFrame), -1]) isNotEqualTo diag_frameNo
+    || {!(_pos in (_parent getVariable [QGVAR(filled), []]))}
+}) then {
+    private _back = [_parent, _pos, [0, 0, 0, 0]] call FUNC(drawFill);
+    _parent setVariable [QGVAR(buttonBack), [diag_frameNo, _pos, _back]];
+};
+
 if (!_dashed) exitWith {
     [
         [_parent, [_x, _y, _w, _by], _color] call FUNC(drawFill),

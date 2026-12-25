@@ -15,11 +15,12 @@
  *                     A lead carries all four and can wake any of them; a
  *                     rifleman carries his own. Reaching a platoon is what the
  *                     platoon net is for, so the tag follows the net exactly
- *   the jobs          LEADERS, MEDICS, DEMO, ISR, PILOTS, JFO (user,
- *                     2026-09-03) - defined backends in FUNC(tagMatch), and
- *                     they cross every element by design: a man calling for a
- *                     medic does not know whose medic. LEADERS is every leader
- *                     in the task force, not a command group
+ *   the jobs          LEADERS, MEDICS, DEMO, ISR - defined in FUNC(tagMatch),
+ *                     and they cross every element by design: a man calling
+ *                     for a medic does not know whose medic. LEADERS is every
+ *                     group leader plus the command group. TAC-BFT has no
+ *                     roles (user, 2026-12-20), so PILOTS and JFO, which only
+ *                     a role could answer, are gone
  *
  * THE CHIPS ARE NOT THE RULE. The box above the row still takes anything a tag
  * may be - a callsign, a job, a man, a UID - and FUNC(tagMatch) still resolves
@@ -49,9 +50,9 @@ private _out = [];
 private _own = groupId (group _unit);
 if (_own isNotEqualTo "") then {_out pushBackUnique toUpper _own};
 
-// THE PLATOONS HE IS ON THE NET OF. FUNC(railNets) has already narrowed the
-// mission's declared nets by his role, so a platoon he cannot read is a platoon
-// he is not offered a chip for - the two lists cannot drift apart.
+// THE PLATOONS HE IS ON THE NET OF. FUNC(railNets) gives the MSG nets he
+// reads (the mission's setting namedBoxes, FUNC(netNames)), so a platoon he cannot read is a platoon he is not offered a chip
+// for - the two lists cannot drift apart.
 private _mine = ([_unit] call FUNC(railNets)) apply {toUpper ((_x splitString " ") joinString "")};
 {
     _x params ["_tag", "_squads"];
@@ -60,8 +61,8 @@ private _mine = ([_unit] call FUNC(railNets)) apply {toUpper ((_x splitString " 
 
 // THE TRADES. Always offered, whatever platoon he is in: these name a job
 // rather than an element, and the man who needs one does not care whose it is.
-// Each has a backend in FUNC(tagMatch) - a mission flag, an engine trait, or
-// the role class name - so every one of these reaches somebody.
-{_out pushBackUnique _x} forEach ["LEADERS", "MEDICS", "DEMO", "ISR", "PILOTS", "JFO"];
+// Each has a backend in FUNC(tagMatch) - the game's leader, an engine trait,
+// an ACE variable or isISR on the man - so every one can reach somebody.
+{_out pushBackUnique _x} forEach ["LEADERS", "MEDICS", "DEMO", "ISR"];
 
 _out

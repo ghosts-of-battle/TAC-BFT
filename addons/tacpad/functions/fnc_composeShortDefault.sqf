@@ -1,16 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * Which form a card opens on (docs/DESIGN_MESSAGE_TEMPLATES.md, 2026-11-09:
- * "a STD / SHORT switch on the composer; the default is a player setting";
- * user: "simple or real world templates" as a unit option in TAC//PAC,
- * default REAL WORLD). The player setting GVAR(composeShort):
- *
- *   UNIT         the unit's option in TAC//PAC - PAC_TEMPLATE_FORM_VAR,
- *                published by the pac addon: "simple" is SIMPLE, anything
- *                else (or nothing set) REAL WORLD
- *   REAL WORLD   the standard form
- *   SIMPLE       the short form
+ * Which form a card opens on: the short one with the setting Message templates
+ * on SHORT (EGVAR(messaging,templateSet)). A PAC's own choice
+ * (PAC_TEMPLATE_FORM_VAR) goes first. The switch on the card still flips it.
  *
  * Arguments:
  * None
@@ -24,10 +17,7 @@
  * Public: No
  */
 
-private _form = GVAR(composeShort);
-if !(_form isEqualType "") then {_form = FORM_UNIT};
-if (_form isEqualTo FORM_UNIT) then {
-    _form = missionNamespace getVariable [PAC_TEMPLATE_FORM_VAR, FORM_REAL];
-    if !(_form isEqualType "") then {_form = FORM_REAL};
-};
-(toLower _form) isEqualTo FORM_SIMPLE
+private _pac = missionNamespace getVariable [PAC_TEMPLATE_FORM_VAR, ""];
+if (_pac isEqualType "" && _pac isNotEqualTo "") exitWith {(toLower _pac) isEqualTo FORM_SIMPLE};
+
+(missionNamespace getVariable [QEGVAR(messaging,templateSet), ""]) isEqualTo TEMPLATE_SET_SHORT

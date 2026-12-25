@@ -21,6 +21,8 @@
 params [["_display", displayNull, [displayNull]]];
 
 [] call EFUNC(tacpad,close);
+// The radial's range line goes with the screen (tacbft_draw_fnc_rbClearTemp).
+if (!isNil QEFUNC(draw,rbClearTemp)) then {[] call EFUNC(draw,rbClearTemp)};
 
 // The tablet rows' tick (FUNC(tabletChrome)) would stop itself on the next
 // run against a dead display; stopped here so it never gets one.
@@ -29,6 +31,12 @@ if (GVAR(tabletPFH) isNotEqualTo -1) then {
     GVAR(tabletPFH) = -1;
 };
 [] call EFUNC(tacpad,setHost);
+// MAP FIRST's details drawer goes with the dialog: the radial on the vanilla
+// map offers no DETAILS of its own.
+uiNamespace setVariable [QEGVAR(tacpad,detailsHandler), {}];
+uiNamespace setVariable [QEGVAR(tacpad,paneHandler), {}];
+// The vanilla map has its panels again.
+EGVAR(tacpad,mapOnly) = false;
 
 // VEHICLE STATUS leaves with the vehicle tablet (FUNC(onLoad)): no other host
 // may open it. Its refresh loop stops itself on its next tick.

@@ -26,12 +26,17 @@
  * CENTRE IS FIRST because it is the one pressed most. A man looking at his own
  * map has usually panned away from himself.
  *
+ * C2 DRAW IS A SECTION UNDER THE TOOLS (docs/layout-cursor-strip,
+ * 2026-12-04; FUNC(c2Cells)), where the C2 addon is loaded and the man may
+ * make measures. Its height comes out of the reader under the panel.
+ *
  * Arguments:
  * 0: Body <CONTROL>
- * 1: Panel id <STRING>
+ * 1: Panel id, "" for a body that is not a panel <STRING>
+ * 2: With the C2 draw section <BOOL> (optional, default true)
  *
  * Return Value:
- * None
+ * The height drawn, in screen units <NUMBER>
  *
  * Public: No
  */
@@ -42,9 +47,9 @@
 // What the empty grid box says until something is typed in it.
 #define TOOLS_GRID_HINT "GRID REF"
 
-params [["_body", controlNull, [controlNull]], ["_id", "", [""]]];
+params [["_body", controlNull, [controlNull]], ["_id", "", [""]], ["_withC2", true, [true]]];
 
-if (isNull _body) exitWith {};
+if (isNull _body) exitWith {0};
 
 {ctrlDelete _x} forEach (allControls (ctrlParent _body) select {(ctrlParentControlsGroup _x) isEqualTo _body});
 
@@ -63,13 +68,13 @@ private _tools = [
     ["RULER", "ruler"],
     ["PROTRACTOR", "protractor"],
     ["ROUTE", "route"],
-    ["MARK", "mark"],
+    ["ROAD", "road"],
     ["GRID", "grid"],
     ["VIEWSHED", "viewshed"],
     ["RINGS", "rings"],
-    ["LOS", "los"],
-    ["CLEAR", TOOLS_CLEAR]
+    ["LOS", "los"]
 ];
+_tools pushBack ["CLEAR", TOOLS_CLEAR];
 
 private _runningTool = missionNamespace getVariable [QEGVAR(maptools,tool), ""];
 
@@ -82,16 +87,27 @@ _entry params [["_group", controlNull]];
 if (!isNull _group) then {
     (ctrlPosition _group) params ["", "", "_gw"];
     private _headerH = HEADER_H * EGVAR(tacpad,textScale) * EGVAR(tacpad,uiScale) * HOST_H;
-    private _offW = _gw * 0.18;
+    // FITTED TO THE HEADER (user, 2026-12-04: "the cancel button needs to fit
+    // better"): the cell is its label's line, never taller than the header
+    // less a rule's air each side, and stands in the header's middle; the
+    // label is set smaller when the running tool's name makes it too wide.
+    private _offW = _gw * TOOLS_CANCEL_W_K;
     private _offX = _gw - _offW - _pad - RULE_THICK * pixelW;
-    private _offRect = [_offX, RULE_THICK * pixelH + _padY * 0.3, _offW, _headerH - _padY * 0.6];
+    private _offH = ([TEXT_BODY] call EFUNC(tacpad,textH)) min (_headerH - 2 * RULE_THICK * pixelH);
+    private _offRect = [_offX, RULE_THICK * pixelH + (_headerH - _offH) * 0.5, _offW, _offH];
 
-    [_group, _offRect, _accent, RULE_THICK] call EFUNC(tacpad,drawFrame);
-    [_group, _offRect, format ["CANCEL%1", ["", " " + toUpper _runningTool] select (_runningTool isNotEqualTo "")], _accent, TEXT_BODY, true, "center", false, FONT_MONO] call EFUNC(tacpad,drawText);
-    [_group, _offRect, {
+    // ONE CANCEL CELL (user, 2026-12-04: "10 cancels on top of each other"):
+    // the header is the group's, not the body's, so the clear above never
+    // reached the last cell and every rebuild drew another over it. The
+    // cell's controls are kept on the group and deleted first.
+    {ctrlDelete _x} forEach (_group getVariable [QGVAR(toolsCancel), []]);
+    private _cancel = [_group, _offRect, _accent, RULE_THIN] call EFUNC(tacpad,drawFrame);
+    _cancel pushBack ([_group, _offRect, format ["CANCEL%1", ["", " " + toUpper _runningTool] select (_runningTool isNotEqualTo "")], _accent, TEXT_BODY, true, "center", false, FONT_MONO, true] call EFUNC(tacpad,drawText));
+    _cancel pushBack ([_group, _offRect, {
         [] call OPTFUNC(maptools,stop);
-        {["tools"] call EFUNC(tacpad,rebuild)} call CBA_fnc_execNextFrame;
-    }] call EFUNC(tacpad,drawHit);
+        [] call FUNC(toolsRefresh);
+    }] call EFUNC(tacpad,drawHit));
+    _group setVariable [QGVAR(toolsCancel), _cancel];
 };
 
 private _cols = 4;
@@ -139,15 +155,19 @@ private _cellH = ([_labelSize] call EFUNC(tacpad,textH)) + 2 * _padY;
         private _tool = _ctrl getVariable [QGVAR(tool), ""];
         private _map = (ctrlParent _ctrl) displayCtrl IDC_HOST_MAP;
 
+        // ANY CELL PRESSED ENDS THE RUNNING TOOL (user, 2026-12-04: "touching
+        // a new tool button should count as a cancel"). Starting a tool
+        // already ended the last one; CENTRE and CLEAR did not.
+        if (_tool in [TOOLS_CENTRE, TOOLS_CLEAR]) then {[] call OPTFUNC(maptools,stop)};
         switch (_tool) do {
             case TOOLS_CENTRE: {[_map] call OPTFUNC(maptools,centre)};
             case TOOLS_CLEAR: {[] call OPTFUNC(maptools,clear)};
             default {[_tool] call OPTFUNC(maptools,start)};
         };
 
-        // Next frame: the rebuild deletes this very button, so it is deferred
-        // out of its own handler rather than pulled out from under it.
-        {["tools"] call EFUNC(tacpad,rebuild)} call CBA_fnc_execNextFrame;
+        // Next frame (FUNC(toolsRefresh)): the rebuild deletes this very
+        // button, so it is deferred out of its own handler.
+        [] call FUNC(toolsRefresh);
     }] call EFUNC(tacpad,drawHit);
     _hit setVariable [QGVAR(tool), _tool];
 } forEach _tools;
@@ -176,11 +196,11 @@ private _goW = _cellW - _pad;
 private _typed = uiNamespace getVariable [QGVAR(toolsGrid), ""];
 private _hint = [_body, [_gx + _pad, _gy, _goW - 2 * _pad, _cellH], TOOLS_GRID_HINT, ["dim"] call EFUNC(tacpad,theme), _labelSize, true] call EFUNC(tacpad,drawText);
 _hint ctrlShow (_typed isEqualTo "");
-private _box = (ctrlParent _body) ctrlCreate ["RscEdit", -1, _body];
+private _box = (ctrlParent _body) ctrlCreate [QEGVAR(tacpad,input), -1, _body];
 _box ctrlSetPosition [_gx + _pad, _gy, _goW - 2 * _pad, _cellH];
 _box ctrlSetBackgroundColor [0, 0, 0, 0];
 _box ctrlSetTextColor _ink;
-_box ctrlSetFontHeight (_cellH * 0.72);
+_box ctrlSetFontHeight ([] call EFUNC(tacpad,fontH));
 _box ctrlSetText _typed;
 _box ctrlSetTooltip "A grid - 6, 8 or 10 figures - then GO: the map goes there.";
 _box ctrlCommit 0;
@@ -197,9 +217,19 @@ private _gox = _gx + _cellW;
 [_body, [_gox, _gy, _goW, _cellH], {
     params ["_ctrl"];
     private _map = (ctrlParent _ctrl) displayCtrl IDC_HOST_MAP;
+    [] call OPTFUNC(maptools,stop);
     if !([_map, uiNamespace getVariable [QGVAR(toolsGrid), ""]] call OPTFUNC(maptools,goTo)) then {
         ["MAP TOOLS", "That is not a grid on this map.", "high"] call EFUNC(messaging,notify);
     };
+    [] call FUNC(toolsRefresh);
 }] call EFUNC(tacpad,drawHit);
 
-[_id, 0, (_rows * (_cellH + _padY) + 2 * _padY) / HOST_H] call EFUNC(tacpad,fit);
+private _height = _rows * (_cellH + _padY) + 2 * _padY;
+// C2 DRAW (docs/layout-cursor-strip): a section under the tools, for the men
+// who may make measures, where the C2 addon is loaded (FUNC(c2Cells)).
+if (_withC2 && {[] call FUNC(c2Can)}) then {
+    _height = _height + ([_body, _height] call FUNC(c2Cells));
+};
+[_id, 0, _height / HOST_H] call EFUNC(tacpad,fit);
+
+_height

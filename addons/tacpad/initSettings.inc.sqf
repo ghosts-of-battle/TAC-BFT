@@ -9,7 +9,7 @@
 [
     QGVAR(enabled), "CHECKBOX",
     ["Enable tacpad", "Draws the tacpad panels on the map screen. Off leaves the vanilla map exactly as it was."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Tacpad"],
     true,
     false
 ] call CBA_fnc_addSetting;
@@ -22,7 +22,7 @@
 [
     QGVAR(displayMode), "LIST",
     ["Display mode", "NATIVE draws the tacpad on the map screen as it always has. TABLET takes it off the map and puts the same screens inside a device - open it from the ACE self-interaction menu under Equipment, or its key. The vanilla map stays a plain map."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Tacpad"],
     [["native", "tablet"], ["Native", "Tablet"], 1],
     false,
     {[QGVAR(displayMode_changed), []] call CBA_fnc_localEvent}
@@ -32,12 +32,12 @@
     QGVAR(scheme), "LIST",
     [
         "Colour scheme",
-        "Four day grounds and four night ones, in matching pairs: TAC-BFT DAY with TAC-BFT NIGHT (the unit's ranger green and tan; night is the default), FIELD GREY with NIGHT / RED, OLIVE with NIGHT OLIVE, SAND with NIGHT SAND. A night scheme is a dark ground with the day scheme's own accent held down to what does not blow your eyes out at 0200. CUSTOM uses the three colours below. Also switchable in-game from the gear under the message reader."
+        "Four day grounds and four night ones, in matching pairs: TAC-BMS DAY with TAC-BMS NIGHT (the unit's ranger green and tan; night is the default), FIELD GREY with NIGHT / RED, OLIVE with NIGHT OLIVE, SAND with NIGHT SAND. A night scheme is a dark ground with the day scheme's own accent held down to what does not blow your eyes out at 0200. CUSTOM uses the three colours below. Also switchable in-game from the gear under the message reader."
     ],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Colours"],
     [
         ["jmsb", "light", "olive", "sand", "nightJmsb", "dark", "nightOlive", "nightSand", "custom"],
-        ["TAC-BFT Day", "Field Grey", "Olive", "Sand", "TAC-BFT Night", "Night / Red", "Night Olive", "Night Sand", "Custom"],
+        ["TAC-BMS Day", "Field Grey", "Olive", "Sand", "TAC-BMS Night", "Night / Red", "Night Olive", "Night Sand", "Custom"],
         4
     ],
     false,
@@ -47,28 +47,16 @@
 [
     QGVAR(opacity), "SLIDER",
     ["Panel opacity", "How solid a panel's ground is over the map. The text stays fully opaque at any setting - a translucent panel you cannot read is not a panel."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Tacpad"],
     [0.3, 1, 0.92, 2, true],
     false,
     {[QGVAR(opacity_changed), []] call CBA_fnc_localEvent}
 ] call CBA_fnc_addSetting;
 
-// REAL WORLD / SIMPLE (docs/DESIGN_MESSAGE_TEMPLATES.md, 2026-11-09): which
-// view of a card the composer opens on. UNIT follows the unit's option in
-// TAC//PAC (real world unless it says simple). A card with a SIMPLE form
-// carries the switch on its header either way; this only says where it starts.
-[
-    QGVAR(composeShort), "LIST",
-    ["Message card form", "Which form a request card opens on. REAL WORLD is the doctrinal form in the publication's line order; SIMPLE is only what the asset cannot act without. UNIT follows your unit's choice in TAC//PAC. Same card, same fields - the REAL WORLD / SIMPLE switch on the card flips it."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
-    [["unit", "real", "simple"], ["Unit (TAC//PAC)", "Real world", "Simple"], 0],
-    false
-] call CBA_fnc_addSetting;
-
 [
     QGVAR(respectZones), "CHECKBOX",
     ["Keep clear of reserved areas", "Slides a panel out of the game menu, the chat overlay and the map's scale and contour legend when you drop it on one. Off lets you put a panel anywhere, including on top of your own chat."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Tacpad"],
     true,
     false
 ] call CBA_fnc_addSetting;
@@ -79,7 +67,7 @@
 [
     QGVAR(customGround), "EDITBOX",
     ["Custom: ground", "Panel background as r,g,b from 0 to 1, e.g. 0.05,0.06,0.05. Used only by the Custom scheme."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Colours"],
     "",
     false,
     {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
@@ -88,7 +76,7 @@
 [
     QGVAR(customInk), "EDITBOX",
     ["Custom: text", "Text and divider colour as r,g,b from 0 to 1. Used only by the Custom scheme."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Colours"],
     "",
     false,
     {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
@@ -97,7 +85,28 @@
 [
     QGVAR(customAccent), "EDITBOX",
     ["Custom: accent", "Selection, alerts and FLASH traffic as r,g,b from 0 to 1. Used only by the Custom scheme."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Colours"],
+    "",
+    false,
+    {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
+] call CBA_fnc_addSetting;
+
+// BUTTON COLOURS (user, 2026-12-12: "colours, define buttons"), over any scheme:
+// every framed button in the apps and on the tablet's map. Empty: the scheme's -
+// no fill, the scheme's text.
+[
+    QGVAR(buttonColour), "EDITBOX",
+    ["Button colour", "Fill of every button, hex (#4CAF50) or r,g,b from 0 to 1. Empty: the colour scheme's. Picked from swatches on the tablet: SETTINGS > THEME."],
+    [CAT_PAD, "Colours"],
+    "",
+    false,
+    {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(buttonText), "EDITBOX",
+    ["Button text colour", "Text on a button that has a colour of its own, hex or r,g,b from 0 to 1. Empty: the colour scheme's."],
+    [CAT_PAD, "Colours"],
     "",
     false,
     {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
@@ -114,7 +123,7 @@
 [
     QGVAR(quickReplies), "EDITBOX",
     ["Quick replies", "The buttons under an open thread, separated by commas. A template id (roger, wilco, inprogress, cantco, close) sends that reply; anything else is sent as the words themselves. Five per row."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Tacpad"],
     ["roger, wilco, WAIT ONE, SMOKE OUT, LZ SECURE, NEGATIVE"],
     false
 ] call CBA_fnc_addSetting;
@@ -129,7 +138,7 @@
 [
     QGVAR(uiScale), "SLIDER",
     ["UI size", "Scales the whole tacpad - panels, rows and type together. The in-game settings screen steps it by 1, 5 or 10 percent; this is the same number."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Tacpad"],
     [0.5, 2, 1, 2, true],
     false,
     {[QGVAR(uiScale_changed), []] call CBA_fnc_localEvent}
@@ -142,8 +151,28 @@
 [
     QGVAR(textScale), "SLIDER",
     ["Text size", "Scales all tacpad text. Rows and headers grow with it, so a larger setting means fewer rows visible rather than text spilling out of them."],
-    ["TAC-BFT - Tablet & Map", "Tacpad"],
+    [CAT_PAD, "Tacpad"],
     [0.6, 2.5, 1.2, 2, true],
     false,
     {[QGVAR(scheme_changed), []] call CBA_fnc_localEvent}
+] call CBA_fnc_addSetting;
+
+// THE COMPASS NEEDLE'S COLOURS (user, 2026-12-24: "during the daytime, a dark
+// arrow, and at night make it like a white arrow"; "add a user setting to set
+// compass arrow day color and compass arrow night color"). FUNC(compassTick)
+// picks one by the light (COMPASS_NIGHT_SUN).
+[
+    QGVAR(compassDay), "COLOR",
+    ["Compass day colour", "The compass arrow on the device maps by day."],
+    [CAT_LOOK, "Compass"],
+    COMPASS_DAY_RGBA,
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(compassNight), "COLOR",
+    ["Compass night colour", "The compass arrow on the device maps at night."],
+    [CAT_LOOK, "Compass"],
+    COMPASS_NIGHT_RGBA,
+    false
 ] call CBA_fnc_addSetting;

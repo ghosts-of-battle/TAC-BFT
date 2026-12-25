@@ -1,0 +1,16 @@
+PREP(classes);
+PREP(carried);
+PREP(inUse);
+PREP(level);
+PREP(setLevel);
+PREP(flat);
+PREP(name);
+PREP(tick);
+PREP(switchOff);
+PREP(packCharges);
+PREP(takeCharge);
+PREP(chargeBlock);
+PREP(chargeHold);
+PREP(charge);
+PREP(chargeTick);
+PREP(chargeEnd);

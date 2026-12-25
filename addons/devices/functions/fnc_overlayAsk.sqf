@@ -3,18 +3,16 @@
  * Author: YonV
  * The walking view's quick-answer strip, as structured text (user, 2026-11-06:
  * "using 6-9 when the phone is open and not the tablet ... the choice should be
- * displayed on the phone till answered"). Two lines over the map, above the
- * call strip:
+ * displayed on the phone till answered"). Over the map, above the call strip:
  *
  *   RAVEN  READY TO LAND - CLEARED?                         1 OF 2
- *   NUM 6 CLEARED TO LAND   NUM 7 HOLD   NUM 8 ABORT        NUM 0/. 1/2
+ *   SENT CLEARED TO LAND
  *
  * Who asks in bold - red when FLASH - then what; which question of how many
- * wait. Then each device key as the player has it bound (F1-F4, numpad 5-8 by
- * default) with its answer, and the page keys (numpad 0 / .) with the page
- * when there is more than one. After a press: SENT and the word, until the
- * answer comes back. A crew's list reads ASK <requester>. Data from
- * tacbft_tacpad_fnc_askView; "" when nothing is on the keys.
+ * wait. The answers are beside their keys (the key hints, FUNC(hintWords)).
+ * After a press: SENT and the word, until the answer comes back. A crew's
+ * list reads ASK <requester>. Data from tacbft_tacpad_fnc_askView; "" when
+ * nothing is on the keys.
  *
  * Arguments:
  * None
@@ -33,11 +31,6 @@ private _view = [] call EFUNC(tacpad,askView);
 if (_view isEqualTo createHashMap) exitWith {""};
 
 private _fnc_safe = {[_this] call EFUNC(tacpad,xmlSafe)};
-private _fnc_key = {
-    params ["_label"];
-    private _key = [format ["%1_%2", QGVAR(button), _label]] call FUNC(keyLabel);
-    [_key, toUpper _label] select (_key in [KEY_LABEL_UNBOUND, KEY_LABEL_NONE])
-};
 
 private _mode = _view get "mode";
 private _who = toUpper (_view get "who");
@@ -53,21 +46,9 @@ if ((_view get "of") > 1) then {
 };
 
 private _sent = _view get "sent";
-private _second = if (_sent isNotEqualTo "") then {
-    format ["<t color='%1'>SENT</t> <t font='RobotoCondensedBold' color='%2'>%3</t>", HTML_DIM, HTML_OK, _sent call _fnc_safe]
-} else {
-    private _parts = [];
-    {
-        if (_x isEqualTo "") then {continue};
-        _parts pushBack format ["<t color='%1'>%2</t> <t font='RobotoCondensedBold' color='%3'>%4</t>",
-            HTML_DIM, [ASK_KEY_LABELS select _forEachIndex] call _fnc_key, HTML_TEXT, _x call _fnc_safe];
-    } forEach (_view get "words");
-    if ((_view get "pages") > 1) then {
-        _parts pushBack format ["<t color='%1'>%2/%3 %4/%5</t>", HTML_DIM,
-            [ASK_PAGE_LABELS select 0] call _fnc_key, [ASK_PAGE_LABELS select 1] call _fnc_key,
-            _view get "page", _view get "pages"];
-    };
-    _parts joinString "   "
-};
-
-format ["%1<br/>%2", _first, _second]
+// THE ANSWERS ARE BESIDE THEIR KEYS (owner, 2026-12-06, DESIGN_OS section 5:
+// "If Left is YES, the word YES is on the screen beside the Left key"): the
+// key hints show them (FUNC(hintWords)); the strip keeps the question and,
+// after a press, what was sent.
+if (_sent isEqualTo "") exitWith {_first};
+format ["%1<br/><t color='%2'>SENT</t> <t font='RobotoCondensedBold' color='%3'>%4</t>", _first, HTML_DIM, HTML_OK, _sent call _fnc_safe]

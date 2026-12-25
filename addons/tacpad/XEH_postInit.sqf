@@ -7,7 +7,7 @@ if (!hasInterface) exitWith {};
 // answer: the reader belongs on the map screen where the traffic is.
 //
 // The keybind stays available but unbound by default, for anyone who wants it.
-["TAC-BFT", QGVAR(readerKey), ["Open Message Reader", "Opens the TAC//MSG reader. Also on the TAC//MSG button on the map screen."],
+["TAC-BMS", QGVAR(readerKey), ["Open Message Reader", "Opens the TAC//MSG reader. Also on the TAC//MSG button on the map screen."],
 {
     if (!GVAR(enabled)) exitWith {false};
     [] call FUNC(openReader);
@@ -122,10 +122,13 @@ if (!isNil QEFUNC(messaging,onReject)) then {
 // and cltReceive takes its call only from the server - not the `received` CBA
 // event it used to be, which any client could raise (review S7). The quiet
 // `indexRefreshed` event stays: it only redraws from this player's own index.
+// Not under a list host's typing (FUNC(phoneLine)): the redraw would take the
+// box away mid-word; SEND draws it again.
 private _fnc_readerRedraw = {
-    if (!isNull (uiNamespace getVariable [QGVAR(reader), displayNull])) then {
-        {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
-    };
+    private _reader = uiNamespace getVariable [QGVAR(reader), displayNull];
+    if (isNull _reader) exitWith {};
+    if (HOST_LIST && {(ctrlIDC focusedCtrl _reader) in [IDC_RD_INPUT, IDC_RD_FILTER]}) exitWith {};
+    {[] call FUNC(readerDraw)} call CBA_fnc_execNextFrame;
 };
 [QEGVAR(messaging,indexRefreshed), _fnc_readerRedraw] call CBA_fnc_addEventHandler;
 
@@ -139,8 +142,8 @@ if (!isNil QEFUNC(messaging,onReceive)) then {
     // banner per callout would be the double notification the user asked to
     // be rid of.
     [{
-        params [["_message", createHashMap, [createHashMap]], ["_entry", createHashMap, [createHashMap]]];
-        if (!GVAR(enabled)) exitWith {};
+        params [["_message", createHashMap, [createHashMap]], ["_entry", createHashMap, [createHashMap]], ["_elsewhere", false, [false]]];
+        if (!GVAR(enabled) || _elsewhere) exitWith {};
         if ((_entry getOrDefault ["priority", ""]) isNotEqualTo "high") exitWith {};
         if ((getPlayerUID player) in (_message getOrDefault ["readBy", []])) exitWith {};
         [[_entry, _message]] call FUNC(readerFlash);
@@ -205,3 +208,11 @@ if ([_store] call CBA_fnc_isHash) then {
         INFO_2("scheme '%1' in the profile is now '%2'",SCHEME_LEGACY,SCHEME_DEFAULT);
     };
 };
+
+// MAP FIRST (docs/new/PLAN_ATAK_STYLE.md step 15): the reader's layer while
+// MSG is open in its WIDE pane - the thread's grid ringed, its sender marked.
+[READER_APP, FUNC(readerPaneLayer)] call FUNC(registerPaneLayer);
+// And its radial item, MSG ABOUT (step 17).
+["msg", FUNC(readerRadialItems), "items", 30] call FUNC(registerRadial);
+// ALL IN? for a vehicle's crew (FUNC(allInRadial)).
+[ALL_IN_ID, FUNC(allInRadial), "items", ALL_IN_RADIAL_ORDER] call FUNC(registerRadial);

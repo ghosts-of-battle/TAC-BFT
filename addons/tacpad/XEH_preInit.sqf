@@ -18,7 +18,56 @@ PREP_RECOMPILE_END;
 // server. A GVAR in addon A must never spell the name of an addon A_B.
 GVAR(panels) = createHashMap;
 GVAR(appHandlers) = createHashMap;
+// App id -> "side" or "wide", where an app asks for another pane than its own
+// for what it shows now (TAC//C2's board; FUNC(appPane)).
+GVAR(paneKinds) = createHashMap;
+// App id -> its CfgTacbftApps condition, compiled (FUNC(appAllowed)).
+GVAR(appConditions) = createHashMap;
 GVAR(order) = [];
+
+// THE CALL HOOKS (docs/new/DESIGN_OS.md O27: the base BFT has no calling).
+// id -> code, filled at postInit by the mod that adds calling (TAC-VOIP's
+// tacbft_app_voip); each place TAC-BFT keeps for calling asks here, and with
+// nothing registered it shows nothing for calling - no button, no strip, no
+// window. The ids, what each is called with and what it answers:
+//   "dial"         [units, priority]   rings them: a new call or into the live one
+//   "line"         []                  the walking view's call strip, "" for none
+//   "walkWindow"   [display, map area, fade]   the call's picture on the walking view
+//   "tabletWindow" [display]           the call's picture over the tablet
+//   "arrows"       [step]              true when it took the tablet's left / right
+//   "netRing"      [net entries]       entries to add to the net row (a RING cell)
+//   "talker"       []                  [ring line, line when nobody talks] for the talking box
+//   "callSize"     []                  how many are on the live call, 0 for none
+//   "radioOpen"    []                  the small RADIO app's tab to open on, "" for NETS
+//   "radioView"    [view]              changes the small RADIO app's view in place
+//   "radioKey"     [key, view]         true when it took the RADIO app's soft key
+GVAR(callHooks) = createHashMap;
+
+// THE RADIAL MENU'S PROVIDERS (FUNC(registerRadial), docs/new/PLAN_ATAK_STYLE.md
+// step 2): id -> [order, code]. Targets say what a press landed on, items what
+// can be done with it. The open radial's group, and when it last opened or
+// closed (FUNC(radialBusy)).
+GVAR(radialTargetProviders) = createHashMap;
+GVAR(radialItemProviders) = createHashMap;
+// Apps' layers on the map while open as a pane (FUNC(registerPaneLayer)).
+GVAR(paneLayers) = createHashMap;
+GVAR(radialChanged) = -1;
+
+// THE RADIO BOARD (FUNC(radioRegister)): the loaded voice mod's spec, what
+// the board last showed, its scroll, its watch, and whether the player changed
+// a radio on it since it opened.
+GVAR(radioSpec) = createHashMap;
+GVAR(radioSeen) = "";
+GVAR(radioScroll) = 0;
+// The SETUP list: the picked item's key and whether the list is open (FUNC(radioBoard)).
+GVAR(radioPick) = "";
+GVAR(radioListOpen) = false;
+GVAR(radioWatch) = -1;
+GVAR(radioChanged) = false;
+// THE REACH BARS (FUNC(reachBars)): every man's bars drawn, [unit, bars], and
+// the timer that asks the voice mod again (FUNC(reachTick)), -1 while none.
+GVAR(reachRows) = [];
+GVAR(reachPfh) = -1;
 
 GVAR(open) = createHashMap;
 // THE HOST STARTS AS THE SAFE ZONE. The HOST_* macros index this without
@@ -34,10 +83,22 @@ GVAR(diaryOpen) = false;
 // difference between a hide toggle and a one-way trip.
 GVAR(hideAll) = false;
 GVAR(pinned) = [];
+// A host that wants the map alone (the tablet, MAP FIRST): no panel at all,
+// pinned ones included.
+GVAR(mapOnly) = false;
+// A host that lays every app out as a narrow list (the ATAK's pane; HOST_LIST).
+GVAR(paneList) = false;
+// A list host's reader (FUNC(readerPhone)): the message line's words as they
+// are typed (FUNC(phoneLine)), the threads a channel's conversation has
+// already marked read (FUNC(readerNetList)).
+GVAR(chatDraft) = "";
+GVAR(chatMarked) = createHashMap;
 
 // Which thread the reader dialog is showing.
 GVAR(readerThread) = "";
-GVAR(readerNet) = "ALL";
+GVAR(readerNet) = READER_NET_ALL;
+// Where the ON NET roster is scrolled to (FUNC(readerRoster)).
+GVAR(readerRosterScroll) = 0;
 GVAR(readerTab) = "all";
 
 // What the thread list is narrowed to, as typed - see FUNC(readerList).
@@ -101,6 +162,9 @@ GVAR(composeMarker) = "";
 // EFUNC(messaging,srvThreadFor). [] is no pin.
 GVAR(composePin) = [];
 GVAR(composePinPick) = false;
+// A point the template picked next takes as its anchor - compose opened on a
+// marker's TEMPLATE (FUNC(composeOpen), FUNC(composePicker)). [] for none.
+GVAR(composeAt) = [];
 
 // The addressees of a new message, kept out of the edit so a redraw cannot lose
 // them.
@@ -171,5 +235,7 @@ GVAR(askShown) = "";
 GVAR(askPage) = 0;
 GVAR(askPick) = [];
 GVAR(askSent) = [];
+// The yes / no question the popup last named (FUNC(askChanged)).
+GVAR(askYesNo) = "";
 
 ADDON = true;

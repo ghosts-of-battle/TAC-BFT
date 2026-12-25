@@ -15,9 +15,10 @@
  *
  * READ ONLY. ACRE and TFAR keep their own keys and radios; the row only shows.
  * Neither mod says whether a net can be reached or how good it is, so a radio
- * row is always reachable at quality 1, never muted. The only talker either
- * mod can name here is the player himself: ACRE's isBroadcasting, TFAR's
- * tangent event (GVAR(netTx), kept by XEH_postInit).
+ * row is always reachable at quality 1, never muted. Nor do they say which of
+ * the player's radios another man is heard on, so the only talker on a row is
+ * the player himself: ACRE's isBroadcasting, TFAR's tangent event
+ * (GVAR(netTx), kept by XEH_postInit). Everyone heard: FUNC(netTalkers).
  *
  * Arguments:
  * None
@@ -41,19 +42,16 @@ private _me = call CBA_fnc_currentUnit;
 private _out = [];
 
 if (_system isEqualTo NET_SYSTEM_ACRE) exitWith {
+    // EVERY RADIO, THE VEHICLE'S RACKS TOO (user, 2026-12-24: "What good is it
+    // if I can only edit one channel?"; "including the vehicle mounts"): the
+    // chips' own list (FUNC(netRadios)), each by its name and channel.
     private _current = [] call acre_api_fnc_getCurrentRadio;
-    private _tx = [_me] call acre_api_fnc_isBroadcasting;
     {
-        private _channel = [_x] call acre_api_fnc_getRadioChannel;
-        private _ear = switch ([_x] call acre_api_fnc_getRadioSpatial) do {
-            case "LEFT": {NET_EAR_LEFT};
-            case "RIGHT": {NET_EAR_RIGHT};
-            default {NET_EAR_BOTH};
-        };
-        private _active = _x isEqualTo _current;
-        private _talkers = [[], [[_me, 1]]] select (_active && _tx);
-        _out pushBack [_x, format ["CH %1", _channel], NET_KIND_RADIO, _active, false, _ear, true, _talkers, 1];
-    } forEach ([] call acre_api_fnc_getCurrentRadioList);
+        _x params ["_radio", "_short", "", "_channel", "_ear", "_tx"];
+        private _active = _radio isEqualTo _current;
+        private _talkers = [[], [[_me, 1]]] select _tx;
+        _out pushBack [_radio, format ["%1 CH %2", _short, _channel], NET_KIND_RADIO, _active, false, _ear, true, _talkers, 1];
+    } forEach ([] call FUNC(netRadios));
     _out
 };
 

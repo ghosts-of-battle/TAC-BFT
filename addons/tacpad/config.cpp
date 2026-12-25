@@ -12,12 +12,14 @@ class CfgPatches {
             "cba_xeh"
         };
         author = QAUTHOR;
-        authors[] = {"TAC-BFT"};
+        authors[] = {"TAC-BMS"};
         authorUrl = URL;
         VERSION_CONFIG;
     };
 };
 
 #include "CfgEventHandlers.hpp"
+#include "CfgTacbftApps.hpp"
+#include "CfgTacbftReplies.hpp"
 #include "gui.hpp"
 #include "dialog.hpp"

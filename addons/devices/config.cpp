@@ -4,7 +4,7 @@ class CfgPatches {
     class ADDON {
         name = COMPONENT_NAME;
         units[] = {};
-        weapons[] = {QGVAR(phone), QGVAR(side), QGVAR(side2), QGVAR(rdc)};
+        weapons[] = {QGVAR(phone), QGVAR(rdc), QGVAR(flightPhone), QGVAR(flightSide), QGVAR(flightDualLeft), QGVAR(flightDualRight), QGVAR(tablet)};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "tacbft_main",
@@ -14,7 +14,7 @@ class CfgPatches {
             "cba_xeh"
         };
         author = QAUTHOR;
-        authors[] = {"TAC-BFT"};
+        authors[] = {"TAC-BMS"};
         authorUrl = URL;
         VERSION_CONFIG;
     };
@@ -27,9 +27,11 @@ class CfgPatches {
 // renders by tools/art/devices/gen_devices.py, which measures the screen off
 // the bezel rather than trusting a number typed from an older render - two of
 // the spec's rects were stale that way.
-class CfgJmfsbDevices {
+class CfgTacbftDevices {
     #include "frames.hpp"
 };
+
+#include "CfgTacbftVehicles.hpp"
 
 #include "dialog.hpp"
 

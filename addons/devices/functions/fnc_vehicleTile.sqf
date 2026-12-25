@@ -7,8 +7,7 @@
  * tile at all unless the vehicle tablet is up and its app is registered, so
  * the large and UAV tablets, the phone and the native map's band never show it.
  *
- * Value is the vehicle's overall condition (100% less the worst part group),
- * the qualifier its fuel, the detail whichever of the two is worse - the worst
+ * Value is the vehicle's fuel, under a FUEL qualifier (user, 2026-12-24), the detail whichever of the two is worse - the worst
  * group by name, or FUEL LOW (damage wins a tie). Alert when a group is red or
  * the tank nearly dry, warn when one is amber or the tank is low, rest
  * otherwise - the tile band's own vocabulary.
@@ -42,7 +41,7 @@ _worst params ["_worstLabel", "_worstDamage"];
 
 // 0 green, 1 amber, 2 red - for the state, and for which the detail names.
 private _damageLevel = (parseNumber (_worstDamage >= DAMAGE_WARN)) + (parseNumber (_worstDamage >= DAMAGE_ALERT));
-private _fuelLevel = (parseNumber (_fuel < FUEL_WARN)) + (parseNumber (_fuel < FUEL_ALERT));
+private _fuelLevel = (parseNumber (_fuel <= GVAR(vehicleFuelLow))) + (parseNumber (_fuel < GVAR(vehicleFuelCritical)));
 
 private _state = switch (true) do {
     case (!alive _vehicle || {(_damageLevel max _fuelLevel) >= 2}): {"alert"};
@@ -53,13 +52,22 @@ private _state = switch (true) do {
 [[
     VEHICLE_APP,
     "VEHICLE",
-    format ["FUEL %1%2", round (_fuel * PERCENT), "%"],
-    format ["%1%2", round ((1 - _worstDamage) * PERCENT), "%"],
+    // THE FUEL IS THE BIG NUMBER under a FUEL badge (user, 2026-12-24: "it
+    // just says fuel and it doesn't actually tell me how much fuel it has" -
+    // "FUEL 100%" ran past its badge); the damage is the line under it.
+    "FUEL",
+    format ["%1%2", round (_fuel * PERCENT), "%"],
     switch (true) do {
         case (!alive _vehicle): {"DESTROYED"};
         case (_fuelLevel > _damageLevel): {format ["FUEL LOW %1%2 - PRESS FOR STATUS", round (_fuel * PERCENT), "%"]};
         case (_damageLevel > 0): {format ["%1 %2%3 - PRESS FOR STATUS", _worstLabel, round ((1 - _worstDamage) * PERCENT), "%"]};
         default {"ALL GREEN - PRESS FOR STATUS"};
     },
-    _state
+    _state,
+    "",
+    // The word FUEL in the fuel's colour, the number plain: green above FUEL
+    // LOW, yellow down to FUEL CRITICAL, red under it (user,
+    // 2026-12-24: "Under 30 red, between 30-60 yellow, and then above 60
+    // green"; "I want the word fuel to be colored").
+    [FUEL_RGBA_OK, FUEL_RGBA_LOW, FUEL_RGBA_CRITICAL] select _fuelLevel
 ]]

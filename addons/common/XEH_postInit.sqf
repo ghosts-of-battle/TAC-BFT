@@ -1,45 +1,19 @@
 #include "script_component.hpp"
 
-// --- BI's Civilian Presence FSM, without BI's Civilian Presence module -------
-// THIRTY RPT ERRORS A SECOND, FOR THE WHOLE MISSION. The log filled with
-//
-//   Error in expression <time > _t>   Error Undefined variable in expression: _t
-//
-// preceded once by the line that causes it:
-//
-//   _threat = [_this,_threatsNew] call bis_fnc_cp_main;  _t = time + ...
-//   Error Undefined variable in expression: bis_fnc_cp_main
-//
-// Those five bis_fnc_cp_* functions are NOT in CfgFunctions. BI's Civilian
-// Presence MODULE registers them at runtime when it initialises
-// (A3\Modules_F_Tacops\Ambient\CivilianPresence\init.sqf). But the danger FSM
-// that calls them is baked into the UNIT CLASSES as fsmDanger, so any civilian
-// carrying it runs the FSM whether that module is in the mission or not - and
-// ALiVE's ambient civilian placement puts hundreds of them down. With the
-// function missing the FSM's first state throws before it can set _t, so its
-// transition condition `time > _t` then throws every frame, for every civilian,
-// for the rest of the mission.
-//
-// So the functions are registered here if nothing else has registered them.
-// This is BI's own call, on BI's own files, with BI's own names - not a
-// reimplementation. main.sqf keeps all its state on the unit and needs nothing
-// from the module, so the FSM behaves exactly as intended once it can find it.
-//
-// EVERY MACHINE, because a danger FSM runs wherever its unit is local.
-if (isNil "bis_fnc_cp_main") then {
-    [
-        "\A3\Modules_F_Tacops\Ambient\CivilianPresence\Functions\",
-        "bis_fnc_cp_",
-        ["debug", "getQueueDelay", "main", "addThreat", "getSafespot"]
-    ] call BIS_fnc_loadFunctions;
-};
-
 // THE ADMIN FLAG IS THE SERVER'S (review S1, 2026-10-31). Each client used to
 // set QGVAR(isAdmin) on itself after #login, and server checks trusted it, so
 // any client could make itself admin. Now the client only asks - at start,
 // after #login and #logout, on a change of unit - and the server sets the flag
 // from its own records (FUNC(adminClaim), FUNC(adminCheck)). The host is the
 // server's own machine, so it is an admin without logging in, as before.
+
+// The admins of the CBA setting Admins (2026-12-13).
+if (isServer) then {
+    ["CBA_settingsInitialized", {[] call FUNC(adminsLoad)}] call CBA_fnc_addEventHandler;
+    // ZEUS IS AN ADMIN (user, 2026-12-20: "zeus always has access to admin"),
+    // and Zeus comes and goes, so the flags are set again every few seconds.
+    [{[] call FUNC(adminFlags)}, ADMIN_FLAGS_PERIOD] call CBA_fnc_addPerFrameHandler;
+};
 
 // The tick timings' minute (FUNC(perfAdd), FUNC(perfReport); review R9).
 [{[] call FUNC(perfReport)}, PERF_REPORT_S] call CBA_fnc_addPerFrameHandler;
@@ -64,8 +38,11 @@ if (hasInterface) then {
 
     // TFAR NAMES NO TRANSMITTER, so the net row keeps its own off TFAR's tangent
     // event: [unit, radio, type (0 SW, 1 LR, 2 underwater), additional, down].
-    // From TFAR's API wiki (2015-2019 pages); not checked in game.
-    if (!isNil "TFAR_fnc_addEventHandler") then {
+    // Checked against TFAR's source (fnc_doSRTransmit and the rest fire it
+    // this way; objNull = every unit); not checked in game. Only with
+    // radio_tfar on (the mission's settings), once the settings are in.
+    [{
+        if (isNil "TFAR_fnc_addEventHandler" || {!(missionNamespace getVariable [QEGVAR(radio_tfar,on), true])}) exitWith {};
         [QGVAR(netTx), "OnTangent", {
             params [["_unit", objNull, [objNull]], "", ["_type", -1, [0]], "", ["_down", false, [false]]];
             if (_unit isNotEqualTo (call CBA_fnc_currentUnit)) exitWith {};
@@ -76,7 +53,7 @@ if (hasInterface) then {
                 default {""};
             };
         }, objNull] call TFAR_fnc_addEventHandler;
-    };
+    }] call FUNC(runAfterSettingsInit);
 };
 
 // Always-available commands. Everything else is registered by the addon that
@@ -106,20 +83,31 @@ if (hasInterface) then {
 // could raise (review S7).
 GVAR(alerts) = [];
 
-// --- the threat board -------------------------------------------------------
-// What each side KNOWS: side -> [[id, side, target, pos, error, seen, first,
-// sources, object], ...]. Server only - one authoritative picture, read
-// through FUNC(contactGet) and never touched directly.
-GVAR(playerSide) = west;
-
-if (isServer) then {
-    GVAR(boards) = createHashMap;
-    GVAR(contactSeq) = 0;
-
-    // Sensors post here; the board files it. One raise feeds every
-    // commanders - a sensor never needs to know who is listening.
-    [QGVAR(contact), {
-        params ["_detectorSide", "_victimSide", "_pos", "_error", "_source"];
-        [_detectorSide, _victimSide, _pos, _error, _source] call FUNC(contactReport);
-    }] call CBA_fnc_addEventHandler;
+// ONE VOICE MOD (owner, 2026-12-06, DESIGN_OS.md 7.0b): two loaded is a broken
+// setup, a hard error - logged, and told to the player once - not a case the
+// radio apps try to serve.
+if (hasInterface) then {
+    private _loaded = [
+        [NET_SYSTEM_VOICE, !isNil QEFUNC(voice,netState)],
+        [NET_SYSTEM_ACRE, !isNil "acre_api_fnc_getCurrentRadioList"],
+        [NET_SYSTEM_TFAR, !isNil "TFAR_fnc_activeSwRadio"]
+    ] select {_x # 1};
+    if (count _loaded > 1) then {
+        private _names = (_loaded apply {toUpper (_x # 0)}) joinString ", ";
+        ERROR_1("more than one voice mod loaded (%1): load one",_names);
+        if (!isNil QEFUNC(notify,notify)) then {
+            [VOICE_CLASH_TITLE, format [VOICE_CLASH_TEXT, _names]] call EFUNC(notify,notify);
+        };
+    };
 };
+
+// --- A player's radio presave stays with him through a respawn --------------
+// The mission maker sets it in the unit's init field
+// (FUNC(radioPresaveSet), user, 2026-12-20: "player init field"), and the
+// editor does not run that field again for the new body. So it is carried
+// over from the corpse, where the unit is local.
+["CAManBase", "Respawn", {
+    params ["_unit", "_corpse"];
+    private _id = _corpse getVariable [QGVAR(radioPresave), ""];
+    if (_id isNotEqualTo "") then {_unit setVariable [QGVAR(radioPresave), _id]};
+}] call CBA_fnc_addClassEventHandler;

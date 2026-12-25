@@ -15,16 +15,22 @@ Parameters:
     _display : DISPLAY - the notification layer.
     _slot    : NUMBER  - which pre-built slot.
     _row     : NUMBER  - 0-based position in the stack.
+    _lines   : NUMBER  - its height in font heights (FUNC(layout)).
+    _above   : ARRAY   - the rows above's heights (FUNC(layout)).
 
 Returns:
-    ARRAY - the three control handles, in paint order.
+    ARRAY - the three control handles, in paint order; empty when the row
+    does not fit the carried device's screen.
 
 Author:
     TAC-BFT
 ---------------------------------------------------------------------------- */
-params ["_display", "_slot", "_row"];
+params ["_display", "_slot", "_row", ["_lines", ROW_LINES], ["_above", []]];
 
-([_row] call FUNC(layout)) params ["_x", "_y", "_w", "_h", "_fh"];
+private _pos = [_row, _lines, _above] call FUNC(layout);
+// A row past the bottom of the carried device's screen is not moved (FUNC(layout)).
+if (_pos isEqualTo []) exitWith {[]};
+_pos params ["_x", "_y", "_w", "_h", "_fh"];
 
 private _panel = _display displayCtrl IDC_SLOT(_slot);
 private _bar   = _display displayCtrl IDC_BAR(_slot);
@@ -34,7 +40,7 @@ private _txt   = _display displayCtrl IDC_TEXT(_slot);
 // scales as one piece rather than a big label in a thin frame.
 private _barW = _fh * 0.22;
 private _insetX = _fh * 0.4;
-private _insetY = _fh * 0.25;
+private _insetY = _fh * TEXT_INSET_Y;
 
 _panel ctrlSetPosition [_x, _y, _w, _h];
 _bar   ctrlSetPosition [_x, _y, _barW, _h];

@@ -22,6 +22,16 @@ params [["_parent", controlNull, [controlNull]], ["_pos", [0, 0, 0, 0], [[]], 4]
 
 if (isNull _parent) exitWith {controlNull};
 
+// With a button colour of the player's own, what is already filled this frame is
+// not a plain button (FUNC(drawFrame)).
+if (GVAR(buttonColour) isNotEqualTo "") then {
+    if ((_parent getVariable [QGVAR(filledFrame), -1]) isNotEqualTo diag_frameNo) then {
+        _parent setVariable [QGVAR(filledFrame), diag_frameNo];
+        _parent setVariable [QGVAR(filled), []];
+    };
+    (_parent getVariable [QGVAR(filled), []]) pushBack _pos;
+};
+
 private _ctrl = (ctrlParent _parent) ctrlCreate [QGVAR(fill), -1, _parent];
 _ctrl ctrlSetPosition _pos;
 _ctrl ctrlSetBackgroundColor _color;

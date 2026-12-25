@@ -49,6 +49,7 @@ if (!isNull _old) then {ctrlDelete _old};
 
 private _ctrl = (ctrlParent _parent) ctrlCreate [QGVAR(input), IDC_RD_INPUT, _parent];
 _ctrl ctrlSetPosition _pos;
+_ctrl ctrlSetFontHeight ([] call FUNC(fontH));
 _ctrl ctrlSetTextColor _ink;
 _ctrl ctrlCommit 0;
 _ctrl ctrlShow _show;

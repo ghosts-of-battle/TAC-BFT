@@ -17,16 +17,12 @@
  * OR NEXT LIFT? - is a QUICK_TASK tile: the composer on that card, in the
  * thread (FUNC(taskInThread)).
  *
- * THEN THE SUPPORT CARD'S OWN ROW, TO ITS SENDER (doc 6.2): a `cas` thread
- * offers CLEARED HOT, ABORT, RTB, CLOSE; a `callforfire` thread (and POLAR,
- * SHIFT) ADD, DROP, LEFT, RIGHT, FFE, REPEAT, CHECK FIRE, EOM; `hlz` CONFIRM,
- * ALL IN, ABORT, RTB, CLOSE; `extract` CONFIRM, EXTRACT, ALL IN, ABORT, RTB,
- * CLOSE (2026-11-02); `casevac` and `airdrop` CONFIRM, ABORT, RTB, CLOSE; `onstation`
- * and `qrf` ABORT, RTB, CLOSE; `jump` BOARD (2026-11-02), ABORT, RTB, CLOSE;
- * `resupply` ABORT, CLOSE (QUICK_SUPPORT,
- * which also names EOM). Every support card has one (2026-11-02), and its
+ * THEN THE CARD'S OWN LIST FOR YOUR SIDE (FUNC(replyList), CfgTacbftReplies.hpp,
+ * the mission's tac\bft\replies.hpp over it; 2026-12-24): sender[] for who
+ * sent it, then MY GRID and his phrases; receiver[] for the rest, alone. Its
  * sender is never offered the asset's words - ROGER, WILCO, ON TASK, CANTCO
- * (tacbft_support_fnc_assetCard) - on any row. The crew it went to, and any other
+ * (tacbft_support_fnc_assetCard) - on any row. A card with no list for your
+ * side - any other
  * thread, keep
  * the registry's one-tap replies - those its card answers with, when it names
  * them (replyableWith; the deck's new support replies have no fields either,
@@ -87,7 +83,7 @@ if (_rootId isEqualTo "") then {
 
 // THE SERVER'S SENDER RULE, as the thread carries it (EFUNC(messaging,srvThreadFor)).
 private _myUid = getPlayerUID player;
-private _isLeader = (player getVariable ["isLeader", false]) isEqualTo true;
+private _isLeader = leader group player isEqualTo player;
 private _issuer = _thread getOrDefault ["issuerUid", ""];
 // The current order (2026-11-09): its card picks the row, its sender is the
 // issuer the row is for (a CAS REQUEST filed into a TIC by another man).
@@ -127,7 +123,7 @@ private _fnc_card = {
     private _t = [_id] call EFUNC(messaging,template);
     if (_t isEqualTo createHashMap) exitWith {createHashMap};
     if !([_t] call _fnc_may) exitWith {createHashMap};
-    if (_supportIssuer && {[_id] call EFUNC(support,assetCard)}) exitWith {createHashMap};
+    if (_supportIssuer && {[_id] call OPTFUNC(support,assetCard)}) exitWith {createHashMap};
     _t
 };
 
@@ -209,11 +205,17 @@ if (_isPrompt) then {
 if (_result isNotEqualTo []) exitWith {_result};
 
 // ---------------------------------------------- the support card's row ---
-// The sender's (doc 6.2): the player crew a `cas` went to answers it as any
-// thread, ROGER and WILCO.
-if (_supportRow isNotEqualTo [] && _myUid isEqualTo _issuer) exitWith {
-    ["QUICK REPLY", [_supportRow apply {_x select 0}] call _fnc_row, false]
-};
+// THE CARD'S OWN LIST FOR YOUR SIDE (CfgTacbftReplies.hpp, the mission's
+// tac\bft\replies.hpp over it; user, 2026-12-24: "for each template card ...
+// quick replies based on your role. Sender, receiver"). The sender's list is
+// followed by MY GRID and his own phrases ("the only quick response you gave
+// me for medevac was close"); the receiver's is all he gets ("Accept, en
+// route, on station").
+// THE SENDER'S LIST TO WHO SENT IT, NOT IN AN AIRCRAFT'S CREW (user,
+// 2026-12-24: "I'm the pilot. In the aircraft. The quick reply should reflect
+// what I'm doing"): aircrew get the receiver's list.
+private _sender = _myUid isEqualTo _issuer && {([] call FUNC(radialSeat)) isNotEqualTo RADIAL_SEAT_AIR};
+([_rootId, _sender] call FUNC(replyList)) params ["_listed", "_list"];
 
 // ------------------------------------------------- every other thread ---
 // The registry's one-tap replies, as many as the row has before VOICE MSG. A
@@ -225,11 +227,26 @@ if (_supportRow isNotEqualTo [] && _myUid isEqualTo _issuer) exitWith {
 private _rootCard = [_rootId] call EFUNC(messaging,template);
 private _answersWith = _rootCard getOrDefault ["replyableWith", []];
 private _tiles = [];
+private _free = "freetext" in _legal;
+// A card the thread takes now as its tile(s), under the list's word; words
+// where the thread takes words.
+{
+    _x params ["_word", "_id"];
+    if (_id isEqualTo "") then {
+        if (_free) then {_tiles pushBack [_word, QUICK_PHRASE, "", []]};
+        continue;
+    };
+    {
+        if (_word isNotEqualTo "" && {(_x select 1) isNotEqualTo QUICK_PICK}) then {_x set [0, _word]};
+        _tiles pushBack _x;
+    } forEach ([[_id]] call _fnc_row);
+} forEach _list;
+private _crewRow = _listed && !_sender;
 
-// SEND SITREP, first, on an open TIC thread: to its sender, and to his squad
+// SEND SITREP, first after MY GRID, on an open TIC thread: to its sender, and to his squad
 // leader (the leader of a group the sender is in).
 private _sitrepFor = false;
-if (_legal isNotEqualTo [] && (_rootCard getOrDefault ["broadcast", ""]) isEqualTo CONTACT_BROADCAST) then {
+if (!_listed && _legal isNotEqualTo [] && (_rootCard getOrDefault ["broadcast", ""]) isEqualTo CONTACT_BROADCAST) then {
     private _lead = leader (group player) isEqualTo player
         && {((units group player) findIf {getPlayerUID _x isEqualTo _issuer}) >= 0};
     _sitrepFor = (_myUid isEqualTo _issuer || _lead)
@@ -238,7 +255,7 @@ if (_legal isNotEqualTo [] && (_rootCard getOrDefault ["broadcast", ""]) isEqual
 if (_sitrepFor) then {_tiles pushBack [SITREP_TILE_WORD, QUICK_SITREP, SITREP_CARD, []]};
 private _prompted = _sitrepFor && GVAR(contactPrompted) && GVAR(contactThread) isEqualTo _threadId;
 {
-    if (_answersWith isNotEqualTo [] && !(_x in _answersWith)) then {continue};
+    if (_listed || {_answersWith isNotEqualTo [] && !(_x in _answersWith)}) then {continue};
     private _t = [_x] call _fnc_card;
     if (_t isEqualTo createHashMap) then {continue};
     if ((_t getOrDefault ["kind", ""]) isNotEqualTo QUICK_KIND_REPLY) then {continue};
@@ -252,8 +269,8 @@ private _prompted = _sitrepFor && GVAR(contactPrompted) && GVAR(contactThread) i
 // The player's phrases into what is left. A template id already on the row is
 // not repeated; one the thread will not take is not sent as words either.
 private _known = missionNamespace getVariable [QEGVAR(messaging,templateIds), []];
-private _free = "freetext" in _legal;
 {
+    if (_crewRow) then {continue};
     private _entry = trim _x;
     private _id = toLower _entry;
     if (_entry isEqualTo "" || {(_tiles findIf {(_x select 2) isEqualTo _id}) >= 0}) then {continue};
@@ -267,6 +284,11 @@ private _free = "freetext" in _legal;
     if (_free) then {_tiles pushBack [toUpper _entry, QUICK_PHRASE, "", []]};
 } forEach (GVAR(quickReplies) splitString ",");
 
-if (count _tiles > READER_TILES - 1) then {_tiles resize (READER_TILES - 1)};
+// MY GRID FIRST (user, 2026-12-24: "the first quick reply should be my
+// grid"): your grid as words, where the thread takes words.
+if (_free && !_crewRow) then {_tiles = [[QUICK_GRID_WORD, QUICK_GRID, "", []]] + _tiles};
+
+private _cap = [READER_TILES - 1, _most] select _listed;
+if (count _tiles > _cap) then {_tiles resize _cap};
 
 [["QUICK REPLY", CONTACT_PROMPT] select _prompted, _tiles, false, _prompted]

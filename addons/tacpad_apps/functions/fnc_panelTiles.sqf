@@ -30,7 +30,8 @@
  * Arguments:
  * 0: Body <CONTROL>
  * 1: Panel id, "" when the body is not a registered panel <STRING>
- * 2: One row filling the body, for a device's tile row <BOOL> (optional, default false)
+ * 2: One row filling the body, for a device's tile row <BOOL> (optional, default false);
+ *    a body taller than wide is the tablet's side column, one tile under another
  *
  * Return Value:
  * None
@@ -49,12 +50,33 @@ if (isNull _body) exitWith {};
 
 private _tiles = [] call FUNC(tileData);
 
+// THE SIDE COLUMN (user, 2026-12-24, Live tiles at = Side): a device body taller
+// than wide stands the tiles one under another, each the column's width and
+// TILE_COL_RATIO of it tall; a page is as many as fit, the arrows under them.
+private _bodyPos = ctrlPosition _body;
+private _column = _fillRow && {((_bodyPos # 3) / pixelH) > ((_bodyPos # 2) / pixelW)};
+private _colTileW = (_bodyPos # 2) - 2 * PAD * HOST_W;
+private _colTileH = _colTileW * TILE_COL_RATIO * pixelH / pixelW;
+private _colArrowH = [TEXT_BODY] call EFUNC(tacpad,textH);
+private _colFits = {
+    params ["_room"];
+    (floor ((_room - PAD * HOST_H) / (_colTileH + PAD * HOST_H))) max 1
+};
+
 // THE BAND PAGES (user, 2026-10-30: "add a 11th through 16th slot that you
 // get to using the left right arrows ... increase the slot count with every
 // new app"): every tile has a slot, a page is TILE_SLOTS a row, and the
 // arrows at the band's ends turn it. The page is kept across redraws.
 private _pageRows = [1, 2] select (GVAR(tileRows) isEqualTo "2" && !_fillRow);
-private _perPage = TILE_SLOTS * _pageRows;
+// A device's row stands fewer to a page, wide enough for their words.
+private _perPage = [TILE_SLOTS, TILE_SLOTS_DEVICE] select _fillRow;
+_perPage = _perPage * _pageRows;
+// The side column stands six at most (user, 2026-12-24: "if they're on the
+// side, they should only be 6 tiles"), fewer when the column is short.
+if (_column) then {
+    _perPage = ([_bodyPos # 3] call _colFits) min TILE_SLOTS_SIDE;
+    if (count _tiles > _perPage) then {_perPage = ([(_bodyPos # 3) - _colArrowH - PAD * HOST_H] call _colFits) min TILE_SLOTS_SIDE};
+};
 private _pages = (ceil ((count _tiles) / _perPage)) max 1;
 private _page = ((uiNamespace getVariable [QGVAR(tilePage), 0]) min (_pages - 1)) max 0;
 uiNamespace setVariable [QGVAR(tilePage), _page];
@@ -129,7 +151,7 @@ if (!_fillRow) then {
 // The band's inset at each end: the panel's own padding, and the page
 // arrow's column when there is a page to turn to.
 private _arrowCol = TILE_ARROW_PX * pixelW;
-private _edge = PAD * HOST_W + ([0, _arrowCol + _gap] select _paged);
+private _edge = PAD * HOST_W + ([0, _arrowCol + _gap] select (_paged && !_column));
 
 // SHRINK TO FIT - AND BUDGET BOTH EDGES, WHICH IS THE WHOLE BUG.
 //
@@ -140,7 +162,7 @@ private _edge = PAD * HOST_W + ([0, _arrowCol + _gap] select _paged);
 // every time, at every ui scale. The band showed "+1" and swallowed a tile
 // nobody could reach, which with SUPPORT and HACK moved to the right meant HACK
 // was always the one lost. A team lead with hack access could not see the tile.
-if ((count _tiles) > 0) then {
+if ((count _tiles) > 0 && !_column) then {
     private _rows = [1, 2] select (GVAR(tileRows) isEqualTo "2" && !_fillRow);
     private _tilesPerRow = ceil ((count _tiles) / _rows);
     if (_tilesPerRow > 0) then {
@@ -169,16 +191,24 @@ private _edgeY = PAD * HOST_H;
 if (_fillRow) then {
     _tileH = ((ctrlPosition _body) # 3) - 2 * _edgeY;
 };
+if (_column) then {
+    _tileW = _colTileW;
+    _tileH = _colTileH;
+};
 
 // The module's own padding and internal gaps, off the design: 11px in from the
 // sides, 9px down from the top, 7px between lines.
-private _padX = _tileW * 0.0625;
-private _kickOff = _tileH * 0.07;
-private _kickH = _tileH * 0.20;
-private _valueOff = _tileH * 0.30;
-private _valueH = _tileH * 0.44;
-private _detailOff = _tileH * 0.76;
-private _detailH = _tileH * 0.20;
+private _padX = _tileW * TILE_PAD_X_K;
+// THREE LINES ONE LINE APART (user, 2026-12-24: "a lot of overlapping text"):
+// each line is the one text size's own height, stacked and centred in the
+// tile, so no line can reach into the next.
+private _lineH = [TEXT_BODY] call EFUNC(tacpad,textH);
+private _kickOff = ((_tileH - TILE_LINES * _lineH) / 2) max 0;
+private _kickH = _lineH;
+private _valueOff = _kickOff + _lineH;
+private _valueH = _lineH;
+private _detailOff = _kickOff + 2 * _lineH;
+private _detailH = _lineH;
 
 // ONE ROW OR TWO, and one is the default. A band the width of the screen is the
 // design's, and it is right when the map is wide - but a player who wants the
@@ -187,6 +217,10 @@ private _detailH = _tileH * 0.20;
 // how many of them stand beside each other.
 private _rows = [1, 2] select (GVAR(tileRows) isEqualTo "2" && !_fillRow);
 private _perRow = ceil (count _tiles / _rows);
+if (_column) then {
+    _rows = count _tiles;
+    _perRow = 1;
+};
 
 // The ink's quieter steps: dim for a dead arrow, mute for the cut count. A
 // tile's own are FUNC(tileLive)'s.
@@ -215,7 +249,7 @@ private _fnc_text = {
 
 private _i = 0;
 {
-    _x params ["_app", "", "_qualifier", "", "", ["_state", "rest"], "", ["_textK", 1, [0]]];
+    _x params ["_app", "", "_qualifier", "", "", ["_state", "rest"]];
 
     // Inset by the panel's own padding, so a tile's 2px outline is not sitting
     // on the panel's 2px outline - two edges touching read as one thick one.
@@ -237,15 +271,8 @@ private _i = 0;
     private _stale = _state isEqualTo "stale";
     private _live = _state in ["alert", "warn", "ok"];
 
-    // The tile's small text - kicker, qualifier, detail - is TEXT_BODY two
-    // pixels over the rest of the app text (user, 2026-10-22: "the secondary
-    // text in the tiles 2px larger"; tacbft_tacpad_fnc_textPx).
-    // A tile may ask for a larger detail line - the PAC tile does (user,
-    // 2026-10-24). ONLY THE DETAIL: its kicker and badge are the band's size
-    // like every other tile's (review 2026-11-01, item 2.7: "kicker larger
-    // than other tiles").
-    private _smallText = [TEXT_BODY, APP_TEXT_UP_PX] call EFUNC(tacpad,textPx);
-    private _tileText = _smallText * _textK;
+    // The one text size, as everywhere (user, 2026-12-13).
+    private _smallText = TEXT_BODY;
     [_body, [_x0, _rowY, _tileW, _tileH], _ground] call EFUNC(tacpad,drawFill);
     if (_live) then {
         [[_x0, _rowY, _tileW, _tileH]] call _fnc_fill;
@@ -261,8 +288,7 @@ private _i = 0;
     // long. The qualifier and the value are numbers: the monospace.
     //
     // THE BADGE IS SIZED TO ITS WORD AND THE KICKER TAKES THE REST (user,
-    // 2026-10-30: "scrunched up text"): the word at CHIP_SIZE_K of the small
-    // text, like every chip, its width estimated at the monospace's own
+    // 2026-10-30: "scrunched up text"): its width estimated at the monospace's own
     // advance (TILE_BADGE_GLYPH) so it never wraps; it was measured at a
     // tighter estimate and drawn a size larger, and broke in two.
     //
@@ -271,12 +297,12 @@ private _i = 0;
     // that; a badge narrower than its word sets the word smaller by the same
     // ratio, so the chip shrinks with it instead of breaking in two.
     private _badgeW = 0;
-    private _badgeSize = _smallText * CHIP_SIZE_K;
+    private _badgeSize = _smallText;
     if (_qualifier isNotEqualTo "") then {
-        private _badgeFontH = ([_badgeSize] call EFUNC(tacpad,textH)) / 1.25;
+        private _badgeFontH = ([_badgeSize] call EFUNC(tacpad,textH)) / TEXT_LEADING;
         private _chipPadW = 2 * CHIP_PAD_PX * pixelW;
         private _badgeNatW = (count _qualifier) * TILE_BADGE_GLYPH * _badgeFontH * pixelW / pixelH + _chipPadW;
-        private _kickFontH = ([_smallText] call EFUNC(tacpad,textH)) / 1.25;
+        private _kickFontH = ([_smallText] call EFUNC(tacpad,textH)) / TEXT_LEADING;
         private _kickMinW = TILE_KICKER_MIN_GLYPHS * TILE_KICKER_GLYPH * _kickFontH * pixelW / pixelH;
         _badgeW = ((_badgeNatW min (_tileW * TILE_BADGE_MAX_K)) min (_tileW - 2 * _padX - _padX * 0.5 - _kickMinW)) max _chipPadW;
         if (_badgeW < _badgeNatW) then {
@@ -284,27 +310,23 @@ private _i = 0;
         };
     };
     private _kickW = _tileW - 2 * _padX - ([0, _badgeW + _padX * 0.5] select (_badgeW > 0));
-    [[_x0 + _padX, _rowY + _kickOff, _kickW, _kickH], [_smallText, true, "left", true, ""]] call _fnc_text;
+    [[_x0 + _padX, _rowY + _kickOff, _kickW, _kickH], [_smallText, true, "left", true, "", true]] call _fnc_text;
     if (_badgeW > 0) then {
         private _badge = [_x0 + _tileW - _padX - _badgeW, _rowY + _kickOff, _badgeW, _kickH];
         [_badge] call _fnc_fill;
-        [_badge, [_badgeSize, true, "center", false, FONT_MONO]] call _fnc_text;
+        [_badge, [_badgeSize, true, "center", false, FONT_MONO, true]] call _fnc_text;
     };
 
     // NO ICON ON THE BAND (notes, 2026-10-30; the user: keep them on the HUD
     // widgets only): the kicker and the value carry the tile. The entry keeps
     // its icon slot for the HUD.
-    [[_x0 + _padX, _rowY + _valueOff, _tileW - 2 * _padX, _valueH], [TEXT_DISPLAY, true, "left", false, FONT_MONO]] call _fnc_text;
-    [[_x0 + _padX, _rowY + _detailOff, _tileW - 2 * _padX, _detailH], [_tileText, true, "left", false, ""]] call _fnc_text;
+    [[_x0 + _padX, _rowY + _valueOff, _tileW - 2 * _padX, _valueH], [_smallText, true, "left", true, FONT_MONO, true]] call _fnc_text;
+    [[_x0 + _padX, _rowY + _detailOff, _tileW - 2 * _padX, _detailH], [_smallText, true, "left", false, "", true]] call _fnc_text;
 
     private _hit = [_body, [_x0, _rowY, _tileW, _tileH], {
         params ["_ctrl"];
-        private _app = _ctrl getVariable [QGVAR(tileApp), ""];
-        // The MSG tile is the reader, not an app (user, 2026-10-24).
-        if (_app isEqualTo "msg") exitWith {[] call EFUNC(tacpad,openReader)};
-        // The LOG tile is the reader's LOG view (2026-11-09).
-        if (_app isEqualTo LOG_APP) exitWith {[] call FUNC(openLog)};
-        [_app, [], true] call EFUNC(tacpad,openApp);
+        // The MSG tile is the reader, the LOG tile its LOG view (FUNC(tileOpen)).
+        [_ctrl getVariable [QGVAR(tileApp), ""]] call FUNC(tileOpen);
     }] call EFUNC(tacpad,drawHit);
     _hit setVariable [QGVAR(tileApp), _app];
 
@@ -328,9 +350,18 @@ if (_dropped > 0) then {
 // the same body, next frame, with the same arguments.
 if (_paged) then {
     private _bandH = _rows * _tileH + (_rows - 1) * _edgeY;
+    // In the side column the two share a line under the tiles, half each.
+    private _arrows = [
+        [[PAD * HOST_W, _edgeY, _arrowCol, _bandH], TILE_ARROW_LEFT, -1, _page > 0],
+        [[_bodyW - PAD * HOST_W - _arrowCol, _edgeY, _arrowCol, _bandH], TILE_ARROW_RIGHT, 1, _page < _pages - 1]
+    ];
+    if (_column) then {
+        private _ay = _edgeY + _rows * (_tileH + _edgeY);
+        (_arrows # 0) set [0, [_edge, _ay, _tileW / 2, _colArrowH]];
+        (_arrows # 1) set [0, [_edge + _tileW / 2, _ay, _tileW / 2, _colArrowH]];
+    };
     {
-        _x params ["_ax", "_glyph", "_step", "_can"];
-        private _rect = [_ax, _edgeY, _arrowCol, _bandH];
+        _x params ["_rect", "_glyph", "_step", "_can"];
         [_body, _rect, _glyph, [_dim, _ink] select _can, TEXT_BODY, true, "center", false, FONT_MONO] call EFUNC(tacpad,drawText);
         if (_can) then {
             private _turn = [_body, _rect, {
@@ -341,10 +372,7 @@ if (_paged) then {
             }] call EFUNC(tacpad,drawHit);
             _turn setVariable [QGVAR(tilePageTurn), [_step, [_body, _id, _fillRow]]];
         };
-    } forEach [
-        [PAD * HOST_W, TILE_ARROW_LEFT, -1, _page > 0],
-        [_bodyW - PAD * HOST_W - _arrowCol, TILE_ARROW_RIGHT, 1, _page < _pages - 1]
-    ];
+    } forEach _arrows;
 };
 
 // The band is exactly one tile tall - it used to be a fixed default with empty

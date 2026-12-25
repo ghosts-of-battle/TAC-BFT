@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: YonV
- * The key, and the tablet's SETTINGS > DEVICES row: hides the walking view,
+ * The key, and the tablet's SETTINGS > PHONE row: hides the walking view,
  * or shows it again. A side device comes back on the edge it was last on
  * (FUNC(overlaySetEdge)). The choice is kept in the profile
  * (FUNC(overlaySetShown)).
@@ -19,6 +19,11 @@
  */
 
 [!GVAR(overlayShown)] call FUNC(overlaySetShown);
+
+// Shown with a flat battery, the view stays down (FUNC(overlayTick)): say why.
+if (GVAR(overlayShown) && {!isNil QEFUNC(power,flat)} && {!([] call FUNC(overlayFlying))}) then {
+    [QUOTE(ADDON) + "_" + ([] call FUNC(overlayItem)), true] call OPTFUNC(power,flat);
+};
 
 [] call FUNC(overlayTick);
 

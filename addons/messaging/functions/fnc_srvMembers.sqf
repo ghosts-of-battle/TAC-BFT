@@ -5,9 +5,10 @@
  * than stored, because a player changes group mid-mission and a stored member
  * list would still be mailing their old squad an hour later.
  *
- * A shared mailbox delivers to nobody. That is not an oversight - it is what a
+ * A shared mailbox delivers to its subscribers only. That is not an oversight - it is what a
  * filing box is. The report is filed and shows up in the index of everyone who
- * can see that box; it does not ring a phone.
+ * can see that box; it does not ring a phone - except the phones of the men
+ * who subscribed to that net (user, 2026-12-24; FUNC(subscribe), FUNC(srvSubs)).
  *
  * Arguments:
  * 0: Box id <STRING>
@@ -34,17 +35,15 @@ switch (_prefix) do {
         allPlayers select {alive _x && {groupId (group _x) == _rest}}
     };
     default {
-        // Explicit uids can still be added to a shared box by a mission script;
-        // roles are read off the unit the same way the rest of the mod does.
+        // Explicit uids can still be added to a shared box by a mission script.
+        // No roles (user, 2026-12-20: "there are no roles in bft").
         private _box = GVAR(boxes) getOrDefault [_boxId, createHashMap];
         private _uids = _box getOrDefault ["uids", []];
-        private _roles = _box getOrDefault ["roles", []];
+        // AND ITS SUBSCRIBERS (user, 2026-12-24: "I need people to subscribe to
+        // channels"; FUNC(srvSubs)): they get the message itself, and with it
+        // the notification. Everyone else still gets the quiet row.
+        private _net = [toUpper _rest, ""] select (_prefix isNotEqualTo "B:");
 
-        allPlayers select {
-            private _unit = _x;
-            alive _unit && {
-                getPlayerUID _unit in _uids || {_roles findIf {_unit getVariable [_x, false]} >= 0}
-            }
-        }
+        allPlayers select {alive _x && {getPlayerUID _x in _uids || {_net in (GVAR(subs) getOrDefault [getPlayerUID _x, []])}}}
     };
 };

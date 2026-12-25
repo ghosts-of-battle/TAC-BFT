@@ -29,32 +29,48 @@ GVAR(asked) = [];
 // undefined costs an error per message.
 GVAR(index) = [];
 GVAR(cache) = createHashMap;
+// A TIC mark's side by its name (FUNC(srvTic), FUNC(srvTicClear)).
+GVAR(ticSides) = createHashMap;
 
-// Notification prefs. Net levels are a personal preference and come back from
-// the player's profile; per-thread follows are session things because thread
-// ids are. See FUNC(netLevel) for how the two compose.
-GVAR(netLevels) = createHashMapFromArray (profileNamespace getVariable [QGVAR(netLevels), []]);
+// A screen that shows messages itself, an aircraft's for one: called with
+// [message, index row] for each that arrives, it answers whether it took the
+// message, which then does not pop up (FUNC(cltReceive)).
+GVAR(elsewhere) = {false};
+
+// Notification prefs. The subscribed nets (FUNC(subscribe), user 2026-12-24)
+// come back from the player's profile; per-thread follows are session things
+// because thread ids are. See FUNC(netLevel) for how the two compose. The
+// server keeps every player's subscriptions by Steam ID (FUNC(srvSubs)).
+GVAR(netSubs) = (profileNamespace getVariable [QGVAR(netSubs), []]) select {_x isEqualType ""};
+GVAR(subs) = createHashMap;
 GVAR(threadFollow) = createHashMap;
 
 // The registry is built on every machine, not just the server: rendering a
 // message needs its template, and a client that had to ask the server for the
 // template before it could show the message would be one round trip slower for
-// no reason. Templates are static content - they never change at runtime.
+// no reason. Templates are static content - they never change at runtime once
+// the card slots are in.
 GVAR(templates) = createHashMap;
 GVAR(templateIds) = [];
-
-// THE DECK COMES FROM THE MISSION. This was `#include "templates.inc.sqf"` -
-// 590 lines of nested arrays compiled into the addon, so a new card or an extra
-// line on an existing one meant rebuilding the mod. It is
-// config\config_messaging.hpp in the mission now; see FUNC(loadTemplates).
-call FUNC(loadTemplates);
+// Every id ever registered, in order; id -> source -> card; the cards that stand
+// over another, for one RPT line (FUNC(rankTemplate)).
+GVAR(templateOrder) = [];
+GVAR(templateRanks) = createHashMap;
+GVAR(templatesOver) = [];
 
 // THE CARDS THE MOD CARRIES (user, 2026-11-02): the reports and the replies
-// every thread takes, after the mission's deck - the mod's own card replaces
-// a mission card of the same id (FUNC(registerBuiltins)). The ids retired from
-// the deck, which pac templatesApply skips.
+// every thread takes, the lowest of the three sources: a mission's or the
+// PAC's card of the same id stands over it (FUNC(rankTemplate)). The ids retired from
+// the deck, which pac templatesApply skips. Here, in preInit, so every machine
+// has them before anything draws: the one setting on their way,
+// GVAR(templateSet) (FUNC(templateSources)), only counts for a mission card.
 GVAR(retiredCards) = CARDS_RETIRED;
 [[] call FUNC(builtinCards), QUOTE(COMPONENT)] call FUNC(registerBuiltins);
+
+// THE MISSION'S CARDS, its tac\bft\cards.hpp (user, 2026-12-20: "ok lets move
+// back to having config files"). The mission file is the same on every
+// machine, so they are read here, on every machine (FUNC(loadTemplates)).
+call FUNC(loadTemplates);
 
 // The store. Only the server ever writes to it; a client keeps a disposable
 // cache of what it has been shown and refetches after a reconnect.

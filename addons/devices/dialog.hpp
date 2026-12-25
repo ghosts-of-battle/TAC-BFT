@@ -7,7 +7,7 @@
 // NO GEOMETRY HERE. The frame is a square texture with the device somewhere
 // inside it and the screen a rectangle inside that, and none of it can be
 // written against a monitor whose aspect is not known until the dialog opens.
-// FUNC(layout) sizes and places both controls at open, from CfgJmfsbDevices.
+// FUNC(layout) sizes and places both controls at open, from CfgTacbftDevices.
 
 class RscText;
 class RscPicture;
@@ -69,6 +69,7 @@ class GVAR(tablet) {
             y = 0;
             w = 0;
             h = 0;
+            #include "\z\tacbft\addons\tacpad\mapIcons.inc.hpp"
         };
     };
 

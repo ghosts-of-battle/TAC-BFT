@@ -1,14 +1,26 @@
 #include "script_component.hpp"
 
-// The tracker starts itself from the enabled setting's handler, which fires once
-// settings are in. This is the belt to that brace: if the setting was already on
-// before this addon's handler was registered, nothing else would have started
-// the loop. Both paths are guarded, so the pair cannot double-start it.
+// THE BFT TILE, offered to tacpad_apps' band (FUNC(tile)), and SETTINGS > BFT
+// (FUNC(settingsRows)). A press on the tile shows the map
+// (tacbft_tacpad_apps_fnc_tileOpen). Here, not in preInit: every
+// addon's preInit has run by now, whatever the load order (as C2's tile).
+if (!isNil QEGVAR(tacpad_apps,tileProviders)) then {
+    EGVAR(tacpad_apps,tileProviders) set [APP_ID, FUNC(tile)];
+};
+if (!isNil QEGVAR(tacpad_apps,settingsSections)) then {
+    EGVAR(tacpad_apps,settingsSections) pushBack [APP_ID, "BFT", FUNC(settingsRows)];
+};
+
+// The tracker starts once settings are in, when BFT is on (the server's
+// CBA setting tacbft_bft_on). Both paths into FUNC(init) are guarded, so it cannot
+// double-start.
 if (hasInterface) then {
     ["CBA_settingsInitialized", {
-        if (GVAR(enabled)) then {
+        if (GVAR(on)) then {
             [] call FUNC(init);
         };
+        // Runways and helipads: once, then dynamic airports on a slow timer.
+        [] call FUNC(scanTerrain);
     }] call CBA_fnc_addEventHandler;
 
     // Members render as live unit icons on the map's own Draw event - see
@@ -21,7 +33,27 @@ if (hasInterface) then {
         if (isNull _map || {_map getVariable [QGVAR(memberDraw), false]}) exitWith {};
         _map setVariable [QGVAR(memberDraw), true];
         _map ctrlAddEventHandler ["Draw", {_this call FUNC(drawMembers)}];
+        // NO TAP WHEEL ON THE GAME'S OWN MAP (user, 2026-12-24: "why am I
+        // getting a radial menu on the regular map too?"): only the devices'
+        // maps open it.
     }];
+
+    // THE RADIAL MENU (docs/new/PLAN_ATAK_STYLE.md step 2): a track under a
+    // held press - asked first - and the track's own actions on the ring.
+    if (!isNil QEFUNC(tacpad,registerRadial)) then {
+        ["bft", FUNC(radialTarget), "target", 10] call EFUNC(tacpad,registerRadial);
+        ["bft", FUNC(radialItems), "items", 10] call EFUNC(tacpad,registerRadial);
+    };
+};
+
+// --- Tracks: the synced half ------------------------------------------------
+// Reports, clears and target numbers are the only things the track table sends.
+// The server keeps the lists and broadcasts them.
+if (isServer) then {
+    [QGVAR(addReported), {_this call FUNC(addReportedTrack)}] call CBA_fnc_addEventHandler;
+    [QGVAR(clearReported), {_this call FUNC(clearTrack)}] call CBA_fnc_addEventHandler;
+    [QGVAR(assignNumber), {_this call FUNC(assignTargetNumber)}] call CBA_fnc_addEventHandler;
+    [QGVAR(editReported), {_this call FUNC(editTrack)}] call CBA_fnc_addEventHandler;
 };
 
 // --- Admin surface ----------------------------------------------------------
@@ -205,4 +237,39 @@ if (hasInterface) then {
         "admin god view is disabled mission-wide - this changes nothing until it is switched back on"
     };
     format ["god view %1 - next redraw", ["OFF (player view)", "ON"] select GVAR(adminView)]
+}, true] call EFUNC(common,addDebugCommand);
+
+// Tracks, from the admin's own machine: what his table holds, and reports to
+// test the synced half with.
+["bft.tracks", "your track table: counts, link state, reported tracks", {
+    ([] call FUNC(getCounts)) params ["_live", "_stale"];
+    private _reported = GVAR(reported) apply {format ["%1 %2 %3", _x select TRACK_ID, _x select TRACK_KIND, _x select TRACK_TYPE]};
+    format ["link %1 - %2 live, %3 stale, %4 drawn - reported: %5",
+        GVAR(link), _live, _stale, count GVAR(drawList), [_reported joinString ", ", "none"] select (_reported isEqualTo [])]
+}, true] call EFUNC(common,addDebugCommand);
+
+["bft.spot", "report a track 200 m ahead: bft.spot [hostile|neutral|unknown] [type]", {
+    params ["_args"];
+    private _kind = toLower (_args param [0, KIND_HOSTILE]);
+    private _type = toLower (_args param [1, "inf"]);
+    private _id = [_kind, ACE_player getPos [200, getDir ACE_player], _type] call FUNC(addReportedTrack);
+    if (_id isEqualTo "") exitWith {format ["no reported kind '%1' - %2", _kind, KINDS_REPORTED joinString ", "]};
+    GVAR(lastReported) = _id;
+    format ["reported %1 %2 as %3", _kind, _type, _id]
+}, true] call EFUNC(common,addDebugCommand);
+
+["bft.tn", "give a reported track a target number: bft.tn [id] (default: your last report)", {
+    params ["_args"];
+    private _id = _args param [0, missionNamespace getVariable [QGVAR(lastReported), ""]];
+    if (_id isEqualTo "") exitWith {"usage: bft.tn <track id>"};
+    [_id] call FUNC(assignTargetNumber);
+    format ["target number asked for %1", _id]
+}, true] call EFUNC(common,addDebugCommand);
+
+["bft.clear", "clear a reported track: bft.clear [id] (default: your last report)", {
+    params ["_args"];
+    private _id = _args param [0, missionNamespace getVariable [QGVAR(lastReported), ""]];
+    if (_id isEqualTo "") exitWith {"usage: bft.clear <track id>"};
+    [_id] call FUNC(clearTrack);
+    format ["cleared %1", _id]
 }, true] call EFUNC(common,addDebugCommand);

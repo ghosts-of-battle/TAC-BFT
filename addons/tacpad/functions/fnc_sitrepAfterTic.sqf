@@ -8,8 +8,7 @@
  * sender gets when the contact has gone quiet (FUNC(contactCheck)).
  *
  * WHAT IS ALREADY FILLED. LOCATION is the thread's own point - the TIC's grid
- * (FUNC(autoAnchor)) - or, where the thread has none, where his GPS says he is
- * (tacbft_ew_fnc_gpsHere when EW is loaded). It goes in as an answer handed in,
+ * (FUNC(autoAnchor)) - or, where the thread has none, where he stands. It goes in as an answer handed in,
  * shown as its grid and typed over like CUR LOC. STATUS AMMO and CAS are the
  * card's own autofills (squadAce:A / squadAce:C, FUNC(autoSquadAce)): the
  * worst of the squad's ACE letters, applied before every draw of the card.
@@ -55,7 +54,7 @@ if (_rowAt >= 0) then {_row = _rows select _rowAt};
 // Where: the TIC's point, else where his GPS puts him.
 private _at = [_threadId] call FUNC(autoAnchor);
 if (_at isEqualTo []) then {
-    _at = if (isNil QEFUNC(ew,gpsHere)) then {getPosATL player} else {[] call EFUNC(ew,gpsHere)};
+    _at = getPosATL player;
 };
 
 private _values = [];

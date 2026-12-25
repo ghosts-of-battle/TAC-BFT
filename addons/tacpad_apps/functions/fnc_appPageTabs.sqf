@@ -44,8 +44,8 @@ private _line = ["line"] call EFUNC(tacpad,theme);
 private _muted = ["muted"] call EFUNC(tacpad,theme);
 
 private _pad = PAD * HOST_W;
-// The tabs take the left half; the note has the rest.
-private _tabW = (_w * 0.5) / (count _tabs);
+// The tabs take the row; with a note, the left half, and the note the rest.
+private _tabW = (_w * ([1, 0.5] select (_note isNotEqualTo ""))) / (count _tabs);
 
 {
     _x params ["_id", "_label"];
@@ -58,7 +58,7 @@ private _tabW = (_w * 0.5) / (count _tabs);
     } else {
         [_body, _cell, _line, RULE_THIN] call EFUNC(tacpad,drawFrame);
     };
-    [_body, _cell, _label, ([_muted, _ground] select _on), TEXT_BODY, true, "center", true] call EFUNC(tacpad,drawText);
+    [_body, _cell, _label, ([_muted, _ground] select _on), TEXT_BODY, true, "center"] call EFUNC(tacpad,drawText);
 
     private _hit = [_body, _cell, {
         params ["_ctrl"];

@@ -36,19 +36,22 @@ private _live = [];
     };
 } forEach GVAR(slots);
 
-// restack: row order follows the order they were raised in
-if (count _live != count GVAR(slots)) then {
+// restack: row order follows the order they were raised in - and again when
+// the carried device comes up, goes or moves (FUNC(layout)).
+private _rect = missionNamespace getVariable [QEGVAR(devices,notifyRect), []];
+if (count _live != count GVAR(slots) || _rect isNotEqualTo GVAR(rectSeen)) then {
+    GVAR(rectSeen) = _rect;
     {
         _x params ["_slot"];
         {
             _x ctrlCommit SLIDE_TIME;
-        } forEach ([_display, _slot, _forEachIndex] call FUNC(place));
+        } forEach ([_display, _slot, _forEachIndex, _x param [2, ROW_LINES], (_live select [0, _forEachIndex]) apply {_x param [2, ROW_LINES]}] call FUNC(place));
     } forEach _live;
 };
 GVAR(slots) = _live;
 
 // backfill from the queue
-while {count GVAR(queue) > 0 && {count GVAR(slots) < (GVAR(maxVisible) min SLOT_COUNT)}} do {
+while {count GVAR(queue) > 0 && {count GVAR(slots) < (GVAR(maxVisible) min SLOT_COUNT)} && {([count GVAR(slots)] call FUNC(layout)) isNotEqualTo []}} do {
     private _next = GVAR(queue) deleteAt 0;
     [_display, _next select 0, _next select 1, _next select 2] call FUNC(show);
 };

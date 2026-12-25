@@ -11,11 +11,6 @@
  * machine builds the same history off the same leader positions, so the trail
  * costs nothing on the network.
  *
- * Every position is the man's GPS one (tacbft_ew_fnc_gpsOf, when EW is
- * loaded): a group whose GPS is spoofed is tracked where its sets say it is.
- * A man whose GPS is denied still counts at his true position - the group
- * marker never vanishes because one set lost its lock.
- *
  * Arguments:
  * 0: Group <GROUP>
  *
@@ -30,15 +25,9 @@
 
 params ["_group"];
 
-private _ew = !isNil QEFUNC(ew,gpsOf);
 private _fnc_at = {
     params ["_unit"];
-    private _at = position _unit;
-    if (_ew) then {
-        private _offset = ([_unit] call EFUNC(ew,gpsOf)) select 1;
-        _at = _at vectorAdd [_offset select 0, _offset select 1, 0];
-    };
-    _at
+    position _unit
 };
 
 private _fnc_weightedAverage = {

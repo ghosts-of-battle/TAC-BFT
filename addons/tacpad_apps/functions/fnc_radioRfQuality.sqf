@@ -28,7 +28,7 @@ private _best = QUALITY_UNKNOWN;
     _x params ["_node", "_nets"];
     if (_only isNotEqualTo "" && _node isNotEqualTo _only) then {continue};
     if !(_net in _nets) then {continue};
-    private _q = [_node, _net] call EFUNC(rf,quality);
+    private _q = [_node, _net] call OPTFUNC(rf,quality);
     if (_q > _best) then {_best = _q};
 } forEach ([] call FUNC(radioRfNodes));
 

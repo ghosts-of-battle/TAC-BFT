@@ -40,7 +40,7 @@ private _supportNames = !isNil QEFUNC(support,boxName);
     private _id = _x;
     private _at = _targets findIf {(_x # 0) isEqualTo _id};
     private _asset = "";
-    if (_supportNames) then {_asset = [_id] call EFUNC(support,boxName)};
+    if (_supportNames) then {_asset = [_id] call OPTFUNC(support,boxName)};
 
     switch (true) do {
         case (_asset isNotEqualTo ""): {_asset};

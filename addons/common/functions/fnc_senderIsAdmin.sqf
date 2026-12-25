@@ -12,7 +12,8 @@
  * executed, so this passes there: never use it behind a CBA event.
  *
  * Arguments:
- * None
+ * 0: Strict: the host, #login and the listed admins only (FUNC(adminCheck))
+ *    <BOOL> (optional, default false)
  *
  * Return Value:
  * The sender may act as an admin <BOOL>
@@ -23,9 +24,11 @@
  * Public: Yes
  */
 
+params [["_strict", false, [false]]];
+
 if (!isRemoteExecuted) exitWith {true};
 if (remoteExecutedOwner isEqualTo SERVER_OWNER) exitWith {true};
 if (!isServer) exitWith {false};
 
 ([] call FUNC(sender)) params ["_owner", "", "_uid"];
-[_owner, _uid] call FUNC(adminCheck)
+[_owner, _uid, _strict] call FUNC(adminCheck)

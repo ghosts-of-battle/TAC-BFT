@@ -14,7 +14,7 @@
  * Keep going <BOOL>
  *
  * Example:
- * if !(["hack"] call tacbft_tacpad_fnc_appAlive) exitWith {}
+ * if !(["timer"] call tacbft_tacpad_fnc_appAlive) exitWith {}
  *
  * Public: Yes
  */

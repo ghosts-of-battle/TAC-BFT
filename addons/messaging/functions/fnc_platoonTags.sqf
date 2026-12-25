@@ -9,12 +9,10 @@
  * platoon" had to be four chips or four words typed out, on a net whose entire
  * point is that it is the platoon's.
  *
- * THE ORBAT ALREADY SAYS WHICH SQUADS ARE IN WHICH PLATOON - the platoon rows
- * the role screen draws its tabs from, and the ones
- * tacbft_players_fnc_platoonNet reads for the radio. This is the same table,
- * read through tacbft_groups_fnc_orbat so a unit that keeps its ORBAT in
- * TAC//PAC's database is addressable the same way, and a platoon that wants
- * to be addressable needs nothing added to it.
+ * THE ORBAT ALREADY SAYS WHICH SQUADS ARE IN WHICH PLATOON - its platoon rows,
+ * read through tacbft_groups_fnc_orbat when a PAC addon is loaded, so a
+ * platoon that wants to be addressable needs nothing added to it. Without one
+ * there are no platoon tags.
  *
  * MATCHED ON ANY OF ITS THREE NAMES - callsign, name, or net - because a man
  * typing a tag in a hurry types the word he says on the radio, and which of the
@@ -41,7 +39,7 @@
 if (!isNil QGVAR(platoonTagCache)) exitWith {+GVAR(platoonTagCache)};
 
 private _out = [];
-private _rows = if (!isNil "tacbft_groups_fnc_orbat") then {([] call tacbft_groups_fnc_orbat) # 1} else {[]};
+private _rows = ([] call (missionNamespace getVariable [QEFUNC(groups,orbat), {[[], []]}])) param [1, []];
 
 {
     _x params ["", ["_name", ""], ["_callsign", ""], ["_net", ""], ["_squadsRaw", []]];

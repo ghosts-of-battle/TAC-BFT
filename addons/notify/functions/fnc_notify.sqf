@@ -56,7 +56,8 @@ if (isNull _display) then {
 };
 if (isNull _display) exitWith { false };
 
-if (count GVAR(slots) >= (GVAR(maxVisible) min SLOT_COUNT)) exitWith {
+// Queued too when the next row does not fit the carried device's screen (FUNC(layout)).
+if (count GVAR(slots) >= (GVAR(maxVisible) min SLOT_COUNT) || {([count GVAR(slots)] call FUNC(layout)) isEqualTo []}) exitWith {
     GVAR(queue) pushBack [_title, _text, _colour];
     true
 };
